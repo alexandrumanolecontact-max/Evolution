@@ -50,7 +50,10 @@ import type { ExerciseVisualGuide } from '../../data/exerciseGuides';
 
 const LIVE_WORKOUT_KEY = 'cronica_live_workout_started_at';
 
-export const BarracksModule: React.FC = () => {
+export const BarracksModule: React.FC<{
+  onOpenPrTool?: () => void;
+  onOpenTennisTool?: () => void;
+}> = ({ onOpenPrTool, onOpenTennisTool }) => {
   const {
     state,
     city,
@@ -397,90 +400,16 @@ export const BarracksModule: React.FC = () => {
   const annualPct = Math.round((programState.completedSessionNumbers.length / TOTAL_SESSIONS_2027) * 100);
 
   return (
-    <div className="space-y-3">
-      {/* PEACE-OF-MIND DAILY STATUS STRIP ("Ce am de făcut azi & ce am terminat") */}
-      <div
-        className={`rounded-2xl border p-2.5 transition ${
-          allPhysicalDoneToday
-            ? 'border-[#248A3D]/45 bg-[#E2EFE4]'
-            : 'border-[#E5E5EA] bg-[#F2F2F7]'
-        }`}
-      >
-        <div className="grid grid-cols-3 gap-1.5 text-center">
-          <button
-            type="button"
-            onClick={() => setTab('back')}
-            className={`flex flex-col items-center rounded-xl border px-1.5 py-1.5 transition ${
-              backDoneToday
-                ? 'border-[#248A3D]/40 bg-[#D7EBDC] text-[#1D472B]'
-                : 'border-[#E5E5EA] bg-[#FFFFFF] text-[#3A3A3C] hover:bg-white'
-            }`}
-          >
-            <span className="text-[10.5px] font-extrabold">
-              1. Spate {backDoneToday ? '✓' : ''}
-            </span>
-            <span className="text-[9px] font-semibold opacity-80">
-              {backDoneToday ? 'Terminat azi' : 'Dimineața'}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setTab('session')}
-            className={`flex flex-col items-center rounded-xl border px-1.5 py-1.5 transition ${
-              todayMainWorkout
-                ? 'border-[#248A3D]/40 bg-[#D7EBDC] text-[#1D472B]'
-                : recoveryStatus.isRestLoggedToday
-                  ? 'border-[#FF9500]/45 bg-[#FBF1DA] text-[#6E4914]'
-                  : 'border-[#E5E5EA] bg-[#FFFFFF] text-[#3A3A3C] hover:bg-white'
-            }`}
-          >
-            <span className="text-[10.5px] font-extrabold">
-              2. Sală {todayMainWorkout ? '✓' : recoveryStatus.isRestLoggedToday ? '☕' : ''}
-            </span>
-            <span className="text-[9px] font-semibold opacity-80 tabular-nums">
-              {todayMainWorkout
-                ? 'Terminat azi'
-                : recoveryStatus.isRestLoggedToday
-                  ? 'Zi de pauză'
-                  : `Urmează #${programState.currentSessionNumber}`}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setTab('tennis')}
-            className={`flex flex-col items-center rounded-xl border px-1.5 py-1.5 transition ${
-              kneeDoneToday
-                ? 'border-[#248A3D]/40 bg-[#D7EBDC] text-[#1D472B]'
-                : 'border-[#E5E5EA] bg-[#FFFFFF] text-[#3A3A3C] hover:bg-white'
-            }`}
-          >
-            <span className="text-[10.5px] font-extrabold">
-              3. Rotulă {kneeDoneToday ? '✓' : ''}
-            </span>
-            <span className="text-[9px] font-semibold opacity-80">
-              {kneeDoneToday
-                ? 'Terminat azi'
-                : sessionPlan.sessionType === 'B' ||
-                    sessionPlan.sessionType === 'C' ||
-                    sessionPlan.sessionType === 'E'
-                  ? `Faza ${tennisKneeState.currentPhase}`
-                  : 'Opțional azi'}
-            </span>
-          </button>
+    <div className="space-y-4">
+      {allPhysicalDoneToday && (
+        <div className="flex items-center justify-center gap-1.5 rounded-2xl bg-[#EBF5EE] px-3.5 py-2.5 text-xs font-semibold text-[#1E7E34]">
+          <Check className="h-4 w-4 stroke-[2.5]" />
+          <span>Ai terminat tot ce ți-ai propus azi pe partea fizică.</span>
         </div>
+      )}
 
-        {allPhysicalDoneToday && (
-          <div className="mt-2 flex items-center justify-center gap-1.5 text-[11px] font-extrabold text-[#1E4A2D]">
-            <Check className="h-3.5 w-3.5 stroke-[3]" />
-            <span>Ai terminat tot ce ți-ai propus pe azi — poți sta liniștit!</span>
-          </div>
-        )}
-      </div>
-
-      {/* Clean Daily-Order 5-Tab Bar: Spate -> Sală -> Tenis -> Plan (260 overview) -> PR */}
-      <div className="grid grid-cols-5 gap-1 rounded-xl bg-[#E5E5EA] p-1">
+      {/* Clean Single iOS Segmented Bar: Spate · Sală · Tenis · Plan · PR */}
+      <div className="ios-segmented grid grid-cols-5 gap-1 rounded-2xl p-1">
         {[
           { id: 'back', label: 'Spate', done: backDoneToday },
           { id: 'session', label: 'Sală', done: gymDoneOrRestToday },
@@ -492,19 +421,15 @@ export const BarracksModule: React.FC = () => {
             key={t.id}
             type="button"
             onClick={() => setTab(t.id as typeof tab)}
-            className={`relative rounded-lg px-1 py-2 text-[11px] font-bold transition ${
-              tab === t.id ? 'bg-[#1C1C1E] text-[#FFFFFF]' : 'text-[#6E6E73] hover:bg-[#D1D1D6]'
+            className={`relative rounded-xl px-1 py-2 text-[11px] font-semibold transition ${
+              tab === t.id
+                ? 'bg-white text-[#1D1D1F] shadow-2xs dark:bg-[#3A3A3C] dark:text-white'
+                : 'text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#98989D]'
             }`}
           >
             <span>{t.label}</span>
             {t.done && (
-              <span
-                className={`ml-0.5 inline-block text-[9.5px] font-black ${
-                  tab === t.id ? 'text-[#82E0A2]' : 'text-[#2D6B42]'
-                }`}
-              >
-                ✓
-              </span>
+              <span className="ml-0.5 inline-block text-[10px] font-bold text-[#34C759]">✓</span>
             )}
           </button>
         ))}
@@ -551,35 +476,60 @@ export const BarracksModule: React.FC = () => {
         />
       )}
 
-      {/* TAB 4 — PROTECȚIE ROTULĂ & REVENIRE LA TENIS (4 FAZE + 5 TESTE LUMINĂ VERDE) */}
-      {tab === 'tennis' && <TennisKneeView onOpenVisualGuide={openVisualGuide} />}
+      {/* TAB 4 — PROTECȚIE ROTULĂ & REVENIRE LA TENIS */}
+      {tab === 'tennis' && (
+        <div className="space-y-3">
+          {onOpenTennisTool && (
+            <button
+              type="button"
+              onClick={onOpenTennisTool}
+              className="flex w-full items-center justify-between rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] px-4 py-3 text-left text-xs"
+            >
+              <span className="font-semibold text-[#1C1C1E]">Jurnal Sesiuni de Tenis</span>
+              <span className="font-semibold text-[#007AFF]">Adaugă / Vezi →</span>
+            </button>
+          )}
+          <TennisKneeView onOpenVisualGuide={openVisualGuide} />
+        </div>
+      )}
 
       {/* TAB 5 — SKILL TREE, PR-URI & ISTORIC */}
       {tab === 'skills' && (
         <div className="space-y-3">
-          <div className="flex gap-1.5">
-            <button
-              type="button"
-              onClick={() => setPrSubTab('pr')}
-              className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
-                prSubTab === 'pr'
-                  ? 'bg-[#248A3D] text-white'
-                  : 'border border-[#E5E5EA] bg-[#FFFFFF] text-[#6E6E73]'
-              }`}
-            >
-              Skill & PR
-            </button>
-            <button
-              type="button"
-              onClick={() => setPrSubTab('history')}
-              className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
-                prSubTab === 'history'
-                  ? 'bg-[#248A3D] text-white'
-                  : 'border border-[#E5E5EA] bg-[#FFFFFF] text-[#6E6E73]'
-              }`}
-            >
-              Istoric ({state.workouts.length})
-            </button>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex gap-1.5">
+              <button
+                type="button"
+                onClick={() => setPrSubTab('pr')}
+                className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
+                  prSubTab === 'pr'
+                    ? 'bg-[#007AFF] text-white'
+                    : 'border border-[#E5E5EA] bg-[#FFFFFF] text-[#6E6E73]'
+                }`}
+              >
+                Progres & PR
+              </button>
+              <button
+                type="button"
+                onClick={() => setPrSubTab('history')}
+                className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
+                  prSubTab === 'history'
+                    ? 'bg-[#007AFF] text-white'
+                    : 'border border-[#E5E5EA] bg-[#FFFFFF] text-[#6E6E73]'
+                }`}
+              >
+                Istoric ({state.workouts.length})
+              </button>
+            </div>
+            {onOpenPrTool && (
+              <button
+                type="button"
+                onClick={onOpenPrTool}
+                className="text-xs font-semibold text-[#007AFF]"
+              >
+                Tabel PR & 1RM →
+              </button>
+            )}
           </div>
 
           {prSubTab === 'pr' && (

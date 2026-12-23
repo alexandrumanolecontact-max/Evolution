@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Users } from 'lucide-react';
+import { Droplets } from 'lucide-react';
 import { useCronica } from '../../context/CronicaContext';
+import { ActiveDateBar } from '../ActiveDateBar';
 import { getIasiHour } from '../../engine/cityEngine';
 import {
   getDayKeyFromISO,
@@ -32,7 +33,9 @@ import { NutritionPharmacyTab } from '../nutrition/NutritionPharmacyTab';
 
 type NutritionTabId = 'today' | 'batch' | 'shopping' | 'plan' | 'pharmacy';
 
-export const ApothecaryModule: React.FC = () => {
+export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }> = ({
+  onOpenHydrationHeatmap,
+}) => {
   const {
     state,
     activeDate,
@@ -256,56 +259,59 @@ export const ApothecaryModule: React.FC = () => {
   }, []);
 
   return (
-    <div className="space-y-3">
-      {/* Global 1 pers / 2 pers Cooking Multiplier Bar */}
-      <div className="rounded-2xl border border-[#D1D1D6] bg-[#F2F2F7] px-3 py-2.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5">
-            <Users className="h-4 w-4 text-[#248A3D]" />
-            <span className="text-xs font-extrabold text-[#1C1C1E]">Gătesc implicit pt.:</span>
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            {customOverridesCount > 0 && (
-              <button
-                type="button"
-                onClick={clearServingsOverrides}
-                className="rounded-lg bg-[#E4D6BC] px-2 py-1 text-[10px] font-bold text-[#B25000] hover:bg-[#D8C6A5]"
-                title="Aplică multiplicatorul global pe toate loturile și mesele"
-              >
-                Reset excepții ({customOverridesCount})
-              </button>
-            )}
-            <div className="flex rounded-xl border border-[#D1D1D6] bg-white p-0.5">
-              {([1, 2] as const).map((n) => (
-                <button
-                  key={n}
-                  type="button"
-                  onClick={() => setGlobalServings(n)}
-                  className={`rounded-lg px-2.5 py-1 text-[11px] font-extrabold transition ${
-                    prefs.globalServings === n
-                      ? n === 2
-                        ? 'bg-[#007AFF] text-white shadow-xs'
-                        : 'bg-[#1C1C1E] text-[#FFFFFF] shadow-xs'
-                      : 'text-[#6E6E73] hover:text-[#1C1C1E]'
-                  }`}
-                >
-                  {n === 1 ? '1 pers' : '2 pers'}
-                </button>
-              ))}
-            </div>
-          </div>
+    <div className="space-y-4">
+      {/* Compact Single-Row Controls: Date on Left · 1 pers / 2 pers on Right */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="min-w-0 flex-1">
+          <ActiveDateBar compact />
         </div>
 
-        <p className="mt-1 text-[10.5px] leading-snug text-[#6E6E73]">
-          Poți regla <strong>1 pers / 2 pers</strong> separat pe <strong>Lot A</strong>,{' '}
-          <strong>Lot B</strong> și pe orice masă rapidă. <strong>Macro-urile</strong> și{' '}
-          <strong>suplimentele</strong> rămân mereu strict pt. <strong>1 pers</strong>.
-        </p>
+        <div className="flex shrink-0 items-center gap-1.5">
+          {customOverridesCount > 0 && (
+            <button
+              type="button"
+              onClick={clearServingsOverrides}
+              className="rounded-full bg-[#FFF4E5] px-2.5 py-1 text-[10.5px] font-semibold text-[#C86D00]"
+              title="Resetează excepțiile pe mese"
+            >
+              Reset ({customOverridesCount})
+            </button>
+          )}
+          <div
+            className="ios-segmented inline-flex rounded-full p-0.5 text-[11px] font-semibold"
+            title="Porții gătite implicit (macro-urile rămân mereu pentru 1 persoană)"
+          >
+            {([1, 2] as const).map((n) => (
+              <button
+                key={n}
+                type="button"
+                onClick={() => setGlobalServings(n)}
+                className={`rounded-full px-2.5 py-1 transition ${
+                  prefs.globalServings === n
+                    ? 'bg-white text-[#1D1D1F] shadow-2xs dark:bg-[#3A3A3C] dark:text-white'
+                    : 'text-[#6E6E73] dark:text-[#98989D]'
+                }`}
+              >
+                {n} pers
+              </button>
+            ))}
+          </div>
+          {onOpenHydrationHeatmap && (
+            <button
+              type="button"
+              onClick={onOpenHydrationHeatmap}
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-black/[0.045] text-[#007AFF] transition hover:bg-black/[0.08] dark:bg-white/10 dark:text-[#64D2FF]"
+              title="Heatmap Hidratare 28 Zile"
+              aria-label="Heatmap Hidratare 28 Zile"
+            >
+              <Droplets className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </div>
       </div>
 
-      {/* Exact 5 Navigation Tabs: Azi · Gătit · Listă · Plan 52 · Farmacie */}
-      <div className="grid grid-cols-5 gap-1 rounded-xl bg-[#E5E5EA] p-1">
+      {/* Clean iOS Segmented Control: Azi · Gătit · Listă · Plan 52 · Farmacie */}
+      <div className="ios-segmented grid grid-cols-5 gap-1 rounded-2xl p-1">
         {(
           [
             { id: 'today', label: 'Azi' },
@@ -322,10 +328,10 @@ export const ApothecaryModule: React.FC = () => {
               setTab(t.id);
               if (t.id !== 'batch') setHighlightedBatchCycle(null);
             }}
-            className={`rounded-lg px-1 py-2 text-[11px] font-extrabold transition ${
+            className={`rounded-xl px-1 py-2 text-[11px] font-semibold transition ${
               tab === t.id
-                ? 'bg-[#1C1C1E] text-[#FFFFFF] shadow-xs'
-                : 'text-[#6E6E73] hover:bg-[#D1D1D6]'
+                ? 'bg-white text-[#1D1D1F] shadow-2xs dark:bg-[#3A3A3C] dark:text-white'
+                : 'text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#98989D]'
             }`}
           >
             {t.label}

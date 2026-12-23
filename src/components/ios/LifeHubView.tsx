@@ -68,7 +68,7 @@ export const LifeHubView: React.FC<LifeHubViewProps> = ({ initialSubTab, onOpenQ
   const challengePassed = challengeDays.filter((d) => d.success).length;
 
   return (
-    <div className="mx-auto w-full max-w-4xl space-y-4 pb-6">
+    <div className="mx-auto w-full max-w-2xl space-y-5 pb-8">
       {/* Native iOS Segmented Control */}
       <div className="ios-segmented grid grid-cols-4 gap-1 rounded-2xl p-1">
         {SUB_TABS.map((t) => {
@@ -79,10 +79,10 @@ export const LifeHubView: React.FC<LifeHubViewProps> = ({ initialSubTab, onOpenQ
               key={t.id}
               type="button"
               onClick={() => setSubTab(t.id)}
-              className={`flex items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-[11.5px] font-bold transition sm:gap-1.5 sm:px-2 sm:text-xs ${
+              className={`flex items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-[11.5px] font-semibold transition sm:gap-1.5 sm:px-2 sm:text-xs ${
                 active
-                  ? 'bg-white text-[#1C1C1E] shadow-xs dark:bg-[#3A3A3C] dark:text-white'
-                  : 'text-[#6E6E73] hover:text-[#1C1C1E] dark:text-[#98989D] dark:hover:text-white'
+                  ? 'bg-white text-[#1D1D1F] shadow-2xs dark:bg-[#3A3A3C] dark:text-white'
+                  : 'text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#98989D] dark:hover:text-white'
               }`}
             >
               <Icon className="hidden h-3.5 w-3.5 shrink-0 sm:inline" />
@@ -92,32 +92,25 @@ export const LifeHubView: React.FC<LifeHubViewProps> = ({ initialSubTab, onOpenQ
         })}
       </div>
 
-      {/* Unified Active Date Selector for daily logs */}
-      {subTab !== 'campaigns' && (
-        <div className="ios-card overflow-hidden rounded-2xl">
-          <ActiveDateBar />
-        </div>
-      )}
+      {/* Compact Date Strip */}
+      {subTab !== 'campaigns' && <ActiveDateBar compact />}
 
-      {/* Quick shortcut to Photo Packages & Portfolio inside Career */}
+      {/* Subtle 1-line link to Photo Packages & Portfolio */}
       {subTab === 'career' && (
-        <div className="flex items-center justify-between gap-2 rounded-2xl border border-[#FF9500]/25 bg-[#FFF4E5] px-3.5 py-2.5 text-xs dark:bg-[#FF9F0A]/12">
-          <div className="min-w-0">
-            <div className="font-bold text-[#1C1C1E] dark:text-white">
-              Studio Foto Iași · {state.photoPackages.length} pachete · {state.portfolioShots.length}/30 cadre
-            </div>
-            <div className="text-[11px] text-[#6E6E73] dark:text-[#98989D]">
-              Editează pachetele de preț și încarcă portofoliul foto.
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => onOpenQuickTool('photo_studio')}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#FF9500] px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-[#E08500] active:scale-95"
-          >
-            <Camera className="h-3.5 w-3.5" /> Deschide
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => onOpenQuickTool('photo_studio')}
+          className="ios-card flex w-full items-center justify-between gap-2 rounded-2xl px-4 py-3 text-left text-xs transition hover:opacity-90 active:scale-[0.99]"
+        >
+          <span className="flex items-center gap-2 font-semibold text-[#1D1D1F] dark:text-white">
+            <Camera className="h-4 w-4 text-[#FF9500]" />
+            Studio Foto Iași
+            <span className="font-normal text-[#86868B]">
+              · {state.photoPackages.length} pachete · {state.portfolioShots.length}/30 cadre
+            </span>
+          </span>
+          <span className="font-semibold text-[#007AFF] dark:text-[#409CFF]">Deschide →</span>
+        </button>
       )}
 
       {/* Active Pillar Content */}

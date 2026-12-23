@@ -4,15 +4,15 @@
 
 @layer base {
   :root {
-    --ios-bg: #f2f2f7;
+    --ios-bg: #f5f5f7;
     --ios-surface: #ffffff;
-    --ios-surface-secondary: #f2f2f7;
-    --ios-surface-tertiary: #e5e5ea;
-    --ios-separator: rgba(60, 60, 67, 0.12);
-    --ios-separator-strong: #d1d1d6;
-    --ios-label: #1c1c1e;
+    --ios-surface-secondary: #f5f5f7;
+    --ios-surface-tertiary: #ebebef;
+    --ios-separator: rgba(60, 60, 67, 0.08);
+    --ios-separator-strong: #d2d2d7;
+    --ios-label: #1d1d1f;
     --ios-label-secondary: #6e6e73;
-    --ios-label-tertiary: #8e8e93;
+    --ios-label-tertiary: #86868b;
 
     /* Apple System Semantic Colors */
     --ios-blue: #007aff;
@@ -96,8 +96,8 @@
   background-color: var(--ios-surface);
   border: 1px solid var(--ios-separator);
   box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.03),
-    0 6px 20px rgba(0, 0, 0, 0.035);
+    0 1px 2px rgba(0, 0, 0, 0.02),
+    0 8px 24px rgba(0, 0, 0, 0.028);
 }
 
 .dark .ios-card {
