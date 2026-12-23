@@ -143,44 +143,44 @@ export const WorldMapView: React.FC = () => {
     <div className="space-y-3.5">
       {/* Real-World Travel KPIs */}
       <div className="grid grid-cols-3 gap-2">
-        <div className="rounded-xl border border-[#D8CAB0] bg-[#EFE7D6] p-2.5 text-center">
-          <div className="flex items-center justify-center gap-1 text-[10px] font-bold uppercase text-[#355E43]">
+        <div className="rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] p-2.5 text-center">
+          <div className="flex items-center justify-center gap-1 text-[10px] font-bold uppercase text-[#248A3D]">
             <Footprints className="h-3 w-3" /> Pe Jos
           </div>
-          <div className="mt-0.5 font-display text-lg font-bold text-[#2C241E] tabular-nums">{stats.walkKm} km</div>
+          <div className="mt-0.5 font-display text-lg font-bold text-[#1C1C1E] tabular-nums">{stats.walkKm} km</div>
         </div>
-        <div className="rounded-xl border border-[#D8CAB0] bg-[#EFE7D6] p-2.5 text-center">
+        <div className="rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] p-2.5 text-center">
           <div className="flex items-center justify-center gap-1 text-[10px] font-bold uppercase text-[#8A5434]">
             <Car className="h-3 w-3" /> Cu Mașina
           </div>
-          <div className="mt-0.5 font-display text-lg font-bold text-[#2C241E] tabular-nums">{stats.driveKm} km</div>
+          <div className="mt-0.5 font-display text-lg font-bold text-[#1C1C1E] tabular-nums">{stats.driveKm} km</div>
         </div>
-        <div className="rounded-xl border border-[#D8CAB0] bg-[#EFE7D6] p-2.5 text-center">
-          <div className="flex items-center justify-center gap-1 text-[10px] font-bold uppercase text-[#446072]">
+        <div className="rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] p-2.5 text-center">
+          <div className="flex items-center justify-center gap-1 text-[10px] font-bold uppercase text-[#007AFF]">
             <MapPin className="h-3 w-3" /> Orașe
           </div>
-          <div className="mt-0.5 font-display text-lg font-bold text-[#2C241E] tabular-nums">{stats.cities.length}</div>
+          <div className="mt-0.5 font-display text-lg font-bold text-[#1C1C1E] tabular-nums">{stats.cities.length}</div>
         </div>
       </div>
 
       {/* Vintage Cartographic Parchment Map */}
-      <div className="overflow-hidden rounded-2xl border-2 border-[#C8AE82] bg-[#EAE0C8] shadow-inner">
-        <div className="flex items-center justify-between border-b border-[#D2C1A3] bg-[#2C241E] px-3 py-2 text-[#F6ECE0]">
+      <div className="overflow-hidden rounded-2xl border-2 border-[#D1D1D6] bg-[#EAE0C8] shadow-inner">
+        <div className="flex items-center justify-between border-b border-[#D2C1A3] bg-[#1C1C1E] px-3 py-2 text-[#FFFFFF]">
           <span className="flex items-center gap-1.5 font-display text-xs font-bold">
-            <Globe2 className="h-3.5 w-3.5 text-[#E5B863]" /> Harta Lumii Reale
+            <Globe2 className="h-3.5 w-3.5 text-[#FF9500]" /> Harta Lumii Reale
           </span>
           <div className="flex gap-1 text-[10px] font-bold">
             <button
               type="button"
               onClick={() => setMapScope('romania')}
-              className={`rounded px-2 py-0.5 ${mapScope === 'romania' ? 'bg-[#D8A754] text-[#1F1711]' : 'bg-white/10'}`}
+              className={`rounded px-2 py-0.5 ${mapScope === 'romania' ? 'bg-[#007AFF] text-white' : 'bg-white/10'}`}
             >
               România
             </button>
             <button
               type="button"
               onClick={() => setMapScope('auto')}
-              className={`rounded px-2 py-0.5 ${mapScope === 'auto' ? 'bg-[#D8A754] text-[#1F1711]' : 'bg-white/10'}`}
+              className={`rounded px-2 py-0.5 ${mapScope === 'auto' ? 'bg-[#007AFF] text-white' : 'bg-white/10'}`}
             >
               Auto-Fit
             </button>
@@ -224,7 +224,7 @@ export const WorldMapView: React.FC = () => {
                 key={t.id}
                 d={d}
                 fill="none"
-                stroke={t.mode === 'walking' ? '#355E43' : '#B65F36'}
+                stroke={t.mode === 'walking' ? '#248A3D' : '#B65F36'}
                 strokeWidth={t.mode === 'walking' ? 2.4 : 1.8}
                 strokeDasharray={t.mode === 'driving' ? '4 3' : undefined}
                 strokeLinecap="round"
@@ -244,14 +244,14 @@ export const WorldMapView: React.FC = () => {
                 className="cursor-pointer"
                 onClick={() => setSelectedCityFilter(active ? 'all' : name)}
               >
-                <circle cx={x} cy={y} r={active ? 9 : 6} fill="#D8A754" opacity="0.32" />
-                <circle cx={x} cy={y} r={active ? 4.5 : 3.5} fill={active ? '#A6543A' : '#2C241E'} stroke="#FFF8EB" strokeWidth="1.2" />
+                <circle cx={x} cy={y} r={active ? 9 : 6} fill="#007AFF" opacity="0.32" />
+                <circle cx={x} cy={y} r={active ? 4.5 : 3.5} fill={active ? '#FA114F' : '#1C1C1E'} stroke="#FFF8EB" strokeWidth="1.2" />
                 <text
                   x={x + 6}
                   y={y + 3}
                   fontSize="8.5"
                   fontWeight="700"
-                  fill="#2C241E"
+                  fill="#1C1C1E"
                 >
                   {name}
                 </text>
@@ -262,7 +262,7 @@ export const WorldMapView: React.FC = () => {
       </div>
 
       {/* Import Google Maps Timeline JSON / GPX + Sample Demo Button */}
-      <div className="space-y-2 rounded-2xl border border-[#C8AE82] bg-[#F7EDD8] p-3.5">
+      <div className="space-y-2 rounded-2xl border border-[#D1D1D6] bg-[#F7EDD8] p-3.5">
         <div className="text-xs font-bold text-[#4C3A21]">
           Importă Google Maps Timeline (.json) sau Traseu GPS (.gpx)
         </div>
@@ -272,15 +272,15 @@ export const WorldMapView: React.FC = () => {
           <code>.gpx</code> (Strava / Garmin / Komoot).
         </p>
         <div className="flex flex-wrap gap-2">
-          <label className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#2C241E] px-3 py-2 text-xs font-bold text-[#F6ECE0] hover:bg-[#3F342B]">
-            <Upload className="h-3.5 w-3.5 text-[#E5B863]" /> Alege JSON / GPX
+          <label className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#1C1C1E] px-3 py-2 text-xs font-bold text-[#FFFFFF] hover:bg-[#3F342B]">
+            <Upload className="h-3.5 w-3.5 text-[#FF9500]" /> Alege JSON / GPX
             <input type="file" accept=".json,.gpx,application/json,application/gpx+xml" className="hidden" onChange={handleFileImport} />
           </label>
           {hasDemoEntries ? (
             <button
               type="button"
               onClick={clearDemoTravel}
-              className="rounded-xl border border-[#C6B698] bg-white px-3 py-2 text-xs font-bold text-[#8E3529]"
+              className="rounded-xl border border-[#D1D1D6] bg-white px-3 py-2 text-xs font-bold text-[#D70015]"
             >
               Șterge Demo
             </button>
@@ -288,18 +288,18 @@ export const WorldMapView: React.FC = () => {
             <button
               type="button"
               onClick={() => addTravelEntries(createDemoTravelEntries(todayISO))}
-              className="inline-flex items-center gap-1 rounded-xl border border-[#C69A52] bg-[#FAF6EC] px-3 py-2 text-xs font-bold text-[#6E4D1B]"
+              className="inline-flex items-center gap-1 rounded-xl border border-[#FF9500] bg-[#FFFFFF] px-3 py-2 text-xs font-bold text-[#B25000]"
             >
               <Sparkles className="h-3.5 w-3.5" /> Demo Iași/RO
             </button>
           )}
         </div>
-        {importStatus && <div className="text-[11px] font-bold text-[#355E43]">{importStatus}</div>}
+        {importStatus && <div className="text-[11px] font-bold text-[#248A3D]">{importStatus}</div>}
       </div>
 
       {/* Quick Manual Trip Entry */}
-      <form onSubmit={handleManualAdd} className="space-y-2 rounded-2xl border border-[#D8CAB0] bg-[#FAF6EC] p-3">
-        <div className="text-xs font-bold text-[#2C241E]">Adaugă rapid un traseu / oraș vizitat</div>
+      <form onSubmit={handleManualAdd} className="space-y-2 rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3">
+        <div className="text-xs font-bold text-[#1C1C1E]">Adaugă rapid un traseu / oraș vizitat</div>
         <div className="grid grid-cols-2 gap-2">
           <input
             type="text"
@@ -307,20 +307,20 @@ export const WorldMapView: React.FC = () => {
             value={placeName}
             onChange={(e) => setPlaceName(e.target.value)}
             placeholder="ex. Plimbare Copou / Drum Brașov"
-            className="col-span-2 rounded-xl border border-[#D4C4A6] bg-white px-3 py-1.5 text-xs"
+            className="col-span-2 rounded-xl border border-[#D1D1D6] bg-white px-3 py-1.5 text-xs"
           />
           <input
             type="text"
             value={cityName}
             onChange={(e) => setCityName(e.target.value)}
             placeholder="Oraș (Iași)"
-            className="rounded-xl border border-[#D4C4A6] bg-white px-2.5 py-1.5 text-xs"
+            className="rounded-xl border border-[#D1D1D6] bg-white px-2.5 py-1.5 text-xs"
           />
           <div className="flex gap-1.5">
             <select
               value={mode}
               onChange={(e) => setMode(e.target.value as TravelMode)}
-              className="flex-1 rounded-xl border border-[#D4C4A6] bg-white px-2 py-1.5 text-xs"
+              className="flex-1 rounded-xl border border-[#D1D1D6] bg-white px-2 py-1.5 text-xs"
             >
               <option value="walking">Pe jos</option>
               <option value="driving">Mașină</option>
@@ -335,13 +335,13 @@ export const WorldMapView: React.FC = () => {
               value={distKm}
               onChange={(e) => setDistKm(e.target.value)}
               placeholder="km"
-              className="w-16 rounded-xl border border-[#D4C4A6] bg-white px-2 py-1.5 text-xs font-bold tabular-nums"
+              className="w-16 rounded-xl border border-[#D1D1D6] bg-white px-2 py-1.5 text-xs font-bold tabular-nums"
             />
           </div>
         </div>
         <button
           type="submit"
-          className="flex w-full items-center justify-center gap-1 rounded-xl bg-[#355E43] py-2 text-xs font-bold text-white"
+          className="flex w-full items-center justify-center gap-1 rounded-xl bg-[#248A3D] py-2 text-xs font-bold text-white"
         >
           <Plus className="h-3.5 w-3.5" /> Adaugă pe Hartă
         </button>
@@ -354,7 +354,7 @@ export const WorldMapView: React.FC = () => {
             type="button"
             onClick={() => setSelectedCityFilter('all')}
             className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${
-              selectedCityFilter === 'all' ? 'bg-[#2C241E] text-[#F6ECE0]' : 'bg-[#EFE7D6] text-[#5C4E42]'
+              selectedCityFilter === 'all' ? 'bg-[#1C1C1E] text-[#FFFFFF]' : 'bg-[#F2F2F7] text-[#6E6E73]'
             }`}
           >
             Toate ({state.travelEntries.length})
@@ -365,7 +365,7 @@ export const WorldMapView: React.FC = () => {
               type="button"
               onClick={() => setSelectedCityFilter(cName)}
               className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${
-                selectedCityFilter === cName ? 'bg-[#B65F36] text-white' : 'bg-[#EFE7D6] text-[#5C4E42]'
+                selectedCityFilter === cName ? 'bg-[#B65F36] text-white' : 'bg-[#F2F2F7] text-[#6E6E73]'
               }`}
             >
               {cName} ({info.count})
@@ -380,11 +380,11 @@ export const WorldMapView: React.FC = () => {
           {filteredEntries.slice(0, 20).map((t) => (
             <div
               key={t.id}
-              className="flex items-center justify-between gap-2 rounded-xl border border-[#D8CAB0] bg-[#FAF6EC] px-3 py-2 text-xs"
+              className="flex items-center justify-between gap-2 rounded-xl border border-[#E5E5EA] bg-[#FFFFFF] px-3 py-2 text-xs"
             >
               <div className="min-w-0">
-                <div className="truncate font-bold text-[#2C241E]">{t.placeName}</div>
-                <div className="text-[10px] text-[#6B5B4D] tabular-nums">
+                <div className="truncate font-bold text-[#1C1C1E]">{t.placeName}</div>
+                <div className="text-[10px] text-[#6E6E73] tabular-nums">
                   {t.date} · {t.city || 'Locație'} · {t.mode === 'walking' ? 'Pe jos' : t.mode === 'driving' ? 'Mașină' : t.mode}
                   {t.distanceKm > 0 ? ` · ${t.distanceKm} km` : ''}
                 </div>
@@ -392,7 +392,7 @@ export const WorldMapView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => deleteTravelEntry(t.id)}
-                className="shrink-0 p-1 text-[#9C8B7A] hover:text-[#9A3A29]"
+                className="shrink-0 p-1 text-[#8E8E93] hover:text-[#FF3B30]"
                 aria-label="Șterge traseu"
               >
                 <Trash2 className="h-3.5 w-3.5" />

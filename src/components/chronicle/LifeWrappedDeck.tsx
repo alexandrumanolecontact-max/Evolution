@@ -170,25 +170,25 @@ export const LifeWrappedDeck: React.FC = () => {
   const slides = [
     {
       id: 'cover',
-      bg: 'from-[#231B15] via-[#34261B] to-[#1D3025]',
-      accent: '#F0CC83',
+      bg: 'from-[#0A0A0C] via-[#1C1C1E] to-[#112236]',
+      accent: '#64D2FF',
       tag: 'CRONICA WRAPPED',
       icon: Castle,
-      title: state.profile.cityName,
+      title: state.profile.displayName || 'Cronica',
       subtitle: wrapped.periodLabel,
-      bigStat: `TH ${city.townHallLevel}`,
-      bigLabel: city.townHallTitle,
+      bigStat: `${city.bestStreak} zile`,
+      bigLabel: 'cel mai lung streak consecutiv',
       bullets: [
-        `${wrapped.daysLogged} zile înregistrate în cronică`,
-        `Cel mai bun streak: ${city.bestStreak} zile consecutive`,
-        `${city.population} săteni · ${city.stats.constructionsCount} construcții pe hartă`,
+        `${wrapped.daysLogged} zile înregistrate în jurnal`,
+        `Streak activ curent: ${city.currentStreak} zile`,
+        `${city.stats.totalWorkouts} antrenamente · ${city.stats.totalPagesRead} pagini citite`,
       ],
     },
     {
       id: 'strength',
-      bg: 'from-[#361D17] via-[#4D281D] to-[#231814]',
-      accent: '#F3B48A',
-      tag: 'CAZARMA & ARENA',
+      bg: 'from-[#2A0E16] via-[#3D1220] to-[#1C1C1E]',
+      accent: '#FF6482',
+      tag: 'ANTRENAMENT & CORP',
       icon: Dumbbell,
       title: 'Forță, Spate & Genunchi',
       subtitle: 'Disciplina fizică acasă',
@@ -205,9 +205,9 @@ export const LifeWrappedDeck: React.FC = () => {
     },
     {
       id: 'health',
-      bg: 'from-[#182E26] via-[#214235] to-[#18262E]',
-      accent: '#8CE0B3',
-      tag: 'APOTECARUL & SOMNUL',
+      bg: 'from-[#0D2618] via-[#123824] to-[#10242E]',
+      accent: '#30D158',
+      tag: 'NUTRIȚIE & SOMN',
       icon: Droplets,
       title: 'Hidratare, LDL & Refacere',
       subtitle: 'Grijă reală pentru corp',
@@ -234,14 +234,14 @@ export const LifeWrappedDeck: React.FC = () => {
         wrapped.booksFinished.length > 0
           ? `Titluri: ${wrapped.booksFinished.map((b) => b.title).slice(0, 2).join(', ')}`
           : `În curs: ${state.books[0]?.title || 'Biblioteca ta'}`,
-        `${city.resourcesProduced.scrolls} Pergamente produse în total`,
+        `Total pagini citite: ${city.stats.totalPagesRead}`,
       ],
     },
     {
       id: 'guild',
-      bg: 'from-[#332514] via-[#4A361C] to-[#231B12]',
-      accent: '#F5CE7A',
-      tag: 'GHILDA & TREZORERIA',
+      bg: 'from-[#2C1D0B] via-[#3E2810] to-[#1C1C1E]',
+      accent: '#FFB340',
+      tag: 'FOCUS & FINANȚE',
       icon: Coins,
       title: 'Focus, Fotografie & Bani',
       subtitle: 'Acțiune care învinge inerția',
@@ -267,7 +267,7 @@ export const LifeWrappedDeck: React.FC = () => {
         wrapped.uniqueCities.length > 0
           ? `Orașe vizitate (${wrapped.uniqueCities.length}): ${wrapped.uniqueCities.slice(0, 4).join(', ')}`
           : 'Importă Google Maps Timeline sau GPX pentru harta orașelor',
-        `${wrapped.memoriesCount} amintiri gravate în Piața Cronicilor`,
+        `${wrapped.memoriesCount} amintiri gravate în Progres & Arhivă`,
         `${wrapped.photosCount} fotografii personale păstrate în arhivă`,
       ],
     },
@@ -286,7 +286,7 @@ export const LifeWrappedDeck: React.FC = () => {
         `${wrapped.diningCount} restaurante/cafenele · ${wrapped.gamesCount} jocuri · ${wrapped.tripsOutingsCount} ieșiri & vacanțe`,
         wrapped.topExperience
           ? `Preferata perioadei: „${wrapped.topExperience.title}” (${wrapped.topExperience.rating}★${wrapped.topExperience.withWhom ? `, ${wrapped.topExperience.withWhom}` : ''})`
-          : 'Adaugă în Tavernă filmele, jocurile și localurile tale favorite pentru Wrapped!',
+          : 'Adaugă în Cultură filmele, jocurile și localurile tale favorite pentru Wrapped!',
       ],
     },
     {
@@ -298,7 +298,7 @@ export const LifeWrappedDeck: React.FC = () => {
       title: 'Adevărul Tău Matematic',
       subtitle: `${state.profile.cityName} · ${wrapped.periodLabel}`,
       bigStat: `${city.achievements.filter((a) => a.unlocked).length}/${city.achievements.length}`,
-      bigLabel: 'Monumente ale Cronicii deblocate',
+      bigLabel: 'Premii ale Cronicii deblocate',
       bullets: [wrapped.topInsight],
     },
   ];
@@ -336,7 +336,7 @@ export const LifeWrappedDeck: React.FC = () => {
             setPeriodKey(e.target.value);
             setSlideIdx(0);
           }}
-          className="flex-1 rounded-xl border border-[#D4C4A6] bg-[#FAF6EC] px-3 py-2 text-xs font-bold text-[#2C241E]"
+          className="flex-1 rounded-xl border border-[#D1D1D6] bg-[#FFFFFF] px-3 py-2 text-xs font-bold text-[#1C1C1E]"
         >
           {periodOptions.map((o) => (
             <option key={o.value} value={o.value}>
@@ -349,9 +349,9 @@ export const LifeWrappedDeck: React.FC = () => {
           type="button"
           disabled={exporting}
           onClick={handleExportPng}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#2C241E] px-3.5 py-2 text-xs font-bold text-[#F6ECE0] shadow transition hover:bg-[#3F342B] active:scale-95 disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#1C1C1E] px-3.5 py-2 text-xs font-bold text-[#FFFFFF] shadow transition hover:bg-[#3F342B] active:scale-95 disabled:opacity-60"
         >
-          <Download className="h-3.5 w-3.5 text-[#E5B863]" />
+          <Download className="h-3.5 w-3.5 text-[#FF9500]" />
           {exporting ? 'Se generează...' : 'Exportă PNG'}
         </button>
       </div>
@@ -359,7 +359,7 @@ export const LifeWrappedDeck: React.FC = () => {
       {/* Interactive Story Slide Card (Export Target for html-to-image!) */}
       <div
         ref={cardRef}
-        className={`relative overflow-hidden rounded-3xl border-2 border-[#C8AE82]/60 bg-gradient-to-br ${current.bg} p-5 text-[#F6ECE0] shadow-xl`}
+        className={`relative overflow-hidden rounded-3xl border-2 border-[#D1D1D6]/60 bg-gradient-to-br ${current.bg} p-5 text-[#FFFFFF] shadow-xl`}
       >
         {/* Top Story Progress Bars */}
         <div className="mb-4 flex gap-1">
@@ -442,7 +442,7 @@ export const LifeWrappedDeck: React.FC = () => {
           type="button"
           disabled={slideIdx === 0}
           onClick={() => setSlideIdx((i) => Math.max(0, i - 1))}
-          className="inline-flex items-center gap-1 rounded-xl border border-[#D4C4A6] bg-[#FAF6EC] px-3.5 py-2 text-xs font-bold text-[#2C241E] disabled:opacity-40"
+          className="inline-flex items-center gap-1 rounded-xl border border-[#D1D1D6] bg-[#FFFFFF] px-3.5 py-2 text-xs font-bold text-[#1C1C1E] disabled:opacity-40"
         >
           <ChevronLeft className="h-4 w-4" /> Înapoi
         </button>
@@ -454,7 +454,7 @@ export const LifeWrappedDeck: React.FC = () => {
               type="button"
               onClick={() => setSlideIdx(idx)}
               className={`h-2 rounded-full transition-all ${
-                idx === slideIdx ? 'w-5 bg-[#2C241E]' : 'w-2 bg-[#C8B99E]'
+                idx === slideIdx ? 'w-5 bg-[#1C1C1E]' : 'w-2 bg-[#C8B99E]'
               }`}
               aria-label={`Slide ${idx + 1}`}
             />
@@ -465,7 +465,7 @@ export const LifeWrappedDeck: React.FC = () => {
           type="button"
           disabled={slideIdx === slides.length - 1}
           onClick={() => setSlideIdx((i) => Math.min(slides.length - 1, i + 1))}
-          className="inline-flex items-center gap-1 rounded-xl bg-[#A97A38] px-3.5 py-2 text-xs font-bold text-white disabled:opacity-40"
+          className="inline-flex items-center gap-1 rounded-xl bg-[#007AFF] px-3.5 py-2 text-xs font-bold text-white disabled:opacity-40"
         >
           Următorul <ChevronRight className="h-4 w-4" />
         </button>

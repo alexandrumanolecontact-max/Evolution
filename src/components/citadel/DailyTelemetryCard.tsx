@@ -144,42 +144,42 @@ export const DailyTelemetryCard: React.FC<DailyTelemetryCardProps> = ({ selected
         className="flex w-full items-center justify-between gap-2 px-3.5 py-3 text-left transition hover:bg-[#EFE3CA]"
       >
         <div className="min-w-0">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-[#2C241E]">
-            <Activity className="h-4 w-4 text-[#B57F2E]" />
+          <div className="flex items-center gap-1.5 text-xs font-bold text-[#1C1C1E]">
+            <Activity className="h-4 w-4 text-[#FF9500]" />
             <span>Check-in Telemetrie & Stare (15s)</span>
             {hasSavedTelemetry && (
-              <span className="rounded-full bg-[#355E43] px-1.5 py-0.5 text-[9px] font-bold text-white">
+              <span className="rounded-full bg-[#248A3D] px-1.5 py-0.5 text-[9px] font-bold text-white">
                 Bifat ✓
               </span>
             )}
           </div>
-          <div className="mt-0.5 truncate text-[10.5px] text-[#6B5B4D] tabular-nums">
+          <div className="mt-0.5 truncate text-[10.5px] text-[#6E6E73] tabular-nums">
             {hasSavedTelemetry
               ? `Energie ${log.energyScore ?? '—'} · Spate ${log.backPainScore ?? '—'} · Genunchi ${log.kneeComfortScore ?? '—'} · Stres ${log.stressScore ?? '—'}${log.stepsCount ? ` · ${log.stepsCount.toLocaleString('ro-RO')} pași` : ''}`
               : 'Moral, stres, durere spate, genunchi, digestie, pași & telefon → intră în graficele lunare!'}
           </div>
         </div>
         {expanded ? (
-          <ChevronUp className="h-4 w-4 shrink-0 text-[#6B5B4D]" />
+          <ChevronUp className="h-4 w-4 shrink-0 text-[#6E6E73]" />
         ) : (
-          <ChevronDown className="h-4 w-4 shrink-0 text-[#6B5B4D]" />
+          <ChevronDown className="h-4 w-4 shrink-0 text-[#6E6E73]" />
         )}
       </button>
 
       {expanded && (
-        <form onSubmit={handleSave} className="space-y-3 border-t border-[#DFD2BA] bg-[#FAF6EC] p-3.5">
+        <form onSubmit={handleSave} className="space-y-3 border-t border-[#E5E5EA] bg-[#FFFFFF] p-3.5">
           {/* 6 Quantified-Self Sliders */}
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {[
-              { label: 'Energie', val: energy, set: setEnergy, min: 1, max: 10, hint: '10 = plin de viață', accent: '#C48A2B' },
-              { label: 'Moral / Stare', val: mood, set: setMood, min: 1, max: 10, hint: '10 = super bine', accent: '#355E43' },
+              { label: 'Energie', val: energy, set: setEnergy, min: 1, max: 10, hint: '10 = plin de viață', accent: '#FF9500' },
+              { label: 'Moral / Stare', val: mood, set: setMood, min: 1, max: 10, hint: '10 = super bine', accent: '#248A3D' },
               { label: 'Stres (↓ mai bine)', val: stress, set: setStress, min: 1, max: 10, hint: '1 = zen total', accent: '#A63A2B' },
-              { label: 'Durere Spate (↓)', val: backPain, set: setBackPain, min: 0, max: 10, hint: '0 = zero durere!', accent: '#D46A34' },
-              { label: 'Confort Genunchi', val: kneeComfort, set: setKneeComfort, min: 1, max: 10, hint: '10 = rotule 100% stabile', accent: '#486B82' },
+              { label: 'Durere Spate (↓)', val: backPain, set: setBackPain, min: 0, max: 10, hint: '0 = zero durere!', accent: '#FF9500' },
+              { label: 'Confort Genunchi', val: kneeComfort, set: setKneeComfort, min: 1, max: 10, hint: '10 = rotule 100% stabile', accent: '#007AFF' },
               { label: 'Confort Digestiv', val: digestion, set: setDigestion, min: 1, max: 10, hint: '10 = zero balonare', accent: '#6E8F43' },
             ].map((s) => (
-              <label key={s.label} className="block rounded-xl border border-[#E5DAC5] bg-white p-2.5">
-                <div className="flex items-center justify-between text-[11px] font-bold text-[#2C241E]">
+              <label key={s.label} className="block rounded-xl border border-[#E5E5EA] bg-white p-2.5">
+                <div className="flex items-center justify-between text-[11px] font-bold text-[#1C1C1E]">
                   <span>{s.label}</span>
                   <span style={{ color: s.accent }} className="font-display text-xs tabular-nums">
                     {s.val}/{s.max}
@@ -191,9 +191,9 @@ export const DailyTelemetryCard: React.FC<DailyTelemetryCardProps> = ({ selected
                   max={s.max}
                   value={s.val}
                   onChange={(e) => s.set(Number(e.target.value))}
-                  className="mt-1 w-full accent-[#B57F2E]"
+                  className="mt-1 w-full accent-[#FF9500]"
                 />
-                <div className="text-[9.5px] text-[#7D6C5A]">{s.hint}</div>
+                <div className="text-[9.5px] text-[#8E8E93]">{s.hint}</div>
               </label>
             ))}
           </div>
@@ -201,7 +201,7 @@ export const DailyTelemetryCard: React.FC<DailyTelemetryCardProps> = ({ selected
           {/* Numeric Daily Metrics (Steps, Screen Time, Sunlight, Caffeine) */}
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             <label className="block">
-              <span className="text-[10px] font-bold text-[#5C4E42]">Pași reali</span>
+              <span className="text-[10px] font-bold text-[#6E6E73]">Pași reali</span>
               <input
                 type="number"
                 min={0}
@@ -210,11 +210,11 @@ export const DailyTelemetryCard: React.FC<DailyTelemetryCardProps> = ({ selected
                 value={stepsCount}
                 onChange={(e) => setStepsCount(e.target.value)}
                 placeholder="ex. 8500"
-                className="mt-0.5 w-full rounded-xl border border-[#D4C4A6] bg-white px-2.5 py-1.5 text-xs font-bold tabular-nums"
+                className="mt-0.5 w-full rounded-xl border border-[#D1D1D6] bg-white px-2.5 py-1.5 text-xs font-bold tabular-nums"
               />
             </label>
             <label className="block">
-              <span className="text-[10px] font-bold text-[#5C4E42]">Telefon (min)</span>
+              <span className="text-[10px] font-bold text-[#6E6E73]">Telefon (min)</span>
               <input
                 type="number"
                 min={0}
@@ -223,11 +223,11 @@ export const DailyTelemetryCard: React.FC<DailyTelemetryCardProps> = ({ selected
                 value={screenTimeMin}
                 onChange={(e) => setScreenTimeMin(e.target.value)}
                 placeholder="ex. 90"
-                className="mt-0.5 w-full rounded-xl border border-[#D4C4A6] bg-white px-2.5 py-1.5 text-xs font-bold tabular-nums"
+                className="mt-0.5 w-full rounded-xl border border-[#D1D1D6] bg-white px-2.5 py-1.5 text-xs font-bold tabular-nums"
               />
             </label>
             <label className="block">
-              <span className="text-[10px] font-bold text-[#5C4E42]">Afară (min)</span>
+              <span className="text-[10px] font-bold text-[#6E6E73]">Afară (min)</span>
               <input
                 type="number"
                 min={0}
@@ -236,11 +236,11 @@ export const DailyTelemetryCard: React.FC<DailyTelemetryCardProps> = ({ selected
                 value={sunlightMin}
                 onChange={(e) => setSunlightMin(e.target.value)}
                 placeholder="ex. 30"
-                className="mt-0.5 w-full rounded-xl border border-[#D4C4A6] bg-white px-2.5 py-1.5 text-xs font-bold tabular-nums"
+                className="mt-0.5 w-full rounded-xl border border-[#D1D1D6] bg-white px-2.5 py-1.5 text-xs font-bold tabular-nums"
               />
             </label>
             <label className="block">
-              <span className="text-[10px] font-bold text-[#5C4E42]">Cafea/Ceai</span>
+              <span className="text-[10px] font-bold text-[#6E6E73]">Cafea/Ceai</span>
               <input
                 type="number"
                 min={0}
@@ -248,7 +248,7 @@ export const DailyTelemetryCard: React.FC<DailyTelemetryCardProps> = ({ selected
                 value={caffeineCups}
                 onChange={(e) => setCaffeineCups(e.target.value)}
                 placeholder="ex. 2"
-                className="mt-0.5 w-full rounded-xl border border-[#D4C4A6] bg-white px-2.5 py-1.5 text-xs font-bold tabular-nums"
+                className="mt-0.5 w-full rounded-xl border border-[#D1D1D6] bg-white px-2.5 py-1.5 text-xs font-bold tabular-nums"
               />
             </label>
           </div>
@@ -256,7 +256,7 @@ export const DailyTelemetryCard: React.FC<DailyTelemetryCardProps> = ({ selected
           {/* Optional Nutrition Macros & Location */}
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             <label className="block">
-              <span className="text-[10px] font-bold text-[#5C4E42]">Kcal est.</span>
+              <span className="text-[10px] font-bold text-[#6E6E73]">Kcal est.</span>
               <input
                 type="number"
                 min={0}
@@ -265,11 +265,11 @@ export const DailyTelemetryCard: React.FC<DailyTelemetryCardProps> = ({ selected
                 value={caloriesEst}
                 onChange={(e) => setCaloriesEst(e.target.value)}
                 placeholder="2050"
-                className="mt-0.5 w-full rounded-xl border border-[#D4C4A6] bg-white px-2.5 py-1.5 text-xs font-bold tabular-nums"
+                className="mt-0.5 w-full rounded-xl border border-[#D1D1D6] bg-white px-2.5 py-1.5 text-xs font-bold tabular-nums"
               />
             </label>
             <label className="block">
-              <span className="text-[10px] font-bold text-[#5C4E42]">Proteină (g)</span>
+              <span className="text-[10px] font-bold text-[#6E6E73]">Proteină (g)</span>
               <input
                 type="number"
                 min={0}
@@ -277,11 +277,11 @@ export const DailyTelemetryCard: React.FC<DailyTelemetryCardProps> = ({ selected
                 value={proteinGrams}
                 onChange={(e) => setProteinGrams(e.target.value)}
                 placeholder="155"
-                className="mt-0.5 w-full rounded-xl border border-[#D4C4A6] bg-white px-2.5 py-1.5 text-xs font-bold tabular-nums"
+                className="mt-0.5 w-full rounded-xl border border-[#D1D1D6] bg-white px-2.5 py-1.5 text-xs font-bold tabular-nums"
               />
             </label>
             <label className="block">
-              <span className="text-[10px] font-bold text-[#5C4E42]">Gr. sat. (g)</span>
+              <span className="text-[10px] font-bold text-[#6E6E73]">Gr. sat. (g)</span>
               <input
                 type="number"
                 min={0}
@@ -290,24 +290,24 @@ export const DailyTelemetryCard: React.FC<DailyTelemetryCardProps> = ({ selected
                 value={satFatGrams}
                 onChange={(e) => setSatFatGrams(e.target.value)}
                 placeholder="<15"
-                className="mt-0.5 w-full rounded-xl border border-[#D4C4A6] bg-white px-2.5 py-1.5 text-xs font-bold tabular-nums"
+                className="mt-0.5 w-full rounded-xl border border-[#D1D1D6] bg-white px-2.5 py-1.5 text-xs font-bold tabular-nums"
               />
             </label>
             <label className="block">
-              <span className="text-[10px] font-bold text-[#5C4E42]">Locație</span>
+              <span className="text-[10px] font-bold text-[#6E6E73]">Locație</span>
               <input
                 type="text"
                 value={locationTag}
                 onChange={(e) => setLocationTag(e.target.value)}
                 placeholder="Iași — Acasă"
-                className="mt-0.5 w-full rounded-xl border border-[#D4C4A6] bg-white px-2.5 py-1.5 text-xs font-semibold"
+                className="mt-0.5 w-full rounded-xl border border-[#D1D1D6] bg-white px-2.5 py-1.5 text-xs font-semibold"
               />
             </label>
           </div>
 
           {/* 1-Tap Day Tags for Future Correlation Analytics */}
           <div>
-            <div className="mb-1 text-[10px] font-bold uppercase text-[#6B5B4D]">
+            <div className="mb-1 text-[10px] font-bold uppercase text-[#6E6E73]">
               Etichete rapide ale zilei (pentru corelații & statistici viitoare)
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -320,8 +320,8 @@ export const DailyTelemetryCard: React.FC<DailyTelemetryCardProps> = ({ selected
                     onClick={() => toggleTag(tag)}
                     className={`rounded-full px-2.5 py-1 text-[10.5px] font-bold transition ${
                       active
-                        ? 'bg-[#355E43] text-white'
-                        : 'border border-[#D4C4A6] bg-white text-[#5C4E42] hover:bg-[#EFE7D6]'
+                        ? 'bg-[#248A3D] text-white'
+                        : 'border border-[#D1D1D6] bg-white text-[#6E6E73] hover:bg-[#F2F2F7]'
                     }`}
                   >
                     #{tag}
@@ -333,7 +333,7 @@ export const DailyTelemetryCard: React.FC<DailyTelemetryCardProps> = ({ selected
 
           <button
             type="submit"
-            className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#B57F2E] py-2.5 text-xs font-bold text-white transition hover:bg-[#996820] active:scale-[0.99]"
+            className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#FF9500] py-2.5 text-xs font-bold text-white transition hover:bg-[#996820] active:scale-[0.99]"
           >
             {savedNotice ? (
               <>

@@ -258,11 +258,11 @@ export const ApothecaryModule: React.FC = () => {
   return (
     <div className="space-y-3">
       {/* Global 1 pers / 2 pers Cooking Multiplier Bar */}
-      <div className="rounded-2xl border border-[#D4C4A6] bg-[#EFE7D6] px-3 py-2.5">
+      <div className="rounded-2xl border border-[#D1D1D6] bg-[#F2F2F7] px-3 py-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-1.5">
-            <Users className="h-4 w-4 text-[#355E43]" />
-            <span className="text-xs font-extrabold text-[#2C241E]">Gătesc implicit pt.:</span>
+            <Users className="h-4 w-4 text-[#248A3D]" />
+            <span className="text-xs font-extrabold text-[#1C1C1E]">Gătesc implicit pt.:</span>
           </div>
 
           <div className="flex items-center gap-1.5">
@@ -270,13 +270,13 @@ export const ApothecaryModule: React.FC = () => {
               <button
                 type="button"
                 onClick={clearServingsOverrides}
-                className="rounded-lg bg-[#E4D6BC] px-2 py-1 text-[10px] font-bold text-[#6E4D1B] hover:bg-[#D8C6A5]"
+                className="rounded-lg bg-[#E4D6BC] px-2 py-1 text-[10px] font-bold text-[#B25000] hover:bg-[#D8C6A5]"
                 title="Aplică multiplicatorul global pe toate loturile și mesele"
               >
                 Reset excepții ({customOverridesCount})
               </button>
             )}
-            <div className="flex rounded-xl border border-[#C8B89A] bg-white p-0.5">
+            <div className="flex rounded-xl border border-[#D1D1D6] bg-white p-0.5">
               {([1, 2] as const).map((n) => (
                 <button
                   key={n}
@@ -285,9 +285,9 @@ export const ApothecaryModule: React.FC = () => {
                   className={`rounded-lg px-2.5 py-1 text-[11px] font-extrabold transition ${
                     prefs.globalServings === n
                       ? n === 2
-                        ? 'bg-[#A97A38] text-white shadow-xs'
-                        : 'bg-[#2C241E] text-[#F6ECE0] shadow-xs'
-                      : 'text-[#5C4E42] hover:text-[#2C241E]'
+                        ? 'bg-[#007AFF] text-white shadow-xs'
+                        : 'bg-[#1C1C1E] text-[#FFFFFF] shadow-xs'
+                      : 'text-[#6E6E73] hover:text-[#1C1C1E]'
                   }`}
                 >
                   {n === 1 ? '1 pers' : '2 pers'}
@@ -297,7 +297,7 @@ export const ApothecaryModule: React.FC = () => {
           </div>
         </div>
 
-        <p className="mt-1 text-[10.5px] leading-snug text-[#5C4E42]">
+        <p className="mt-1 text-[10.5px] leading-snug text-[#6E6E73]">
           Poți regla <strong>1 pers / 2 pers</strong> separat pe <strong>Lot A</strong>,{' '}
           <strong>Lot B</strong> și pe orice masă rapidă. <strong>Macro-urile</strong> și{' '}
           <strong>suplimentele</strong> rămân mereu strict pt. <strong>1 pers</strong>.
@@ -305,7 +305,7 @@ export const ApothecaryModule: React.FC = () => {
       </div>
 
       {/* Exact 5 Navigation Tabs: Azi · Gătit · Listă · Plan 52 · Farmacie */}
-      <div className="grid grid-cols-5 gap-1 rounded-xl bg-[#E6DAC4] p-1">
+      <div className="grid grid-cols-5 gap-1 rounded-xl bg-[#E5E5EA] p-1">
         {(
           [
             { id: 'today', label: 'Azi' },
@@ -324,8 +324,8 @@ export const ApothecaryModule: React.FC = () => {
             }}
             className={`rounded-lg px-1 py-2 text-[11px] font-extrabold transition ${
               tab === t.id
-                ? 'bg-[#2C241E] text-[#F6ECE0] shadow-xs'
-                : 'text-[#5C4E42] hover:bg-[#DDD0B6]'
+                ? 'bg-[#1C1C1E] text-[#FFFFFF] shadow-xs'
+                : 'text-[#6E6E73] hover:bg-[#D1D1D6]'
             }`}
           >
             {t.label}

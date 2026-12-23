@@ -9,9 +9,9 @@ import type {
 import { DAILY_HABITS } from '../data/biblia2027';
 import { getDayOfWeekRo, getTodayISO, isDaySuccessful } from './cityEngine';
 
-const FIRED_STORAGE_KEY = 'cronica_reminders_fired_v1';
-const DISMISSED_STORAGE_KEY = 'cronica_reminders_dismissed_v1';
-const SNOOZE_STORAGE_KEY = 'cronica_reminders_snooze_v1';
+const FIRED_STORAGE_KEY = 'cronica_ios_reminders_fired_v1';
+const DISMISSED_STORAGE_KEY = 'cronica_ios_reminders_dismissed_v1';
+const SNOOZE_STORAGE_KEY = 'cronica_ios_reminders_snooze_v1';
 
 export function createDefaultReminderRules(): ReminderRule[] {
   return [
@@ -39,7 +39,7 @@ export function createDefaultReminderRules(): ReminderRule[] {
     },
     {
       id: 'rem-water-mid',
-      title: 'Hidratare & Fântâna Cetății',
+      title: 'Hidratare & Apă',
       body: 'Bea 500 ml de apă pentru digestie, fibre solubile și energie limpede.',
       time: '12:00',
       daysOfWeek: [1, 2, 3, 4, 5, 6, 7],
@@ -51,7 +51,7 @@ export function createDefaultReminderRules(): ReminderRule[] {
     {
       id: 'rem-workout',
       title: 'Antrenamentul de Azi',
-      body: 'Deschide Antrenorul Live din Cazarmă (termină înainte de 19:30 pentru somn adânc).',
+      body: 'Deschide Antrenorul Live din Sală (termină înainte de 19:30 pentru somn adânc).',
       time: '16:30',
       daysOfWeek: [1, 2, 3, 4, 5],
       enabled: true,

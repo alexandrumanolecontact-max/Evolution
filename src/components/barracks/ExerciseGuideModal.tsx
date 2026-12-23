@@ -23,7 +23,7 @@ export const ExerciseVisualFrame: React.FC<{
         src={guide.imagePath}
         alt={guide.title}
         loading="lazy"
-        className={`h-full w-full object-contain bg-[#FAF6EC] ${className}`}
+        className={`h-full w-full object-contain bg-[#FFFFFF] ${className}`}
       />
     );
   }
@@ -60,12 +60,12 @@ export const ExerciseGuideThumbButton: React.FC<{
         e.stopPropagation();
         onOpen(guide, exerciseName);
       }}
-      className={`group relative shrink-0 overflow-hidden border border-[#CBB896] bg-[#FAF6EC] shadow-xs transition hover:border-[#8A6228] hover:shadow active:scale-95 ${dim}`}
+      className={`group relative shrink-0 overflow-hidden border border-[#CBB896] bg-[#FFFFFF] shadow-xs transition hover:border-[#C86D00] hover:shadow active:scale-95 ${dim}`}
       title={`Vezi ilustrația: ${exerciseName || guide.title}`}
       aria-label={`Vezi cum se execută ${exerciseName || guide.title}`}
     >
       <ExerciseVisualFrame guide={guide} compact />
-      <span className="pointer-events-none absolute bottom-0.5 right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#2C241E]/80 text-[#F5D692] shadow">
+      <span className="pointer-events-none absolute bottom-0.5 right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#1C1C1E]/80 text-[#FFB340] shadow">
         <Eye className="h-2.5 w-2.5" />
       </span>
     </button>
@@ -121,12 +121,12 @@ export const ExerciseGuideModal: React.FC<ExerciseGuideModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="parchment-surface flex max-h-[90dvh] w-full max-w-md flex-col overflow-hidden rounded-3xl border-2 border-[#C8AE82] shadow-2xl"
+        className="parchment-surface flex max-h-[90dvh] w-full max-w-md flex-col overflow-hidden rounded-3xl border-2 border-[#D1D1D6] shadow-2xl"
         role="dialog"
         aria-label={`Ghid vizual: ${displayTitle || activeGuide.title}`}
       >
         {/* Warm Dark Timber Header */}
-        <div className="flex shrink-0 items-start justify-between gap-2 bg-gradient-to-r from-[#2A2018] via-[#34281E] to-[#241B14] px-4 py-3 text-[#F6ECE0]">
+        <div className="flex shrink-0 items-start justify-between gap-2 bg-gradient-to-r from-[#2A2018] via-[#34281E] to-[#241B14] px-4 py-3 text-[#FFFFFF]">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#F2CA7A]">
               <span>{activeGuide.category}</span>
@@ -135,14 +135,14 @@ export const ExerciseGuideModal: React.FC<ExerciseGuideModalProps> = ({
                 <Dumbbell className="h-3 w-3" /> {activeGuide.equipment}
               </span>
             </div>
-            <h3 className="mt-0.5 font-display text-sm font-bold leading-snug text-[#FFF6E6] sm:text-base">
+            <h3 className="mt-0.5 font-display text-sm font-bold leading-snug text-[#FFFFFF] sm:text-base">
               {isShowingCompanion ? activeGuide.title : displayTitle || activeGuide.title}
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-[#F6ECE0] transition hover:bg-white/20"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-[#FFFFFF] transition hover:bg-white/20"
             aria-label="Închide ghidul vizual"
           >
             <X className="h-4 w-4" />
@@ -153,12 +153,12 @@ export const ExerciseGuideModal: React.FC<ExerciseGuideModalProps> = ({
         <div className="cronica-scroll flex-1 space-y-3 overflow-y-auto p-3.5">
           {/* Combo Switcher Pill (when step has 2 distinct movements, e.g. Open Books + Prone Swimmers) */}
           {companion && (
-            <div className="grid grid-cols-2 gap-1 rounded-xl bg-[#E6DAC4] p-1">
+            <div className="grid grid-cols-2 gap-1 rounded-xl bg-[#E5E5EA] p-1">
               <button
                 type="button"
                 onClick={() => setActiveGuide(guide)}
                 className={`rounded-lg px-2 py-1.5 text-[11px] font-bold transition ${
-                  !isShowingCompanion ? 'bg-[#2C241E] text-[#F5D692]' : 'text-[#5C4E42]'
+                  !isShowingCompanion ? 'bg-[#1C1C1E] text-[#FFB340]' : 'text-[#6E6E73]'
                 }`}
               >
                 1. {guide.title.split('(')[0].trim()}
@@ -167,7 +167,7 @@ export const ExerciseGuideModal: React.FC<ExerciseGuideModalProps> = ({
                 type="button"
                 onClick={() => setActiveGuide(companion)}
                 className={`rounded-lg px-2 py-1.5 text-[11px] font-bold transition ${
-                  isShowingCompanion ? 'bg-[#2C241E] text-[#F5D692]' : 'text-[#5C4E42]'
+                  isShowingCompanion ? 'bg-[#1C1C1E] text-[#FFB340]' : 'text-[#6E6E73]'
                 }`}
               >
                 2. {companion.title.split('(')[0].trim()}
@@ -176,7 +176,7 @@ export const ExerciseGuideModal: React.FC<ExerciseGuideModalProps> = ({
           )}
 
           {/* Crisp Parchment Handbook Illustration Stage */}
-          <div className="relative overflow-hidden rounded-2xl border-2 border-[#D4C2A1] bg-[#FAF6EC] shadow-inner">
+          <div className="relative overflow-hidden rounded-2xl border-2 border-[#D4C2A1] bg-[#FFFFFF] shadow-inner">
             <div className={activeGuide.imagePath ? 'aspect-square w-full' : 'aspect-[6/5] w-full'}>
               <ExerciseVisualFrame guide={activeGuide} animated={animated} />
             </div>
@@ -186,7 +186,7 @@ export const ExerciseGuideModal: React.FC<ExerciseGuideModalProps> = ({
               <button
                 type="button"
                 onClick={() => setAnimated((v) => !v)}
-                className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full border border-[#C8AE82] bg-[#2C241E]/90 px-2.5 py-1 text-[10.5px] font-bold text-[#F5D692] shadow transition hover:bg-[#3A2F27]"
+                className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full border border-[#D1D1D6] bg-[#1C1C1E]/90 px-2.5 py-1 text-[10.5px] font-bold text-[#FFB340] shadow transition hover:bg-[#2C2C2E]"
               >
                 {animated ? (
                   <>
@@ -200,7 +200,7 @@ export const ExerciseGuideModal: React.FC<ExerciseGuideModalProps> = ({
               </button>
             )}
 
-            <span className="pointer-events-none absolute bottom-2.5 left-2.5 rounded-full bg-[#2C241E]/75 px-2 py-0.5 text-[9.5px] font-bold text-[#F6ECE0]">
+            <span className="pointer-events-none absolute bottom-2.5 left-2.5 rounded-full bg-[#1C1C1E]/75 px-2 py-0.5 text-[9.5px] font-bold text-[#FFFFFF]">
               {activeGuide.imagePath ? 'Planșă Start → Finish' : animated ? 'Start ↔ Finish' : 'Poziție duală'}
             </span>
           </div>
@@ -218,14 +218,14 @@ export const ExerciseGuideModal: React.FC<ExerciseGuideModalProps> = ({
           </div>
 
           {/* 3 Concrete Execution Steps */}
-          <div className="space-y-2 rounded-2xl border border-[#D8CAB0] bg-[#FAF6EC] p-3">
-            <div className="text-[10.5px] font-extrabold uppercase tracking-wider text-[#6B5B4D]">
+          <div className="space-y-2 rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3">
+            <div className="text-[10.5px] font-extrabold uppercase tracking-wider text-[#6E6E73]">
               Cum se execută corect (3 pași)
             </div>
             <ol className="space-y-2">
               {activeGuide.steps.map((step, i) => (
-                <li key={i} className="flex items-start gap-2 text-xs leading-relaxed text-[#2C241E]">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#355E43] text-[10px] font-extrabold text-white tabular-nums">
+                <li key={i} className="flex items-start gap-2 text-xs leading-relaxed text-[#1C1C1E]">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#248A3D] text-[10px] font-extrabold text-white tabular-nums">
                     {i + 1}
                   </span>
                   <span>{step}</span>
@@ -236,8 +236,8 @@ export const ExerciseGuideModal: React.FC<ExerciseGuideModalProps> = ({
 
           {/* Breathing & Safety Mistakes to Avoid */}
           <div className="grid grid-cols-1 gap-2">
-            <div className="flex items-start gap-2 rounded-xl border border-[#C6D5DB] bg-[#EFF6F8] px-3 py-2 text-[11.5px] text-[#214557]">
-              <Wind className="mt-0.5 h-4 w-4 shrink-0 text-[#3A6F8F]" />
+            <div className="flex items-start gap-2 rounded-xl border border-[#D6EBFF] bg-[#EFF6F8] px-3 py-2 text-[11.5px] text-[#214557]">
+              <Wind className="mt-0.5 h-4 w-4 shrink-0 text-[#007AFF]" />
               <div>
                 <strong>Respirație:</strong> {activeGuide.breathing}
               </div>

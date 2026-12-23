@@ -1,17 +1,56 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @layer base {
   :root {
-    --parchment-bg: #f6f1e5;
-    --parchment-card: #efe7d6;
-    --parchment-border: #d8cab0;
-    --ink-primary: #2c241e;
-    --ink-secondary: #5c4e42;
-    --bronze-gold: #a97a38;
-    --alpine-pine: #355e43;
-    --terracotta: #b65f36;
-    --mountain-slate: #446072;
-    --timber-dark: #211a15;
+    --ios-bg: #f2f2f7;
+    --ios-surface: #ffffff;
+    --ios-surface-secondary: #f2f2f7;
+    --ios-surface-tertiary: #e5e5ea;
+    --ios-separator: rgba(60, 60, 67, 0.12);
+    --ios-separator-strong: #d1d1d6;
+    --ios-label: #1c1c1e;
+    --ios-label-secondary: #6e6e73;
+    --ios-label-tertiary: #8e8e93;
+
+    /* Apple System Semantic Colors */
+    --ios-blue: #007aff;
+    --ios-green: #34c759;
+    --ios-mint: #00c7be;
+    --ios-cyan: #32ade6;
+    --ios-indigo: #5856d6;
+    --ios-purple: #af52de;
+    --ios-pink: #ff2d55;
+    --ios-red: #ff3b30;
+    --ios-orange: #ff9500;
+    --ios-yellow: #ffcc00;
+    --ios-ring-move: #fa114f;
+    --ios-ring-nutrition: #30d158;
+    --ios-ring-mind: #0a84ff;
+  }
+
+  .dark {
+    --ios-bg: #000000;
+    --ios-surface: #1c1c1e;
+    --ios-surface-secondary: #2c2c2e;
+    --ios-surface-tertiary: #3a3a3c;
+    --ios-separator: rgba(255, 255, 255, 0.1);
+    --ios-separator-strong: #38383a;
+    --ios-label: #f5f5f7;
+    --ios-label-secondary: #98989d;
+    --ios-label-tertiary: #636366;
+
+    --ios-blue: #0a84ff;
+    --ios-green: #30d158;
+    --ios-mint: #63e6e2;
+    --ios-cyan: #64d2ff;
+    --ios-indigo: #5e5ce6;
+    --ios-purple: #bf5af2;
+    --ios-pink: #ff375f;
+    --ios-red: #ff453a;
+    --ios-orange: #ff9f0a;
+    --ios-yellow: #ffd60a;
   }
 
   html,
@@ -23,235 +62,298 @@
     padding: 0;
     overflow: hidden;
     overscroll-behavior: none;
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #1c1612;
-    color: var(--ink-primary);
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, sans-serif;
+    background-color: var(--ios-bg);
+    color: var(--ios-label);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
   }
 }
 
+/* Modern Apple Display Typography (overrides legacy .font-display cleanly) */
 .font-display {
-  font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.022em;
 }
 
 .font-serif-editorial {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: 'New York', Georgia, -apple-system, serif;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Warm parchment subtle paper grain */
+/* Apple iOS Grouped Surface & Frosted Glass Materials */
+.ios-canvas,
 .parchment-surface {
-  background-color: #f6f1e5;
-  background-image:
-    radial-gradient(at 15% 10%, rgba(217, 195, 152, 0.22) 0px, transparent 50%),
-    radial-gradient(at 88% 92%, rgba(169, 122, 56, 0.14) 0px, transparent 50%);
+  background-color: var(--ios-bg);
+  color: var(--ios-label);
+}
+
+.ios-card {
+  background-color: var(--ios-surface);
+  border: 1px solid var(--ios-separator);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.03),
+    0 6px 20px rgba(0, 0, 0, 0.035);
+}
+
+.dark .ios-card {
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
+}
+
+.ios-glass-bar {
+  background: rgba(249, 249, 251, 0.82);
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  border-color: rgba(60, 60, 67, 0.12);
+}
+
+.dark .ios-glass-bar {
+  background: rgba(28, 28, 30, 0.82);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.ios-tab-pill {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: saturate(190%) blur(24px);
+  -webkit-backdrop-filter: saturate(190%) blur(24px);
+  border: 1px solid rgba(60, 60, 67, 0.1);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.09),
+    0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.dark .ios-tab-pill {
+  background: rgba(28, 28, 30, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.65);
+}
+
+.ios-segmented {
+  background-color: rgba(118, 118, 128, 0.12);
+}
+
+.dark .ios-segmented {
+  background-color: rgba(118, 118, 128, 0.24);
 }
 
 .hud-glass {
-  background: rgba(29, 23, 18, 0.8);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(226, 194, 134, 0.25);
-  box-shadow: 0 8px 28px rgba(10, 7, 5, 0.42);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border: 1px solid rgba(60, 60, 67, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
 }
 
-.hud-glass-light {
-  background: rgba(246, 241, 229, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(169, 122, 56, 0.3);
+.dark .hud-glass {
+  background: rgba(28, 28, 30, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
 }
 
-/* Custom warm scrollbar inside sheets */
-.cronica-scroll::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+/* Native iOS-like subtle scrollbars */
+.cronica-scroll::-webkit-scrollbar,
+.ios-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
 }
-.cronica-scroll::-webkit-scrollbar-track {
-  background: rgba(139, 114, 83, 0.1);
+.cronica-scroll::-webkit-scrollbar-track,
+.ios-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cronica-scroll::-webkit-scrollbar-thumb,
+.ios-scroll::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 128, 0.28);
   border-radius: 999px;
 }
-.cronica-scroll::-webkit-scrollbar-thumb {
-  background: rgba(139, 114, 83, 0.38);
-  border-radius: 999px;
-}
-.cronica-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(139, 114, 83, 0.6);
+.cronica-scroll::-webkit-scrollbar-thumb:hover,
+.ios-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 120, 128, 0.45);
 }
 
-/* Ambient Map Animations */
-@keyframes floatSlow {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-4px); }
+/* Hide scrollbars on horizontal iOS pill strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-@keyframes smokeRise {
-  0% { transform: translate(0, 0) scale(0.7); opacity: 0; }
-  20% { opacity: 0.45; }
-  80% { opacity: 0.2; }
-  100% { transform: translate(8px, -28px) scale(1.7); opacity: 0; }
-}
-
-@keyframes cloudDrift {
-  0% { transform: translateX(-10%); }
-  100% { transform: translateX(110%); }
-}
-
-@keyframes fireflyGlow {
-  0%, 100% { opacity: 0.15; transform: translate(0, 0) scale(0.8); }
-  50% { opacity: 0.95; transform: translate(6px, -8px) scale(1.25); }
-}
-
-@keyframes buildingPulse {
-  0%, 100% { filter: drop-shadow(0 6px 10px rgba(24, 18, 12, 0.42)); }
-  50% { filter: drop-shadow(0 8px 16px rgba(235, 186, 98, 0.55)); }
-}
-
-@keyframes resourcePop {
-  0% { opacity: 0; transform: translate(-50%, 6px) scale(0.85); }
-  20% { opacity: 1; transform: translate(-50%, -6px) scale(1); }
-  80% { opacity: 1; transform: translate(-50%, -22px) scale(1); }
-  100% { opacity: 0; transform: translate(-50%, -34px) scale(0.95); }
-}
-
-@keyframes lanternPulse {
-  0%, 100% { opacity: 0.7; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.12); }
-}
-
-@keyframes waterShimmer {
-  0%, 100% { opacity: 0.35; }
-  50% { opacity: 0.8; }
-}
-
-.animate-float-slow {
-  animation: floatSlow 4.5s ease-in-out infinite;
-}
-
-.animate-smoke {
-  animation: smokeRise 4.2s ease-out infinite;
-}
-
-.animate-firefly {
-  animation: fireflyGlow 3.6s ease-in-out infinite;
-}
-
-.animate-resource-pop {
-  animation: resourcePop 2.1s ease-out forwards;
-}
-
-.animate-lantern {
-  animation: lanternPulse 3s ease-in-out infinite;
-}
-
-/* Seasonal weather particles */
-@keyframes snowFall {
-  0% { transform: translate3d(0, -10%, 0); opacity: 0; }
-  12% { opacity: 0.85; }
-  88% { opacity: 0.8; }
-  100% { transform: translate3d(28px, 110vh, 0); opacity: 0; }
-}
-
-@keyframes petalDrift {
-  0% { transform: translate3d(-15px, -10%, 0) rotate(0deg); opacity: 0; }
-  15% { opacity: 0.9; }
-  85% { opacity: 0.75; }
-  100% { transform: translate3d(90px, 108vh, 0) rotate(260deg); opacity: 0; }
-}
-
-@keyframes leafFall {
-  0% { transform: translate3d(10px, -10%, 0) rotate(0deg); opacity: 0; }
-  15% { opacity: 0.9; }
-  50% { transform: translate3d(-32px, 50vh, 0) rotate(140deg); }
-  100% { transform: translate3d(38px, 110vh, 0) rotate(310deg); opacity: 0; }
-}
-
-@keyframes fogDrift {
-  0%, 100% { transform: translate3d(-6px, 0, 0) scale(1); }
-  50% { transform: translate3d(8px, -4px, 0) scale(1.03); }
-}
-
-.animate-snow {
-  animation: snowFall linear infinite;
-}
-
-.animate-petal {
-  animation: petalDrift ease-in-out infinite;
-}
-
-.animate-leaf {
-  animation: leafFall ease-in-out infinite;
-}
-
-.animate-fog-drift {
-  animation: fogDrift 9s ease-in-out infinite;
-}
-
-/* Interactive Living Villagers Stroll on Valley Lanes */
-@keyframes villagerStroll {
+/* Smooth Apple Spring Micro-animations */
+@keyframes iosPopIn {
   0% {
-    left: var(--vx1);
-    top: var(--vy1);
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ringPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 0px rgba(250, 17, 79, 0));
   }
   50% {
-    left: var(--vx2);
-    top: var(--vy2);
-  }
-  100% {
-    left: var(--vx1);
-    top: var(--vy1);
-  }
-}
-
-.animate-villager-stroll {
-  animation: villagerStroll var(--vdur, 18s) ease-in-out var(--vdelay, 0s) infinite;
-}
-
-.animate-villager-paused {
-  animation-play-state: paused !important;
-}
-
-/* Wax Seal Crack & Parchment Unfold Animations for Time Capsules */
-@keyframes waxSealCrack {
-  0% {
-    transform: scale(1) rotate(0deg);
-    opacity: 1;
-    filter: drop-shadow(0 0 0 rgba(229, 184, 99, 0));
-  }
-  35% {
-    transform: scale(1.16) rotate(-7deg);
-    filter: drop-shadow(0 0 18px rgba(229, 184, 99, 0.9));
-  }
-  65% {
-    transform: scale(1.24) rotate(8deg);
-    opacity: 0.75;
-  }
-  100% {
-    transform: scale(0.35) rotate(22deg);
-    opacity: 0;
+    filter: drop-shadow(0 0 8px rgba(48, 209, 88, 0.45));
   }
 }
 
 @keyframes parchmentUnfold {
   0% {
     opacity: 0;
-    transform: translateY(10px) scaleY(0.92);
+    transform: translateY(8px) scale(0.98);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scaleY(1);
+    transform: translateY(0) scale(1);
   }
 }
 
-.animate-wax-crack {
-  animation: waxSealCrack 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+@keyframes waxSealCrack {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+
+.animate-ios-pop {
+  animation: iosPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .animate-parchment-unfold {
-  animation: parchmentUnfold 0.55s ease-out forwards;
+  animation: parchmentUnfold 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-wax-crack {
+  animation: waxSealCrack 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Automatic iOS Dark Mode mapping for module utility surfaces */
+.dark .ios-module-scope .bg-white,
+.dark .ios-module-scope .bg-\[\#FFFFFF\],
+.dark .ios-module-scope .bg-\[\#ffffff\],
+.dark .ios-module-scope .bg-\[\#FAF6EC\],
+.dark .ios-module-scope .bg-\[\#FBF6EA\],
+.dark .ios-module-scope .bg-\[\#FDFBF7\] {
+  background-color: #1c1c1e;
+}
+.dark .ios-module-scope .bg-\[\#F8F8FA\],
+.dark .ios-module-scope .bg-\[\#F5F5F7\],
+.dark .ios-module-scope .bg-\[\#F2F2F7\],
+.dark .ios-module-scope .bg-\[\#EFE7D6\],
+.dark .ios-module-scope .bg-\[\#F5EFE2\],
+.dark .ios-module-scope .bg-\[\#F5EFE0\],
+.dark .ios-module-scope .bg-\[\#F2ECE0\],
+.dark .ios-module-scope .bg-\[\#F7EDD8\],
+.dark .ios-module-scope .bg-\[\#F7E8C9\],
+.dark .ios-module-scope [class*="bg-white/"],
+.dark .ios-module-scope [class*="bg-[#FFFFFF]/"] {
+  background-color: #2c2c2e;
+}
+.dark .ios-module-scope .bg-\[\#E5E5EA\],
+.dark .ios-module-scope .bg-\[\#EBEBF0\],
+.dark .ios-module-scope .bg-\[\#D1D1D6\] {
+  background-color: #3a3a3c;
+}
+.dark .ios-module-scope .border-\[\#E5E5EA\],
+.dark .ios-module-scope .border-\[\#D1D1D6\],
+.dark .ios-module-scope .border-\[\#EBEBF0\],
+.dark .ios-module-scope .border-\[\#D8CAB0\],
+.dark .ios-module-scope .border-\[\#C7C7CC\] {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.dark .ios-module-scope .text-\[\#1C1C1E\],
+.dark .ios-module-scope .text-\[\#2C241E\] {
+  color: #f5f5f7;
+}
+.dark .ios-module-scope .text-\[\#3A3A3C\],
+.dark .ios-module-scope .text-\[\#48484A\],
+.dark .ios-module-scope .text-\[\#4E4136\] {
+  color: #d1d1d6;
+}
+.dark .ios-module-scope .text-\[\#6E6E73\],
+.dark .ios-module-scope .text-\[\#8E8E93\],
+.dark .ios-module-scope .text-\[\#5C4E42\],
+.dark .ios-module-scope .text-\[\#6B5B4D\] {
+  color: #98989d;
+}
+.dark .ios-module-scope input:not([type='checkbox']):not([type='radio']),
+.dark .ios-module-scope select,
+.dark .ios-module-scope textarea {
+  background-color: #2c2c2e;
+  color: #f5f5f7;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+.dark .ios-module-scope .bg-\[\#EBF5EE\],
+.dark .ios-module-scope .bg-\[\#EAF7EE\],
+.dark .ios-module-scope .bg-\[\#D7EBDC\] {
+  background-color: rgba(48, 209, 88, 0.16);
+}
+.dark .ios-module-scope .bg-\[\#EDF5FF\],
+.dark .ios-module-scope .bg-\[\#EBF3FF\],
+.dark .ios-module-scope .bg-\[\#E0EEF4\],
+.dark .ios-module-scope .bg-\[\#E6F1F5\],
+.dark .ios-module-scope .bg-\[\#D5E8F0\],
+.dark .ios-module-scope .bg-\[\#D6EBFF\] {
+  background-color: rgba(10, 132, 255, 0.18);
+}
+.dark .ios-module-scope .bg-\[\#FFF4E5\],
+.dark .ios-module-scope .bg-\[\#FFF6E8\] {
+  background-color: rgba(255, 159, 10, 0.18);
+}
+.dark .ios-module-scope .bg-\[\#FFECEF\],
+.dark .ios-module-scope .bg-\[\#FEECEF\] {
+  background-color: rgba(255, 55, 95, 0.18);
+}
+.dark .ios-module-scope .bg-\[\#F2EEFF\],
+.dark .ios-module-scope .bg-\[\#ECE5F4\] {
+  background-color: rgba(94, 92, 230, 0.2);
+}
+.dark .ios-module-scope .text-\[\#1E7E34\],
+.dark .ios-module-scope .text-\[\#248A3D\] {
+  color: #30d158;
+}
+.dark .ios-module-scope .text-\[\#0066CC\],
+.dark .ios-module-scope .text-\[\#007AFF\] {
+  color: #409cff;
+}
+.dark .ios-module-scope .text-\[\#C93400\],
+.dark .ios-module-scope .text-\[\#D70015\],
+.dark .ios-module-scope .text-\[\#D70040\] {
+  color: #ff6482;
+}
+.dark .ios-module-scope .text-\[\#B25000\],
+.dark .ios-module-scope .text-\[\#C86D00\],
+.dark .ios-module-scope .text-\[\#7C5318\],
+.dark .ios-module-scope .text-\[\#6E4D1B\] {
+  color: #ffb340;
+}
+.dark .ios-module-scope .text-\[\#4B49C8\],
+.dark .ios-module-scope .text-\[\#5856D6\] {
+  color: #9e9cff;
+}
+/* Keep white text crisp on solid colored buttons inside dark module scope */
+.dark .ios-module-scope .bg-\[\#007AFF\],
+.dark .ios-module-scope .bg-\[\#248A3D\],
+.dark .ios-module-scope .bg-\[\#34C759\],
+.dark .ios-module-scope .bg-\[\#FA114F\],
+.dark .ios-module-scope .bg-\[\#FF9500\],
+.dark .ios-module-scope .bg-\[\#5856D6\] {
+  color: #ffffff;
 }
 
 /* Safe area helpers for mobile notches & landscape home indicator */

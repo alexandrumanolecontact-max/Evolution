@@ -45,7 +45,7 @@ const PotIngredientBox: React.FC<{
 }> = ({ title, items, accent }) => {
   if (items.length === 0) return null;
   return (
-    <div className="rounded-xl border border-[#E6DAC4] bg-white/90 p-2.5">
+    <div className="rounded-xl border border-[#E5E5EA] bg-white/90 p-2.5">
       <div className={`mb-1.5 text-[10px] font-extrabold uppercase tracking-wider ${accent}`}>
         {title}
       </div>
@@ -56,7 +56,7 @@ const PotIngredientBox: React.FC<{
             className="flex items-baseline justify-between gap-2 py-1 text-[11.5px]"
           >
             <span className="text-[#3B3128]">{item.name}</span>
-            <span className="shrink-0 font-extrabold text-[#2C241E] tabular-nums">
+            <span className="shrink-0 font-extrabold text-[#1C1C1E] tabular-nums">
               {formatQuantity(item.quantity, item.unit)}
             </span>
           </li>
@@ -98,21 +98,21 @@ export const NutritionBatchTab: React.FC<NutritionBatchTabProps> = ({
   return (
     <div className="space-y-3">
       {/* Week Header */}
-      <div className="flex items-center justify-between gap-2 rounded-2xl border border-[#D4C4A6] bg-[#EFE7D6] px-3 py-2.5">
+      <div className="flex items-center justify-between gap-2 rounded-2xl border border-[#D1D1D6] bg-[#F2F2F7] px-3 py-2.5">
         <button
           type="button"
           disabled={selectedWeek <= 1}
           onClick={() => onSelectWeek(Math.max(1, selectedWeek - 1))}
-          className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#C8B89A] bg-white text-[#2C241E] disabled:opacity-40"
+          className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#D1D1D6] bg-white text-[#1C1C1E] disabled:opacity-40"
           aria-label="Săptămâna anterioară"
         >
           <ChevronLeft className="h-4 w-4" />
         </button>
         <div className="text-center">
-          <div className="text-xs font-extrabold text-[#2C241E]">
+          <div className="text-xs font-extrabold text-[#1C1C1E]">
             Gătit (Batch) · Săptămâna {selectedWeek}/52 · Ciclul S{getRotationWeekId(selectedWeek)}
           </div>
-          <div className="text-[10.5px] font-medium text-[#5C4E42]">
+          <div className="text-[10.5px] font-medium text-[#6E6E73]">
             {rotationPlan.nume} ({getWeekDateRangeLabel(selectedWeek, year)}) · {season.nume}
           </div>
         </div>
@@ -120,7 +120,7 @@ export const NutritionBatchTab: React.FC<NutritionBatchTabProps> = ({
           type="button"
           disabled={selectedWeek >= 52}
           onClick={() => onSelectWeek(Math.min(52, selectedWeek + 1))}
-          className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#C8B89A] bg-white text-[#2C241E] disabled:opacity-40"
+          className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#D1D1D6] bg-white text-[#1C1C1E] disabled:opacity-40"
           aria-label="Săptămâna următoare"
         >
           <ChevronRight className="h-4 w-4" />
@@ -128,8 +128,8 @@ export const NutritionBatchTab: React.FC<NutritionBatchTabProps> = ({
       </div>
 
       {/* Zero-Decision Rule Explanation */}
-      <div className="rounded-xl border border-[#C69A52]/50 bg-[#FCF4E1] px-3 py-2 text-[11px] leading-relaxed text-[#61451B]">
-        <ChefHat className="mr-1 inline h-3.5 w-3.5 text-[#A97A38]" />
+      <div className="rounded-xl border border-[#FF9500]/50 bg-[#FCF4E1] px-3 py-2 text-[11px] leading-relaxed text-[#61451B]">
+        <ChefHat className="mr-1 inline h-3.5 w-3.5 text-[#007AFF]" />
         <strong>1 singur fel per sesiune:</strong> gătești Duminică (Lot A, 3 zile) și Miercuri
         seara (Lot B, 4 zile). Schimbarea pe <strong>2 pers</strong> dublează automat oala și Lista
         de Cumpărături aferentă.
@@ -143,38 +143,38 @@ export const NutritionBatchTab: React.FC<NutritionBatchTabProps> = ({
             key={lot.cycle}
             className={`rounded-2xl border p-3.5 transition ${
               lot.isCooked
-                ? 'border-[#355E43]/60 bg-[#E5EFE2]'
+                ? 'border-[#248A3D]/60 bg-[#EBF5EE]'
                 : isHighlighted
-                  ? 'border-[#A97A38] bg-[#FDF6E6] ring-2 ring-[#D8A754]/50'
-                  : 'border-[#C69A52]/65 bg-[#FBF6EA]'
+                  ? 'border-[#007AFF] bg-[#FDF6E6] ring-2 ring-[#007AFF]/50'
+                  : 'border-[#FF9500]/65 bg-[#FBF6EA]'
             }`}
           >
             {/* Header row: Lot badge + Cook day + Per-Lot [1 pers | 2 pers] toggle */}
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#A97A38] px-2.5 py-0.5 text-[10px] font-extrabold text-white">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#007AFF] px-2.5 py-0.5 text-[10px] font-extrabold text-white">
                     <Flame className="h-3 w-3" /> {lot.lotLabel} · {lot.cookDayLabel}
                   </span>
-                  <span className="inline-flex items-center gap-0.5 text-[10.5px] font-bold text-[#6B5B4D]">
+                  <span className="inline-flex items-center gap-0.5 text-[10.5px] font-bold text-[#6E6E73]">
                     <Clock className="h-3 w-3" /> ~{lot.meal.timpMinute} min
                   </span>
-                  <span className="rounded-full bg-[#EFE7D6] px-2 py-0.5 text-[10px] font-extrabold text-[#5E3A0E] tabular-nums">
+                  <span className="rounded-full bg-[#F2F2F7] px-2 py-0.5 text-[10px] font-extrabold text-[#5E3A0E] tabular-nums">
                     {lot.totalPortions} porții
                   </span>
                 </div>
 
-                <h4 className="mt-1.5 font-display text-[15px] font-extrabold leading-snug text-[#2C241E]">
+                <h4 className="mt-1.5 font-display text-[15px] font-extrabold leading-snug text-[#1C1C1E]">
                   {lot.meal.titlu}
                 </h4>
-                <p className="mt-0.5 text-[11px] text-[#5C4E42]">
+                <p className="mt-0.5 text-[11px] text-[#6E6E73]">
                   Acoperă prânzul pentru: <strong>{lot.daysLabel}</strong> ({lot.daysCount} zile ×{' '}
                   {lot.servings} pers.)
                 </p>
               </div>
 
               {/* Per-Lot 1 pers / 2 pers selector */}
-              <div className="flex shrink-0 items-center rounded-xl border border-[#C8B89A] bg-white p-0.5">
+              <div className="flex shrink-0 items-center rounded-xl border border-[#D1D1D6] bg-white p-0.5">
                 {([1, 2] as const).map((n) => (
                   <button
                     key={n}
@@ -183,9 +183,9 @@ export const NutritionBatchTab: React.FC<NutritionBatchTabProps> = ({
                     className={`rounded-lg px-2.5 py-1 text-[11px] font-extrabold transition ${
                       lot.servings === n
                         ? n === 2
-                          ? 'bg-[#A97A38] text-white shadow-xs'
-                          : 'bg-[#2C241E] text-[#F6ECE0] shadow-xs'
-                        : 'text-[#5C4E42] hover:text-[#2C241E]'
+                          ? 'bg-[#007AFF] text-white shadow-xs'
+                          : 'bg-[#1C1C1E] text-[#FFFFFF] shadow-xs'
+                        : 'text-[#6E6E73] hover:text-[#1C1C1E]'
                     }`}
                   >
                     {n === 1 ? `1 pers (${lot.daysCount})` : `2 pers (${lot.daysCount * 2})`}
@@ -200,15 +200,15 @@ export const NutritionBatchTab: React.FC<NutritionBatchTabProps> = ({
               onClick={() => onToggleBatchLotDone(selectedWeek, lot.cycle)}
               className={`mt-2.5 flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left text-xs font-extrabold transition ${
                 lot.isCooked
-                  ? 'border-[#355E43] bg-[#355E43] text-white'
-                  : 'border-[#C6B698] bg-white text-[#2C241E] hover:bg-[#EFE7D6]'
+                  ? 'border-[#248A3D] bg-[#248A3D] text-white'
+                  : 'border-[#D1D1D6] bg-white text-[#1C1C1E] hover:bg-[#F2F2F7]'
               }`}
             >
               <span className="flex items-center gap-2">
                 {lot.isCooked ? (
                   <Refrigerator className="h-4 w-4 shrink-0" />
                 ) : (
-                  <Check className="h-4 w-4 shrink-0 text-[#355E43]" />
+                  <Check className="h-4 w-4 shrink-0 text-[#248A3D]" />
                 )}
                 {lot.isCooked
                   ? `Gătit & gata în frigider ✓ (${lot.daysLabel})`
@@ -220,20 +220,20 @@ export const NutritionBatchTab: React.FC<NutritionBatchTabProps> = ({
             </button>
 
             {/* Visual description of dish */}
-            <p className="mt-2.5 rounded-xl border border-[#E6DAC4] bg-white/80 px-2.5 py-2 text-[11.5px] leading-relaxed text-[#4C4035]">
+            <p className="mt-2.5 rounded-xl border border-[#E5E5EA] bg-white/80 px-2.5 py-2 text-[11.5px] leading-relaxed text-[#4C4035]">
               {lot.meal.descriereVizuala}
             </p>
 
             {/* Total Pot/Pan Ingredients */}
             <div className="mt-2.5">
-              <div className="mb-1.5 text-[10.5px] font-extrabold uppercase tracking-wider text-[#5C4E42]">
+              <div className="mb-1.5 text-[10.5px] font-extrabold uppercase tracking-wider text-[#6E6E73]">
                 Total ingrediente de pus în oală / tavă ({lot.totalPortions} porții)
               </div>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                 <PotIngredientBox
                   title="Carne & Proteină"
                   items={lot.meats}
-                  accent="text-[#8E3F1C]"
+                  accent="text-[#D70040]"
                 />
                 <PotIngredientBox
                   title="Garnitură & Bază"
@@ -250,7 +250,7 @@ export const NutritionBatchTab: React.FC<NutritionBatchTabProps> = ({
 
             {/* Spices */}
             <div className="mt-2.5 flex flex-wrap items-center gap-1">
-              <span className="text-[10px] font-bold uppercase text-[#6B5B4D]">Condimente:</span>
+              <span className="text-[10px] font-bold uppercase text-[#6E6E73]">Condimente:</span>
               {lot.meal.condimente.map((sp, i) => (
                 <span
                   key={i}
@@ -262,11 +262,11 @@ export const NutritionBatchTab: React.FC<NutritionBatchTabProps> = ({
             </div>
 
             {/* Bottom Action Bar: Copy Recipe for Gemini + Open Matching Shopping List */}
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#E6DAC4] pt-2.5">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#E5E5EA] pt-2.5">
               <button
                 type="button"
                 onClick={() => onOpenShoppingCycle(selectedWeek, lot.cycle)}
-                className="inline-flex items-center gap-1 rounded-xl border border-[#355E43]/40 bg-[#E5EFE2] px-2.5 py-1.5 text-[11px] font-bold text-[#244A31] hover:bg-[#D5E6D1]"
+                className="inline-flex items-center gap-1 rounded-xl border border-[#248A3D]/40 bg-[#EBF5EE] px-2.5 py-1.5 text-[11px] font-bold text-[#244A31] hover:bg-[#D5E6D1]"
               >
                 <ShoppingBasket className="h-3.5 w-3.5" />
                 Lista de {lot.cycle === 'A' ? 'Duminică' : 'Miercuri'}
@@ -277,8 +277,8 @@ export const NutritionBatchTab: React.FC<NutritionBatchTabProps> = ({
                 onClick={() => handleCopyLot(lot)}
                 className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-[11px] font-bold transition ${
                   copiedCycle === lot.cycle
-                    ? 'border-[#355E43] bg-[#355E43] text-white'
-                    : 'border-[#C6B698] bg-white text-[#2C241E] hover:bg-[#EFE7D6]'
+                    ? 'border-[#248A3D] bg-[#248A3D] text-white'
+                    : 'border-[#D1D1D6] bg-white text-[#1C1C1E] hover:bg-[#F2F2F7]'
                 }`}
               >
                 {copiedCycle === lot.cycle ? (
@@ -287,7 +287,7 @@ export const NutritionBatchTab: React.FC<NutritionBatchTabProps> = ({
                   </>
                 ) : (
                   <>
-                    <Copy className="h-3.5 w-3.5 text-[#A97A38]" /> Copiază pt. Gemini (
+                    <Copy className="h-3.5 w-3.5 text-[#007AFF]" /> Copiază pt. Gemini (
                     {lot.totalPortions} porții)
                   </>
                 )}

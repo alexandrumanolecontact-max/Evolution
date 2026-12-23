@@ -87,17 +87,17 @@ export const ClocktowerModule: React.FC = () => {
   return (
     <div className="space-y-3">
       {/* Compact 1-Line Sleep KPI Strip */}
-      <div className="flex items-center justify-between rounded-xl border border-[#D8CAB0] bg-[#EFE7D6] px-3 py-2 text-[11px] tabular-nums">
-        <span>Medie: <strong className="text-[#2C241E]">{city.stats.avgSleepHours > 0 ? `${city.stats.avgSleepHours}h` : '—'}</strong></span>
-        <span>Țintă: <strong className="text-[#695A82]">8–9h</strong></span>
-        <span>Energie: <strong className="text-[#355E43]">{activeLog.energyScore ? `${activeLog.energyScore}/10` : '—'}</strong></span>
+      <div className="flex items-center justify-between rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] px-3 py-2 text-[11px] tabular-nums">
+        <span>Medie: <strong className="text-[#1C1C1E]">{city.stats.avgSleepHours > 0 ? `${city.stats.avgSleepHours}h` : '—'}</strong></span>
+        <span>Țintă: <strong className="text-[#5856D6]">8–9h</strong></span>
+        <span>Energie: <strong className="text-[#248A3D]">{activeLog.energyScore ? `${activeLog.energyScore}/10` : '—'}</strong></span>
       </div>
 
       {/* CLEAN SLEEP LADDER CARD */}
-      <div className="rounded-2xl border border-[#695A82]/45 bg-gradient-to-br from-[#231D2D] to-[#1A1624] p-3 text-[#F6ECE0] shadow-sm">
+      <div className="rounded-2xl border border-[#5856D6]/45 bg-gradient-to-br from-[#1C1C2E] to-[#141422] p-3 text-[#FFFFFF] shadow-sm">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-[#CBB8E6]">Trezire țintă</span>
-          <span className="text-[10px] text-[#BDAED4]">Somn 8h → {targetWake}</span>
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[#B5B4FF]">Trezire țintă</span>
+          <span className="text-[10px] text-[#9E9CFF]">Somn 8h → {targetWake}</span>
         </div>
         <div className="mt-2 grid grid-cols-4 gap-1.5">
           {['07:30', '07:00', '06:30', '06:00'].map((wk) => (
@@ -111,8 +111,8 @@ export const ClocktowerModule: React.FC = () => {
               }}
               className={`rounded-xl py-1.5 text-xs font-bold tabular-nums transition ${
                 targetWake === wk
-                  ? 'bg-[#D8A754] text-[#1D150D]'
-                  : 'bg-white/10 text-[#E5DAF5] hover:bg-white/20'
+                  ? 'bg-[#007AFF] text-white'
+                  : 'bg-white/10 text-[#E5E5FF] hover:bg-white/20'
               }`}
             >
               {wk}
@@ -122,29 +122,29 @@ export const ClocktowerModule: React.FC = () => {
 
         <div className="mt-2.5 grid grid-cols-4 gap-1.5 text-center tabular-nums">
           <div className="rounded-lg bg-white/8 px-1.5 py-1.5">
-            <div className="text-[8.5px] uppercase text-[#BDAED4]">Cină</div>
-            <div className="font-display text-xs font-bold text-[#F5D692]">{sleepPlan.lastMealTime}</div>
+            <div className="text-[8.5px] uppercase text-[#9E9CFF]">Cină</div>
+            <div className="font-display text-xs font-bold text-[#FFB340]">{sleepPlan.lastMealTime}</div>
           </div>
           <div className="rounded-lg bg-white/8 px-1.5 py-1.5">
-            <div className="text-[8.5px] uppercase text-[#BDAED4]">Telefon</div>
+            <div className="text-[8.5px] uppercase text-[#9E9CFF]">Telefon</div>
             <div className="font-display text-xs font-bold text-[#F4B48C]">{sleepPlan.phoneAwayTime}</div>
           </div>
           <div className="rounded-lg bg-white/8 px-1.5 py-1.5">
-            <div className="text-[8.5px] uppercase text-[#BDAED4]">Citit</div>
+            <div className="text-[8.5px] uppercase text-[#9E9CFF]">Citit</div>
             <div className="font-display text-xs font-bold text-[#9ECAE6]">{sleepPlan.readingTime}</div>
           </div>
           <div className="rounded-lg bg-white/8 px-1.5 py-1.5">
-            <div className="text-[8.5px] uppercase text-[#BDAED4]">Somn</div>
+            <div className="text-[8.5px] uppercase text-[#9E9CFF]">Somn</div>
             <div className="font-display text-xs font-bold text-[#8CE0B3]">{sleepPlan.bedtimeTarget}</div>
           </div>
         </div>
       </div>
 
       {/* Sleep & Energy Logger */}
-      <form onSubmit={handleSaveSleep} className="space-y-3 rounded-2xl border border-[#D8CAB0] bg-[#FAF6EC] p-3.5">
+      <form onSubmit={handleSaveSleep} className="space-y-3 rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3.5">
         <div className="flex items-center justify-between">
-          <h4 className="flex items-center gap-1.5 font-display text-sm font-bold text-[#2C241E]">
-            <Moon className="h-4 w-4 text-[#695A82]" /> Jurnal Somn & Energie ({activeDate})
+          <h4 className="flex items-center gap-1.5 font-display text-sm font-bold text-[#1C1C1E]">
+            <Moon className="h-4 w-4 text-[#5856D6]" /> Jurnal Somn & Energie ({activeDate})
           </h4>
           <span className="rounded-full bg-[#ECE5F4] px-2.5 py-0.5 text-xs font-bold text-[#52436B] tabular-nums">
             {previewHours} ore
@@ -153,28 +153,28 @@ export const ClocktowerModule: React.FC = () => {
 
         <div className="grid grid-cols-2 gap-2.5">
           <label className="block">
-            <span className="text-[11px] font-semibold text-[#5C4E42]">Ora culcare</span>
+            <span className="text-[11px] font-semibold text-[#6E6E73]">Ora culcare</span>
             <input
               type="time"
               value={bedtime}
               onChange={(e) => setBedtime(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-[#D4C4A6] bg-white px-3 py-2 text-sm font-bold text-[#2C241E] tabular-nums"
+              className="mt-1 w-full rounded-xl border border-[#D1D1D6] bg-white px-3 py-2 text-sm font-bold text-[#1C1C1E] tabular-nums"
             />
           </label>
           <label className="block">
-            <span className="text-[11px] font-semibold text-[#5C4E42]">Ora trezire</span>
+            <span className="text-[11px] font-semibold text-[#6E6E73]">Ora trezire</span>
             <input
               type="time"
               value={waketime}
               onChange={(e) => setWaketime(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-[#D4C4A6] bg-white px-3 py-2 text-sm font-bold text-[#2C241E] tabular-nums"
+              className="mt-1 w-full rounded-xl border border-[#D1D1D6] bg-white px-3 py-2 text-sm font-bold text-[#1C1C1E] tabular-nums"
             />
           </label>
         </div>
 
         {/* Sleep Quality Stars */}
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold text-[#5C4E42]">Calitatea somnului:</span>
+          <span className="text-xs font-semibold text-[#6E6E73]">Calitatea somnului:</span>
           <div className="flex items-center gap-1">
             {[1, 2, 3, 4, 5].map((n) => (
               <button
@@ -197,8 +197,8 @@ export const ClocktowerModule: React.FC = () => {
         {/* Energy Slider 1-10 */}
         <div>
           <div className="flex items-center justify-between text-xs">
-            <span className="font-semibold text-[#5C4E42]">Energie dimineața (1–10):</span>
-            <strong className="text-[#2C241E] tabular-nums">{energy} / 10</strong>
+            <span className="font-semibold text-[#6E6E73]">Energie dimineața (1–10):</span>
+            <strong className="text-[#1C1C1E] tabular-nums">{energy} / 10</strong>
           </div>
           <input
             type="range"
@@ -206,15 +206,15 @@ export const ClocktowerModule: React.FC = () => {
             max={10}
             value={energy}
             onChange={(e) => setEnergy(Number(e.target.value))}
-            className="mt-1 w-full accent-[#695A82]"
+            className="mt-1 w-full accent-[#5856D6]"
           />
         </div>
 
         {/* Social Media Free Hours */}
         <div>
           <div className="flex items-center justify-between text-xs">
-            <span className="font-semibold text-[#5C4E42]">Ore fără social media (blocuri focus):</span>
-            <strong className="text-[#355E43] tabular-nums">{socialFreeHrs} ore</strong>
+            <span className="font-semibold text-[#6E6E73]">Ore fără social media (blocuri focus):</span>
+            <strong className="text-[#248A3D] tabular-nums">{socialFreeHrs} ore</strong>
           </div>
           <input
             type="range"
@@ -223,7 +223,7 @@ export const ClocktowerModule: React.FC = () => {
             step={0.5}
             value={socialFreeHrs}
             onChange={(e) => setSocialFreeHrs(Number(e.target.value))}
-            className="mt-1 w-full accent-[#355E43]"
+            className="mt-1 w-full accent-[#248A3D]"
           />
         </div>
 
@@ -237,7 +237,7 @@ export const ClocktowerModule: React.FC = () => {
 
       {/* Digital Detox & Evening Care Anchors */}
       <div className="space-y-2">
-        <h4 className="px-1 font-display text-xs font-bold uppercase text-[#5C4E42]">
+        <h4 className="px-1 font-display text-xs font-bold uppercase text-[#6E6E73]">
           Ancore Detox & Îngrijire {isEditingPastDate ? `(${activeDate})` : 'Azi'}
         </h4>
         {[
@@ -265,17 +265,17 @@ export const ClocktowerModule: React.FC = () => {
               type="button"
               onClick={() => toggleHabit(item.id, activeDate)}
               className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left transition ${
-                done ? 'border-[#355E43]/45 bg-[#E3ECDF]' : 'border-[#D8CAB0] bg-[#FAF6EC]'
+                done ? 'border-[#248A3D]/45 bg-[#EBF5EE]' : 'border-[#E5E5EA] bg-[#FFFFFF]'
               }`}
             >
               <div
                 className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border ${
-                  done ? 'border-[#355E43] bg-[#355E43] text-white' : 'border-[#B6A58A] bg-white'
+                  done ? 'border-[#248A3D] bg-[#248A3D] text-white' : 'border-[#C7C7CC] bg-white'
                 }`}
               >
-                {done ? <Check className="h-3.5 w-3.5 stroke-[3]" /> : <Icon className="h-3.5 w-3.5 text-[#695A82]" />}
+                {done ? <Check className="h-3.5 w-3.5 stroke-[3]" /> : <Icon className="h-3.5 w-3.5 text-[#5856D6]" />}
               </div>
-              <span className={`text-xs font-semibold ${done ? 'text-[#264631] line-through' : 'text-[#2C241E]'}`}>
+              <span className={`text-xs font-semibold ${done ? 'text-[#264631] line-through' : 'text-[#1C1C1E]'}`}>
                 {item.title}
               </span>
             </button>
@@ -285,24 +285,24 @@ export const ClocktowerModule: React.FC = () => {
 
       {/* Sleep Chart */}
       {sleepChartData.length >= 2 && (
-        <div className="rounded-2xl border border-[#D8CAB0] bg-[#FAF6EC] p-3.5">
-          <div className="mb-2 text-xs font-bold text-[#2C241E]">Ultimele nopți (Țintă: 8 ore)</div>
+        <div className="rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3.5">
+          <div className="mb-2 text-xs font-bold text-[#1C1C1E]">Ultimele nopți (Țintă: 8 ore)</div>
           <div className="h-36 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={sleepChartData}>
-                <XAxis dataKey="date" tick={{ fontSize: 10, fill: '#6B5B4D' }} />
-                <YAxis domain={[0, 10]} tick={{ fontSize: 10, fill: '#6B5B4D' }} width={28} />
+                <XAxis dataKey="date" tick={{ fontSize: 10, fill: '#6E6E73' }} />
+                <YAxis domain={[0, 10]} tick={{ fontSize: 10, fill: '#6E6E73' }} width={28} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#2C241E',
+                    backgroundColor: '#1C1C1E',
                     border: 'none',
                     borderRadius: '10px',
-                    color: '#F6F1E5',
+                    color: '#F2F2F7',
                     fontSize: '12px',
                   }}
                 />
-                <ReferenceLine y={8} stroke="#355E43" strokeDasharray="3 3" />
-                <Bar dataKey="ore" fill="#695A82" radius={[6, 6, 0, 0]} />
+                <ReferenceLine y={8} stroke="#248A3D" strokeDasharray="3 3" />
+                <Bar dataKey="ore" fill="#5856D6" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -310,7 +310,7 @@ export const ClocktowerModule: React.FC = () => {
       )}
 
       {/* Sleep Transition Protocol (Chapter 6) */}
-      <div className="rounded-2xl border border-[#C69A52]/50 bg-[#F7EDD8] p-3.5 text-xs leading-relaxed text-[#4C3A21]">
+      <div className="rounded-2xl border border-[#FF9500]/50 bg-[#F7EDD8] p-3.5 text-xs leading-relaxed text-[#4C3A21]">
         <strong>Protocol de tranziție a somnului:</strong> Dacă acum te culci la 01:00–02:00, nu forța 06:00 din prima
         zi! Începe la 07:30 și coboară culcarea + trezirea cu câte <strong>30 minute la fiecare 3–4 zile</strong> până te
         stabilizezi natural la 22:00–06:00 (8 ore reale).

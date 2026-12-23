@@ -59,20 +59,20 @@ export const YearMap2027View: React.FC<YearMap2027ViewProps> = ({
   return (
     <div className="space-y-3">
       {/* Annual Progress Summary Strip */}
-      <div className="rounded-2xl border border-[#D8CAB0] bg-[#EFE7D6] p-3">
+      <div className="rounded-2xl border border-[#E5E5EA] bg-[#F2F2F7] p-3">
         <div className="flex items-center justify-between text-xs">
-          <span className="font-display font-bold text-[#2C241E]">Planul Anual Flexibil (260 antrenamente)</span>
-          <span className="font-extrabold text-[#355E43] tabular-nums">
+          <span className="font-display font-bold text-[#1C1C1E]">Planul Anual Flexibil (260 antrenamente)</span>
+          <span className="font-extrabold text-[#248A3D] tabular-nums">
             {completedSet.size} / {TOTAL_SESSIONS_2027} ({totalPct}%)
           </span>
         </div>
-        <p className="mt-1 text-[10.5px] leading-snug text-[#5C4E42]">
+        <p className="mt-1 text-[10.5px] leading-snug text-[#6E6E73]">
           Privire de ansamblu (nu depinde de zilele săptămânii): 52 cicluri × 5 tipuri (A–E). Zilele în care iei pauză sau lipsești se înregistrează automat ca pauză, iar tu continui mereu exact de unde ai rămas.
         </p>
-        <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[#DDD0B6]">
+        <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[#D1D1D6]">
           <div
             style={{ width: `${Math.max(2, totalPct)}%` }}
-            className="h-full rounded-full bg-gradient-to-r from-[#A6543A] via-[#C68E3F] to-[#355E43]"
+            className="h-full rounded-full bg-gradient-to-r from-[#FA114F] via-[#C68E3F] to-[#248A3D]"
           />
         </div>
         <div className="mt-2 grid grid-cols-4 gap-1">
@@ -92,8 +92,8 @@ export const YearMap2027View: React.FC<YearMap2027ViewProps> = ({
                 }}
                 className={`rounded-xl border px-1.5 py-1.5 text-center transition ${
                   selectedPhase === p.phase
-                    ? 'border-[#2C241E] bg-[#2C241E] text-[#F5D692]'
-                    : 'border-[#D4C4A6] bg-[#FAF6EC] text-[#4E4136] hover:bg-[#E7DBC5]'
+                    ? 'border-[#1C1C1E] bg-[#1C1C1E] text-[#FFB340]'
+                    : 'border-[#D1D1D6] bg-[#FFFFFF] text-[#3A3A3C] hover:bg-[#E5E5EA]'
                 }`}
               >
                 <div className="text-[10px] font-extrabold">Faza {p.phase}</div>
@@ -106,21 +106,21 @@ export const YearMap2027View: React.FC<YearMap2027ViewProps> = ({
       </div>
 
       {/* Selected Phase Header */}
-      <div className="rounded-xl border border-[#D8CAB0] bg-[#FAF6EC] px-3 py-2 text-[11px]">
-        <div className="flex flex-wrap items-center justify-between gap-1 font-bold text-[#2C241E]">
+      <div className="rounded-xl border border-[#E5E5EA] bg-[#FFFFFF] px-3 py-2 text-[11px]">
+        <div className="flex flex-wrap items-center justify-between gap-1 font-bold text-[#1C1C1E]">
           <span>
             Faza {phaseInfo.phase}: {phaseInfo.shortName} (S{phaseInfo.sessionRange[0]}–{phaseInfo.sessionRange[1]})
           </span>
-          <span className="rounded-full bg-[#EFE7D6] px-2 py-0.5 text-[10px] text-[#5C4E42]">
+          <span className="rounded-full bg-[#F2F2F7] px-2 py-0.5 text-[10px] text-[#6E6E73]">
             {phaseInfo.defaultTempo} · {phaseInfo.defaultRir}
           </span>
         </div>
-        <p className="mt-0.5 text-[10.5px] text-[#5C4E42]">{phaseInfo.summary}</p>
+        <p className="mt-0.5 text-[10.5px] text-[#6E6E73]">{phaseInfo.summary}</p>
       </div>
 
       {/* 13 Cycles Grid (A B C D E) */}
       <div className="space-y-1.5">
-        <div className="grid grid-cols-[54px_repeat(5,1fr)] items-center gap-1 px-1 text-center text-[9px] font-bold uppercase text-[#7A6A5A]">
+        <div className="grid grid-cols-[54px_repeat(5,1fr)] items-center gap-1 px-1 text-center text-[9px] font-bold uppercase text-[#8E8E93]">
           <span className="text-left">Ciclu</span>
           {(['A', 'B', 'C', 'D', 'E'] as const).map((t) => (
             <span key={t}>{t}</span>
@@ -133,14 +133,14 @@ export const YearMap2027View: React.FC<YearMap2027ViewProps> = ({
               key={row.cycle}
               className={`grid grid-cols-[54px_repeat(5,1fr)] items-center gap-1 rounded-xl border p-1 ${
                 row.isEval
-                  ? 'border-[#C68934] bg-[#FBF2DC]'
+                  ? 'border-[#FF9500] bg-[#FBF2DC]'
                   : row.isDeload
                     ? 'border-[#8C75A6]/45 bg-[#F2EDF7]'
-                    : 'border-[#E2D6C0] bg-[#FAF6EC]'
+                    : 'border-[#E2D6C0] bg-[#FFFFFF]'
               }`}
             >
               <div className="pl-1">
-                <div className="text-[10px] font-extrabold text-[#2C241E] tabular-nums">C{row.cycle}</div>
+                <div className="text-[10px] font-extrabold text-[#1C1C1E] tabular-nums">C{row.cycle}</div>
                 {row.isDeload && <div className="text-[8px] font-bold uppercase text-[#664A88]">Deload</div>}
                 {row.isEval && <div className="text-[8px] font-bold uppercase text-[#9A6318]">Eval</div>}
               </div>
@@ -156,12 +156,12 @@ export const YearMap2027View: React.FC<YearMap2027ViewProps> = ({
                     onClick={() => setPreviewSessionNum(sNum)}
                     className={`flex h-8 flex-col items-center justify-center rounded-lg text-[10px] font-bold transition tabular-nums ${
                       isPreview
-                        ? 'bg-[#2C241E] text-[#F5D692] ring-2 ring-[#D8A754]'
+                        ? 'bg-[#1C1C1E] text-[#FFB340] ring-2 ring-[#007AFF]'
                         : done
-                          ? 'bg-[#355E43] text-white'
+                          ? 'bg-[#248A3D] text-white'
                           : isCurrent
-                            ? 'border-2 border-[#C68934] bg-[#F7E7C2] text-[#2C241E]'
-                            : 'bg-white/80 text-[#4E4136] hover:bg-[#EFE7D6]'
+                            ? 'border-2 border-[#FF9500] bg-[#F7E7C2] text-[#1C1C1E]'
+                            : 'bg-white/80 text-[#3A3A3C] hover:bg-[#F2F2F7]'
                     }`}
                   >
                     {done ? <Check className="h-3.5 w-3.5 stroke-[3]" /> : `#${sNum}`}
@@ -174,42 +174,42 @@ export const YearMap2027View: React.FC<YearMap2027ViewProps> = ({
       </div>
 
       {/* Inline Preview Card for Clicked Session (#1..#260) */}
-      <div className="space-y-2 rounded-2xl border-2 border-[#C8AE82] bg-[#EFE7D6] p-3">
+      <div className="space-y-2 rounded-2xl border-2 border-[#D1D1D6] bg-[#F2F2F7] p-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase text-[#8A6228]">
+            <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase text-[#C86D00]">
               <span>
                 Sesiunea #{previewPlan.sessionNumber} · Ciclul {previewPlan.cycleNumber} · Ziua {previewPlan.sessionType}
               </span>
               {previewPlan.isDeload && (
-                <span className="rounded-full bg-[#695A82] px-1.5 py-0.2 text-[8.5px] text-white">DELOAD</span>
+                <span className="rounded-full bg-[#5856D6] px-1.5 py-0.2 text-[8.5px] text-white">DELOAD</span>
               )}
               {previewPlan.isAnnualEvaluation && (
-                <span className="inline-flex items-center gap-0.5 rounded-full bg-[#B57F2E] px-1.5 py-0.2 text-[8.5px] text-white">
+                <span className="inline-flex items-center gap-0.5 rounded-full bg-[#FF9500] px-1.5 py-0.2 text-[8.5px] text-white">
                   <Award className="h-2.5 w-2.5" /> EVALUARE
                 </span>
               )}
             </div>
-            <h4 className="font-display text-sm font-bold text-[#2C241E]">{previewPlan.title}</h4>
+            <h4 className="font-display text-sm font-bold text-[#1C1C1E]">{previewPlan.title}</h4>
           </div>
           <button
             type="button"
             onClick={() => onSelectSession(previewPlan.sessionNumber)}
-            className="inline-flex items-center gap-1 rounded-xl bg-[#2C241E] px-3 py-1.5 text-[11px] font-bold text-[#F5D692] transition hover:bg-[#3E3228]"
+            className="inline-flex items-center gap-1 rounded-xl bg-[#1C1C1E] px-3 py-1.5 text-[11px] font-bold text-[#FFB340] transition hover:bg-[#3A3A3C]"
           >
             Deschide #{previewPlan.sessionNumber} <ChevronRight className="h-3.5 w-3.5" />
           </button>
         </div>
 
-        <div className="flex flex-wrap gap-1.5 text-[10px] font-semibold text-[#5C4E42]">
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#FAF6EC] px-2 py-0.5">
+        <div className="flex flex-wrap gap-1.5 text-[10px] font-semibold text-[#6E6E73]">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#FFFFFF] px-2 py-0.5">
             <Flame className="h-3 w-3 text-[#C66331]" /> Încălzire {previewPlan.warmupMin}m
           </span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#FAF6EC] px-2 py-0.5">
-            <Dumbbell className="h-3 w-3 text-[#A6543A]" /> {previewPlan.exercises.length} exerciții
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#FFFFFF] px-2 py-0.5">
+            <Dumbbell className="h-3 w-3 text-[#FA114F]" /> {previewPlan.exercises.length} exerciții
           </span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#FAF6EC] px-2 py-0.5">
-            <Wind className="h-3 w-3 text-[#355E43]" /> Elasticitate {previewPlan.cooldownMin}m
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#FFFFFF] px-2 py-0.5">
+            <Wind className="h-3 w-3 text-[#248A3D]" /> Elasticitate {previewPlan.cooldownMin}m
           </span>
           <span
             style={{ backgroundColor: SESSION_TYPE_META[previewPlan.sessionType].accent }}
@@ -231,7 +231,7 @@ export const YearMap2027View: React.FC<YearMap2027ViewProps> = ({
             return (
               <div
                 key={`${ex.id}-${i}`}
-                className="flex items-center justify-between gap-2 rounded-lg bg-[#FAF6EC] px-2 py-1.5 text-[11px]"
+                className="flex items-center justify-between gap-2 rounded-lg bg-[#FFFFFF] px-2 py-1.5 text-[11px]"
               >
                 <div className="flex min-w-0 flex-1 items-center gap-2">
                   {onOpenVisualGuide && (
@@ -242,11 +242,11 @@ export const YearMap2027View: React.FC<YearMap2027ViewProps> = ({
                       size="sm"
                     />
                   )}
-                  <span className="font-semibold leading-snug text-[#2C241E]">
+                  <span className="font-semibold leading-snug text-[#1C1C1E]">
                     {i + 1}. {ex.name}
                   </span>
                 </div>
-                <span className="shrink-0 text-[10px] font-bold text-[#6B5B4D] tabular-nums">
+                <span className="shrink-0 text-[10px] font-bold text-[#6E6E73] tabular-nums">
                   {ex.sets}×{ex.repsLabel} · {ex.benchAngle}
                   {ex.equipment !== 'bodyweight' && ex.equipment !== 'treadmill' ? ` · ${plates.platesKg}kg` : ''}
                 </span>

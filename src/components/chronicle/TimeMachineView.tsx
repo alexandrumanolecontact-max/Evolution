@@ -5,7 +5,6 @@ import {
   BookOpen,
   Calendar,
   Camera,
-  Castle,
   CheckCircle2,
   ChevronDown,
   ChevronLeft,
@@ -259,7 +258,7 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
         (exp.location || '').toLowerCase().includes(q) ||
         (exp.notes || '').toLowerCase().includes(q)
       ) {
-        hits.push({ date: exp.date, badge: 'Tavernă', text: `${exp.title} (${exp.rating}★)` });
+        hits.push({ date: exp.date, badge: 'Cultură', text: `${exp.title} (${exp.rating}★)` });
       }
     }
 
@@ -387,18 +386,18 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
       {/* Global Search Across Every Life Domain */}
       <div className="space-y-2">
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-[#8A7A68]" />
+          <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-[#8E8E93]" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Caută în istoric (dată, carte, exercițiu, notiță, oraș, poză)..."
-            className="w-full rounded-xl border border-[#D4C4A6] bg-[#FAF6EC] py-2 pl-8 pr-3 text-xs text-[#2C241E]"
+            className="w-full rounded-xl border border-[#D1D1D6] bg-[#FFFFFF] py-2 pl-8 pr-3 text-xs text-[#1C1C1E]"
           />
         </div>
 
         {searchResults.length > 0 && (
-          <div className="max-h-40 space-y-1 overflow-y-auto rounded-xl border border-[#D8CAB0] bg-[#FAF6EC] p-2">
+          <div className="max-h-40 space-y-1 overflow-y-auto rounded-xl border border-[#E5E5EA] bg-[#FFFFFF] p-2">
             {searchResults.map((hit, idx) => (
               <button
                 key={idx}
@@ -407,15 +406,15 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
                   jumpToDate(hit.date);
                   setSearchQuery('');
                 }}
-                className="flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-left text-xs hover:bg-[#EFE7D6]"
+                className="flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-left text-xs hover:bg-[#F2F2F7]"
               >
-                <span className="truncate font-semibold text-[#2C241E]">
-                  <span className="mr-1.5 rounded bg-[#E6DAC4] px-1.5 py-0.5 text-[9px] font-bold uppercase text-[#5C4E42]">
+                <span className="truncate font-semibold text-[#1C1C1E]">
+                  <span className="mr-1.5 rounded bg-[#E5E5EA] px-1.5 py-0.5 text-[9px] font-bold uppercase text-[#6E6E73]">
                     {hit.badge}
                   </span>
                   {hit.text}
                 </span>
-                <span className="shrink-0 text-[10px] font-bold text-[#7A6A5A] tabular-nums">{hit.date}</span>
+                <span className="shrink-0 text-[10px] font-bold text-[#8E8E93] tabular-nums">{hit.date}</span>
               </button>
             ))}
           </div>
@@ -423,24 +422,24 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
       </div>
 
       {/* Calendar Grid + Monthly Summary Strip */}
-      <div className="rounded-2xl border border-[#D8CAB0] bg-[#FAF6EC] p-3">
+      <div className="rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-1.5">
           <div className="flex items-center gap-1">
             <button
               type="button"
               onClick={() => shiftMonth(-1)}
-              className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EFE7D6] text-[#3E3228] hover:bg-[#E2D4BA]"
+              className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F2F2F7] text-[#3A3A3C] hover:bg-[#E5E5EA]"
               aria-label="Luna anterioară"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
-            <span className="px-2 font-display text-xs font-bold text-[#2C241E]">
+            <span className="px-2 font-display text-xs font-bold text-[#1C1C1E]">
               {calendarGrid.monthName} {calendarGrid.year}
             </span>
             <button
               type="button"
               onClick={() => shiftMonth(1)}
-              className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EFE7D6] text-[#3E3228] hover:bg-[#E2D4BA]"
+              className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F2F2F7] text-[#3A3A3C] hover:bg-[#E5E5EA]"
               aria-label="Luna următoare"
             >
               <ChevronRight className="h-4 w-4" />
@@ -453,8 +452,8 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
               onClick={() => jumpToDate(todayISO)}
               className={`rounded-lg px-2 py-1 text-[10px] font-bold transition ${
                 selectedDate === todayISO
-                  ? 'bg-[#2C241E] text-[#F5D692]'
-                  : 'bg-[#EFE7D6] text-[#4E4136] hover:bg-[#E2D4BA]'
+                  ? 'bg-[#1C1C1E] text-[#FFB340]'
+                  : 'bg-[#F2F2F7] text-[#3A3A3C] hover:bg-[#E5E5EA]'
               }`}
             >
               Azi
@@ -463,13 +462,13 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
               type="date"
               value={selectedDate}
               onChange={(e) => e.target.value && jumpToDate(e.target.value)}
-              className="rounded-lg border border-[#D4C4A6] bg-white px-1.5 py-1 text-[10px] font-bold text-[#2C241E] tabular-nums"
+              className="rounded-lg border border-[#D1D1D6] bg-white px-1.5 py-1 text-[10px] font-bold text-[#1C1C1E] tabular-nums"
               aria-label="Alege data exactă"
             />
             <button
               type="button"
               onClick={() => jumpToDate(addDaysISO(todayISO, -365))}
-              className="rounded-lg bg-[#EFE7D6] px-2 py-1 text-[10px] font-bold text-[#4E4136] hover:bg-[#E2D4BA]"
+              className="rounded-lg bg-[#F2F2F7] px-2 py-1 text-[10px] font-bold text-[#3A3A3C] hover:bg-[#E5E5EA]"
               title="Ce făceam azi acum exact 1 an"
             >
               -1 An
@@ -477,7 +476,7 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
             <button
               type="button"
               onClick={jumpRandomDay}
-              className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EFE7D6] text-[#4E4136] hover:bg-[#E2D4BA]"
+              className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F2F2F7] text-[#3A3A3C] hover:bg-[#E5E5EA]"
               title="Zi aleatorie din arhivă"
             >
               <Shuffle className="h-3.5 w-3.5" />
@@ -486,26 +485,26 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
         </div>
 
         {/* Monthly Totals Strip */}
-        <div className="mb-2.5 grid grid-cols-4 gap-1.5 rounded-xl bg-[#EFE7D6] p-2 text-center">
+        <div className="mb-2.5 grid grid-cols-4 gap-1.5 rounded-xl bg-[#F2F2F7] p-2 text-center">
           <div>
-            <div className="text-[8.5px] font-bold uppercase text-[#6B5B4D]">Zile Reușite</div>
+            <div className="text-[8.5px] font-bold uppercase text-[#6E6E73]">Zile Reușite</div>
             <div className="text-xs font-extrabold text-[#2E583D] tabular-nums">{monthSummary.successDays}</div>
           </div>
           <div>
-            <div className="text-[8.5px] font-bold uppercase text-[#6B5B4D]">Sală</div>
-            <div className="text-xs font-extrabold text-[#A6543A] tabular-nums">{monthSummary.workoutsCount}</div>
+            <div className="text-[8.5px] font-bold uppercase text-[#6E6E73]">Sală</div>
+            <div className="text-xs font-extrabold text-[#FA114F] tabular-nums">{monthSummary.workoutsCount}</div>
           </div>
           <div>
-            <div className="text-[8.5px] font-bold uppercase text-[#6B5B4D]">Pagini</div>
+            <div className="text-[8.5px] font-bold uppercase text-[#6E6E73]">Pagini</div>
             <div className="text-xs font-extrabold text-[#3D596B] tabular-nums">{monthSummary.pagesRead}</div>
           </div>
           <div>
-            <div className="text-[8.5px] font-bold uppercase text-[#6B5B4D]">Focus</div>
+            <div className="text-[8.5px] font-bold uppercase text-[#6E6E73]">Focus</div>
             <div className="text-xs font-extrabold text-[#9A6A22] tabular-nums">{monthSummary.deepWorkHours}h</div>
           </div>
         </div>
 
-        <div className="grid grid-cols-7 gap-1 text-center text-[9px] font-bold uppercase text-[#8A7A68]">
+        <div className="grid grid-cols-7 gap-1 text-center text-[9px] font-bold uppercase text-[#8E8E93]">
           {['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((d, i) => (
             <div key={i}>{d}</div>
           ))}
@@ -520,15 +519,15 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
             // Heat-tinted background based on day completion
             let cellTone = 'text-[#8C7E6E] hover:bg-[#F2ECE0]';
             if (isSel) {
-              cellTone = 'bg-[#2C241E] text-[#F6ECE0] shadow-sm ring-2 ring-[#D8A754]';
+              cellTone = 'bg-[#1C1C1E] text-[#FFFFFF] shadow-sm ring-2 ring-[#007AFF]';
             } else if (isToday) {
-              cellTone = 'border border-[#C68934] bg-[#F7E8C8] text-[#2C241E]';
+              cellTone = 'border border-[#FF9500] bg-[#F7E8C8] text-[#1C1C1E]';
             } else if (meta?.habitOk && meta.habitCount >= 8) {
               cellTone = 'bg-[#D6EAD9] text-[#1F422B] hover:bg-[#C6E1CA]';
             } else if (meta?.habitOk) {
               cellTone = 'bg-[#E5F0E3] text-[#294D35] hover:bg-[#D5E7D2]';
             } else if (meta) {
-              cellTone = 'bg-[#F0E6D2] text-[#2C241E] hover:bg-[#E4D5B8]';
+              cellTone = 'bg-[#F0E6D2] text-[#1C1C1E] hover:bg-[#E4D5B8]';
             }
 
             return (
@@ -545,9 +544,9 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
               >
                 <span>{Number(iso.slice(8))}</span>
                 <div className="mt-0.5 flex h-1.5 items-center gap-0.5">
-                  {meta?.habitOk && <span className="h-1 w-1 rounded-full bg-[#355E43]" />}
-                  {meta?.workout && <span className="h-1 w-1 rounded-full bg-[#A6543A]" />}
-                  {meta?.read && <span className="h-1 w-1 rounded-full bg-[#446072]" />}
+                  {meta?.habitOk && <span className="h-1 w-1 rounded-full bg-[#248A3D]" />}
+                  {meta?.workout && <span className="h-1 w-1 rounded-full bg-[#FA114F]" />}
+                  {meta?.read && <span className="h-1 w-1 rounded-full bg-[#007AFF]" />}
                   {meta?.deepWork && <span className="h-1 w-1 rounded-full bg-[#C48A2D]" />}
                   {(meta?.photo || meta?.travel) && <span className="h-1 w-1 rounded-full bg-[#E0A948]" />}
                   {meta?.exp && <span className="h-1 w-1 rounded-full bg-[#7E5291]" />}
@@ -558,58 +557,58 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
         </div>
 
         {/* Crisp Dot Legend */}
-        <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-t border-[#E6DAC4] pt-2 text-[9.5px] font-semibold text-[#6B5B4D]">
+        <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-t border-[#E5E5EA] pt-2 text-[9.5px] font-semibold text-[#6E6E73]">
           <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-[#355E43]" /> Zi reușită
+            <span className="h-2 w-2 rounded-full bg-[#248A3D]" /> Zi reușită
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-[#A6543A]" /> Sală
+            <span className="h-2 w-2 rounded-full bg-[#FA114F]" /> Sală
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-[#446072]" /> Lectură
+            <span className="h-2 w-2 rounded-full bg-[#007AFF]" /> Lectură
           </span>
           <span className="inline-flex items-center gap-1">
             <span className="h-2 w-2 rounded-full bg-[#C48A2D]" /> Deep Work
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-[#7E5291]" /> Tavernă
+            <span className="h-2 w-2 rounded-full bg-[#7E5291]" /> Cultură
           </span>
         </div>
       </div>
 
       {/* FULL-DAY REPORT ("Ce am îndeplinit în ziua X?") */}
-      <div className="space-y-2.5 rounded-2xl border-2 border-[#C8AE82] bg-[#EFE7D6] p-3.5">
+      <div className="space-y-2.5 rounded-2xl border-2 border-[#D1D1D6] bg-[#F2F2F7] p-3.5">
         {/* Day Header with ← Prev / Next → Flip Controls */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D8CAB0] pb-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5EA] pb-2.5">
           <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={() => jumpToDate(addDaysISO(selectedDate, -1))}
-              className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FAF6EC] text-[#3E3228] hover:bg-[#E2D4BA]"
+              className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FFFFFF] text-[#3A3A3C] hover:bg-[#E5E5EA]"
               aria-label="Ziua anterioară"
               title="Ziua anterioară"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
             <div>
-              <div className="flex items-center gap-1.5 text-[9.5px] font-bold uppercase tracking-wider text-[#8A6228]">
+              <div className="flex items-center gap-1.5 text-[9.5px] font-bold uppercase tracking-wider text-[#C86D00]">
                 <Calendar className="h-3 w-3" /> Raportul Zilei
                 {capsule.daySuccess ? (
-                  <span className="rounded-full bg-[#355E43] px-1.5 py-0.2 text-[8.5px] font-extrabold text-white">
+                  <span className="rounded-full bg-[#248A3D] px-1.5 py-0.2 text-[8.5px] font-extrabold text-white">
                     ZI REUȘITĂ ✓
                   </span>
                 ) : capsule.hasAnyActivity ? (
-                  <span className="rounded-full bg-[#C68934] px-1.5 py-0.2 text-[8.5px] font-extrabold text-white">
+                  <span className="rounded-full bg-[#FF9500] px-1.5 py-0.2 text-[8.5px] font-extrabold text-white">
                     PARȚIAL
                   </span>
                 ) : null}
               </div>
-              <h4 className="font-display text-sm font-bold text-[#2C241E]">{formatFullDateRo(selectedDate)}</h4>
+              <h4 className="font-display text-sm font-bold text-[#1C1C1E]">{formatFullDateRo(selectedDate)}</h4>
             </div>
             <button
               type="button"
               onClick={() => jumpToDate(addDaysISO(selectedDate, 1))}
-              className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FAF6EC] text-[#3E3228] hover:bg-[#E2D4BA]"
+              className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FFFFFF] text-[#3A3A3C] hover:bg-[#E5E5EA]"
               aria-label="Ziua următoare"
               title="Ziua următoare"
             >
@@ -617,39 +616,39 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
             </button>
           </div>
 
-          <div className="flex items-center gap-1.5 rounded-xl bg-[#2C241E] px-2.5 py-1.5 text-[10.5px] font-bold text-[#F5D692]">
-            <Castle className="h-3.5 w-3.5" />
+          <div className="flex items-center gap-1.5 rounded-full bg-[#007AFF]/12 px-3 py-1.5 text-[10.5px] font-bold text-[#007AFF]">
+            <Flame className="h-3.5 w-3.5 text-[#FF9500]" />
             <span>
-              TH {capsule.citySnapshot.townHallLevel} · {capsule.citySnapshot.townHallTitle}
+              Streak {capsule.citySnapshot.currentStreak}z · {capsule.habitPercent}%
             </span>
           </div>
         </div>
 
         {/* Summary KPI Strip */}
         <div className="grid grid-cols-3 gap-1.5 text-center text-[11px]">
-          <div className="rounded-xl bg-[#FAF6EC] p-2">
-            <div className="text-[9px] font-bold uppercase text-[#6B5B4D]">Obiceiuri</div>
-            <div className="font-bold text-[#2C241E] tabular-nums">
+          <div className="rounded-xl bg-[#FFFFFF] p-2">
+            <div className="text-[9px] font-bold uppercase text-[#6E6E73]">Obiceiuri</div>
+            <div className="font-bold text-[#1C1C1E] tabular-nums">
               {capsule.habitsDone.length}/{DAILY_HABITS.length}{' '}
               {capsule.log ? (
-                <span className="text-[10px] font-semibold text-[#7A6A5A]">(Plan {capsule.log.planMode})</span>
+                <span className="text-[10px] font-semibold text-[#8E8E93]">(Plan {capsule.log.planMode})</span>
               ) : (
                 ''
               )}
             </div>
           </div>
-          <div className="rounded-xl bg-[#FAF6EC] p-2">
-            <div className="text-[9px] font-bold uppercase text-[#6B5B4D]">Apă & Somn</div>
-            <div className="font-bold text-[#2C241E] tabular-nums">
-              <Droplets className="mr-0.5 inline h-3 w-3 text-[#3A6F8F]" />
+          <div className="rounded-xl bg-[#FFFFFF] p-2">
+            <div className="text-[9px] font-bold uppercase text-[#6E6E73]">Apă & Somn</div>
+            <div className="font-bold text-[#1C1C1E] tabular-nums">
+              <Droplets className="mr-0.5 inline h-3 w-3 text-[#007AFF]" />
               {((capsule.log?.waterMl || 0) / 1000).toFixed(2)}L ·{' '}
-              <Moon className="mr-0.5 inline h-3 w-3 text-[#695A82]" />
+              <Moon className="mr-0.5 inline h-3 w-3 text-[#5856D6]" />
               {capsule.log?.sleepHours ? `${capsule.log.sleepHours}h` : '—'}
             </div>
           </div>
-          <div className="rounded-xl bg-[#FAF6EC] p-2">
-            <div className="text-[9px] font-bold uppercase text-[#6B5B4D]">Energie</div>
-            <div className="font-bold text-[#355E43] tabular-nums">
+          <div className="rounded-xl bg-[#FFFFFF] p-2">
+            <div className="text-[9px] font-bold uppercase text-[#6E6E73]">Energie</div>
+            <div className="font-bold text-[#248A3D] tabular-nums">
               {capsule.log?.energyScore ? `${capsule.log.energyScore}/10` : '—'}
             </div>
           </div>
@@ -668,21 +667,21 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
                   <button
                     type="button"
                     onClick={() => openDateInModule('citadel')}
-                    className="rounded-lg bg-[#2C241E] px-2 py-1 text-[10px] font-bold text-[#F5D692] transition hover:bg-[#3E3228] active:scale-95"
+                    className="rounded-lg bg-[#1C1C1E] px-2 py-1 text-[10px] font-bold text-[#FFB340] transition hover:bg-[#3A3A3C] active:scale-95"
                   >
                     Azi
                   </button>
                   <button
                     type="button"
                     onClick={() => openDateInModule('apothecary')}
-                    className="rounded-lg border border-[#3A6F8F]/40 bg-[#E6F1F5] px-2 py-1 text-[10px] font-bold text-[#1F4E66] transition hover:bg-[#D5E8F0] active:scale-95"
+                    className="rounded-lg border border-[#007AFF]/40 bg-[#E6F1F5] px-2 py-1 text-[10px] font-bold text-[#1F4E66] transition hover:bg-[#D5E8F0] active:scale-95"
                   >
                     Meniu
                   </button>
                   <button
                     type="button"
                     onClick={() => openDateInModule('clocktower')}
-                    className="rounded-lg border border-[#695A82]/40 bg-[#EFE9F7] px-2 py-1 text-[10px] font-bold text-[#4B3C63] transition hover:bg-[#E2D8F2] active:scale-95"
+                    className="rounded-lg border border-[#5856D6]/40 bg-[#EFE9F7] px-2 py-1 text-[10px] font-bold text-[#4B3C63] transition hover:bg-[#E2D8F2] active:scale-95"
                   >
                     Somn
                   </button>
@@ -691,12 +690,12 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
             </div>
 
             {/* Instant Water Logger right inside Calendar (2.0 L ideal target + bonus) */}
-            <div className="flex flex-wrap items-center justify-between gap-1.5 rounded-lg border border-[#C6D5DB] bg-[#EFF6F8] px-2.5 py-1.5">
-              <div className="flex items-center gap-1 text-[11px] font-bold text-[#1F3A47] tabular-nums">
-                <Droplets className="h-3.5 w-3.5 text-[#3A6F8F]" />
+            <div className="flex flex-wrap items-center justify-between gap-1.5 rounded-lg border border-[#D6EBFF] bg-[#EDF5FF] px-2.5 py-1.5">
+              <div className="flex items-center gap-1 text-[11px] font-bold text-[#0066CC] tabular-nums">
+                <Droplets className="h-3.5 w-3.5 text-[#007AFF]" />
                 <span>Apă: {((capsule.log?.waterMl || 0) / 1000).toFixed(2)} / 2.0 L</span>
                 {(capsule.log?.waterMl || 0) > 2000 && (
-                  <span className="rounded-full bg-[#355E43]/15 px-1.5 py-0.5 text-[9px] font-extrabold text-[#2B583A]">
+                  <span className="rounded-full bg-[#248A3D]/15 px-1.5 py-0.5 text-[9px] font-extrabold text-[#248A3D]">
                     +{(((capsule.log?.waterMl || 0) - 2000) / 1000).toFixed(2)} L bonus
                   </span>
                 )}
@@ -705,14 +704,14 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
                 <button
                   type="button"
                   onClick={() => addWater(250, selectedDate)}
-                  className="rounded-lg bg-[#3D6B82] px-2 py-1 text-[10px] font-bold text-white transition active:scale-95"
+                  className="rounded-lg bg-[#007AFF] px-2 py-1 text-[10px] font-bold text-white transition active:scale-95"
                 >
                   +250
                 </button>
                 <button
                   type="button"
                   onClick={() => addWater(500, selectedDate)}
-                  className="rounded-lg bg-[#2C5266] px-2 py-1 text-[10px] font-bold text-white transition active:scale-95"
+                  className="rounded-lg bg-[#0066CC] px-2 py-1 text-[10px] font-bold text-white transition active:scale-95"
                 >
                   +500
                 </button>
@@ -720,7 +719,7 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
                   <button
                     type="button"
                     onClick={() => setWaterMl(2000, selectedDate)}
-                    className="rounded-lg border border-[#3A6F8F]/50 bg-white px-2 py-1 text-[10px] font-extrabold text-[#1E4F69] transition hover:bg-[#DCEEF5] active:scale-95"
+                    className="rounded-lg border border-[#007AFF]/50 bg-white px-2 py-1 text-[10px] font-extrabold text-[#007AFF] transition hover:bg-[#EDF5FF] active:scale-95"
                   >
                     Set 2 L
                   </button>
@@ -729,7 +728,7 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
                   <button
                     type="button"
                     onClick={() => addWater(-250, selectedDate)}
-                    className="rounded-lg border border-[#B8CDD6] bg-white px-1.5 py-1 text-[10px] font-bold text-[#456370] active:scale-95"
+                    className="rounded-lg border border-[#007AFF]/40 bg-white px-1.5 py-1 text-[10px] font-bold text-[#007AFF] active:scale-95"
                   >
                     -250
                   </button>
@@ -741,7 +740,7 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
 
         {/* INTERACTIVE 11-HABIT CHECKLIST BREAKDOWN (Tap any habit to toggle retroactively!) */}
         {(capsule.log || canEditDate) && (
-          <div className="space-y-2 rounded-xl border border-[#D8CAB0] bg-[#FAF6EC] p-2.5 text-xs">
+          <div className="space-y-2 rounded-xl border border-[#E5E5EA] bg-[#FFFFFF] p-2.5 text-xs">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5 font-bold text-[#2E583D]">
                 <CheckCircle2 className="h-3.5 w-3.5" />
@@ -753,7 +752,7 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
                 <button
                   type="button"
                   onClick={() => setShowUncompletedHabits((v) => !v)}
-                  className="text-[10px] font-bold text-[#7A6A5A] underline decoration-dotted hover:text-[#2C241E]"
+                  className="text-[10px] font-bold text-[#8E8E93] underline decoration-dotted hover:text-[#1C1C1E]"
                 >
                   {showUncompletedHabits
                     ? `Ascunde nebifate (${capsule.habitsMissed.length})`
@@ -763,10 +762,10 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
             </div>
 
             {/* Visual Completion Bar */}
-            <div className="h-2 w-full overflow-hidden rounded-full bg-[#E6DAC4]">
+            <div className="h-2 w-full overflow-hidden rounded-full bg-[#E5E5EA]">
               <div
                 className={`h-full rounded-full transition-all ${
-                  capsule.daySuccess ? 'bg-[#355E43]' : 'bg-[#C68934]'
+                  capsule.daySuccess ? 'bg-[#248A3D]' : 'bg-[#FF9500]'
                 }`}
                 style={{ width: `${capsule.habitPercent}%` }}
               />
@@ -790,21 +789,21 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
                 ))}
               </div>
             ) : (
-              <p className="text-[11px] italic text-[#7A6A5A]">
+              <p className="text-[11px] italic text-[#8E8E93]">
                 Niciun obicei bifat încă — apasă pe oricare de mai jos ca să completezi ziua!
               </p>
             )}
 
             {/* Missed / Remaining Habits (clickable to check off retroactively!) */}
             {showUncompletedHabits && capsule.habitsMissed.length > 0 && (
-              <div className="grid grid-cols-1 gap-1 border-t border-[#EAE0CC] pt-1.5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-1 border-t border-[#EBEBF0] pt-1.5 sm:grid-cols-2">
                 {capsule.habitsMissed.map((h) => (
                   <button
                     key={h.id}
                     type="button"
                     disabled={!canEditDate}
                     onClick={() => canEditDate && toggleHabit(h.id, selectedDate)}
-                    className="flex items-center gap-1.5 rounded-lg bg-[#F4EFE4] px-2 py-1.5 text-left text-[11px] text-[#6E6053] transition hover:bg-[#EAE1CE] hover:text-[#2C241E] active:scale-[0.99] disabled:cursor-default"
+                    className="flex items-center gap-1.5 rounded-lg bg-[#F4EFE4] px-2 py-1.5 text-left text-[11px] text-[#6E6053] transition hover:bg-[#EAE1CE] hover:text-[#1C1C1E] active:scale-[0.99] disabled:cursor-default"
                     title={canEditDate ? 'Apasă ca să bifezi retroactiv acest obicei' : undefined}
                   >
                     <Circle className="h-3.5 w-3.5 shrink-0 text-[#B8A996]" />
@@ -819,16 +818,16 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
               (capsule.dayNutrition.hasData ||
                 (capsule.log.mealsCompleted && capsule.log.mealsCompleted.length > 0) ||
                 (capsule.log.gregerItems && capsule.log.gregerItems.length > 0)) && (
-                <div className="space-y-1.5 border-t border-[#EAE0CC] pt-2 text-[10.5px] font-semibold text-[#4E4136]">
+                <div className="space-y-1.5 border-t border-[#EBEBF0] pt-2 text-[10.5px] font-semibold text-[#3A3A3C]">
                   <div className="flex flex-wrap items-center gap-1.5">
                     {capsule.log.mealsCompleted.length > 0 && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#EFE7D6] px-2 py-0.5">
-                        <Utensils className="h-3 w-3 text-[#355E43]" />
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#F2F2F7] px-2 py-0.5">
+                        <Utensils className="h-3 w-3 text-[#248A3D]" />
                         Mese: {capsule.log.mealsCompleted.length}/4
                       </span>
                     )}
                     {capsule.dayNutrition.hasData && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#E5EFE2] px-2 py-0.5 font-bold text-[#254A31] tabular-nums">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#EBF5EE] px-2 py-0.5 font-bold text-[#1E7E34] tabular-nums">
                         {capsule.dayNutrition.kcal} kcal · {capsule.dayNutrition.proteina}g P ·{' '}
                         {capsule.dayNutrition.carbohidrati}g C · {capsule.dayNutrition.grasimiTotale}g G
                         ({capsule.dayNutrition.grasimiSaturate}g sat.) · {capsule.dayNutrition.fibre}g
@@ -836,8 +835,8 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
                       </span>
                     )}
                     {capsule.log.gregerItems.length > 0 && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#EFE7D6] px-2 py-0.5">
-                        <Sparkles className="h-3 w-3 text-[#B57F2E]" />
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#F2F2F7] px-2 py-0.5">
+                        <Sparkles className="h-3 w-3 text-[#FF9500]" />
                         Greger: {capsule.log.gregerItems.length}
                       </span>
                     )}
@@ -850,10 +849,10 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
                           key={`${m.mealId}-${idx}`}
                           className="flex flex-wrap items-center justify-between gap-1 rounded-lg bg-[#F5EFE2] px-2 py-1 text-[10px]"
                         >
-                          <span className="min-w-0 truncate text-[#2C241E]">
-                            <strong className="text-[#355E43]">{m.slotLabel}:</strong> {m.title}
+                          <span className="min-w-0 truncate text-[#1C1C1E]">
+                            <strong className="text-[#248A3D]">{m.slotLabel}:</strong> {m.title}
                           </span>
-                          <span className="shrink-0 font-bold text-[#5C4E42] tabular-nums">
+                          <span className="shrink-0 font-bold text-[#6E6E73] tabular-nums">
                             {m.kcal} kcal · {m.proteina}g P · {m.carbohidrati}g C ·{' '}
                             {m.grasimiTotale}g G ({m.grasimiSaturate}g sat) · {m.fibre}g F
                           </span>
@@ -868,23 +867,23 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
 
         {/* Automatic or manual Gym Rest Day badge */}
         {capsule.isRestDayLogged && (
-          <div className="flex items-center gap-2 rounded-xl border border-[#D4B47B]/60 bg-[#FBF4E3] px-3 py-2 text-xs font-semibold text-[#6E4D1B]">
-            <Coffee className="h-3.5 w-3.5 shrink-0 text-[#A97A38]" />
+          <div className="flex items-center gap-2 rounded-xl border border-[#D4B47B]/60 bg-[#FBF4E3] px-3 py-2 text-xs font-semibold text-[#B25000]">
+            <Coffee className="h-3.5 w-3.5 shrink-0 text-[#007AFF]" />
             <span>Zi de pauză sală (refacere) — planul te așteaptă exact unde ai rămas.</span>
           </div>
         )}
 
         {/* Workouts that day (with exercise breakdown & PRs) */}
         {capsule.dayWorkouts.length > 0 && (
-          <div className="space-y-1.5 rounded-xl border border-[#D8CAB0] bg-[#FAF6EC] p-2.5 text-xs">
-            <div className="flex items-center gap-1.5 font-bold text-[#A6543A]">
+          <div className="space-y-1.5 rounded-xl border border-[#E5E5EA] bg-[#FFFFFF] p-2.5 text-xs">
+            <div className="flex items-center gap-1.5 font-bold text-[#FA114F]">
               <Dumbbell className="h-3.5 w-3.5" /> Antrenament ({capsule.dayWorkouts.length})
             </div>
             {capsule.dayWorkouts.map((w) => (
-              <div key={w.id} className="space-y-1 rounded-lg bg-[#F5EFE2] p-2 text-[#2C241E]">
+              <div key={w.id} className="space-y-1 rounded-lg bg-[#F5EFE2] p-2 text-[#1C1C1E]">
                 <div className="flex flex-wrap items-center justify-between gap-1">
                   <strong>{w.title}</strong>
-                  <span className="text-[10.5px] font-semibold text-[#6B5B4D] tabular-nums">
+                  <span className="text-[10.5px] font-semibold text-[#6E6E73] tabular-nums">
                     {w.durationMin} min
                     {w.totalVolumeKg > 0 ? ` · ${w.totalVolumeKg.toLocaleString('ro-RO')} kg` : ''}
                     {w.treadmillKm ? ` · ${w.treadmillKm} km` : ''}
@@ -910,7 +909,7 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
                       return (
                         <span
                           key={ex.exerciseId}
-                          className="rounded bg-white/80 px-1.5 py-0.5 text-[10px] text-[#4E4136] tabular-nums"
+                          className="rounded bg-white/80 px-1.5 py-0.5 text-[10px] text-[#3A3A3C] tabular-nums"
                         >
                           {ex.name}: {doneSets.length}/{ex.sets.length}s{maxKg > 0 ? ` @ ${maxKg}kg` : ''}
                         </span>
@@ -918,7 +917,7 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
                     })}
                   </div>
                 )}
-                {w.notes && <div className="text-[11px] italic text-[#5C4E42]">„{w.notes}”</div>}
+                {w.notes && <div className="text-[11px] italic text-[#6E6E73]">„{w.notes}”</div>}
               </div>
             ))}
           </div>
@@ -926,24 +925,24 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
 
         {/* Reading that day */}
         {capsule.dayReading.length > 0 && (
-          <div className="space-y-1 rounded-xl border border-[#D8CAB0] bg-[#FAF6EC] p-2.5 text-xs">
-            <div className="flex items-center gap-1.5 font-bold text-[#446072]">
+          <div className="space-y-1 rounded-xl border border-[#E5E5EA] bg-[#FFFFFF] p-2.5 text-xs">
+            <div className="flex items-center gap-1.5 font-bold text-[#007AFF]">
               <BookOpen className="h-3.5 w-3.5" /> Lectură (
               {capsule.dayReading.reduce((s, r) => s + r.pagesRead, 0)} pagini)
             </div>
             {capsule.dayReading.map((r) => {
               const pph = r.durationMin > 0 ? Math.round((r.pagesRead / r.durationMin) * 60) : 0;
               return (
-                <div key={r.id} className="rounded-lg bg-[#F5EFE2] px-2 py-1.5 text-[#2C241E]">
+                <div key={r.id} className="rounded-lg bg-[#F5EFE2] px-2 py-1.5 text-[#1C1C1E]">
                   <div className="flex flex-wrap items-center justify-between gap-1">
                     <strong>{r.bookTitle}</strong>
-                    <span className="text-[10.5px] font-semibold text-[#446072] tabular-nums">
+                    <span className="text-[10.5px] font-semibold text-[#007AFF] tabular-nums">
                       +{r.pagesRead} pag
                       {r.durationMin > 0 ? ` · ${r.durationMin} min` : ''}
                       {pph > 0 ? ` (${pph} p/h)` : ''}
                     </span>
                   </div>
-                  {r.note && <div className="mt-0.5 italic text-[#5C4E42]">„{r.note}”</div>}
+                  {r.note && <div className="mt-0.5 italic text-[#6E6E73]">„{r.note}”</div>}
                 </div>
               );
             })}
@@ -952,14 +951,14 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
 
         {/* Deep Work & Finances (Proper Income vs Expense distinction) */}
         {(capsule.dayDeepWork.length > 0 || capsule.dayFinances.length > 0) && (
-          <div className="space-y-1 rounded-xl border border-[#D8CAB0] bg-[#FAF6EC] p-2.5 text-xs">
-            <div className="flex items-center gap-1.5 font-bold text-[#B57F2E]">
+          <div className="space-y-1 rounded-xl border border-[#E5E5EA] bg-[#FFFFFF] p-2.5 text-xs">
+            <div className="flex items-center gap-1.5 font-bold text-[#FF9500]">
               <Coins className="h-3.5 w-3.5" /> Deep Work & Finanțe
             </div>
             {capsule.dayDeepWork.map((dw) => (
-              <div key={dw.id} className="rounded-lg bg-[#F5EFE2] px-2 py-1 text-[#2C241E]">
+              <div key={dw.id} className="rounded-lg bg-[#F5EFE2] px-2 py-1 text-[#1C1C1E]">
                 <span className="font-bold text-[#9A6A22] tabular-nums">{dw.durationMin} min</span> ·{' '}
-                <strong>{dw.goal}</strong> <span className="text-[10.5px] text-[#6B5B4D]">({dw.category})</span>
+                <strong>{dw.goal}</strong> <span className="text-[10.5px] text-[#6E6E73]">({dw.category})</span>
               </div>
             ))}
             {capsule.dayFinances.map((f) => {
@@ -972,7 +971,7 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
                   }`}
                 >
                   {isExpense ? '−' : '+'}
-                  {f.amountRon.toLocaleString('ro-RO')} RON · <span className="text-[#2C241E]">{f.description}</span>
+                  {f.amountRon.toLocaleString('ro-RO')} RON · <span className="text-[#1C1C1E]">{f.description}</span>
                 </div>
               );
             })}
@@ -981,53 +980,53 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
 
         {/* v8.0 Daily Telemetry, Wellbeing & Notes */}
         {capsule.hasTelemetry && capsule.log && (
-          <div className="space-y-1.5 rounded-xl border border-[#D8CAB0] bg-[#FAF6EC] p-2.5 text-xs">
-            <div className="flex items-center gap-1.5 font-bold text-[#355E43]">
+          <div className="space-y-1.5 rounded-xl border border-[#E5E5EA] bg-[#FFFFFF] p-2.5 text-xs">
+            <div className="flex items-center gap-1.5 font-bold text-[#248A3D]">
               <Activity className="h-3.5 w-3.5" /> Stare, Corp & Telemetrie Zilnică
             </div>
             <div className="flex flex-wrap gap-1.5 text-[10.5px] tabular-nums">
               {typeof capsule.log.moodScore === 'number' && (
-                <span className="rounded-lg bg-[#EFE7D6] px-2 py-0.5 font-semibold text-[#2C241E]">
+                <span className="rounded-lg bg-[#F2F2F7] px-2 py-0.5 font-semibold text-[#1C1C1E]">
                   Moral: {capsule.log.moodScore}/10
                 </span>
               )}
               {typeof capsule.log.stressScore === 'number' && (
-                <span className="rounded-lg bg-[#EFE7D6] px-2 py-0.5 font-semibold text-[#2C241E]">
+                <span className="rounded-lg bg-[#F2F2F7] px-2 py-0.5 font-semibold text-[#1C1C1E]">
                   Stres: {capsule.log.stressScore}/10
                 </span>
               )}
               {typeof capsule.log.backPainScore === 'number' && (
-                <span className="rounded-lg bg-[#EFE7D6] px-2 py-0.5 font-semibold text-[#2C241E]">
+                <span className="rounded-lg bg-[#F2F2F7] px-2 py-0.5 font-semibold text-[#1C1C1E]">
                   Durere spate: {capsule.log.backPainScore}/10
                 </span>
               )}
               {typeof capsule.log.kneeComfortScore === 'number' && (
-                <span className="rounded-lg bg-[#EFE7D6] px-2 py-0.5 font-semibold text-[#2C241E]">
+                <span className="rounded-lg bg-[#F2F2F7] px-2 py-0.5 font-semibold text-[#1C1C1E]">
                   Genunchi: {capsule.log.kneeComfortScore}/10
                 </span>
               )}
               {typeof capsule.log.digestionScore === 'number' && (
-                <span className="rounded-lg bg-[#EFE7D6] px-2 py-0.5 font-semibold text-[#2C241E]">
+                <span className="rounded-lg bg-[#F2F2F7] px-2 py-0.5 font-semibold text-[#1C1C1E]">
                   Digestie: {capsule.log.digestionScore}/10
                 </span>
               )}
               {typeof capsule.log.stepsCount === 'number' && capsule.log.stepsCount > 0 && (
-                <span className="rounded-lg bg-[#EFE7D6] px-2 py-0.5 font-semibold text-[#2C241E]">
+                <span className="rounded-lg bg-[#F2F2F7] px-2 py-0.5 font-semibold text-[#1C1C1E]">
                   Pași: {capsule.log.stepsCount.toLocaleString('ro-RO')}
                 </span>
               )}
               {typeof capsule.log.screenTimeMin === 'number' && (
-                <span className="rounded-lg bg-[#EFE7D6] px-2 py-0.5 font-semibold text-[#2C241E]">
+                <span className="rounded-lg bg-[#F2F2F7] px-2 py-0.5 font-semibold text-[#1C1C1E]">
                   Telefon: {capsule.log.screenTimeMin}m
                 </span>
               )}
               {typeof capsule.log.sunlightMin === 'number' && capsule.log.sunlightMin > 0 && (
-                <span className="rounded-lg bg-[#EFE7D6] px-2 py-0.5 font-semibold text-[#2C241E]">
+                <span className="rounded-lg bg-[#F2F2F7] px-2 py-0.5 font-semibold text-[#1C1C1E]">
                   Lumină afară: {capsule.log.sunlightMin}m
                 </span>
               )}
               {typeof capsule.log.caloriesEst === 'number' && capsule.log.caloriesEst > 0 && (
-                <span className="rounded-lg bg-[#EFE7D6] px-2 py-0.5 font-semibold text-[#2C241E]">
+                <span className="rounded-lg bg-[#F2F2F7] px-2 py-0.5 font-semibold text-[#1C1C1E]">
                   {capsule.log.caloriesEst} kcal
                   {capsule.log.proteinGrams ? ` · ${capsule.log.proteinGrams}g P` : ''}
                   {typeof capsule.log.saturatedFatGrams === 'number' ? ` · ${capsule.log.saturatedFatGrams}g sat.` : ''}
@@ -1044,7 +1043,7 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
                 {capsule.log.dayTags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full bg-[#2C241E]/10 px-2 py-0.5 text-[10px] font-bold text-[#4E4136]"
+                    className="rounded-full bg-[#1C1C1E]/10 px-2 py-0.5 text-[10px] font-bold text-[#3A3A3C]"
                   >
                     #{tag}
                   </span>
@@ -1052,19 +1051,19 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
               </div>
             )}
             {capsule.log.notes && (
-              <p className="rounded-lg bg-[#F5EFE2] px-2 py-1.5 italic text-[#4E4136]">„{capsule.log.notes}”</p>
+              <p className="rounded-lg bg-[#F5EFE2] px-2 py-1.5 italic text-[#3A3A3C]">„{capsule.log.notes}”</p>
             )}
           </div>
         )}
 
         {/* Travel / Places visited (Maps Timeline & GPX) */}
         {capsule.dayTravel.length > 0 && (
-          <div className="rounded-xl border border-[#D8CAB0] bg-[#FAF6EC] p-2.5 text-xs">
-            <div className="flex items-center gap-1.5 font-bold text-[#355E43]">
+          <div className="rounded-xl border border-[#E5E5EA] bg-[#FFFFFF] p-2.5 text-xs">
+            <div className="flex items-center gap-1.5 font-bold text-[#248A3D]">
               <MapPin className="h-3.5 w-3.5" /> Locuri & Trasee în Lumea Reală
             </div>
             {capsule.dayTravel.map((t) => (
-              <div key={t.id} className="mt-1 text-[#2C241E]">
+              <div key={t.id} className="mt-1 text-[#1C1C1E]">
                 <strong>{t.placeName}</strong> ({t.city || 'Locație'})
                 {t.distanceKm > 0 ? ` · ${t.distanceKm} km` : ''}
               </div>
@@ -1072,11 +1071,11 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
           </div>
         )}
 
-        {/* Cultural Experiences (Taverna) that day */}
+        {/* Cultural Experiences (Cultură) that day */}
         {capsule.dayExperiences.length > 0 && (
-          <div className="space-y-2 rounded-xl border border-[#D8CAB0] bg-[#FAF6EC] p-2.5 text-xs">
+          <div className="space-y-2 rounded-xl border border-[#E5E5EA] bg-[#FFFFFF] p-2.5 text-xs">
             <div className="flex items-center gap-1.5 font-bold text-[#6E457E]">
-              <Coffee className="h-3.5 w-3.5" /> Taverna & Cultură
+              <Coffee className="h-3.5 w-3.5" /> Cultură & Cultură
             </div>
             {capsule.dayExperiences.map((exp) => {
               const meta = getExperienceMeta(exp.category);
@@ -1097,17 +1096,17 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
                     >
                       {meta.label}
                     </span>
-                    <strong className="text-[#2C241E]">{exp.title}</strong>
-                    <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-[#B57F2E]">
+                    <strong className="text-[#1C1C1E]">{exp.title}</strong>
+                    <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-[#FF9500]">
                       <Star className="h-3 w-3 fill-[#D89A36] text-[#D89A36]" /> {exp.rating}/5
                     </span>
                   </div>
                   {(exp.withWhom || exp.location) && (
-                    <div className="text-[11px] text-[#6B5B4D]">
+                    <div className="text-[11px] text-[#6E6E73]">
                       {[exp.withWhom, exp.location].filter(Boolean).join(' · ')}
                     </div>
                   )}
-                  {exp.notes && <p className="italic text-[#5C4E42]">„{exp.notes}”</p>}
+                  {exp.notes && <p className="italic text-[#6E6E73]">„{exp.notes}”</p>}
                 </div>
               );
             })}
@@ -1116,8 +1115,8 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
 
         {/* Photos & Memories that day */}
         {capsule.dayMemories.length > 0 && (
-          <div className="space-y-2 rounded-xl border border-[#D8CAB0] bg-[#FAF6EC] p-2.5 text-xs">
-            <div className="flex items-center gap-1.5 font-bold text-[#9E6E3B]">
+          <div className="space-y-2 rounded-xl border border-[#E5E5EA] bg-[#FFFFFF] p-2.5 text-xs">
+            <div className="flex items-center gap-1.5 font-bold text-[#C86D00]">
               <Camera className="h-3.5 w-3.5" /> Amintiri & Poze
             </div>
             {capsule.dayMemories.map((m) => (
@@ -1130,8 +1129,8 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
                     className="mb-1.5 max-h-40 w-full rounded-lg object-cover"
                   />
                 )}
-                <div className="font-bold text-[#2C241E]">{m.title}</div>
-                {m.body && <p className="text-[#5C4E42]">{m.body}</p>}
+                <div className="font-bold text-[#1C1C1E]">{m.title}</div>
+                {m.body && <p className="text-[#6E6E73]">{m.body}</p>}
               </div>
             ))}
           </div>
@@ -1139,44 +1138,44 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
 
         {/* Body Measurement & Clinical Biomarkers that day */}
         {capsule.dayMeasurement && (
-          <div className="rounded-xl border border-[#D8CAB0] bg-[#FAF6EC] p-2.5 text-xs text-[#2C241E] tabular-nums">
-            <div className="mb-1 flex items-center gap-1.5 font-bold text-[#446072]">
+          <div className="rounded-xl border border-[#E5E5EA] bg-[#FFFFFF] p-2.5 text-xs text-[#1C1C1E] tabular-nums">
+            <div className="mb-1 flex items-center gap-1.5 font-bold text-[#007AFF]">
               <Flame className="h-3.5 w-3.5" /> Măsurători & Analize
             </div>
             <div className="flex flex-wrap gap-1.5 text-[10.5px]">
               {capsule.dayMeasurement.weightKg && (
-                <span className="rounded bg-[#EFE7D6] px-2 py-0.5 font-bold">{capsule.dayMeasurement.weightKg} kg</span>
+                <span className="rounded bg-[#F2F2F7] px-2 py-0.5 font-bold">{capsule.dayMeasurement.weightKg} kg</span>
               )}
               {capsule.dayMeasurement.waistCm && (
-                <span className="rounded bg-[#EFE7D6] px-2 py-0.5">Talie {capsule.dayMeasurement.waistCm} cm</span>
+                <span className="rounded bg-[#F2F2F7] px-2 py-0.5">Talie {capsule.dayMeasurement.waistCm} cm</span>
               )}
               {capsule.dayMeasurement.bodyFatPct && (
-                <span className="rounded bg-[#EFE7D6] px-2 py-0.5">Grăsime {capsule.dayMeasurement.bodyFatPct}%</span>
+                <span className="rounded bg-[#F2F2F7] px-2 py-0.5">Grăsime {capsule.dayMeasurement.bodyFatPct}%</span>
               )}
               {capsule.dayMeasurement.chestCm && (
-                <span className="rounded bg-[#EFE7D6] px-2 py-0.5">Piept {capsule.dayMeasurement.chestCm} cm</span>
+                <span className="rounded bg-[#F2F2F7] px-2 py-0.5">Piept {capsule.dayMeasurement.chestCm} cm</span>
               )}
               {capsule.dayMeasurement.armCm && (
-                <span className="rounded bg-[#EFE7D6] px-2 py-0.5">Braț {capsule.dayMeasurement.armCm} cm</span>
+                <span className="rounded bg-[#F2F2F7] px-2 py-0.5">Braț {capsule.dayMeasurement.armCm} cm</span>
               )}
               {capsule.dayMeasurement.thighCm && (
-                <span className="rounded bg-[#EFE7D6] px-2 py-0.5">Coapsă {capsule.dayMeasurement.thighCm} cm</span>
+                <span className="rounded bg-[#F2F2F7] px-2 py-0.5">Coapsă {capsule.dayMeasurement.thighCm} cm</span>
               )}
               {capsule.dayMeasurement.ldlCholesterol && (
-                <span className="rounded bg-[#EFE7D6] px-2 py-0.5 font-bold">
+                <span className="rounded bg-[#F2F2F7] px-2 py-0.5 font-bold">
                   LDL {capsule.dayMeasurement.ldlCholesterol} mg/dL
                 </span>
               )}
               {capsule.dayMeasurement.restingHr && (
-                <span className="rounded bg-[#EFE7D6] px-2 py-0.5">Puls {capsule.dayMeasurement.restingHr} bpm</span>
+                <span className="rounded bg-[#F2F2F7] px-2 py-0.5">Puls {capsule.dayMeasurement.restingHr} bpm</span>
               )}
               {capsule.dayMeasurement.bloodPressureSys && capsule.dayMeasurement.bloodPressureDia && (
-                <span className="rounded bg-[#EFE7D6] px-2 py-0.5">
+                <span className="rounded bg-[#F2F2F7] px-2 py-0.5">
                   TA {capsule.dayMeasurement.bloodPressureSys}/{capsule.dayMeasurement.bloodPressureDia}
                 </span>
               )}
               {capsule.dayMeasurement.glucoseMgDl && (
-                <span className="rounded bg-[#EFE7D6] px-2 py-0.5">
+                <span className="rounded bg-[#F2F2F7] px-2 py-0.5">
                   Glicemie {capsule.dayMeasurement.glucoseMgDl} mg/dL
                 </span>
               )}
@@ -1186,34 +1185,34 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
 
         {/* v8.0 Collapsible Chronological Hour-by-Hour Activity Timeline */}
         {capsule.dayEvents.length > 0 && (
-          <div className="rounded-xl border border-[#D8CAB0] bg-[#FAF6EC] p-2.5 text-xs">
+          <div className="rounded-xl border border-[#E5E5EA] bg-[#FFFFFF] p-2.5 text-xs">
             <button
               type="button"
               onClick={() => setShowTimelineEvents((v) => !v)}
-              className="flex w-full items-center justify-between gap-2 font-bold text-[#4E4136]"
+              className="flex w-full items-center justify-between gap-2 font-bold text-[#3A3A3C]"
             >
               <span className="flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5 text-[#8A6228]" />
+                <Clock className="h-3.5 w-3.5 text-[#C86D00]" />
                 Cronologia Orelor ({capsule.dayEvents.length} acțiuni salvate)
               </span>
               {showTimelineEvents ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
             </button>
 
             {showTimelineEvents && (
-              <div className="mt-2 max-h-48 space-y-1 overflow-y-auto border-t border-[#EAE0CC] pt-2">
+              <div className="mt-2 max-h-48 space-y-1 overflow-y-auto border-t border-[#EBEBF0] pt-2">
                 {capsule.dayEvents.map((ev) => (
                   <div
                     key={ev.id}
                     className="flex items-center justify-between gap-2 rounded-lg bg-[#F5EFE2] px-2 py-1 text-[11px]"
                   >
                     <div className="flex min-w-0 items-center gap-1.5">
-                      <span className="shrink-0 rounded bg-[#2C241E] px-1.5 py-0.5 text-[9.5px] font-bold text-[#F5D692] tabular-nums">
+                      <span className="shrink-0 rounded bg-[#1C1C1E] px-1.5 py-0.5 text-[9.5px] font-bold text-[#FFB340] tabular-nums">
                         {formatHourMinute(ev.occurredAt, ev.hourOfDay)}
                       </span>
-                      <span className="truncate font-medium text-[#2C241E]">{ev.label}</span>
+                      <span className="truncate font-medium text-[#1C1C1E]">{ev.label}</span>
                     </div>
                     {ev.xpDelta > 0 && (
-                      <span className="shrink-0 text-[10px] font-extrabold text-[#355E43] tabular-nums">
+                      <span className="shrink-0 text-[10px] font-extrabold text-[#248A3D] tabular-nums">
                         +{ev.xpDelta} XP
                       </span>
                     )}
@@ -1226,7 +1225,7 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
 
         {/* Empty Day Fallback (only for future dates, since past dates can be filled right above!) */}
         {!capsule.hasAnyActivity && !canEditDate && (
-          <div className="rounded-xl bg-[#FAF6EC] p-4 text-center text-xs text-[#7A6A5A]">
+          <div className="rounded-xl bg-[#FFFFFF] p-4 text-center text-xs text-[#8E8E93]">
             <strong>{formatFullDateRo(selectedDate)}</strong> este în viitor. Poți completa doar ziua de azi sau zile din trecut!
           </div>
         )}

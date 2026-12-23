@@ -116,18 +116,18 @@ export const TimeCapsulesView: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Intro Banner */}
-      <div className="rounded-2xl border border-[#C8AE82] bg-gradient-to-br from-[#EFE3CC] to-[#E6D4B2] p-3.5">
+      <div className="rounded-2xl border border-[#D1D1D6] bg-gradient-to-br from-[#EFE3CC] to-[#E6D4B2] p-3.5">
         <div className="flex items-start justify-between gap-2">
           <div>
-            <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#8C3B2B]">
+            <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#007AFF]">
               <ScrollText className="h-3.5 w-3.5" /> Capsule ale Timpului
             </div>
-            <h3 className="mt-0.5 font-display text-sm font-bold text-[#2C241E]">
-              Scrisori Sigilate cu Ceară către Viitor
+            <h3 className="mt-0.5 font-display text-sm font-bold text-[#1C1C1E]">
+              Scrisori către Viitor
             </h3>
-            <p className="mt-1 text-xs leading-relaxed text-[#524336]">
-              Scrie azi un mesaj sincer către tine peste 30 de zile, 6 luni sau 1 an. Plicul rămâne{' '}
-              <strong>sigilat cu ceară</strong> până la data aleasă și păstrează amprenta orașului tău de azi ca să
+            <p className="mt-1 text-xs leading-relaxed text-[#6E6E73]">
+              Scrie azi un mesaj sincer către tine peste 30 de zile, 6 luni sau 1 an. Capsula rămâne{' '}
+              <strong>blocată</strong> până la data aleasă și salvează progresul tău de azi ca să
               compari <em>„Tu atunci vs. Tu acum”</em>!
             </p>
           </div>
@@ -145,25 +145,17 @@ export const TimeCapsulesView: React.FC = () => {
             return (
               <div
                 key={c.id}
-                className="relative overflow-hidden rounded-2xl border-2 border-[#D49A3A] bg-gradient-to-br from-[#FBF2DC] via-[#F5E7C6] to-[#EAD7AF] p-4 shadow-md"
+                className="relative overflow-hidden rounded-2xl border border-[#007AFF]/30 bg-[#EDF5FF] p-4 shadow-sm"
               >
-                {/* Decorative envelope flap lines */}
-                <div
-                  className="pointer-events-none absolute inset-x-0 top-0 h-10 opacity-30"
-                  style={{
-                    background:
-                      'linear-gradient(155deg, transparent 49%, #B58E52 49.5%, #B58E52 50.5%, transparent 51%), linear-gradient(205deg, transparent 49%, #B58E52 49.5%, #B58E52 50.5%, transparent 51%)',
-                  }}
-                />
                 <div className="relative flex items-center gap-3.5">
                   <WaxSealEmblem color={c.sealColor} cracking={isCracking} ready />
                   <div className="min-w-0 flex-1">
-                    <span className="rounded-full bg-[#355E43] px-2 py-0.5 text-[9px] font-bold uppercase text-white">
+                    <span className="rounded-full bg-[#248A3D] px-2 py-0.5 text-[9px] font-bold uppercase text-white">
                       Deblocată · {c.unlockDate}
                     </span>
-                    <h4 className="mt-1 font-display text-sm font-bold text-[#2C241E]">{c.title}</h4>
-                    <div className="text-[11px] text-[#6B5B4D] tabular-nums">
-                      Scrisă pe {c.writtenAt} · Atunci: TH {c.snapshot.townHallLevel} · {c.snapshot.weightKg} kg
+                    <h4 className="mt-1 font-display text-sm font-bold text-[#1C1C1E]">{c.title}</h4>
+                    <div className="text-[11px] text-[#6E6E73] tabular-nums">
+                      Scrisă pe {c.writtenAt} · Atunci: {c.snapshot.streak}z streak · {c.snapshot.weightKg} kg
                     </div>
                   </div>
                 </div>
@@ -173,15 +165,15 @@ export const TimeCapsulesView: React.FC = () => {
                     type="button"
                     disabled={isCracking}
                     onClick={() => handleBreakSeal(c.id)}
-                    className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#8C2D25] px-4 py-2.5 text-xs font-bold text-[#FFF5E2] shadow transition hover:bg-[#73231C] active:scale-95 disabled:opacity-70"
+                    className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#007AFF] px-4 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#0066CC] active:scale-95 disabled:opacity-70"
                   >
                     <MailOpen className="h-4 w-4" />
-                    {isCracking ? 'Se rupe sigiliul de ceară...' : 'Rupe Sigiliul de Ceară'}
+                    {isCracking ? 'Se deschide capsula...' : 'Deschide Capsula'}
                   </button>
                   <button
                     type="button"
                     onClick={() => deleteTimeCapsule(c.id)}
-                    className="rounded-xl p-2 text-[#8C7B68] hover:text-[#9A3A29]"
+                    className="rounded-xl p-2 text-[#8C7B68] hover:text-[#FF3B30]"
                     aria-label="Șterge scrisoarea"
                   >
                     <Trash2 className="h-4 w-4" />
@@ -196,15 +188,15 @@ export const TimeCapsulesView: React.FC = () => {
       {/* 2. COMPOSE NEW SEALED LETTER */}
       <form
         onSubmit={handleSealLetter}
-        className="space-y-2.5 rounded-2xl border border-[#D8CAB0] bg-[#EFE7D6] p-3.5"
+        className="space-y-2.5 rounded-2xl border border-[#E5E5EA] bg-[#F2F2F7] p-3.5"
       >
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-bold text-[#2C241E]">Sigilează o Scrisoare Nouă</span>
+          <span className="text-xs font-bold text-[#1C1C1E]">Sigilează o Scrisoare Nouă</span>
           {capsules.length === 0 && (
             <button
               type="button"
               onClick={createInstantDemoLetter}
-              className="rounded-lg bg-[#E2D4BA] px-2 py-1 text-[10px] font-bold text-[#4E4136] hover:bg-[#D5C3A2]"
+              className="rounded-lg bg-[#E5E5EA] px-2 py-1 text-[10px] font-bold text-[#3A3A3C] hover:bg-[#D5C3A2]"
             >
               + Testează desigilarea
             </button>
@@ -217,18 +209,18 @@ export const TimeCapsulesView: React.FC = () => {
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="ex. De ce pornesc schimbarea pe 4 ianuarie 2027..."
-          className="w-full rounded-xl border border-[#D4C4A6] bg-white px-3 py-2 text-xs font-semibold text-[#2C241E]"
+          className="w-full rounded-xl border border-[#D1D1D6] bg-white px-3 py-2 text-xs font-semibold text-[#1C1C1E]"
         />
 
         {/* Quick Unlock Presets */}
         <div className="space-y-1.5">
-          <div className="flex items-center justify-between text-[10px] font-bold uppercase text-[#6B5B4D]">
+          <div className="flex items-center justify-between text-[10px] font-bold uppercase text-[#6E6E73]">
             <span>Data Desigilării</span>
             <input
               type="date"
               value={unlockDate}
               onChange={(e) => setUnlockDate(e.target.value)}
-              className="rounded-lg border border-[#D4C4A6] bg-white px-2 py-0.5 text-[11px] font-bold text-[#2C241E] tabular-nums"
+              className="rounded-lg border border-[#D1D1D6] bg-white px-2 py-0.5 text-[11px] font-bold text-[#1C1C1E] tabular-nums"
             />
           </div>
           <div className="flex flex-wrap gap-1">
@@ -244,8 +236,8 @@ export const TimeCapsulesView: React.FC = () => {
                 onClick={() => setUnlockDate(p.date)}
                 className={`rounded-lg px-2 py-1 text-[10px] font-bold transition ${
                   unlockDate === p.date
-                    ? 'bg-[#2C241E] text-[#F5D692]'
-                    : 'bg-[#FAF6EC] text-[#5C4E42] hover:bg-white'
+                    ? 'bg-[#1C1C1E] text-[#FFB340]'
+                    : 'bg-[#FFFFFF] text-[#6E6E73] hover:bg-white'
                 }`}
               >
                 {p.label}
@@ -256,7 +248,7 @@ export const TimeCapsulesView: React.FC = () => {
 
         {/* Wax Seal Color Selector */}
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[10px] font-bold uppercase text-[#6B5B4D]">Sigiliu:</span>
+          <span className="text-[10px] font-bold uppercase text-[#6E6E73]">Sigiliu:</span>
           {(Object.keys(SEAL_STYLES) as TimeCapsuleLetter['sealColor'][]).map((col) => (
             <button
               key={col}
@@ -264,8 +256,8 @@ export const TimeCapsulesView: React.FC = () => {
               onClick={() => setSealColor(col)}
               className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-bold transition ${
                 sealColor === col
-                  ? 'border-[#2C241E] bg-white text-[#2C241E] shadow-2xs'
-                  : 'border-transparent bg-[#E6DAC4] text-[#5C4E42]'
+                  ? 'border-[#1C1C1E] bg-white text-[#1C1C1E] shadow-2xs'
+                  : 'border-transparent bg-[#E5E5EA] text-[#6E6E73]'
               }`}
             >
               <span
@@ -283,27 +275,27 @@ export const TimeCapsulesView: React.FC = () => {
           value={body}
           onChange={(e) => setBody(e.target.value)}
           placeholder="Dragă eu din viitor, azi simt că... Îmi promit că... Unde sper să fim când rupi acest sigiliu..."
-          className="w-full rounded-xl border border-[#D4C4A6] bg-white px-3 py-2 font-serif-editorial text-sm leading-relaxed text-[#2C241E]"
+          className="w-full rounded-xl border border-[#D1D1D6] bg-white px-3 py-2 font-serif-editorial text-sm leading-relaxed text-[#1C1C1E]"
         />
 
         {/* Auto-Captured Today Snapshot Preview */}
-        <div className="rounded-xl bg-[#FAF6EC] px-3 py-2 text-[10px] text-[#6B5B4D] tabular-nums">
-          <strong>Amprenta salvată pe plic:</strong> TH {city.townHallLevel} ({city.townHallTitle}) ·{' '}
-          {city.stats.latestWeightKg} kg · Streak {city.currentStreak}z · {city.stats.totalPagesRead} pagini citite
+        <div className="rounded-xl bg-[#FFFFFF] px-3 py-2 text-[10px] text-[#6E6E73] tabular-nums">
+          <strong>Amprenta salvată:</strong> {city.stats.latestWeightKg} kg · Streak {city.currentStreak}z ·{' '}
+          {city.stats.totalWorkouts} antrenamente · {city.stats.totalPagesRead} pagini citite
         </div>
 
         <button
           type="submit"
-          className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#8C2D25] py-2.5 text-xs font-bold text-[#FFF5E2] shadow-xs transition hover:bg-[#73231C]"
+          className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#007AFF] py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#0066CC]"
         >
-          <Lock className="h-3.5 w-3.5" /> Aplică Sigiliul de Ceară ({unlockDate})
+          <Lock className="h-3.5 w-3.5" /> Salvează Capsula ({unlockDate})
         </button>
       </form>
 
       {/* 3. LOCKED / WAITING SEALED LETTERS */}
       {sealedList.length > 0 && (
         <div className="space-y-2">
-          <div className="text-xs font-bold uppercase tracking-wider text-[#5C4E42]">
+          <div className="text-xs font-bold uppercase tracking-wider text-[#6E6E73]">
             Sigilate în Așteptare ({sealedList.length})
           </div>
           {sealedList.map((c) => {
@@ -311,28 +303,28 @@ export const TimeCapsulesView: React.FC = () => {
             return (
               <div
                 key={c.id}
-                className="flex items-center gap-3 rounded-2xl border border-[#D4C3A3] bg-[#F5EFE0] p-3.5"
+                className="flex items-center gap-3 rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3.5"
               >
                 <WaxSealEmblem color={c.sealColor} />
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase text-[#8C3B2B] tabular-nums">
-                    <Lock className="h-3 w-3" /> Se desigilează peste {daysLeft}{' '}
+                  <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase text-[#007AFF] tabular-nums">
+                    <Lock className="h-3 w-3" /> Se deblochează peste {daysLeft}{' '}
                     {daysLeft === 1 ? 'zi' : 'zile'}
                   </div>
-                  <h4 className="truncate font-display text-sm font-bold text-[#2C241E]">{c.title}</h4>
-                  <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[10px] text-[#6B5B4D] tabular-nums">
+                  <h4 className="truncate font-display text-sm font-bold text-[#1C1C1E]">{c.title}</h4>
+                  <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[10px] text-[#6E6E73] tabular-nums">
                     <span className="inline-flex items-center gap-0.5">
                       <Calendar className="h-3 w-3" /> {c.writtenAt} → {c.unlockDate}
                     </span>
                     <span>
-                      · Plic: TH {c.snapshot.townHallLevel}, {c.snapshot.weightKg} kg
+                      · Atunci: {c.snapshot.streak}z streak, {c.snapshot.weightKg} kg
                     </span>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => deleteTimeCapsule(c.id)}
-                  className="p-1 text-[#A49482] hover:text-[#9A3A29]"
+                  className="p-1 text-[#A49482] hover:text-[#FF3B30]"
                   aria-label="Șterge scrisoarea"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
@@ -346,7 +338,7 @@ export const TimeCapsulesView: React.FC = () => {
       {/* 4. OPENED LETTERS ARCHIVE ("Tu Atunci vs. Tu Acum") */}
       {openedList.length > 0 && (
         <div className="space-y-2.5">
-          <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#355E43]">
+          <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#248A3D]">
             <CheckCircle2 className="h-4 w-4" /> Arhiva Scrisorilor Desigilate ({openedList.length})
           </div>
           {openedList.map((c) => {
@@ -355,21 +347,21 @@ export const TimeCapsulesView: React.FC = () => {
             return (
               <article
                 key={c.id}
-                className={`rounded-2xl border border-[#C8AE82] bg-[#FBF6E9] p-4 shadow-2xs ${
-                  justOpenedId === c.id ? 'animate-parchment-unfold ring-2 ring-[#D8A754]' : ''
+                className={`rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-4 shadow-2xs ${
+                  justOpenedId === c.id ? 'animate-parchment-unfold ring-2 ring-[#007AFF]' : ''
                 }`}
               >
-                <div className="flex items-start justify-between gap-2 border-b border-[#E3D5BC] pb-2">
+                <div className="flex items-start justify-between gap-2 border-b border-[#E5E5EA] pb-2">
                   <div>
-                    <div className="text-[10px] font-bold uppercase text-[#8A6228] tabular-nums">
-                      Scrisă pe {c.writtenAt} · Desigilată pe {(c.openedAt || todayISO).slice(0, 10)}
+                    <div className="text-[10px] font-bold uppercase text-[#007AFF] tabular-nums">
+                      Scrisă pe {c.writtenAt} · Deschisă pe {(c.openedAt || todayISO).slice(0, 10)}
                     </div>
-                    <h4 className="mt-0.5 font-display text-sm font-bold text-[#2C241E]">{c.title}</h4>
+                    <h4 className="mt-0.5 font-display text-sm font-bold text-[#1C1C1E]">{c.title}</h4>
                   </div>
                   <button
                     type="button"
                     onClick={() => deleteTimeCapsule(c.id)}
-                    className="p-1 text-[#A49482] hover:text-[#9A3A29]"
+                    className="p-1 text-[#8E8E93] hover:text-[#FF3B30]"
                     aria-label="Șterge scrisoarea"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -377,33 +369,33 @@ export const TimeCapsulesView: React.FC = () => {
                 </div>
 
                 {/* Letter Body */}
-                <p className="mt-3 whitespace-pre-wrap font-serif-editorial text-[15px] leading-relaxed text-[#332920]">
+                <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-[#3A3A3C]">
                   {c.body}
                 </p>
 
                 {/* Then vs Now Comparison Strip */}
-                <div className="mt-3.5 grid grid-cols-3 gap-1.5 rounded-xl bg-[#EFE6D4] p-2.5 text-center text-[10px] tabular-nums">
+                <div className="mt-3.5 grid grid-cols-3 gap-1.5 rounded-xl bg-[#F2F2F7] p-2.5 text-center text-[10px] tabular-nums">
                   <div>
-                    <div className="font-bold uppercase text-[#6B5B4D]">Orașul</div>
-                    <div className="mt-0.5 font-bold text-[#2C241E]">
-                      TH {c.snapshot.townHallLevel} → TH {city.townHallLevel}
-                      {thDelta > 0 && <span className="ml-1 text-[#355E43]">(+{thDelta})</span>}
+                    <div className="font-bold uppercase text-[#6E6E73]">Streak</div>
+                    <div className="mt-0.5 font-bold text-[#1C1C1E]">
+                      {c.snapshot.streak}z → {city.currentStreak}z
+                      {thDelta > 0 && <span className="ml-1 text-[#248A3D]">(↑)</span>}
                     </div>
                   </div>
                   <div>
-                    <div className="font-bold uppercase text-[#6B5B4D]">Greutate</div>
-                    <div className="mt-0.5 font-bold text-[#2C241E]">
+                    <div className="font-bold uppercase text-[#6E6E73]">Greutate</div>
+                    <div className="mt-0.5 font-bold text-[#1C1C1E]">
                       {c.snapshot.weightKg} → {city.stats.latestWeightKg} kg
                       {weightDelta !== 0 && (
-                        <span className={`ml-1 ${weightDelta < 0 ? 'text-[#355E43]' : 'text-[#8A5434]'}`}>
+                        <span className={`ml-1 ${weightDelta < 0 ? 'text-[#248A3D]' : 'text-[#8A5434]'}`}>
                           ({weightDelta > 0 ? `+${weightDelta}` : weightDelta})
                         </span>
                       )}
                     </div>
                   </div>
                   <div>
-                    <div className="font-bold uppercase text-[#6B5B4D]">Pagini Citite</div>
-                    <div className="mt-0.5 font-bold text-[#2C241E]">
+                    <div className="font-bold uppercase text-[#6E6E73]">Pagini Citite</div>
+                    <div className="mt-0.5 font-bold text-[#1C1C1E]">
                       {c.snapshot.totalPagesRead} → {city.stats.totalPagesRead}
                     </div>
                   </div>

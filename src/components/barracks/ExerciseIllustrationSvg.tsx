@@ -84,12 +84,12 @@ function renderBackgroundProps(props: ExercisePropType[]) {
   return (
     <g>
       {/* Subtle Floor Baseline */}
-      <line x1="22" y1="264" x2="338" y2="264" stroke="#DDD1BC" strokeWidth="1.5" strokeLinecap="round" />
+      <line x1="22" y1="264" x2="338" y2="264" stroke="#D1D1D6" strokeWidth="1.5" strokeLinecap="round" />
 
       {/* Back Wall (full rear architectural plane for front-facing Wall Angels) */}
       {props.includes('wall_back') && (
         <g>
-          <rect x="64" y="18" width="232" height="246" rx="4" fill="#EFE7D6" stroke="#C5B69D" strokeWidth="1.5" />
+          <rect x="64" y="18" width="232" height="246" rx="4" fill="#F2F2F7" stroke="#C5B69D" strokeWidth="1.5" />
           <rect x="64" y="246" width="232" height="18" fill="#E3D6BE" stroke="#C5B69D" strokeWidth="1" />
         </g>
       )}
@@ -97,7 +97,7 @@ function renderBackgroundProps(props: ExercisePropType[]) {
       {/* Wall Left */}
       {props.includes('wall_left') && (
         <g>
-          <rect x="24" y="18" width="66" height="246" fill="#EFE7D6" stroke="#BEB099" strokeWidth="1.5" />
+          <rect x="24" y="18" width="66" height="246" fill="#F2F2F7" stroke="#BEB099" strokeWidth="1.5" />
           <line x1="90" y1="18" x2="90" y2="264" stroke="#7E6E5A" strokeWidth="2.5" />
           <rect x="24" y="246" width="66" height="18" fill="#E2D5BE" />
         </g>
@@ -106,7 +106,7 @@ function renderBackgroundProps(props: ExercisePropType[]) {
       {/* Wall Right */}
       {props.includes('wall_right') && (
         <g>
-          <rect x="270" y="18" width="66" height="246" fill="#EFE7D6" stroke="#BEB099" strokeWidth="1.5" />
+          <rect x="270" y="18" width="66" height="246" fill="#F2F2F7" stroke="#BEB099" strokeWidth="1.5" />
           <line x1="270" y1="18" x2="270" y2="264" stroke="#7E6E5A" strokeWidth="2.5" />
           <rect x="270" y="246" width="66" height="18" fill="#E2D5BE" />
         </g>
@@ -148,7 +148,7 @@ function renderBackgroundProps(props: ExercisePropType[]) {
       {props.includes('step_low') && (
         <g>
           <rect x="132" y="236" width="66" height="28" rx="4" fill="#A99982" stroke="#473D32" strokeWidth="1.8" />
-          <rect x="132" y="236" width="66" height="7" rx="2" fill="#5D554D" stroke="#3A2F27" strokeWidth="1.4" />
+          <rect x="132" y="236" width="66" height="7" rx="2" fill="#5D554D" stroke="#2C2C2E" strokeWidth="1.4" />
         </g>
       )}
 
@@ -166,9 +166,9 @@ function renderBackgroundProps(props: ExercisePropType[]) {
       {/* Flat Weight Bench — Center */}
       {props.includes('bench_flat') && (
         <g>
-          <rect x="122" y="186" width="116" height="16" rx="5" fill="#5D554D" stroke="#3A2F27" strokeWidth="1.8" />
-          <rect x="136" y="202" width="12" height="58" fill="#B8B0A3" stroke="#3A2F27" strokeWidth="1.6" />
-          <rect x="212" y="202" width="12" height="58" fill="#B8B0A3" stroke="#3A2F27" strokeWidth="1.6" />
+          <rect x="122" y="186" width="116" height="16" rx="5" fill="#5D554D" stroke="#2C2C2E" strokeWidth="1.8" />
+          <rect x="136" y="202" width="12" height="58" fill="#AEAEB2" stroke="#2C2C2E" strokeWidth="1.6" />
+          <rect x="212" y="202" width="12" height="58" fill="#AEAEB2" stroke="#2C2C2E" strokeWidth="1.6" />
           <rect x="126" y="256" width="32" height="7" rx="2" fill="#4A433C" />
           <rect x="202" y="256" width="32" height="7" rx="2" fill="#4A433C" />
         </g>
@@ -177,9 +177,9 @@ function renderBackgroundProps(props: ExercisePropType[]) {
       {/* Flat Weight Bench — Left (Hip Thrust, Bulgarian Split Squat) */}
       {props.includes('bench_flat_left') && (
         <g>
-          <rect x="34" y="186" width="106" height="16" rx="5" fill="#5D554D" stroke="#3A2F27" strokeWidth="1.8" />
-          <rect x="48" y="202" width="11" height="58" fill="#B8B0A3" stroke="#3A2F27" strokeWidth="1.6" />
-          <rect x="114" y="202" width="11" height="58" fill="#B8B0A3" stroke="#3A2F27" strokeWidth="1.6" />
+          <rect x="34" y="186" width="106" height="16" rx="5" fill="#5D554D" stroke="#2C2C2E" strokeWidth="1.8" />
+          <rect x="48" y="202" width="11" height="58" fill="#AEAEB2" stroke="#2C2C2E" strokeWidth="1.6" />
+          <rect x="114" y="202" width="11" height="58" fill="#AEAEB2" stroke="#2C2C2E" strokeWidth="1.6" />
           <rect x="40" y="256" width="28" height="7" rx="2" fill="#4A433C" />
           <rect x="106" y="256" width="28" height="7" rx="2" fill="#4A433C" />
         </g>
@@ -188,9 +188,9 @@ function renderBackgroundProps(props: ExercisePropType[]) {
       {/* Flat Weight Bench — Right (Step-Up, Bench Thoracic Extension) */}
       {props.includes('bench_flat_right') && (
         <g>
-          <rect x="202" y="196" width="122" height="16" rx="5" fill="#5D554D" stroke="#3A2F27" strokeWidth="1.8" />
-          <rect x="218" y="212" width="11" height="48" fill="#B8B0A3" stroke="#3A2F27" strokeWidth="1.6" />
-          <rect x="296" y="212" width="11" height="48" fill="#B8B0A3" stroke="#3A2F27" strokeWidth="1.6" />
+          <rect x="202" y="196" width="122" height="16" rx="5" fill="#5D554D" stroke="#2C2C2E" strokeWidth="1.8" />
+          <rect x="218" y="212" width="11" height="48" fill="#AEAEB2" stroke="#2C2C2E" strokeWidth="1.6" />
+          <rect x="296" y="212" width="11" height="48" fill="#AEAEB2" stroke="#2C2C2E" strokeWidth="1.6" />
           <rect x="208" y="256" width="30" height="7" rx="2" fill="#4A433C" />
           <rect x="286" y="256" width="30" height="7" rx="2" fill="#4A433C" />
         </g>
@@ -199,10 +199,10 @@ function renderBackgroundProps(props: ExercisePropType[]) {
       {/* 30-Degree Incline Weight Bench (Prone Y-T-W) */}
       {props.includes('bench_30') && (
         <g>
-          <polygon points="116,204 232,126 240,138 124,216" fill="#5D554D" stroke="#3A2F27" strokeWidth="1.8" />
-          <line x1="196" y1="164" x2="218" y2="258" stroke="#B8B0A3" strokeWidth="9" strokeLinecap="round" />
-          <line x1="196" y1="164" x2="218" y2="258" stroke="#3A2F27" strokeWidth="1.6" />
-          <line x1="138" y1="204" x2="122" y2="258" stroke="#B8B0A3" strokeWidth="9" strokeLinecap="round" />
+          <polygon points="116,204 232,126 240,138 124,216" fill="#5D554D" stroke="#2C2C2E" strokeWidth="1.8" />
+          <line x1="196" y1="164" x2="218" y2="258" stroke="#AEAEB2" strokeWidth="9" strokeLinecap="round" />
+          <line x1="196" y1="164" x2="218" y2="258" stroke="#2C2C2E" strokeWidth="1.6" />
+          <line x1="138" y1="204" x2="122" y2="258" stroke="#AEAEB2" strokeWidth="9" strokeLinecap="round" />
           <rect x="108" y="256" width="128" height="7" rx="3" fill="#4A433C" />
         </g>
       )}
@@ -214,7 +214,7 @@ function renderBackgroundProps(props: ExercisePropType[]) {
           <polygon points="74,254 274,198 280,214 78,264" fill="#4F4943" stroke="#2D2620" strokeWidth="2" />
           <line x1="84" y1="251" x2="268" y2="201" stroke="#857B70" strokeWidth="2.5" strokeDasharray="8 6" />
           {/* Console Upright Post & Screen */}
-          <path d="M 262 204 L 278 106 L 292 106 L 276 206 Z" fill="#B8B0A3" stroke="#3A2F27" strokeWidth="1.8" />
+          <path d="M 262 204 L 278 106 L 292 106 L 276 206 Z" fill="#AEAEB2" stroke="#2C2C2E" strokeWidth="1.8" />
           <path d="M 232 132 L 276 116" stroke="#5D554D" strokeWidth="6" strokeLinecap="round" />
           <polygon points="264,90 306,82 308,108 266,112" fill="#3A332D" stroke="#231D18" strokeWidth="1.8" />
           <rect x="272" y="93" width="26" height="10" rx="2" fill="#8CC49E" opacity="0.8" />
@@ -232,7 +232,7 @@ function renderDumbbellAt(pt: Pt, small = false) {
   const h = small ? 10 : 16;
   return (
     <g transform={`translate(${pt[0].toFixed(1)}, ${pt[1].toFixed(1)})`}>
-      <line x1={-w} y1="0" x2={w} y2="0" stroke="#3A2F27" strokeWidth="3.5" strokeLinecap="round" />
+      <line x1={-w} y1="0" x2={w} y2="0" stroke="#2C2C2E" strokeWidth="3.5" strokeLinecap="round" />
       <rect x={-w - 2} y={-h / 2} width={small ? 6 : 8} height={h} rx="2.5" fill="#4B453F" stroke="#26201B" strokeWidth="1.4" />
       <rect x={w - (small ? 4 : 6)} y={-h / 2} width={small ? 6 : 8} height={h} rx="2.5" fill="#4B453F" stroke="#26201B" strokeWidth="1.4" />
     </g>
@@ -242,7 +242,7 @@ function renderDumbbellAt(pt: Pt, small = false) {
 function renderEzBarAtHips(pelvis: Pt) {
   return (
     <g transform={`translate(${pelvis[0].toFixed(1)}, ${(pelvis[1] - 6).toFixed(1)})`}>
-      <rect x="-14" y="-8" width="28" height="16" rx="5" fill="#7D756A" stroke="#3A2F27" strokeWidth="1.4" />
+      <rect x="-14" y="-8" width="28" height="16" rx="5" fill="#7D756A" stroke="#2C2C2E" strokeWidth="1.4" />
       <circle cx="0" cy="0" r="19" fill="#524B44" stroke="#2A231E" strokeWidth="2" />
       <circle cx="0" cy="0" r="11" fill="#6B6259" stroke="#2A231E" strokeWidth="1.2" />
       <circle cx="0" cy="0" r="3.5" fill="#CFC7B8" />
@@ -313,7 +313,7 @@ function renderAthletePose(
   highlights: MuscleHighlight[],
   isGhost = false
 ) {
-  const ink = '#3A2F27';
+  const ink = '#2C2C2E';
   const skinNear = '#EAC5A5';
   const skinFar = '#D8AF8C';
   const shirtNear = '#C8BDB0';

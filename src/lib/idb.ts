@@ -5,7 +5,7 @@
  *  • `outbox`    — Row-level offline mutation queue for conflict-free Supabase sync
  *  • `sync_meta` — Sync cursors, deviceId, and schema migration audit log
  */
-export const IDB_NAME = 'cronica-lifetime-db';
+export const IDB_NAME = 'cronica-ios-lifetime-db';
 export const IDB_VERSION = 2;
 
 export const STORE_KV = 'kv';

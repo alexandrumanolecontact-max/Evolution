@@ -164,7 +164,7 @@ export const NutritionTodayTab: React.FC<NutritionTodayTabProps> = ({
     <div className="space-y-3.5">
       {/* D-1 PREPARATION BANNER (Saturday evening & Sunday -> Cycle A; Tuesday evening & Wednesday -> Cycle B) */}
       {prepBanner && (
-        <div className="rounded-2xl border-2 border-[#355E43] bg-gradient-to-br from-[#274632] to-[#355E43] p-3.5 text-[#F6F1E5] shadow-sm">
+        <div className="rounded-2xl border-2 border-[#248A3D] bg-gradient-to-br from-[#274632] to-[#248A3D] p-3.5 text-[#F2F2F7] shadow-sm">
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-start gap-2">
               <BellRing className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#F1C96E]" />
@@ -191,9 +191,9 @@ export const NutritionTodayTab: React.FC<NutritionTodayTabProps> = ({
             <button
               type="button"
               onClick={() => onOpenShoppingCycle(prepBanner.targetWeekNum, prepBanner.targetCycle)}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#F3E7CC] px-3 py-2 text-[11.5px] font-extrabold text-[#2C241E] transition hover:bg-white active:scale-[0.98]"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#FFFFFF] px-3 py-2 text-[11.5px] font-extrabold text-[#1C1C1E] transition hover:opacity-90 active:scale-[0.98]"
             >
-              <ShoppingBasket className="h-3.5 w-3.5 text-[#355E43]" />
+              <ShoppingBasket className="h-3.5 w-3.5 text-[#248A3D]" />
               {prepBanner.shopButtonLabel}
             </button>
             <button
@@ -209,22 +209,22 @@ export const NutritionTodayTab: React.FC<NutritionTodayTabProps> = ({
       )}
 
       {/* Header Summary Card: Date, Week X/52, Cycle, Season, Sport Day Type & 1-Person Macros */}
-      <div className="rounded-2xl border border-[#D4C4A6] bg-gradient-to-br from-[#F7F1E2] to-[#ECE2CD] p-3.5">
+      <div className="rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3.5 shadow-2xs">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div className="text-[11px] font-bold text-[#6B5B4D]">
-              Săptămâna <strong className="text-[#2C241E]">{dayPlan.weekNum}/52</strong> • Ciclul{' '}
-              <strong className="text-[#355E43]">S{dayPlan.rotationWeekId}</strong> • Sezon:{' '}
-              <strong className="text-[#2C241E]">{dayPlan.season.nume}</strong>
+            <div className="text-[11px] font-bold text-[#6E6E73]">
+              Săptămâna <strong className="text-[#1C1C1E]">{dayPlan.weekNum}/52</strong> • Ciclul{' '}
+              <strong className="text-[#248A3D]">S{dayPlan.rotationWeekId}</strong> • Sezon:{' '}
+              <strong className="text-[#1C1C1E]">{dayPlan.season.nume}</strong>
             </div>
-            <h3 className="mt-0.5 font-display text-[15px] font-extrabold text-[#2C241E]">
+            <h3 className="mt-0.5 font-display text-[15px] font-extrabold text-[#1C1C1E]">
               {dayPlan.dayLabel}, {activeDate}
             </h3>
           </div>
 
           <span
             className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10.5px] font-extrabold ${
-              isForta ? 'bg-[#8E4B20] text-[#FFF8EE]' : 'bg-[#2E627C] text-[#F1F8FB]'
+              isForta ? 'bg-[#FA114F] text-white' : 'bg-[#007AFF] text-white'
             }`}
           >
             {isForta ? <Dumbbell className="h-3.5 w-3.5" /> : <Footprints className="h-3.5 w-3.5" />}
@@ -232,23 +232,23 @@ export const NutritionTodayTab: React.FC<NutritionTodayTabProps> = ({
           </span>
         </div>
 
-        <div className="mt-1.5 text-[11.5px] font-medium text-[#524438]">
+        <div className="mt-1.5 text-[11.5px] font-medium text-[#6E6E73]">
           {dayPlan.sport.eticheta} ·{' '}
-          <span className="font-bold text-[#355E43]">
+          <span className="font-bold text-[#248A3D]">
             Țintă 1 pers.: {kcalRangeLabel} kcal · 145–160g P · max {satLimit}g sat.
           </span>
         </div>
 
         {/* 1-Person Live Macro Progress Bars (STRICTLY 1 PERSON!) */}
-        <div className="mt-3 grid grid-cols-3 gap-2 rounded-xl border border-[#DDD0B6] bg-[#FAF6EC]/90 p-2.5">
+        <div className="mt-3 grid grid-cols-3 gap-2 rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] p-2.5">
           <div>
             <div className="flex items-baseline justify-between text-[10.5px] font-bold">
-              <span className="text-[#5C4E42]">Calorii</span>
-              <span className="text-[#2C241E] tabular-nums">
+              <span className="text-[#6E6E73]">Calorii</span>
+              <span className="text-[#1C1C1E] tabular-nums">
                 {eatenMacros.kcal}/{kcalTarget}
               </span>
             </div>
-            <div className="mt-1 h-2 overflow-hidden rounded-full bg-[#E6DAC4]">
+            <div className="mt-1 h-2 overflow-hidden rounded-full bg-[#E5E5EA]">
               <div
                 style={{ width: `${kcalPct}%` }}
                 className="h-full rounded-full bg-gradient-to-r from-[#C68B34] to-[#9E6B20] transition-all duration-300"
@@ -261,8 +261,8 @@ export const NutritionTodayTab: React.FC<NutritionTodayTabProps> = ({
 
           <div>
             <div className="flex items-baseline justify-between text-[10.5px] font-bold">
-              <span className="text-[#5C4E42]">Proteină</span>
-              <span className="text-[#264E34] tabular-nums">
+              <span className="text-[#6E6E73]">Proteină</span>
+              <span className="text-[#1E7E34] tabular-nums">
                 {eatenMacros.proteina}/{proteinTarget}g
               </span>
             </div>
@@ -279,7 +279,7 @@ export const NutritionTodayTab: React.FC<NutritionTodayTabProps> = ({
 
           <div>
             <div className="flex items-baseline justify-between text-[10.5px] font-bold">
-              <span className="text-[#5C4E42]">Gr. sat.</span>
+              <span className="text-[#6E6E73]">Gr. sat.</span>
               <span
                 className={`tabular-nums ${satOver ? 'text-[#B23A22]' : 'text-[#7D4B28]'}`}
               >
@@ -302,34 +302,34 @@ export const NutritionTodayTab: React.FC<NutritionTodayTabProps> = ({
 
         {/* Secondary 1-Person Macros Strip: Carbs · Total Fat · Fiber (auto-saved for Statistics!) */}
         <div className="mt-2 grid grid-cols-3 gap-1.5 text-center text-[10px] font-semibold tabular-nums">
-          <div className="rounded-lg bg-[#FAF6EC]/80 px-2 py-1 text-[#5C4E42]">
+          <div className="rounded-lg bg-[#F2F2F7] px-2 py-1 text-[#6E6E73]">
             Carbs:{' '}
-            <strong className="text-[#2C241E]">
+            <strong className="text-[#1C1C1E]">
               {eatenMacros.carbohidrati}/{dayPlan.totalMacros1Pers.carbohidrati}g
             </strong>
           </div>
-          <div className="rounded-lg bg-[#FAF6EC]/80 px-2 py-1 text-[#5C4E42]">
+          <div className="rounded-lg bg-[#F2F2F7] px-2 py-1 text-[#6E6E73]">
             Grăsimi:{' '}
-            <strong className="text-[#2C241E]">
+            <strong className="text-[#1C1C1E]">
               {eatenMacros.grasimiTotale}/{dayPlan.totalMacros1Pers.grasimiTotale}g
             </strong>
           </div>
-          <div className="rounded-lg bg-[#FAF6EC]/80 px-2 py-1 text-[#2E543B]">
+          <div className="rounded-lg bg-[#F2F2F7] px-2 py-1 text-[#248A3D]">
             Fibre:{' '}
-            <strong className="text-[#244A31]">
+            <strong className="text-[#248A3D]">
               {eatenMacros.fibre}/{dayPlan.totalMacros1Pers.fibre}g
             </strong>
           </div>
         </div>
 
-        <div className="mt-2 flex items-center justify-between text-[10.5px] font-semibold text-[#5C4E42]">
+        <div className="mt-2 flex items-center justify-between text-[10.5px] font-semibold text-[#6E6E73]">
           <span>
-            Mese bifate: <strong className="text-[#2C241E]">{eatenCount}/4</strong>
+            Mese bifate: <strong className="text-[#1C1C1E]">{eatenCount}/4</strong>
             {eatenCount >= 3 && (
-              <span className="ml-1.5 text-[#2E6340]">✓ Meniu bifat în Citadelă</span>
+              <span className="ml-1.5 text-[#248A3D]">✓ Meniu bifat pe Azi</span>
             )}
           </span>
-          <span className="text-[10px] text-[#756555]">Macro = strict 1 pers.</span>
+          <span className="text-[10px] text-[#6E6E73]">Macro = strict 1 pers.</span>
         </div>
       </div>
 
@@ -338,18 +338,18 @@ export const NutritionTodayTab: React.FC<NutritionTodayTabProps> = ({
         <div
           className={`rounded-2xl border p-3 transition ${
             boostChecked
-              ? 'border-[#355E43]/55 bg-[#E5EFE2]'
-              : 'border-[#D4A762]/70 bg-[#FDF5E3]'
+              ? 'border-[#248A3D]/55 bg-[#EBF5EE]'
+              : 'border-[#FF9500]/35 bg-[#FFF4E5]'
           }`}
         >
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-start gap-2">
-              <Zap className="mt-0.5 h-4 w-4 shrink-0 text-[#A96B1B]" />
+              <Zap className="mt-0.5 h-4 w-4 shrink-0 text-[#FF9500]" />
               <div>
-                <div className="text-xs font-extrabold text-[#5E3A0E]">
+                <div className="text-xs font-extrabold text-[#B25000]">
                   {STRENGTH_BOOST_INFO.titlu}
                 </div>
-                <ul className="mt-1 space-y-0.5 text-[11px] text-[#5C472B]">
+                <ul className="mt-1 space-y-0.5 text-[11px] text-[#3A3A3C]">
                   {STRENGTH_BOOST_INFO.optiuni.map((opt, idx) => (
                     <li key={idx}>• {opt}</li>
                   ))}
@@ -361,8 +361,8 @@ export const NutritionTodayTab: React.FC<NutritionTodayTabProps> = ({
               onClick={onToggleStrengthBoost}
               className={`shrink-0 rounded-xl border px-2.5 py-1.5 text-[10.5px] font-bold transition ${
                 boostChecked
-                  ? 'border-[#355E43] bg-[#355E43] text-white'
-                  : 'border-[#C69A52] bg-white text-[#6E4D1B] hover:bg-[#F7E8C9]'
+                  ? 'border-[#248A3D] bg-[#248A3D] text-white'
+                  : 'border-[#FF9500] bg-white text-[#B25000] hover:bg-[#F7E8C9]'
               }`}
             >
               {boostChecked ? 'Luat ✓' : '+160 kcal'}
@@ -372,12 +372,12 @@ export const NutritionTodayTab: React.FC<NutritionTodayTabProps> = ({
       )}
 
       {/* Supplements Card (Daily 7/7 — ALWAYS strictly 1 person) */}
-      <div className="rounded-2xl border border-[#C6D5DB] bg-gradient-to-br from-[#F1F7F9] to-[#E6F0EC] p-3.5">
+      <div className="rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3.5 shadow-2xs">
         <div className="flex items-center justify-between gap-2">
-          <h4 className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#1F4B61]">
+          <h4 className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#007AFF]">
             <Pill className="h-3.5 w-3.5" /> Suplimente Zilnice (7/7 · strict 1 pers.)
           </h4>
-          <span className="rounded-full bg-[#2E627C]/15 px-2 py-0.5 text-[10px] font-bold text-[#1F4B61]">
+          <span className="rounded-full bg-[#EDF5FF] px-2 py-0.5 text-[10px] font-bold text-[#007AFF]">
             {(suppState.proteina ? 1 : 0) + (suppState.creatina ? 1 : 0)}/2 azi
           </span>
         </div>
@@ -388,14 +388,14 @@ export const NutritionTodayTab: React.FC<NutritionTodayTabProps> = ({
             onClick={() => onToggleSupplement('proteina')}
             className={`flex w-full items-start gap-2.5 rounded-xl border p-2.5 text-left transition ${
               suppState.proteina
-                ? 'border-[#355E43]/55 bg-[#E3F0E4]'
-                : 'border-[#C9DAE0] bg-white/85 hover:bg-white'
+                ? 'border-[#248A3D]/55 bg-[#EBF5EE]'
+                : 'border-[#E5E5EA] bg-[#F2F2F7] hover:bg-[#E5E5EA]'
             }`}
           >
             <div
               className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
                 suppState.proteina
-                  ? 'border-[#355E43] bg-[#355E43] text-white'
+                  ? 'border-[#248A3D] bg-[#248A3D] text-white'
                   : 'border-[#9FB6BF] bg-white'
               }`}
             >
@@ -403,7 +403,7 @@ export const NutritionTodayTab: React.FC<NutritionTodayTabProps> = ({
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center justify-between gap-1">
-                <span className="text-xs font-extrabold text-[#1F3A47]">{proteinSupp.nume}</span>
+                <span className="text-xs font-extrabold text-[#0066CC]">{proteinSupp.nume}</span>
                 <span className="text-[10px] font-bold text-[#2E627C]">22g proteină</span>
               </div>
               <p className="mt-0.5 text-[11px] leading-snug text-[#395561]">
@@ -417,14 +417,14 @@ export const NutritionTodayTab: React.FC<NutritionTodayTabProps> = ({
             onClick={() => onToggleSupplement('creatina')}
             className={`flex w-full items-start gap-2.5 rounded-xl border p-2.5 text-left transition ${
               suppState.creatina
-                ? 'border-[#355E43]/55 bg-[#E3F0E4]'
+                ? 'border-[#248A3D]/55 bg-[#E3F0E4]'
                 : 'border-[#C9DAE0] bg-white/85 hover:bg-white'
             }`}
           >
             <div
               className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
                 suppState.creatina
-                  ? 'border-[#355E43] bg-[#355E43] text-white'
+                  ? 'border-[#248A3D] bg-[#248A3D] text-white'
                   : 'border-[#9FB6BF] bg-white'
               }`}
             >
@@ -432,7 +432,7 @@ export const NutritionTodayTab: React.FC<NutritionTodayTabProps> = ({
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center justify-between gap-1">
-                <span className="text-xs font-extrabold text-[#1F3A47]">{creatineSupp.nume}</span>
+                <span className="text-xs font-extrabold text-[#0066CC]">{creatineSupp.nume}</span>
                 <span className="text-[10px] font-bold text-[#2E627C]">~2,4 g zilnic</span>
               </div>
               <p className="mt-0.5 text-[11px] leading-snug text-[#395561]">
@@ -452,10 +452,10 @@ export const NutritionTodayTab: React.FC<NutritionTodayTabProps> = ({
       {/* The 4 FIXED Daily Meals (Zero Decisions!) */}
       <div className="space-y-2.5">
         <div className="flex items-center justify-between px-0.5">
-          <h4 className="font-display text-xs font-extrabold uppercase tracking-wider text-[#2C241E]">
+          <h4 className="font-display text-xs font-extrabold uppercase tracking-wider text-[#1C1C1E]">
             Meniul Fix de Azi · Ciclul {dayPlan.sport.ciclu}
           </h4>
-          <span className="text-[10.5px] font-semibold text-[#6B5B4D]">
+          <span className="text-[10.5px] font-semibold text-[#6E6E73]">
             Zero decizii — bifezi când mănânci
           </span>
         </div>
@@ -478,24 +478,24 @@ export const NutritionTodayTab: React.FC<NutritionTodayTabProps> = ({
       </div>
 
       {/* Hydration (2.0 L ideal target + emerald bonus badge) */}
-      <div className="rounded-2xl border border-[#C6D5DB] bg-gradient-to-br from-[#EDF5F7] to-[#E3EFEA] p-3.5">
+      <div className="rounded-2xl border border-[#D6EBFF] bg-gradient-to-br from-[#EDF5FF] to-[#E3EFEA] p-3.5">
         <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-1.5">
-            <Droplets className="h-4 w-4 shrink-0 text-[#3A6F8F]" />
-            <span className="shrink-0 whitespace-nowrap text-xs font-extrabold text-[#1F3A47] tabular-nums">
+            <Droplets className="h-4 w-4 shrink-0 text-[#007AFF]" />
+            <span className="shrink-0 whitespace-nowrap text-xs font-extrabold text-[#0066CC] tabular-nums">
               {(waterMl / 1000).toFixed(2)} / 2.0 L
             </span>
-            <span className="truncate text-[10.5px] font-medium text-[#456370]">
+            <span className="truncate text-[10.5px] font-medium text-[#0066CC]">
               · {hydrationHint}
             </span>
           </div>
           <span
             className={`shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-[10.5px] font-bold tabular-nums ${
               waterBonusMl > 0
-                ? 'bg-[#355E43] text-[#EEF7F0]'
+                ? 'bg-[#248A3D] text-[#EEF7F0]'
                 : waterPct >= 100
-                  ? 'bg-[#355E43]/20 text-[#264E34]'
-                  : 'bg-[#3A6F8F]/15 text-[#25526B]'
+                  ? 'bg-[#248A3D]/20 text-[#1E7E34]'
+                  : 'bg-[#007AFF]/15 text-[#25526B]'
             }`}
           >
             {waterBonusMl > 0 ? `+${(waterBonusMl / 1000).toFixed(2)}L bonus` : `${waterPct}%`}
@@ -528,7 +528,7 @@ export const NutritionTodayTab: React.FC<NutritionTodayTabProps> = ({
             <button
               type="button"
               onClick={() => onSetWaterMl(2000)}
-              className="flex-1 rounded-xl border border-[#3A6F8F]/45 bg-[#DDF0F6] py-1.5 text-[11px] font-extrabold text-[#1F4E66] transition hover:bg-[#CDE6EF] active:scale-95"
+              className="flex-1 rounded-xl border border-[#007AFF]/45 bg-[#DDF0F6] py-1.5 text-[11px] font-extrabold text-[#1F4E66] transition hover:bg-[#CDE6EF] active:scale-95"
               title="Setează rapid ținta ideală de 2 L"
             >
               Set 2 L
@@ -537,7 +537,7 @@ export const NutritionTodayTab: React.FC<NutritionTodayTabProps> = ({
           <button
             type="button"
             onClick={() => onAddWater(-250)}
-            className="rounded-xl border border-[#B8CDD6] bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#456370]"
+            className="rounded-xl border border-[#B8CDD6] bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#0066CC]"
           >
             -250
           </button>
@@ -545,14 +545,14 @@ export const NutritionTodayTab: React.FC<NutritionTodayTabProps> = ({
       </div>
 
       {/* Mini-Checklist Longevitate Greger */}
-      <div className="rounded-2xl border border-[#D8CAB0] bg-[#FAF6EC] p-3.5">
+      <div className="rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3.5">
         <div className="flex items-center justify-between gap-2">
-          <h4 className="flex items-center gap-1.5 font-display text-xs font-extrabold uppercase tracking-wider text-[#355E43]">
+          <h4 className="flex items-center gap-1.5 font-display text-xs font-extrabold uppercase tracking-wider text-[#248A3D]">
             <Leaf className="h-3.5 w-3.5" /> Checklist Longevitate Greger ({gregerDoneCount}/
             {DAILY_GREGER_CHECKLIST.length})
           </h4>
           {gregerDoneCount === DAILY_GREGER_CHECKLIST.length && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#355E43] px-2 py-0.5 text-[10px] font-bold text-white">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#248A3D] px-2 py-0.5 text-[10px] font-bold text-white">
               <Sparkles className="h-2.5 w-2.5" /> Complet!
             </span>
           )}
@@ -577,29 +577,29 @@ export const NutritionTodayTab: React.FC<NutritionTodayTabProps> = ({
                 }}
                 className={`flex w-full items-start gap-2.5 rounded-xl border p-2 text-left transition ${
                   checked
-                    ? 'border-[#355E43]/45 bg-[#E5EFE2]'
-                    : 'border-[#E6DAC4] bg-white/80 hover:bg-white'
+                    ? 'border-[#248A3D]/45 bg-[#EBF5EE]'
+                    : 'border-[#E5E5EA] bg-white/80 hover:bg-white'
                 }`}
               >
                 <div
                   className={`mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded border ${
                     checked
-                      ? 'border-[#355E43] bg-[#355E43] text-white'
-                      : 'border-[#B6A58A] bg-white'
+                      ? 'border-[#248A3D] bg-[#248A3D] text-white'
+                      : 'border-[#C7C7CC] bg-white'
                   }`}
                 >
                   {checked && <Check className="h-3 w-3 stroke-[3]" />}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="text-[11.5px] font-bold text-[#2C241E]">
+                  <div className="text-[11.5px] font-bold text-[#1C1C1E]">
                     {item.label}
                     {isWaterItem && waterBonusMl > 0 && (
-                      <span className="ml-1.5 inline-block whitespace-nowrap rounded-full bg-[#355E43] px-1.5 py-0.5 text-[9.5px] font-bold text-white">
+                      <span className="ml-1.5 inline-block whitespace-nowrap rounded-full bg-[#248A3D] px-1.5 py-0.5 text-[9.5px] font-bold text-white">
                         +{(waterBonusMl / 1000).toFixed(2)}L bonus
                       </span>
                     )}
                   </div>
-                  <div className="text-[10.5px] leading-snug text-[#6B5B4D]">{item.motiv}</div>
+                  <div className="text-[10.5px] leading-snug text-[#6E6E73]">{item.motiv}</div>
                 </div>
               </button>
             );

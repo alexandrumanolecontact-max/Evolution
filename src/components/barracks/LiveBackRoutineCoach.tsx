@@ -169,9 +169,9 @@ export const LiveBackRoutineCoach: React.FC<LiveBackRoutineCoachProps> = ({
     <div className="space-y-3">
       {/* Clear Done-for-Today Peace-of-Mind Banner */}
       {alreadyDoneToday && !playerActive && (
-        <div className="flex items-center justify-between gap-2 rounded-2xl border-2 border-[#355E43]/55 bg-[#E0EFE3] p-3 text-xs text-[#1B4229]">
+        <div className="flex items-center justify-between gap-2 rounded-2xl border-2 border-[#248A3D]/55 bg-[#E0EFE3] p-3 text-xs text-[#1B4229]">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#355E43] text-white shadow-xs">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#248A3D] text-white shadow-xs">
               <Check className="h-4 w-4 stroke-[3]" />
             </div>
             <div>
@@ -185,24 +185,24 @@ export const LiveBackRoutineCoach: React.FC<LiveBackRoutineCoachProps> = ({
       )}
 
       {/* Compact Posture Stats Strip (Consecutive Days + Total 2027 Minutes) */}
-      <div className="flex items-center justify-between gap-2 rounded-xl border border-[#D8CAB0] bg-[#EFE7D6] px-3 py-2 text-[11px] tabular-nums">
-        <span className="inline-flex items-center gap-1 font-bold text-[#2C241E]">
+      <div className="flex items-center justify-between gap-2 rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] px-3 py-2 text-[11px] tabular-nums">
+        <span className="inline-flex items-center gap-1 font-bold text-[#1C1C1E]">
           <Flame className="h-3.5 w-3.5 text-[#C66331]" />
           {postureStats.consecutivePostureDays}z consecutive Postură
         </span>
-        <span className="inline-flex items-center gap-1 font-bold text-[#355E43]">
+        <span className="inline-flex items-center gap-1 font-bold text-[#248A3D]">
           <Clock className="h-3.5 w-3.5" />
           {postureStats.totalPostureMinutes2027} min în 2027
         </span>
         {alreadyDoneToday && (
-          <span className="rounded-full bg-[#355E43] px-2 py-0.5 text-[9.5px] font-extrabold text-white">
+          <span className="rounded-full bg-[#248A3D] px-2 py-0.5 text-[9.5px] font-extrabold text-white">
             Azi ✓
           </span>
         )}
       </div>
 
       {/* Phase Selector (Auto-Synced Faza 1..4) + Plan A / Plan B Toggle */}
-      <div className="space-y-2 rounded-2xl border border-[#D8CAB0] bg-[#FAF6EC] p-3">
+      <div className="space-y-2 rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3">
         <div className="grid grid-cols-4 gap-1">
           {([1, 2, 3, 4] as const).map((ph) => {
             const cfg = getPosturePhaseConfig(ph);
@@ -214,8 +214,8 @@ export const LiveBackRoutineCoach: React.FC<LiveBackRoutineCoachProps> = ({
                 onClick={() => setSelectedPhase(ph)}
                 className={`rounded-xl border px-1.5 py-1.5 text-center transition ${
                   active
-                    ? 'border-[#2C241E] bg-[#2C241E] text-[#F5D692]'
-                    : 'border-[#E2D6C0] bg-[#EFE7D6] text-[#4E4136] hover:bg-[#E5D8C0]'
+                    ? 'border-[#1C1C1E] bg-[#1C1C1E] text-[#FFB340]'
+                    : 'border-[#E2D6C0] bg-[#F2F2F7] text-[#3A3A3C] hover:bg-[#E5D8C0]'
                 }`}
               >
                 <div className="text-[10px] font-extrabold">
@@ -230,12 +230,12 @@ export const LiveBackRoutineCoach: React.FC<LiveBackRoutineCoachProps> = ({
 
         {/* Full Routine vs Quick 5-Min Routine Toggle + Sound Beep Toggle */}
         <div className="flex items-center justify-between gap-2">
-          <div className="flex flex-1 rounded-xl border border-[#D4C4A6] bg-[#EFE7D6] p-0.5 text-[11px]">
+          <div className="flex flex-1 rounded-xl border border-[#D1D1D6] bg-[#F2F2F7] p-0.5 text-[11px]">
             <button
               type="button"
               onClick={() => setPlanMode('A')}
               className={`flex-1 rounded-lg px-2 py-1.5 font-bold transition ${
-                planMode === 'A' ? 'bg-[#355E43] text-white shadow-xs' : 'text-[#5C4E42]'
+                planMode === 'A' ? 'bg-[#248A3D] text-white shadow-xs' : 'text-[#6E6E73]'
               }`}
             >
               Complet · {phaseConfig.planADurationMin}m (8 ex)
@@ -244,7 +244,7 @@ export const LiveBackRoutineCoach: React.FC<LiveBackRoutineCoachProps> = ({
               type="button"
               onClick={() => setPlanMode('B')}
               className={`flex-1 rounded-lg px-2 py-1.5 font-bold transition ${
-                planMode === 'B' ? 'bg-[#A97A38] text-white shadow-xs' : 'text-[#5C4E42]'
+                planMode === 'B' ? 'bg-[#007AFF] text-white shadow-xs' : 'text-[#6E6E73]'
               }`}
             >
               Rapid · 5m (4 ex)
@@ -254,18 +254,18 @@ export const LiveBackRoutineCoach: React.FC<LiveBackRoutineCoachProps> = ({
           <button
             type="button"
             onClick={() => setSoundEnabled((s) => !s)}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#D4C4A6] bg-white text-[#4E4136] hover:bg-[#EFE7D6]"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#D1D1D6] bg-white text-[#3A3A3C] hover:bg-[#F2F2F7]"
             title={soundEnabled ? 'Sunet timer activ' : 'Sunet timer oprit'}
             aria-label="Comută sunetul timerului"
           >
-            {soundEnabled ? <Volume2 className="h-4 w-4 text-[#355E43]" /> : <VolumeX className="h-4 w-4 text-[#9A8B7A]" />}
+            {soundEnabled ? <Volume2 className="h-4 w-4 text-[#248A3D]" /> : <VolumeX className="h-4 w-4 text-[#8E8E93]" />}
           </button>
         </div>
 
-        <div className="text-[10.5px] leading-snug text-[#5C4E42]">
+        <div className="text-[10.5px] leading-snug text-[#6E6E73]">
           {planMode === 'A' ? (
             <span>
-              <strong className="text-[#264E34]">Varianta Completă (zi normală):</strong> toate cele 8 exerciții ({phaseConfig.planADurationMin} min).
+              <strong className="text-[#1E7E34]">Varianta Completă (zi normală):</strong> toate cele 8 exerciții ({phaseConfig.planADurationMin} min).
             </span>
           ) : (
             <span>
@@ -274,8 +274,8 @@ export const LiveBackRoutineCoach: React.FC<LiveBackRoutineCoachProps> = ({
           )}
         </div>
 
-        <div className="text-[11px] text-[#5C4E42]">
-          <strong className="text-[#2C241E]">
+        <div className="text-[11px] text-[#6E6E73]">
+          <strong className="text-[#1C1C1E]">
             {phaseConfig.title} ({phaseConfig.monthsLabel}):
           </strong>{' '}
           {phaseConfig.summary}
@@ -290,7 +290,7 @@ export const LiveBackRoutineCoach: React.FC<LiveBackRoutineCoachProps> = ({
 
       {/* GUIDED STEP-BY-STEP PLAYER (WHEN ACTIVE) */}
       {playerActive && currentStep ? (
-        <div className="space-y-3 rounded-2xl border-2 border-[#68B082] bg-[#1F2F25] p-4 text-[#F6ECE0] shadow-lg">
+        <div className="space-y-3 rounded-2xl border-2 border-[#68B082] bg-[#1F2F25] p-4 text-[#FFFFFF] shadow-lg">
           {/* Progress Segments */}
           <div className="flex gap-1">
             {steps.map((s, idx) => (
@@ -307,7 +307,7 @@ export const LiveBackRoutineCoach: React.FC<LiveBackRoutineCoachProps> = ({
             <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#9BE0B3] tabular-nums">
               Ex. {stepIdx + 1} / {steps.length} · {currentStep.equipmentTag}
             </span>
-            <span className="rounded-full bg-white/12 px-2 py-0.5 text-[10px] font-bold text-[#F5D692]">
+            <span className="rounded-full bg-white/12 px-2 py-0.5 text-[10px] font-bold text-[#FFB340]">
               Plan {planMode}
             </span>
           </div>
@@ -327,7 +327,7 @@ export const LiveBackRoutineCoach: React.FC<LiveBackRoutineCoachProps> = ({
             onClick={() =>
               onOpenVisualGuide?.(resolveExerciseGuide(currentStep.id, currentStep.name), currentStep.name)
             }
-            className="relative block w-full overflow-hidden rounded-2xl border border-[#C8AE82]/60 bg-[#FAF6EC] shadow-inner transition hover:brightness-[0.98]"
+            className="relative block w-full overflow-hidden rounded-2xl border border-[#D1D1D6]/60 bg-[#FFFFFF] shadow-inner transition hover:brightness-[0.98]"
             title="Apasă pentru ghidul detaliat în 3 pași"
           >
             <div className="aspect-[6/4] w-full">
@@ -336,7 +336,7 @@ export const LiveBackRoutineCoach: React.FC<LiveBackRoutineCoachProps> = ({
                 animated
               />
             </div>
-            <span className="pointer-events-none absolute bottom-1.5 right-2 rounded-full bg-[#2C241E]/80 px-2 py-0.5 text-[9.5px] font-bold text-[#F5D692]">
+            <span className="pointer-events-none absolute bottom-1.5 right-2 rounded-full bg-[#1C1C1E]/80 px-2 py-0.5 text-[9.5px] font-bold text-[#FFB340]">
               Apasă pt. pași detaliați
             </span>
           </button>
@@ -344,7 +344,7 @@ export const LiveBackRoutineCoach: React.FC<LiveBackRoutineCoachProps> = ({
           <p className="rounded-xl bg-white/8 p-2.5 text-xs leading-relaxed text-[#E3ECE6]">{currentStep.cue}</p>
 
           {currentStep.kneelingMatTip && (
-            <div className="rounded-xl bg-[#D8A754]/20 px-2.5 py-1.5 text-[11px] font-semibold text-[#F8DF9F]">
+            <div className="rounded-xl bg-[#007AFF]/20 px-2.5 py-1.5 text-[11px] font-semibold text-[#F8DF9F]">
               Tip: Îndoaie salteaua sub genunchi pentru confort.
             </div>
           )}
@@ -363,7 +363,7 @@ export const LiveBackRoutineCoach: React.FC<LiveBackRoutineCoachProps> = ({
                 )}
               </div>
 
-              <div className="my-2 font-display text-4xl font-bold text-[#F5D692] tabular-nums">
+              <div className="my-2 font-display text-4xl font-bold text-[#FFB340] tabular-nums">
                 {Math.floor(secondsLeft / 60)}:{String(secondsLeft % 60).padStart(2, '0')}
               </div>
 
@@ -393,7 +393,7 @@ export const LiveBackRoutineCoach: React.FC<LiveBackRoutineCoachProps> = ({
                       setTimerRunning(true);
                       if (soundEnabled) playGentleChime('step');
                     }}
-                    className="inline-flex items-center gap-1 rounded-xl bg-[#D8A754] px-3 py-1.5 text-xs font-extrabold text-[#1E150D]"
+                    className="inline-flex items-center gap-1 rounded-xl bg-[#007AFF] px-3 py-1.5 text-xs font-extrabold text-[#1E150D]"
                   >
                     Set {timerSetIdx + 1} ({currentStep.timerSec}s)
                   </button>
@@ -456,22 +456,22 @@ export const LiveBackRoutineCoach: React.FC<LiveBackRoutineCoachProps> = ({
         <>
           {/* Completion Celebration Card (if just finished) */}
           {playerFinished && (
-            <div className="flex items-center justify-between gap-2 rounded-2xl border border-[#355E43] bg-[#E3EFE4] p-3 text-xs text-[#1F3F2A]">
+            <div className="flex items-center justify-between gap-2 rounded-2xl border border-[#248A3D] bg-[#E3EFE4] p-3 text-xs text-[#1F3F2A]">
               <div className="flex items-center gap-2">
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#355E43] text-white">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#248A3D] text-white">
                   <Check className="h-4 w-4 stroke-[3]" />
                 </div>
                 <div>
                   <div className="font-bold">Postură & Spate finalizată (Plan {planMode} · {estimatedMin}m)!</div>
                   <div className="text-[10.5px] text-[#375A43]">
-                    Obiceiul de spate bifat automat azi + XP pentru Cazarmă.
+                    Obiceiul de spate bifat automat azi + XP pentru Sală.
                   </div>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={startGuidedPlayer}
-                className="shrink-0 rounded-lg bg-[#355E43] px-2.5 py-1 text-[10px] font-bold text-white"
+                className="shrink-0 rounded-lg bg-[#248A3D] px-2.5 py-1 text-[10px] font-bold text-white"
               >
                 Repetă
               </button>
@@ -484,7 +484,7 @@ export const LiveBackRoutineCoach: React.FC<LiveBackRoutineCoachProps> = ({
             onClick={startGuidedPlayer}
             className={`flex w-full items-center justify-center gap-2 rounded-2xl py-3 text-xs font-extrabold shadow-md transition hover:brightness-110 active:scale-[0.99] ${
               alreadyDoneToday
-                ? 'border border-[#355E43]/40 bg-[#EFE7D6] text-[#244A31]'
+                ? 'border border-[#248A3D]/40 bg-[#F2F2F7] text-[#244A31]'
                 : 'bg-gradient-to-r from-[#2E583D] to-[#3A6E4D] text-white'
             }`}
           >
@@ -496,7 +496,7 @@ export const LiveBackRoutineCoach: React.FC<LiveBackRoutineCoachProps> = ({
 
           {/* Quick Interactive Checklist (check off directly without player if preferred) */}
           <div className="space-y-1.5">
-            <div className="flex items-center justify-between px-1 text-[10.5px] font-bold uppercase tracking-wider text-[#6B5B4D]">
+            <div className="flex items-center justify-between px-1 text-[10.5px] font-bold uppercase tracking-wider text-[#6E6E73]">
               <span>Checklist Rapid ({checkedCount}/{steps.length})</span>
               <span>Plan {planMode}</span>
             </div>
@@ -511,7 +511,7 @@ export const LiveBackRoutineCoach: React.FC<LiveBackRoutineCoachProps> = ({
                 <div
                   key={step.id}
                   className={`rounded-xl border transition ${
-                    checked ? 'border-[#355E43]/40 bg-[#E3ECDF]' : 'border-[#D8CAB0] bg-[#FAF6EC]'
+                    checked ? 'border-[#248A3D]/40 bg-[#EBF5EE]' : 'border-[#E5E5EA] bg-[#FFFFFF]'
                   }`}
                 >
                   <div className="flex items-center gap-2 px-2.5 py-2">
@@ -531,8 +531,8 @@ export const LiveBackRoutineCoach: React.FC<LiveBackRoutineCoachProps> = ({
                       <div
                         className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition ${
                           checked
-                            ? 'border-[#355E43] bg-[#355E43] text-white'
-                            : 'border-[#B6A58A] bg-white'
+                            ? 'border-[#248A3D] bg-[#248A3D] text-white'
+                            : 'border-[#C7C7CC] bg-white'
                         }`}
                       >
                         {checked && <Check className="h-3 w-3 stroke-[3]" />}
@@ -540,13 +540,13 @@ export const LiveBackRoutineCoach: React.FC<LiveBackRoutineCoachProps> = ({
                       <div className="min-w-0 flex-1">
                         <div
                           className={`text-xs font-bold leading-snug ${
-                            checked ? 'text-[#264631] line-through opacity-80' : 'text-[#2C241E]'
+                            checked ? 'text-[#264631] line-through opacity-80' : 'text-[#1C1C1E]'
                           }`}
                         >
                           {step.order}. {step.name}
                         </div>
-                        <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10px] text-[#6B5B4D] tabular-nums">
-                          <span className="font-semibold text-[#4E4136]">{rxText}</span>
+                        <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10px] text-[#6E6E73] tabular-nums">
+                          <span className="font-semibold text-[#3A3A3C]">{rxText}</span>
                           <span>· {step.equipmentTag}</span>
                         </div>
                       </div>
@@ -555,7 +555,7 @@ export const LiveBackRoutineCoach: React.FC<LiveBackRoutineCoachProps> = ({
                     <button
                       type="button"
                       onClick={() => setExpandedCueId(isCueOpen ? null : step.id)}
-                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#EFE7D6] text-[#5C4E42] hover:bg-[#E2D4BA]"
+                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F2F2F7] text-[#6E6E73] hover:bg-[#E5E5EA]"
                       aria-label="Detalii tehnică"
                     >
                       <Info className="h-3.5 w-3.5" />
@@ -563,10 +563,10 @@ export const LiveBackRoutineCoach: React.FC<LiveBackRoutineCoachProps> = ({
                   </div>
 
                   {isCueOpen && (
-                    <div className="border-t border-[#E6DAC4] bg-white/75 px-3 py-2 text-[11px] leading-relaxed text-[#4E4136]">
+                    <div className="border-t border-[#E5E5EA] bg-white/75 px-3 py-2 text-[11px] leading-relaxed text-[#3A3A3C]">
                       <p>{step.cue}</p>
                       {step.kneelingMatTip && (
-                        <p className="mt-1 font-semibold text-[#8A6228]">
+                        <p className="mt-1 font-semibold text-[#C86D00]">
                           Tip: Îndoaie salteaua sub genunchi pentru confort.
                         </p>
                       )}
@@ -579,7 +579,7 @@ export const LiveBackRoutineCoach: React.FC<LiveBackRoutineCoachProps> = ({
             <button
               type="button"
               onClick={finishRoutine}
-              className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#355E43]/40 bg-[#EFE7D6] py-2.5 text-xs font-extrabold text-[#254A32] transition hover:bg-[#E2ECDF]"
+              className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#248A3D]/40 bg-[#F2F2F7] py-2.5 text-xs font-extrabold text-[#254A32] transition hover:bg-[#E2ECDF]"
             >
               <Check className="h-4 w-4 stroke-[3]" />
               {alreadyDoneToday
@@ -591,26 +591,26 @@ export const LiveBackRoutineCoach: React.FC<LiveBackRoutineCoachProps> = ({
       )}
 
       {/* Collapsible Box: 3 Reguli Ergonomice în Timpul Zilei */}
-      <div className="rounded-2xl border border-[#D8CAB0] bg-[#FAF6EC] p-3">
+      <div className="rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3">
         <button
           type="button"
           onClick={() => setShowErgonomicRules((v) => !v)}
-          className="flex w-full items-center justify-between gap-2 text-xs font-bold text-[#2C241E]"
+          className="flex w-full items-center justify-between gap-2 text-xs font-bold text-[#1C1C1E]"
         >
           <span className="flex items-center gap-1.5">
-            <ShieldCheck className="h-4 w-4 text-[#355E43]" />3 Reguli Ergonomice în Timpul Zilei
+            <ShieldCheck className="h-4 w-4 text-[#248A3D]" />3 Reguli Ergonomice în Timpul Zilei
           </span>
-          {showErgonomicRules ? <ChevronUp className="h-4 w-4 text-[#6B5B4D]" /> : <ChevronDown className="h-4 w-4 text-[#6B5B4D]" />}
+          {showErgonomicRules ? <ChevronUp className="h-4 w-4 text-[#6E6E73]" /> : <ChevronDown className="h-4 w-4 text-[#6E6E73]" />}
         </button>
 
         {showErgonomicRules && (
-          <div className="mt-2.5 space-y-2 border-t border-[#EAE0CC] pt-2.5">
+          <div className="mt-2.5 space-y-2 border-t border-[#EBEBF0] pt-2.5">
             {ERGONOMIC_DAILY_RULES.map((rule, idx) => (
-              <div key={rule.id} className="rounded-xl bg-[#EFE7D6] px-2.5 py-2 text-[11px]">
-                <div className="font-bold text-[#2C241E]">
+              <div key={rule.id} className="rounded-xl bg-[#F2F2F7] px-2.5 py-2 text-[11px]">
+                <div className="font-bold text-[#1C1C1E]">
                   {idx + 1}. {rule.title}
                 </div>
-                <p className="mt-0.5 leading-snug text-[#5C4E42]">{rule.detail}</p>
+                <p className="mt-0.5 leading-snug text-[#6E6E73]">{rule.detail}</p>
               </div>
             ))}
           </div>

@@ -7,7 +7,7 @@ import type {
   NutritionPreferencesState,
 } from '../types/nutrition';
 
-const STORAGE_KEY = 'cronica_nutrition_52w_v2';
+const STORAGE_KEY = 'cronica_ios_nutrition_52w_v2';
 
 export const DEFAULT_NUTRITION_PREFS: NutritionPreferencesState = {
   globalServings: 1,

@@ -85,16 +85,16 @@ export const LEVEL_XP_FLOORS: number[] = (() => {
 export const TOTAL_XP_FOR_MAX_LEVEL = LEVEL_XP_FLOORS[MAX_PLAYER_LEVEL];
 
 export function getPlayerRankTitle(level: number): string {
-  if (level >= 100) return 'Legenda Capitalei';
-  if (level >= 90) return 'Mare Maestru';
-  if (level >= 75) return 'Maestru al Disciplinei';
-  if (level >= 60) return 'Comandant Alpin';
-  if (level >= 45) return 'Veteran';
-  if (level >= 30) return 'Cavaler al Rutinei';
-  if (level >= 20) return 'Cercetaș';
-  if (level >= 10) return 'Călător';
-  if (level >= 4) return 'Ucenic';
-  return 'Începător';
+  if (level >= 100) return 'Legendă';
+  if (level >= 90) return 'Maestru';
+  if (level >= 75) return 'Vârf de Formă';
+  if (level >= 60) return 'Elită';
+  if (level >= 45) return 'Disciplinat';
+  if (level >= 30) return 'Constant';
+  if (level >= 20) return 'Activ';
+  if (level >= 10) return 'Hotărât';
+  if (level >= 4) return 'În Mișcare';
+  return 'Început';
 }
 
 export interface PlayerXpBreakdownItem {
@@ -265,12 +265,12 @@ export function computePlayerLevel(state: CronicaState, todayISO: string): Playe
     : Math.min(99, Math.round((xpIntoCurrentLevel / xpNeededForNextLevel) * 100));
 
   const breakdown: PlayerXpBreakdownItem[] = [
-    { id: 'habits', label: 'Obiceiuri Zilnice', xp: Math.round(habitsXp), accent: '#355E43' },
-    { id: 'fitness', label: 'Sală, Spate & Rotulă', xp: Math.round(fitnessXp), accent: '#A6543A' },
-    { id: 'nutrition', label: 'Apă & Nutriție', xp: Math.round(nutritionWaterXp), accent: '#3A6F8F' },
-    { id: 'career', label: 'Deep Work & Carieră', xp: Math.round(careerXp), accent: '#B57F2E' },
-    { id: 'reading', label: 'Lectură & Cărți', xp: Math.round(readingXp), accent: '#446072' },
-    { id: 'chronicle', label: 'Somn, Analize & Jurnal', xp: Math.round(sleepChronicleXp), accent: '#695A82' },
+    { id: 'habits', label: 'Obiceiuri Zilnice', xp: Math.round(habitsXp), accent: '#007AFF' },
+    { id: 'fitness', label: 'Sală, Spate & Rotulă', xp: Math.round(fitnessXp), accent: '#FA114F' },
+    { id: 'nutrition', label: 'Apă & Nutriție', xp: Math.round(nutritionWaterXp), accent: '#30D158' },
+    { id: 'career', label: 'Deep Work & Carieră', xp: Math.round(careerXp), accent: '#FF9500' },
+    { id: 'reading', label: 'Lectură & Cărți', xp: Math.round(readingXp), accent: '#00C7BE' },
+    { id: 'chronicle', label: 'Somn, Analize & Jurnal', xp: Math.round(sleepChronicleXp), accent: '#5856D6' },
   ];
 
   return {

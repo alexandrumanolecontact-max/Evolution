@@ -196,7 +196,7 @@ export const ChronicleModule: React.FC<{
     { id: ChronicleTabId; label: string }[]
   > = {
     stats_group: [
-      { id: 'stats', label: 'RPG & Grafice' },
+      { id: 'stats', label: 'Statistici' },
       { id: 'insights', label: 'Insights' },
       { id: 'measurements', label: 'Corp' },
       { id: 'roadmap', label: '6 Luni' },
@@ -207,15 +207,15 @@ export const ChronicleModule: React.FC<{
       { id: 'worldmap', label: 'Harta Lumii' },
     ],
     story_group: [
-      { id: 'chronicler', label: 'Cronicar' },
+      { id: 'chronicler', label: 'Poveste' },
       { id: 'wrapped', label: 'Wrapped' },
       {
         id: 'capsules',
         label: readyCapsulesCount > 0 ? `Capsule (${readyCapsulesCount}!)` : 'Capsule',
       },
-      { id: 'monuments', label: `Trofee (${unlockedCount})` },
+      { id: 'monuments', label: `Premii (${unlockedCount})` },
     ],
-    taverna_group: [{ id: 'taverna', label: 'Tavernă' }],
+    taverna_group: [{ id: 'taverna', label: 'Cultură' }],
   };
 
   const activePillar: ChroniclePillar =
@@ -233,25 +233,25 @@ export const ChronicleModule: React.FC<{
     <div className="space-y-3">
       {/* 4 Clean Primary Pillars (zero horizontal scroll hunting!) */}
       <div className="space-y-1.5">
-        <div className="grid grid-cols-4 gap-1 rounded-xl bg-[#E6DAC4] p-1">
+        <div className="ios-segmented grid grid-cols-4 gap-1 rounded-2xl p-1">
           {[
             { pillar: 'stats_group' as ChroniclePillar, firstTab: 'stats' as ChronicleTabId, label: 'Statistici' },
             { pillar: 'calendar_group' as ChroniclePillar, firstTab: 'timemachine' as ChronicleTabId, label: 'Calendar' },
             {
               pillar: 'story_group' as ChroniclePillar,
               firstTab: 'chronicler' as ChronicleTabId,
-              label: readyCapsulesCount > 0 ? `Cronică •` : 'Cronică',
+              label: readyCapsulesCount > 0 ? `Jurnal •` : 'Jurnal',
             },
-            { pillar: 'taverna_group' as ChroniclePillar, firstTab: 'taverna' as ChronicleTabId, label: 'Tavernă' },
+            { pillar: 'taverna_group' as ChroniclePillar, firstTab: 'taverna' as ChronicleTabId, label: 'Cultură' },
           ].map((p) => (
             <button
               key={p.pillar}
               type="button"
               onClick={() => setTab(p.firstTab)}
-              className={`rounded-lg px-1.5 py-2 text-[11px] font-bold transition ${
+              className={`rounded-xl px-1.5 py-2 text-xs font-bold transition ${
                 activePillar === p.pillar
-                  ? 'bg-[#2C241E] text-[#F6ECE0] shadow-xs'
-                  : 'text-[#5C4E42] hover:bg-[#DDD0B6]'
+                  ? 'bg-white text-[#1C1C1E] shadow-xs dark:bg-[#3A3A3C] dark:text-white'
+                  : 'text-[#6E6E73] hover:text-[#1C1C1E] dark:text-[#98989D]'
               }`}
             >
               {p.label}
@@ -267,10 +267,10 @@ export const ChronicleModule: React.FC<{
                 key={st.id}
                 type="button"
                 onClick={() => setTab(st.id)}
-                className={`rounded-full px-2.5 py-1 text-[10.5px] font-bold transition ${
+                className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
                   tab === st.id
-                    ? 'bg-[#355E43] text-white shadow-xs'
-                    : 'border border-[#D8CAB0] bg-[#FAF6EC] text-[#5C4E42] hover:bg-[#EFE7D6]'
+                    ? 'bg-[#007AFF] text-white shadow-xs'
+                    : 'border border-[#E5E5EA] bg-[#FFFFFF] text-[#6E6E73] hover:bg-[#F2F2F7]'
                 }`}
               >
                 {st.label}
@@ -297,9 +297,9 @@ export const ChronicleModule: React.FC<{
       {/* 1. LIFE TIMELINE & PHOTO MEMORIES (Google Photos + Maps Timeline Spirit) */}
       {tab === 'timeline' && (
         <div className="space-y-3.5">
-          <form onSubmit={handleAddMemory} className="space-y-2.5 rounded-2xl border border-[#D8CAB0] bg-[#EFE7D6] p-3.5">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-[#2C241E]">
-              <Camera className="h-4 w-4 text-[#9E6E3B]" /> Adaugă Amintire / Poză în Cronologia Vieții
+          <form onSubmit={handleAddMemory} className="space-y-2.5 rounded-2xl border border-[#E5E5EA] bg-[#F2F2F7] p-3.5">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-[#1C1C1E]">
+              <Camera className="h-4 w-4 text-[#C86D00]" /> Adaugă Amintire / Poză în Cronologia Vieții
             </div>
             <input
               type="text"
@@ -307,7 +307,7 @@ export const ChronicleModule: React.FC<{
               value={memTitle}
               onChange={(e) => setMemTitle(e.target.value)}
               placeholder="ex. Plimbare dimineața prin Copou / Primul eveniment foto..."
-              className="w-full rounded-xl border border-[#D4C4A6] bg-white px-3 py-2 text-xs font-semibold text-[#2C241E]"
+              className="w-full rounded-xl border border-[#D1D1D6] bg-white px-3 py-2 text-xs font-semibold text-[#1C1C1E]"
             />
             <div className="grid grid-cols-3 gap-2">
               <input
@@ -315,12 +315,12 @@ export const ChronicleModule: React.FC<{
                 value={memLocation}
                 onChange={(e) => setMemLocation(e.target.value)}
                 placeholder="Locație (Iași)"
-                className="rounded-xl border border-[#D4C4A6] bg-white px-2.5 py-1.5 text-xs text-[#2C241E]"
+                className="rounded-xl border border-[#D1D1D6] bg-white px-2.5 py-1.5 text-xs text-[#1C1C1E]"
               />
               <select
                 value={memCat}
                 onChange={(e) => setMemCat(e.target.value as ChronicleMemory['category'])}
-                className="rounded-xl border border-[#D4C4A6] bg-white px-2 py-1.5 text-xs text-[#2C241E]"
+                className="rounded-xl border border-[#D1D1D6] bg-white px-2 py-1.5 text-xs text-[#1C1C1E]"
               >
                 <option value="amintire">Amintire</option>
                 <option value="foto">Fotografie</option>
@@ -334,7 +334,7 @@ export const ChronicleModule: React.FC<{
                 value={memKm}
                 onChange={(e) => setMemKm(e.target.value)}
                 placeholder="km (opț.)"
-                className="rounded-xl border border-[#D4C4A6] bg-white px-2.5 py-1.5 text-xs text-[#2C241E] tabular-nums"
+                className="rounded-xl border border-[#D1D1D6] bg-white px-2.5 py-1.5 text-xs text-[#1C1C1E] tabular-nums"
               />
             </div>
             <textarea
@@ -342,11 +342,11 @@ export const ChronicleModule: React.FC<{
               value={memBody}
               onChange={(e) => setMemBody(e.target.value)}
               placeholder="Povestea momentului, gânduri, oameni sau locuri..."
-              className="w-full rounded-xl border border-[#D4C4A6] bg-white px-3 py-2 text-xs text-[#2C241E]"
+              className="w-full rounded-xl border border-[#D1D1D6] bg-white px-3 py-2 text-xs text-[#1C1C1E]"
             />
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#C6B698] bg-[#FAF6EC] px-3 py-1.5 text-xs font-semibold text-[#4E4136] hover:bg-white">
-                <ImagePlus className="h-4 w-4 text-[#9E6E3B]" />
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#D1D1D6] bg-[#FFFFFF] px-3 py-1.5 text-xs font-semibold text-[#3A3A3C] hover:bg-white">
+                <ImagePlus className="h-4 w-4 text-[#C86D00]" />
                 {memPhotoPath ? 'Poză salvată (Blob) ✓' : 'Atașează poză'}
                 <input
                   type="file"
@@ -357,7 +357,7 @@ export const ChronicleModule: React.FC<{
               </label>
               <button
                 type="submit"
-                className="rounded-xl bg-[#9E6E3B] px-4 py-2 text-xs font-bold text-white hover:bg-[#865B2F]"
+                className="rounded-xl bg-[#C86D00] px-4 py-2 text-xs font-bold text-white hover:bg-[#865B2F]"
               >
                 Gravează în Cronică
               </button>
@@ -374,19 +374,19 @@ export const ChronicleModule: React.FC<{
           {/* Search & Filter */}
           <div className="flex gap-2">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-[#8A7A68]" />
+              <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-[#8E8E93]" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Caută după dată (2027-01), loc sau cuvânt..."
-                className="w-full rounded-xl border border-[#D4C4A6] bg-[#FAF6EC] py-2 pl-8 pr-3 text-xs text-[#2C241E]"
+                className="w-full rounded-xl border border-[#D1D1D6] bg-[#FFFFFF] py-2 pl-8 pr-3 text-xs text-[#1C1C1E]"
               />
             </div>
             <select
               value={catFilter}
               onChange={(e) => setCatFilter(e.target.value)}
-              className="rounded-xl border border-[#D4C4A6] bg-[#FAF6EC] px-2.5 py-2 text-xs font-semibold text-[#4E4136]"
+              className="rounded-xl border border-[#D1D1D6] bg-[#FFFFFF] px-2.5 py-2 text-xs font-semibold text-[#3A3A3C]"
             >
               <option value="all">Toate</option>
               <option value="milestone">Milestone</option>
@@ -400,7 +400,7 @@ export const ChronicleModule: React.FC<{
           {/* Timeline Feed */}
           <div className="space-y-2.5">
             {filteredMemories.map((m) => (
-              <article key={m.id} className="overflow-hidden rounded-2xl border border-[#D8CAB0] bg-[#FAF6EC]">
+              <article key={m.id} className="overflow-hidden rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF]">
                 {(m.photoPath || m.photoDataUrl) && (
                   <CronicaPhoto
                     photoPath={m.photoPath}
@@ -412,27 +412,27 @@ export const ChronicleModule: React.FC<{
                 <div className="p-3.5">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-bold uppercase text-[#8A6228]">
+                      <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-bold uppercase text-[#C86D00]">
                         <span>{m.date}</span>
                         <span>· {m.category}</span>
                         {m.location && (
-                          <span className="inline-flex items-center gap-0.5 text-[#5C4E42]">
+                          <span className="inline-flex items-center gap-0.5 text-[#6E6E73]">
                             · <MapPin className="h-3 w-3" /> {m.location}
                           </span>
                         )}
                         {m.kmTraveled ? <span>· {m.kmTraveled} km</span> : null}
                       </div>
-                      <h5 className="mt-0.5 font-display text-sm font-bold text-[#2C241E]">{m.title}</h5>
+                      <h5 className="mt-0.5 font-display text-sm font-bold text-[#1C1C1E]">{m.title}</h5>
                     </div>
                     <button
                       type="button"
                       onClick={() => deleteMemory(m.id)}
-                      className="rounded p-1 text-[#A49482] hover:text-[#9A3A29]"
+                      className="rounded p-1 text-[#A49482] hover:text-[#FF3B30]"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
                   </div>
-                  {m.body && <p className="mt-1.5 text-xs leading-relaxed text-[#4E4136]">{m.body}</p>}
+                  {m.body && <p className="mt-1.5 text-xs leading-relaxed text-[#3A3A3C]">{m.body}</p>}
                 </div>
               </article>
             ))}
@@ -444,90 +444,90 @@ export const ChronicleModule: React.FC<{
       {tab === 'measurements' && (
         <div className="space-y-3.5">
           <div className="grid grid-cols-3 gap-2">
-            <div className="rounded-xl border border-[#D8CAB0] bg-[#EFE7D6] p-2.5 text-center">
-              <div className="text-[10px] font-bold uppercase text-[#6B5B4D]">Greutate</div>
-              <div className="font-display text-lg font-bold text-[#2C241E] tabular-nums">
+            <div className="rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] p-2.5 text-center">
+              <div className="text-[10px] font-bold uppercase text-[#6E6E73]">Greutate</div>
+              <div className="font-display text-lg font-bold text-[#1C1C1E] tabular-nums">
                 {city.stats.latestWeightKg} kg
               </div>
-              <div className="text-[10px] text-[#355E43] tabular-nums">
+              <div className="text-[10px] text-[#248A3D] tabular-nums">
                 {weightDelta <= 0 ? `${weightDelta} kg` : `+${weightDelta} kg`}
               </div>
             </div>
-            <div className="rounded-xl border border-[#D8CAB0] bg-[#EFE7D6] p-2.5 text-center">
-              <div className="text-[10px] font-bold uppercase text-[#6B5B4D]">Talie Buric</div>
-              <div className="font-display text-lg font-bold text-[#2C241E] tabular-nums">
+            <div className="rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] p-2.5 text-center">
+              <div className="text-[10px] font-bold uppercase text-[#6E6E73]">Talie Buric</div>
+              <div className="font-display text-lg font-bold text-[#1C1C1E] tabular-nums">
                 {city.stats.latestWaistCm ? `${city.stats.latestWaistCm} cm` : '—'}
               </div>
-              <div className="text-[10px] text-[#6B5B4D]">Țintă: -4–6 cm</div>
+              <div className="text-[10px] text-[#6E6E73]">Țintă: -4–6 cm</div>
             </div>
-            <div className="rounded-xl border border-[#D8CAB0] bg-[#EFE7D6] p-2.5 text-center">
-              <div className="text-[10px] font-bold uppercase text-[#6B5B4D]">Țintă Corp</div>
-              <div className="font-display text-lg font-bold text-[#355E43] tabular-nums">
+            <div className="rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] p-2.5 text-center">
+              <div className="text-[10px] font-bold uppercase text-[#6E6E73]">Țintă Corp</div>
+              <div className="font-display text-lg font-bold text-[#248A3D] tabular-nums">
                 {state.profile.targetWeightKg} kg
               </div>
-              <div className="text-[10px] text-[#6B5B4D]">1.79 m atletic</div>
+              <div className="text-[10px] text-[#6E6E73]">1.79 m atletic</div>
             </div>
           </div>
 
           {weightChartData.length >= 2 && (
-            <div className="rounded-2xl border border-[#D8CAB0] bg-[#FAF6EC] p-3.5">
-              <div className="mb-2 text-xs font-bold text-[#2C241E]">Evoluție Greutate (kg)</div>
+            <div className="rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3.5">
+              <div className="mb-2 text-xs font-bold text-[#1C1C1E]">Evoluție Greutate (kg)</div>
               <div className="h-36 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={weightChartData}>
-                    <XAxis dataKey="date" tick={{ fontSize: 10, fill: '#6B5B4D' }} />
-                    <YAxis domain={['dataMin - 1', 'dataMax + 1']} tick={{ fontSize: 10, fill: '#6B5B4D' }} width={32} />
+                    <XAxis dataKey="date" tick={{ fontSize: 10, fill: '#6E6E73' }} />
+                    <YAxis domain={['dataMin - 1', 'dataMax + 1']} tick={{ fontSize: 10, fill: '#6E6E73' }} width={32} />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: '#2C241E',
+                        backgroundColor: '#1C1C1E',
                         border: 'none',
                         borderRadius: '10px',
-                        color: '#F6F1E5',
+                        color: '#F2F2F7',
                         fontSize: '12px',
                       }}
                     />
-                    <Line type="monotone" dataKey="kg" stroke="#355E43" strokeWidth={2.5} dot={{ r: 4 }} />
+                    <Line type="monotone" dataKey="kg" stroke="#248A3D" strokeWidth={2.5} dot={{ r: 4 }} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>
             </div>
           )}
 
-          <form onSubmit={handleAddMeasurement} className="space-y-2.5 rounded-2xl border border-[#D8CAB0] bg-[#EFE7D6] p-3.5">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-[#2C241E]">
-              <Scale className="h-4 w-4 text-[#355E43]" /> Jurnal Măsurători Bi-Săptămânale (Ziua 1 / 14 / 30...)
+          <form onSubmit={handleAddMeasurement} className="space-y-2.5 rounded-2xl border border-[#E5E5EA] bg-[#F2F2F7] p-3.5">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-[#1C1C1E]">
+              <Scale className="h-4 w-4 text-[#248A3D]" /> Jurnal Măsurători Bi-Săptămânale (Ziua 1 / 14 / 30...)
             </div>
             <div className="grid grid-cols-3 gap-2">
               <label className="block">
-                <span className="text-[10px] font-semibold text-[#5C4E42]">Greutate (kg)</span>
+                <span className="text-[10px] font-semibold text-[#6E6E73]">Greutate (kg)</span>
                 <input
                   type="number"
                   step="0.1"
                   value={weightKg}
                   onChange={(e) => setWeightKg(e.target.value)}
-                  className="mt-0.5 w-full rounded-xl border border-[#D4C4A6] bg-white px-2.5 py-2 text-xs font-bold tabular-nums"
+                  className="mt-0.5 w-full rounded-xl border border-[#D1D1D6] bg-white px-2.5 py-2 text-xs font-bold tabular-nums"
                 />
               </label>
               <label className="block">
-                <span className="text-[10px] font-semibold text-[#5C4E42]">Talie (cm)</span>
+                <span className="text-[10px] font-semibold text-[#6E6E73]">Talie (cm)</span>
                 <input
                   type="number"
                   step="0.5"
                   value={waistCm}
                   onChange={(e) => setWaistCm(e.target.value)}
                   placeholder="ex. 88"
-                  className="mt-0.5 w-full rounded-xl border border-[#D4C4A6] bg-white px-2.5 py-2 text-xs font-bold tabular-nums"
+                  className="mt-0.5 w-full rounded-xl border border-[#D1D1D6] bg-white px-2.5 py-2 text-xs font-bold tabular-nums"
                 />
               </label>
               <label className="block">
-                <span className="text-[10px] font-semibold text-[#5C4E42]">Energie (1-10)</span>
+                <span className="text-[10px] font-semibold text-[#6E6E73]">Energie (1-10)</span>
                 <input
                   type="number"
                   min={1}
                   max={10}
                   value={energyAvg}
                   onChange={(e) => setEnergyAvg(e.target.value)}
-                  className="mt-0.5 w-full rounded-xl border border-[#D4C4A6] bg-white px-2.5 py-2 text-xs font-bold tabular-nums"
+                  className="mt-0.5 w-full rounded-xl border border-[#D1D1D6] bg-white px-2.5 py-2 text-xs font-bold tabular-nums"
                 />
               </label>
             </div>
@@ -544,105 +544,105 @@ export const ChronicleModule: React.FC<{
             </button>
 
             {showExtraBiomarkers && (
-              <div className="grid grid-cols-3 gap-2 rounded-xl border border-[#DFD2BA] bg-[#FAF6EC] p-2.5">
+              <div className="grid grid-cols-3 gap-2 rounded-xl border border-[#E5E5EA] bg-[#FFFFFF] p-2.5">
                 <label className="block">
-                  <span className="text-[10px] font-semibold text-[#5C4E42]">Grăsime (%)</span>
+                  <span className="text-[10px] font-semibold text-[#6E6E73]">Grăsime (%)</span>
                   <input
                     type="number"
                     step="0.1"
                     value={bodyFatPct}
                     onChange={(e) => setBodyFatPct(e.target.value)}
                     placeholder="18.5"
-                    className="mt-0.5 w-full rounded-lg border border-[#D4C4A6] bg-white px-2 py-1.5 text-xs font-bold tabular-nums"
+                    className="mt-0.5 w-full rounded-lg border border-[#D1D1D6] bg-white px-2 py-1.5 text-xs font-bold tabular-nums"
                   />
                 </label>
                 <label className="block">
-                  <span className="text-[10px] font-semibold text-[#5C4E42]">Piept (cm)</span>
+                  <span className="text-[10px] font-semibold text-[#6E6E73]">Piept (cm)</span>
                   <input
                     type="number"
                     step="0.5"
                     value={chestCm}
                     onChange={(e) => setChestCm(e.target.value)}
                     placeholder="101"
-                    className="mt-0.5 w-full rounded-lg border border-[#D4C4A6] bg-white px-2 py-1.5 text-xs font-bold tabular-nums"
+                    className="mt-0.5 w-full rounded-lg border border-[#D1D1D6] bg-white px-2 py-1.5 text-xs font-bold tabular-nums"
                   />
                 </label>
                 <label className="block">
-                  <span className="text-[10px] font-semibold text-[#5C4E42]">Braț (cm)</span>
+                  <span className="text-[10px] font-semibold text-[#6E6E73]">Braț (cm)</span>
                   <input
                     type="number"
                     step="0.1"
                     value={armCm}
                     onChange={(e) => setArmCm(e.target.value)}
                     placeholder="35"
-                    className="mt-0.5 w-full rounded-lg border border-[#D4C4A6] bg-white px-2 py-1.5 text-xs font-bold tabular-nums"
+                    className="mt-0.5 w-full rounded-lg border border-[#D1D1D6] bg-white px-2 py-1.5 text-xs font-bold tabular-nums"
                   />
                 </label>
                 <label className="block">
-                  <span className="text-[10px] font-semibold text-[#5C4E42]">Coapsă (cm)</span>
+                  <span className="text-[10px] font-semibold text-[#6E6E73]">Coapsă (cm)</span>
                   <input
                     type="number"
                     step="0.5"
                     value={thighCm}
                     onChange={(e) => setThighCm(e.target.value)}
                     placeholder="56"
-                    className="mt-0.5 w-full rounded-lg border border-[#D4C4A6] bg-white px-2 py-1.5 text-xs font-bold tabular-nums"
+                    className="mt-0.5 w-full rounded-lg border border-[#D1D1D6] bg-white px-2 py-1.5 text-xs font-bold tabular-nums"
                   />
                 </label>
                 <label className="block">
-                  <span className="text-[10px] font-semibold text-[#5C4E42]">LDL (mg/dL)</span>
+                  <span className="text-[10px] font-semibold text-[#6E6E73]">LDL (mg/dL)</span>
                   <input
                     type="number"
                     value={ldlVal}
                     onChange={(e) => setLdlVal(e.target.value)}
                     placeholder="145"
-                    className="mt-0.5 w-full rounded-lg border border-[#D4C4A6] bg-white px-2 py-1.5 text-xs font-bold tabular-nums"
+                    className="mt-0.5 w-full rounded-lg border border-[#D1D1D6] bg-white px-2 py-1.5 text-xs font-bold tabular-nums"
                   />
                 </label>
                 <label className="block">
-                  <span className="text-[10px] font-semibold text-[#5C4E42]">Puls repaus</span>
+                  <span className="text-[10px] font-semibold text-[#6E6E73]">Puls repaus</span>
                   <input
                     type="number"
                     value={restingHr}
                     onChange={(e) => setRestingHr(e.target.value)}
                     placeholder="64 bpm"
-                    className="mt-0.5 w-full rounded-lg border border-[#D4C4A6] bg-white px-2 py-1.5 text-xs font-bold tabular-nums"
+                    className="mt-0.5 w-full rounded-lg border border-[#D1D1D6] bg-white px-2 py-1.5 text-xs font-bold tabular-nums"
                   />
                 </label>
                 <label className="block">
-                  <span className="text-[10px] font-semibold text-[#5C4E42]">TA Sistol.</span>
+                  <span className="text-[10px] font-semibold text-[#6E6E73]">TA Sistol.</span>
                   <input
                     type="number"
                     value={bpSys}
                     onChange={(e) => setBpSys(e.target.value)}
                     placeholder="120"
-                    className="mt-0.5 w-full rounded-lg border border-[#D4C4A6] bg-white px-2 py-1.5 text-xs font-bold tabular-nums"
+                    className="mt-0.5 w-full rounded-lg border border-[#D1D1D6] bg-white px-2 py-1.5 text-xs font-bold tabular-nums"
                   />
                 </label>
                 <label className="block">
-                  <span className="text-[10px] font-semibold text-[#5C4E42]">TA Diastol.</span>
+                  <span className="text-[10px] font-semibold text-[#6E6E73]">TA Diastol.</span>
                   <input
                     type="number"
                     value={bpDia}
                     onChange={(e) => setBpDia(e.target.value)}
                     placeholder="80"
-                    className="mt-0.5 w-full rounded-lg border border-[#D4C4A6] bg-white px-2 py-1.5 text-xs font-bold tabular-nums"
+                    className="mt-0.5 w-full rounded-lg border border-[#D1D1D6] bg-white px-2 py-1.5 text-xs font-bold tabular-nums"
                   />
                 </label>
                 <label className="block">
-                  <span className="text-[10px] font-semibold text-[#5C4E42]">Glicemie</span>
+                  <span className="text-[10px] font-semibold text-[#6E6E73]">Glicemie</span>
                   <input
                     type="number"
                     value={glucoseVal}
                     onChange={(e) => setGlucoseVal(e.target.value)}
                     placeholder="88"
-                    className="mt-0.5 w-full rounded-lg border border-[#D4C4A6] bg-white px-2 py-1.5 text-xs font-bold tabular-nums"
+                    className="mt-0.5 w-full rounded-lg border border-[#D1D1D6] bg-white px-2 py-1.5 text-xs font-bold tabular-nums"
                   />
                 </label>
               </div>
             )}
             <div className="flex flex-wrap gap-2">
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#C6B698] bg-[#FAF6EC] px-2.5 py-1.5 text-[11px] font-semibold text-[#4E4136]">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#D1D1D6] bg-[#FFFFFF] px-2.5 py-1.5 text-[11px] font-semibold text-[#3A3A3C]">
                 <ImagePlus className="h-3.5 w-3.5" /> {photoFrontPath ? 'Poză Față ✓' : 'Poză Față (privat)'}
                 <input
                   type="file"
@@ -651,7 +651,7 @@ export const ChronicleModule: React.FC<{
                   onChange={(e) => handlePhotoUpload(e, 'measurements', setPhotoFrontPath)}
                 />
               </label>
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#C6B698] bg-[#FAF6EC] px-2.5 py-1.5 text-[11px] font-semibold text-[#4E4136]">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#D1D1D6] bg-[#FFFFFF] px-2.5 py-1.5 text-[11px] font-semibold text-[#3A3A3C]">
                 <ImagePlus className="h-3.5 w-3.5" /> {photoSidePath ? 'Poză Profil ✓' : 'Poză Profil (privat)'}
                 <input
                   type="file"
@@ -666,27 +666,27 @@ export const ChronicleModule: React.FC<{
               value={measNotes}
               onChange={(e) => setMeasNotes(e.target.value)}
               placeholder="Notiță progres (ex. Ziua 14 — zero balonare, postură mai dreaptă)..."
-              className="w-full rounded-xl border border-[#D4C4A6] bg-white px-3 py-2 text-xs"
+              className="w-full rounded-xl border border-[#D1D1D6] bg-white px-3 py-2 text-xs"
             />
-            <button type="submit" className="w-full rounded-xl bg-[#355E43] py-2 text-xs font-bold text-white">
+            <button type="submit" className="w-full rounded-xl bg-[#248A3D] py-2 text-xs font-bold text-white">
               Salvează Măsurătoarea
             </button>
           </form>
 
           <div className="space-y-2">
             {state.measurements.map((m) => (
-              <div key={m.id} className="rounded-xl border border-[#D8CAB0] bg-[#FAF6EC] p-3 text-xs">
-                <div className="flex items-center justify-between font-bold text-[#2C241E]">
+              <div key={m.id} className="rounded-xl border border-[#E5E5EA] bg-[#FFFFFF] p-3 text-xs">
+                <div className="flex items-center justify-between font-bold text-[#1C1C1E]">
                   <span>{m.date}</span>
                   <button
                     type="button"
                     onClick={() => deleteMeasurement(m.id)}
-                    className="p-1 text-[#A49482] hover:text-[#9A3A29]"
+                    className="p-1 text-[#A49482] hover:text-[#FF3B30]"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
                 </div>
-                <div className="mt-1 flex flex-wrap gap-3 text-[11px] font-semibold text-[#4E4136] tabular-nums">
+                <div className="mt-1 flex flex-wrap gap-3 text-[11px] font-semibold text-[#3A3A3C] tabular-nums">
                   {m.weightKg && <span>Greutate: {m.weightKg} kg</span>}
                   {m.waistCm && <span>Talie: {m.waistCm} cm</span>}
                   {m.bodyFatPct && <span>Grăsime: {m.bodyFatPct}%</span>}
@@ -721,7 +721,7 @@ export const ChronicleModule: React.FC<{
                     )}
                   </div>
                 )}
-                {m.notes && <p className="mt-1 italic text-[#6B5B4D]">{m.notes}</p>}
+                {m.notes && <p className="mt-1 italic text-[#6E6E73]">{m.notes}</p>}
               </div>
             ))}
           </div>
@@ -731,10 +731,10 @@ export const ChronicleModule: React.FC<{
       {/* 3. MONUMENTS & REAL ACHIEVEMENTS */}
       {tab === 'monuments' && (
         <div className="space-y-2.5">
-          <div className="rounded-xl border border-[#D8CAB0] bg-[#EFE7D6] p-3 text-xs text-[#4E4136]">
-            <Trophy className="mr-1.5 inline h-4 w-4 text-[#B57F2E]" />
-            <strong>Galeria Monumentelor ({unlockedCount}/{city.achievements.length} deblocate):</strong> Fiecare
-            realizare reală ridică un monument permanent în Piața Cronicilor.
+          <div className="rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] p-3 text-xs text-[#3A3A3C]">
+            <Trophy className="mr-1.5 inline h-4 w-4 text-[#FF9500]" />
+            <strong>Galeria Premiilor ({unlockedCount}/{city.achievements.length} deblocate):</strong> Fiecare
+            realizare reală ridică un monument permanent în Progres & Arhivă.
           </div>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {city.achievements.map((a) => (
@@ -742,30 +742,30 @@ export const ChronicleModule: React.FC<{
                 key={a.id}
                 className={`rounded-2xl border p-3 ${
                   a.unlocked
-                    ? 'border-[#C69A52] bg-gradient-to-br from-[#FBF2DC] to-[#EFE0BE]'
-                    : 'border-[#D8CAB0] bg-[#FAF6EC]'
+                    ? 'border-[#FF9500] bg-gradient-to-br from-[#FBF2DC] to-[#EFE0BE]'
+                    : 'border-[#E5E5EA] bg-[#FFFFFF]'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <div
                       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${
-                        a.unlocked ? 'bg-[#A97A38] text-white' : 'bg-[#E5DAC5] text-[#7D6E5D]'
+                        a.unlocked ? 'bg-[#007AFF] text-white' : 'bg-[#E5E5EA] text-[#8E8E93]'
                       }`}
                     >
                       <Award className="h-4 w-4" />
                     </div>
                     <div>
-                      <div className="text-xs font-bold text-[#2C241E]">{a.title}</div>
+                      <div className="text-xs font-bold text-[#1C1C1E]">{a.title}</div>
                       <div className="text-[10px] font-bold text-[#7A5B2C] tabular-nums">{a.progressText}</div>
                     </div>
                   </div>
                 </div>
-                <p className="mt-1.5 text-[11px] leading-snug text-[#5C4E42]">{a.description}</p>
-                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#DFD2BA]">
+                <p className="mt-1.5 text-[11px] leading-snug text-[#6E6E73]">{a.description}</p>
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#E5E5EA]">
                   <div
                     style={{ width: `${Math.max(3, a.progressPercent)}%` }}
-                    className={`h-full rounded-full ${a.unlocked ? 'bg-[#355E43]' : 'bg-[#B57F2E]'}`}
+                    className={`h-full rounded-full ${a.unlocked ? 'bg-[#248A3D]' : 'bg-[#FF9500]'}`}
                   />
                 </div>
               </div>
@@ -777,36 +777,36 @@ export const ChronicleModule: React.FC<{
       {/* 5. TRANSFORMATION ROADMAP (30 Days / 3 Months / 6 Months — Chapter 9) */}
       {tab === 'roadmap' && (
         <div className="space-y-3">
-          <div className="rounded-xl border border-[#D8CAB0] bg-[#EFE7D6] p-3 text-xs text-[#4E4136]">
-            <Compass className="mr-1.5 inline h-4 w-4 text-[#355E43]" />
+          <div className="rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] p-3 text-xs text-[#3A3A3C]">
+            <Compass className="mr-1.5 inline h-4 w-4 text-[#248A3D]" />
             <strong>Harta Rezultatelor Realiste (Capitolul 9):</strong> Dacă respecți sistemul în proporție de 85–90%,
             iată ce se întâmplă la 30 zile, 3 luni și 6 luni.
           </div>
           {TRANSFORMATION_ROADMAP.map((r) => {
             const pct = Math.min(100, Math.round((city.stats.totalDaysLogged / r.daysTarget) * 100));
             return (
-              <div key={r.horizon} className="rounded-2xl border border-[#D8CAB0] bg-[#FAF6EC] p-3.5">
+              <div key={r.horizon} className="rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3.5">
                 <div className="flex items-center justify-between">
-                  <h4 className="font-display text-sm font-bold text-[#2C241E]">{r.horizon}</h4>
-                  <span className="rounded-full bg-[#EFE7D6] px-2.5 py-0.5 text-[11px] font-bold text-[#6E563B] tabular-nums">
+                  <h4 className="font-display text-sm font-bold text-[#1C1C1E]">{r.horizon}</h4>
+                  <span className="rounded-full bg-[#F2F2F7] px-2.5 py-0.5 text-[11px] font-bold text-[#6E563B] tabular-nums">
                     {city.stats.totalDaysLogged}/{r.daysTarget} zile ({pct}%)
                   </span>
                 </div>
                 <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#E3D8C2]">
-                  <div style={{ width: `${Math.max(3, pct)}%` }} className="h-full rounded-full bg-[#355E43]" />
+                  <div style={{ width: `${Math.max(3, pct)}%` }} className="h-full rounded-full bg-[#248A3D]" />
                 </div>
                 <dl className="mt-2.5 space-y-1.5 text-xs">
                   <div>
                     <dt className="font-bold text-[#8A5434]">Corp & Compoziție:</dt>
-                    <dd className="text-[#4E4136]">{r.body}</dd>
+                    <dd className="text-[#3A3A3C]">{r.body}</dd>
                   </div>
                   <div>
-                    <dt className="font-bold text-[#355E43]">Sănătate, LDL & Genunchi:</dt>
-                    <dd className="text-[#4E4136]">{r.health}</dd>
+                    <dt className="font-bold text-[#248A3D]">Sănătate, LDL & Genunchi:</dt>
+                    <dd className="text-[#3A3A3C]">{r.health}</dd>
                   </div>
                   <div>
-                    <dt className="font-bold text-[#446072]">Carieră, Bani & Mental:</dt>
-                    <dd className="text-[#4E4136]">{r.career}</dd>
+                    <dt className="font-bold text-[#007AFF]">Carieră, Bani & Mental:</dt>
+                    <dd className="text-[#3A3A3C]">{r.career}</dd>
                   </div>
                 </dl>
               </div>

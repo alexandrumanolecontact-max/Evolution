@@ -1,46 +1,25 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Activity,
   BarChart3,
   Bell,
   BellRing,
-  BookOpen,
-  CalendarDays,
-  Castle,
-  Clock,
-  Coffee,
-  Coins,
+  Compass,
   Dumbbell,
   Flame,
-  Hammer,
   History,
-  Leaf,
-  MoreHorizontal,
-  Mountain,
+  Moon,
   RotateCcw,
-  ScrollText,
   Settings,
   Sparkles,
   Star,
-  Trees,
-  Trophy,
-  Users,
+  Sun,
+  Utensils,
   X,
 } from 'lucide-react';
-import type {
-  BuildingId,
-  DistrictId,
-  ReminderRule,
-  ReminderTargetView,
-  SecondaryModuleId,
-} from './types/cronica';
+import type { ReminderRule, ReminderTargetView, SecondaryModuleId } from './types/cronica';
 import { CronicaProvider, useCronica } from './context/CronicaContext';
 import { DAILY_HABITS } from './data/biblia2027';
-import {
-  addDaysISO,
-  buildOneYearTimelapseDemoState,
-  computeCityState,
-  daysBetweenISO,
-} from './engine/cityEngine';
 import {
   dismissReminderToday,
   dispatchSystemNotification,
@@ -51,33 +30,42 @@ import {
   wasReminderFiredToday,
 } from './engine/reminderEngine';
 import { playGentleChime } from './lib/chime';
-import { IsometricMap } from './components/IsometricMap';
-import { BuildingSheet } from './components/BuildingSheet';
+import { useIosTheme } from './lib/theme';
+import { formatCompactDateRo, ActiveDateBar } from './components/ActiveDateBar';
+import { ApothecaryModule } from './components/modules/ApothecaryModule';
+import { BarracksModule } from './components/modules/BarracksModule';
+import { ChronicleModule, type ChronicleTabId } from './components/modules/ChronicleModule';
 import { SettingsModal } from './components/SettingsModal';
-import { BuildCatalogModal } from './components/BuildCatalogModal';
-import { TimelapseBar } from './components/TimelapseBar';
-import { SecondaryBuildingSheet } from './components/SecondaryBuildingSheet';
-import { TavernaSheet } from './components/TavernaSheet';
-import { OnThisDayWidget } from './components/OnThisDayWidget';
-import { LiveClockPill } from './components/LiveClockPill';
 import { RemindersModal } from './components/RemindersModal';
 import { ReminderBanner } from './components/ReminderBanner';
 import { PlayerLevelModal } from './components/PlayerLevelModal';
-import { formatCompactDateRo } from './components/ActiveDateBar';
-import type { ChronicleTabId } from './components/modules/ChronicleModule';
-import type { VillagerSpeech } from './engine/villagerDialogueEngine';
+import { TodayDashboard, type AppTabId, type LifeSubTabId } from './components/ios/TodayDashboard';
+import { LifeHubView } from './components/ios/LifeHubView';
+import { QuickToolSheet } from './components/ios/QuickToolSheet';
+import { ToastOverlay } from './components/ios/ToastOverlay';
 
-const NAV_ITEMS: { id: BuildingId; short: string; icon: React.ComponentType<{ className?: string }> }[] = [
-  { id: 'citadel', short: 'Azi', icon: Castle },
-  { id: 'barracks', short: 'Sală', icon: Dumbbell },
-  { id: 'apothecary', short: 'Meniu', icon: Leaf },
-  { id: 'library', short: 'Cărți', icon: BookOpen },
-  { id: 'guild', short: 'Bani', icon: Coins },
-  { id: 'clocktower', short: 'Somn', icon: Clock },
-  { id: 'chronicle', short: 'Cronică', icon: Trophy },
+const TABS: {
+  id: AppTabId;
+  label: string;
+  pageTitle: string;
+  icon: React.ComponentType<{ className?: string }>;
+  activeColor: string;
+}[] = [
+  { id: 'today', label: 'Azi', pageTitle: 'Azi', icon: Activity, activeColor: '#007AFF' },
+  { id: 'nutrition', label: 'Nutriție', pageTitle: 'Nutriție', icon: Utensils, activeColor: '#34C759' },
+  { id: 'fitness', label: 'Sală', pageTitle: 'Sală', icon: Dumbbell, activeColor: '#FA114F' },
+  { id: 'life', label: 'Viață', pageTitle: 'Viață', icon: Compass, activeColor: '#FF9500' },
+  { id: 'progress', label: 'Progres', pageTitle: 'Progres', icon: BarChart3, activeColor: '#5856D6' },
 ];
 
-const CronicaWorkspace: React.FC = () => {
+function getGreetingRo(): string {
+  const h = new Date().getHours();
+  if (h < 12) return 'Bună dimineața';
+  if (h < 18) return 'Bună ziua';
+  return 'Bună seara';
+}
+
+const IosWorkspace: React.FC = () => {
   const {
     state,
     city,
@@ -90,104 +78,72 @@ const CronicaWorkspace: React.FC = () => {
     activeDate,
     isEditingPastDate,
     resetToToday,
+    toasts,
     updateProfile,
   } = useCronica();
 
-  const [selectedBuilding, setSelectedBuilding] = useState<BuildingId | null>(null);
-  const [chronicleInitialTab, setChronicleInitialTab] = useState<ChronicleTabId | undefined>(undefined);
-  const [selectedSecondary, setSelectedSecondary] = useState<SecondaryModuleId | null>(null);
-  const [tavernaOpen, setTavernaOpen] = useState(false);
+  const { isDark, toggleLightDark } = useIosTheme();
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  const [activeTab, setActiveTab] = useState<AppTabId>('today');
+  const [lifeSubTab, setLifeSubTab] = useState<LifeSubTabId>('career');
+  const [progressInitialTab, setProgressInitialTab] = useState<ChronicleTabId | undefined>(undefined);
+  const [quickTool, setQuickTool] = useState<SecondaryModuleId | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [levelModalOpen, setLevelModalOpen] = useState(false);
-  const [moreMenuOpen, setMoreMenuOpen] = useState(false);
-
-  // v9.0 Smart Continuity Reminders & Daily Notifications state
   const [remindersOpen, setRemindersOpen] = useState(false);
   const [reminderTick, setReminderTick] = useState(0);
   const [activeBanner, setActiveBanner] = useState<{ rule: ReminderRule; body: string } | null>(null);
 
-  // v2.0 Active City Builder state
-  const [buildMode, setBuildMode] = useState(false);
-  const [activeSlotId, setActiveSlotId] = useState<string | null>(null);
-  const [districtModalId, setDistrictModalId] = useState<DistrictId | null>(null);
-
-  // v2.0 City Timelapse state
-  const [timelapseOpen, setTimelapseOpen] = useState(false);
-  const [timelapseMode, setTimelapseMode] = useState<'real' | 'demo'>('real');
-  const [timelapseDayIdx, setTimelapseDayIdx] = useState(0);
-  const [timelapsePlaying, setTimelapsePlaying] = useState(false);
-
   const todayHabitsDone = DAILY_HABITS.filter((h) => todayLog.habits[h.id]).length;
 
-  // Prepare Real vs 1-Year Demo Timelapse timeline
-  const demoState = useMemo(
-    () => (timelapseOpen && timelapseMode === 'demo' ? buildOneYearTimelapseDemoState(state) : null),
-    [timelapseOpen, timelapseMode, state]
-  );
-
-  const realStartDate = useMemo(() => {
-    const dates = Object.keys(state.dailyLogs).sort();
-    return dates[0] || todayISO;
-  }, [state.dailyLogs, todayISO]);
-
-  const tlStartDate = timelapseMode === 'demo' ? '2027-01-04' : realStartDate;
-  const tlEndDate = timelapseMode === 'demo' ? addDaysISO('2027-01-04', 364) : todayISO;
-  const tlTotalDays = Math.max(1, daysBetweenISO(tlStartDate, tlEndDate));
-  const tlClampedIdx = Math.min(tlTotalDays, Math.max(0, timelapseDayIdx));
-  const tlCurrentDate = addDaysISO(tlStartDate, tlClampedIdx);
-
-  const timelapseCity = useMemo(() => {
-    if (!timelapseOpen) return null;
-    const src = timelapseMode === 'demo' && demoState ? demoState : state;
-    return computeCityState(src, tlCurrentDate, true);
-  }, [timelapseOpen, timelapseMode, demoState, state, tlCurrentDate]);
-
-  const displayedCity = timelapseCity || city;
-
-  const openTimelapse = () => {
-    setSelectedBuilding(null);
-    setSelectedSecondary(null);
-    setTavernaOpen(false);
-    setBuildMode(false);
-    // If user only has 0-1 real days logged so far, start in inspiring 1-Year Demo projection automatically!
-    const realSpan = daysBetweenISO(realStartDate, todayISO);
-    const initialMode = realSpan < 2 ? 'demo' : 'real';
-    setTimelapseMode(initialMode);
-    setTimelapseDayIdx(0);
-    setTimelapsePlaying(false);
-    setTimelapseOpen(true);
-  };
-
-  const openChronicleTab = useCallback((tab: ChronicleTabId) => {
-    setSelectedSecondary(null);
-    setTavernaOpen(false);
-    setBuildMode(false);
-    setChronicleInitialTab(tab);
-    setSelectedBuilding('chronicle');
+  const handleOpenTab = useCallback((tab: AppTabId, subTab?: string) => {
+    setActiveTab(tab);
+    if (tab === 'life' && subTab) {
+      setLifeSubTab(subTab as LifeSubTabId);
+    }
+    if (tab === 'progress' && subTab) {
+      setProgressInitialTab(subTab as ChronicleTabId);
+    }
+    scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   const navigateReminderTarget = useCallback(
     (target: ReminderTargetView) => {
       setActiveBanner(null);
       setRemindersOpen(false);
-      if (target === 'stats') {
-        openChronicleTab('stats');
-      } else if (target === 'taverna') {
-        setSelectedBuilding(null);
-        setSelectedSecondary(null);
-        setBuildMode(false);
-        setTavernaOpen(true);
-      } else {
-        setSelectedSecondary(null);
-        setTavernaOpen(false);
-        setBuildMode(false);
-        setSelectedBuilding(target);
+      switch (target) {
+        case 'citadel':
+          handleOpenTab('today');
+          break;
+        case 'apothecary':
+          handleOpenTab('nutrition');
+          break;
+        case 'barracks':
+          handleOpenTab('fitness');
+          break;
+        case 'guild':
+          handleOpenTab('life', 'career');
+          break;
+        case 'clocktower':
+          handleOpenTab('life', 'sleep');
+          break;
+        case 'library':
+          handleOpenTab('life', 'library');
+          break;
+        case 'taverna':
+          handleOpenTab('progress', 'taverna');
+          break;
+        case 'stats':
+        case 'chronicle':
+          handleOpenTab('progress', 'stats');
+          break;
       }
     },
-    [openChronicleTab]
+    [handleOpenTab]
   );
 
-  // --- v9.0 Live Continuity Reminder Evaluation & 20-Second Scheduler ---
+  // Smart Continuity Reminders Scheduler
   const reminderSettings = useMemo(
     () => resolveReminderSettings(state.profile.reminderSettings),
     [state.profile.reminderSettings]
@@ -204,7 +160,6 @@ const CronicaWorkspace: React.FC = () => {
     return () => window.clearInterval(id);
   }, []);
 
-  // Trigger newly-due smart reminders (within a 60-minute live window so morning backlog never spams!)
   useEffect(() => {
     if (!loaded || !reminderSettings.masterEnabled || reminderEval.inQuietHours) return;
     for (const item of reminderEval.dueItems) {
@@ -219,17 +174,16 @@ const CronicaWorkspace: React.FC = () => {
       }
       if (reminderSettings.browserNotificationsEnabled) {
         dispatchSystemNotification({
-          title: `🏰 Cronica — ${item.rule.title}`,
+          title: `Cronica — ${item.rule.title}`,
           body: item.dynamicBody,
-          tag: `cronica-${item.rule.id}-${reminderEval.todayISO}`,
+          tag: `cronica-ios-${item.rule.id}-${reminderEval.todayISO}`,
           targetView: item.rule.targetView,
         });
       }
-      break; // At most one active banner per tick
+      break;
     }
   }, [loaded, reminderSettings, reminderEval]);
 
-  // Listen for Service Worker notification click deep-links
   useEffect(() => {
     if (!('serviceWorker' in navigator)) return;
     const onSwMessage = (event: MessageEvent) => {
@@ -241,470 +195,335 @@ const CronicaWorkspace: React.FC = () => {
     return () => navigator.serviceWorker.removeEventListener('message', onSwMessage);
   }, [navigateReminderTarget]);
 
-  const handleVillagerAction = (target: NonNullable<VillagerSpeech['actionTarget']>) => {
-    if (target === 'taverna') {
-      setSelectedBuilding(null);
-      setSelectedSecondary(null);
-      setBuildMode(false);
-      setTavernaOpen(true);
-    } else if (target === 'capsules') {
-      openChronicleTab('capsules');
-    } else if (target === 'chronicler') {
-      openChronicleTab('chronicler');
-    } else if (target === 'build_mode') {
-      setSelectedBuilding(null);
-      setSelectedSecondary(null);
-      setTavernaOpen(false);
-      setBuildMode(true);
-    } else {
-      setSelectedSecondary(null);
-      setTavernaOpen(false);
-      setBuildMode(false);
-      setSelectedBuilding(target);
-    }
-  };
-
   if (!loaded) {
     return (
-      <div className="flex h-full w-full flex-col items-center justify-center bg-[#1C1612] text-[#F6ECE0]">
-        <Castle className="h-10 w-10 animate-pulse text-[#E0B05B]" />
-        <div className="mt-3 font-display text-lg tracking-wider">Cronica</div>
-        <div className="mt-1 text-xs text-[#BDAE99]">Se încarcă Valea Cetății...</div>
+      <div className="ios-canvas flex h-dvh w-screen flex-col items-center justify-center">
+        <div className="flex h-14 w-14 animate-pulse items-center justify-center rounded-[18px] bg-[#1C1C1E] shadow-lg dark:bg-[#2C2C2E]">
+          <Activity className="h-7 w-7 text-[#30D158]" />
+        </div>
+        <div className="mt-3 font-display text-lg font-bold tracking-tight text-[#1C1C1E] dark:text-white">
+          Cronica
+        </div>
+        <div className="mt-1 text-xs text-[#8E8E93]">Se încarcă datele tale...</div>
       </div>
     );
   }
 
-  const anySheetOpen = Boolean(selectedBuilding || selectedSecondary || tavernaOpen);
+  const activeTabMeta = TABS.find((t) => t.id === activeTab) || TABS[0];
+  const headerSubtitle =
+    activeTab === 'today'
+      ? `${getGreetingRo()}, ${state.profile.displayName || 'Alex'}`
+      : formatCompactDateRo(activeDate, todayISO);
 
   return (
-    <div className="relative h-dvh w-screen overflow-hidden bg-[#1C1612]">
-      {/* Fullscreen Interactive Alpine Isometric Valley */}
-      <IsometricMap
-        selectedBuilding={selectedBuilding}
-        onSelectBuilding={(id) => {
-          setSelectedSecondary(null);
-          setTavernaOpen(false);
-          setBuildMode(false);
-          setSelectedBuilding(id);
-        }}
-        buildMode={buildMode}
-        onSelectBuildSlot={(slotId) => setActiveSlotId(slotId)}
-        onSelectLockedDistrict={(distId) => setDistrictModalId(distId)}
-        onSelectSecondaryModule={(modId) => {
-          setSelectedBuilding(null);
-          setTavernaOpen(false);
-          setSelectedSecondary(modId);
-        }}
-        onVillagerAction={handleVillagerAction}
-        cityOverride={timelapseCity}
-      />
-
-      {/* TOP FLOATING TIMBER-GLASS HUD */}
-      <header className="safe-top safe-left safe-right pointer-events-none fixed inset-x-0 top-0 z-30 flex items-start justify-between gap-1.5 px-2 pt-2 sm:gap-2 sm:px-2.5">
-        {/* Left Group: City Emblem + Live Clock & Date (never overlapped by right side drawer!) */}
-        <div className="pointer-events-none flex min-w-0 items-center gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              setSelectedSecondary(null);
-              setTavernaOpen(false);
-              setSelectedBuilding('citadel');
-            }}
-            className="hud-glass pointer-events-auto flex min-w-0 items-center gap-2 rounded-2xl px-2 py-1.5 text-left text-[#F6ECE0] transition hover:bg-[#2F251D] sm:gap-2.5 sm:px-3 sm:py-2"
-          >
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#D8A754] to-[#8F6022] font-display text-xs font-bold text-[#1D150E] shadow-inner tabular-nums sm:h-9 sm:w-9 sm:text-sm">
-              {displayedCity.townHallLevel}
-            </div>
-            <div className="min-w-0">
-              <div className="truncate font-display text-[11px] font-bold tracking-wide text-[#FFF5E2] sm:text-sm">
-                {state.profile.cityName}
+    <div className="ios-canvas flex h-dvh w-screen overflow-hidden">
+      {/* iPadOS / Landscape / Desktop Frosted Left Sidebar Navigation */}
+      <aside className="ios-glass-bar ios-scroll safe-left hidden shrink-0 flex-col justify-between overflow-y-auto border-r sm:flex sm:w-[228px] landscape:flex landscape:w-[76px] lg:landscape:w-[228px]">
+        <div className="space-y-2 p-2 sm:space-y-4 sm:p-3 landscape:space-y-1.5 landscape:p-1.5 lg:landscape:space-y-4 lg:landscape:p-3">
+          {/* App Brand Header */}
+          <div className="flex items-center justify-center gap-2.5 px-1 pt-0.5 sm:justify-start sm:px-1.5 sm:pt-1 landscape:justify-center lg:landscape:justify-start">
+            <img src="/favicon.svg" alt="Cronica" className="h-8 w-8 shrink-0 rounded-xl shadow-xs sm:h-9 sm:w-9" />
+            <div className="min-w-0 sm:block landscape:hidden lg:landscape:block">
+              <div className="truncate font-display text-base font-extrabold text-[#1C1C1E] dark:text-white">
+                Cronica
               </div>
-              <div className="flex items-center gap-1.5 text-[9.5px] text-[#D4C3AB] sm:gap-2 sm:text-[10px]">
-                <span className="hidden truncate sm:inline">{displayedCity.townHallTitle}</span>
-                <span className="inline-flex shrink-0 items-center gap-0.5 font-semibold text-[#F4B662] tabular-nums">
-                  <Flame className="h-3 w-3" /> {displayedCity.currentStreak}z
-                </span>
-                <span className="inline-flex shrink-0 items-center gap-0.5 tabular-nums">
-                  <Users className="h-3 w-3" /> {displayedCity.population}
-                </span>
+              <div className="truncate text-[11px] font-medium text-[#8E8E93]">
+                {state.profile.displayName || 'Alex'} · {city.currentStreak}z streak
               </div>
             </div>
-          </button>
+          </div>
 
-          {/* Desktop / Tablet / Landscape Live Clock & Date */}
-          <LiveClockPill
-            compact
-            onClick={() => {
-              setSelectedSecondary(null);
-              setTavernaOpen(false);
-              setBuildMode(false);
-              setSelectedBuilding('clocktower');
-            }}
-            className="hidden sm:flex landscape:flex"
-          />
+          {/* 5 Primary Navigation Links */}
+          <nav aria-label="Navigare principală" className="space-y-0.5 sm:space-y-1">
+            {TABS.map((tab) => {
+              const Icon = tab.icon;
+              const active = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => handleOpenTab(tab.id)}
+                  className={`flex w-full items-center gap-3 rounded-2xl px-2.5 py-2 text-left text-sm font-semibold transition sm:justify-start sm:px-3 sm:py-2.5 landscape:justify-center landscape:py-1.5 lg:landscape:justify-start lg:landscape:py-2.5 ${
+                    active
+                      ? 'bg-[#007AFF] text-white shadow-sm'
+                      : 'text-[#3A3A3C] hover:bg-black/[0.05] dark:text-[#D1D1D6] dark:hover:bg-white/[0.08]'
+                  }`}
+                  title={tab.label}
+                >
+                  <Icon className="h-[18px] w-[18px] shrink-0 sm:h-5 sm:w-5" />
+                  <span className="truncate sm:inline landscape:hidden lg:landscape:inline">
+                    {tab.label}
+                  </span>
+                  {tab.id === 'today' && !active && (
+                    <span className="ml-auto hidden rounded-full bg-[#007AFF]/12 px-2 py-0.5 text-[10px] font-bold text-[#007AFF] tabular-nums sm:inline landscape:hidden lg:landscape:inline dark:text-[#64D2FF]">
+                      {todayHabitsDone}/11
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </nav>
+        </div>
 
-          {/* Desktop / Tablet / Landscape Standalone Player Level Pill (Lv 1 → 100) */}
+        {/* Bottom Sidebar Level & Quick Controls */}
+        <div className="space-y-1.5 border-t border-black/[0.08] p-2 sm:space-y-2 sm:p-3 landscape:p-1.5 lg:landscape:p-3 dark:border-white/10">
           <button
             type="button"
             onClick={() => setLevelModalOpen(true)}
-            className="hud-glass pointer-events-auto hidden items-center gap-2 rounded-2xl border border-[#E5B863]/55 px-2.5 py-1.5 text-left text-[#FFF4DE] transition hover:bg-[#32271F] active:scale-95 sm:flex landscape:flex"
-            title={`Nivelul tău: LV ${playerLevel.level} (${playerLevel.rankTitle}) — ${playerLevel.totalXp.toLocaleString('ro-RO')} XP`}
-            aria-label={`Nivel Personal ${playerLevel.level} din 100`}
+            className="flex w-full items-center gap-2.5 rounded-2xl bg-black/[0.04] p-1.5 text-left transition hover:bg-black/[0.08] sm:justify-start sm:p-2.5 landscape:justify-center lg:landscape:justify-start lg:landscape:p-2.5 dark:bg-white/[0.06] dark:hover:bg-white/[0.1]"
+            title={`Nivel ${playerLevel.level} · ${playerLevel.rankTitle}`}
           >
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#F2C464] to-[#A67123] text-[#1D150E] shadow-inner">
-              <Star className="h-3.5 w-3.5 fill-current" />
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#007AFF] text-[11px] font-extrabold text-white tabular-nums sm:h-8 sm:w-8 sm:text-xs">
+              {playerLevel.level}
             </span>
-            <div className="min-w-[66px]">
-              <div className="flex items-baseline justify-between gap-1.5 text-[11px] font-extrabold leading-none tabular-nums">
-                <span className="text-[#F5D084]">LV {playerLevel.level}</span>
-                <span className="text-[9.5px] font-bold text-[#D9C7AE]">
-                  {playerLevel.isMaxLevel ? 'MAX' : `${playerLevel.progressPercent}%`}
+            <div className="min-w-0 flex-1 sm:block landscape:hidden lg:landscape:block">
+              <div className="flex items-center justify-between text-xs font-bold text-[#1C1C1E] dark:text-white">
+                <span className="truncate">{playerLevel.rankTitle}</span>
+                <span className="text-[10px] text-[#8E8E93] tabular-nums">
+                  {playerLevel.progressPercent}%
                 </span>
               </div>
-              <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-white/15">
+              <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-black/10 dark:bg-white/15">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#D8A754] to-[#F7D78A] transition-all duration-500"
+                  className="h-full rounded-full bg-[#007AFF]"
                   style={{ width: `${playerLevel.progressPercent}%` }}
                 />
               </div>
             </div>
           </button>
+
+          <div className="flex items-center justify-around gap-1 landscape:flex-col lg:landscape:flex-row">
+            <button
+              type="button"
+              onClick={toggleLightDark}
+              className="flex h-8 w-8 items-center justify-center rounded-xl bg-black/[0.04] text-[#3A3A3C] transition hover:bg-black/[0.08] sm:h-9 sm:w-9 dark:bg-white/[0.06] dark:text-[#D1D1D6]"
+              title={isDark ? 'Comută pe Light Mode' : 'Comută pe Dark Mode'}
+              aria-label="Schimbă tema Light/Dark"
+            >
+              {isDark ? <Sun className="h-4 w-4 text-[#FFD60A]" /> : <Moon className="h-4 w-4" />}
+            </button>
+            <button
+              type="button"
+              onClick={() => setRemindersOpen(true)}
+              className="relative flex h-8 w-8 items-center justify-center rounded-xl bg-black/[0.04] text-[#3A3A3C] transition hover:bg-black/[0.08] sm:h-9 sm:w-9 dark:bg-white/[0.06] dark:text-[#D1D1D6]"
+              title="Remindere & Notificări"
+              aria-label="Remindere"
+            >
+              {reminderEval.dueItems.length > 0 ? (
+                <BellRing className="h-4 w-4 text-[#FF9500]" />
+              ) : (
+                <Bell className="h-4 w-4" />
+              )}
+              {reminderEval.dueItems.length > 0 && (
+                <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#FF3B30] px-1 text-[9.5px] font-bold text-white tabular-nums">
+                  {reminderEval.dueItems.length}
+                </span>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => setSettingsOpen(true)}
+              className="flex h-8 w-8 items-center justify-center rounded-xl bg-black/[0.04] text-[#3A3A3C] transition hover:bg-black/[0.08] sm:h-9 sm:w-9 dark:bg-white/[0.06] dark:text-[#D1D1D6]"
+              title="Setări & Backup"
+              aria-label="Setări"
+            >
+              <Settings className="h-4 w-4" />
+            </button>
+          </div>
         </div>
+      </aside>
 
-        {/* Right: Active Spendable Balance (4 Resources) + Bell + Settings */}
-        <div className="pointer-events-auto flex shrink-0 items-center gap-1 sm:gap-1.5">
-          <button
-            type="button"
-            onClick={() => {
-              if (!timelapseOpen) setBuildMode((v) => !v);
-            }}
-            className="hud-glass flex items-center gap-1.5 rounded-2xl px-2 py-2 text-[10px] font-bold text-[#F5EAD8] transition hover:bg-[#32271F] sm:gap-3 sm:px-3.5 sm:text-[11px]"
-            title="Sold disponibil (Produse − Cheltuite). Apasă pentru Mod Construcție!"
-          >
-            <span className="inline-flex items-center gap-0.5 tabular-nums sm:gap-1">
-              <Trees className="h-3 w-3 text-[#7AC08A] sm:h-3.5 sm:w-3.5" />
-              {displayedCity.resources.wood}
-            </span>
-            <span className="inline-flex items-center gap-0.5 tabular-nums sm:gap-1">
-              <Mountain className="h-3 w-3 text-[#B6C5CE] sm:h-3.5 sm:w-3.5" />
-              {displayedCity.resources.stone}
-            </span>
-            <span className="inline-flex items-center gap-0.5 tabular-nums sm:gap-1">
-              <Coins className="h-3 w-3 text-[#F0C264] sm:h-3.5 sm:w-3.5" />
-              {displayedCity.resources.gold}
-            </span>
-            <span className="hidden items-center gap-1 sm:inline-flex tabular-nums">
-              <ScrollText className="h-3.5 w-3.5 text-[#E8C59B]" />
-              {displayedCity.resources.scrolls}
-            </span>
-          </button>
+      {/* Main Vertical Viewport */}
+      <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden">
+        {/* Sticky iOS Frosted Top Navigation Header */}
+        <header className="ios-glass-bar safe-top safe-right z-30 shrink-0 border-b px-4 pb-2.5 pt-2 sm:px-6">
+          <div className="mx-auto flex w-full max-w-4xl items-center justify-between gap-3">
+            <div className="min-w-0">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93]">
+                {headerSubtitle}
+              </div>
+              <div className="flex items-center gap-2">
+                <h1 className="truncate font-display text-[22px] font-extrabold leading-tight tracking-tight text-[#1C1C1E] sm:text-2xl dark:text-white">
+                  {activeTabMeta.pageTitle}
+                </h1>
+                {isEditingPastDate && (
+                  <button
+                    type="button"
+                    onClick={resetToToday}
+                    className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#FF9500]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#C86D00] transition hover:bg-[#FF9500]/25 dark:text-[#FFB340]"
+                    title="Revino la ziua reală de azi"
+                  >
+                    <History className="h-3 w-3" />
+                    <RotateCcw className="h-2.5 w-2.5" /> Azi
+                  </button>
+                )}
+              </div>
+            </div>
 
-          <button
-            type="button"
-            onClick={() => setRemindersOpen(true)}
-            className="hud-glass relative flex h-9 w-9 items-center justify-center rounded-2xl text-[#F5EAD8] transition hover:bg-[#32271F] sm:h-10 sm:w-10"
-            title="Clopotul Cetății — Remindere & Notificări zilnice"
-            aria-label="Remindere și notificări zilnice"
-          >
-            {reminderEval.dueItems.length > 0 ? (
-              <BellRing className="h-4 w-4 text-[#F2C464]" />
-            ) : (
-              <Bell className="h-4 w-4" />
-            )}
-            {reminderEval.dueItems.length > 0 && (
-              <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#D95D39] px-1 text-[9.5px] font-extrabold text-white shadow tabular-nums">
-                {reminderEval.dueItems.length}
-              </span>
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setSettingsOpen(true)}
-            className="hud-glass flex h-9 w-9 items-center justify-center rounded-2xl text-[#F5EAD8] transition hover:bg-[#32271F] sm:h-10 sm:w-10"
-            aria-label="Setări și sincronizare"
-          >
-            <Settings className="h-4 w-4" />
-          </button>
-        </div>
-      </header>
-
-      {/* CLEAN 1-ROW QUICK ACTION BAR (Construiește + Calendar + Statistici + Mai multe) */}
-      {!anySheetOpen && !timelapseOpen && (
-        <>
-          <div className="pointer-events-none fixed left-2 top-[3.9rem] z-30 flex items-center gap-1.5 sm:left-2.5 sm:top-[4.35rem] landscape:bottom-3 landscape:left-[4.5rem] landscape:top-auto">
-            <button
-              type="button"
-              onClick={() => {
-                setMoreMenuOpen(false);
-                setBuildMode((v) => !v);
-              }}
-              className={`pointer-events-auto flex items-center gap-1.5 rounded-2xl px-2.5 py-1.5 text-[11px] font-bold transition hover:scale-[1.02] active:scale-95 sm:px-3 sm:py-2 sm:text-xs ${
-                buildMode
-                  ? 'border border-[#F5D692] bg-[#A97A38] text-white shadow-[0_0_20px_rgba(229,184,99,0.5)]'
-                  : 'hud-glass text-[#FFF4DE]'
-              }`}
-            >
-              <Hammer className="h-3.5 w-3.5" />
-              <span>{buildMode ? 'Ieși' : 'Construiește'}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setMoreMenuOpen(false);
-                openChronicleTab('timemachine');
-              }}
-              className="hud-glass pointer-events-auto flex items-center gap-1.5 rounded-2xl border-[#E5B863]/40 px-2.5 py-1.5 text-[11px] font-bold text-[#FFF4DE] transition hover:scale-[1.02] active:scale-95 sm:px-3 sm:py-2 sm:text-xs"
-              title="Calendar Istoric"
-            >
-              <CalendarDays className="h-3.5 w-3.5 text-[#F2C464]" />
-              <span>Calendar</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setMoreMenuOpen(false);
-                openChronicleTab('stats');
-              }}
-              className="hud-glass pointer-events-auto flex items-center gap-1.5 rounded-2xl border-[#82C994]/40 px-2.5 py-1.5 text-[11px] font-bold text-[#FFF4DE] transition hover:scale-[1.02] active:scale-95 sm:px-3 sm:py-2 sm:text-xs"
-              title="Statistici RPG & Grafice"
-            >
-              <BarChart3 className="h-3.5 w-3.5 text-[#82C994]" />
-              <span>Statistici</span>
-            </button>
-
-            {/* Compact More Pill (Tavernă & Timelapse) — keeps mobile map uncluttered! */}
-            <div className="pointer-events-auto relative">
+            {/* Right Mobile/Header Controls */}
+            <div className="flex shrink-0 items-center gap-1.5">
+              {/* Compact Streak & Level Pill on Portrait Mobile */}
               <button
                 type="button"
-                onClick={() => setMoreMenuOpen((v) => !v)}
-                className={`flex h-8 w-8 items-center justify-center rounded-2xl transition active:scale-95 sm:h-9 sm:w-9 ${
-                  moreMenuOpen
-                    ? 'border border-[#F5D692] bg-[#3B2E23] text-[#F5D692]'
-                    : 'hud-glass text-[#F5EAD8]'
-                }`}
-                title="Tavernă & Timelapse"
-                aria-label="Mai multe acțiuni"
+                onClick={() => setLevelModalOpen(true)}
+                className="flex items-center gap-1.5 rounded-full bg-black/[0.05] px-2.5 py-1.5 text-xs font-bold text-[#1C1C1E] transition active:scale-95 sm:hidden landscape:hidden dark:bg-white/[0.09] dark:text-white"
+                aria-label={`Nivel ${playerLevel.level}`}
               >
-                <MoreHorizontal className="h-4 w-4" />
+                <Flame className="h-3.5 w-3.5 text-[#FF9500]" />
+                <span className="tabular-nums">{city.currentStreak}z</span>
+                <span className="h-3 w-px bg-black/15 dark:bg-white/20" />
+                <Star className="h-3 w-3 fill-[#007AFF] text-[#007AFF]" />
+                <span className="tabular-nums">Lv {playerLevel.level}</span>
               </button>
 
-              {moreMenuOpen && (
-                <div className="hud-glass absolute left-0 top-10 z-40 w-40 space-y-1 rounded-2xl p-1.5 shadow-2xl landscape:bottom-11 landscape:top-auto">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMoreMenuOpen(false);
-                      setSelectedBuilding(null);
-                      setSelectedSecondary(null);
-                      setBuildMode(false);
-                      setTavernaOpen(true);
-                    }}
-                    className="flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-left text-xs font-bold text-[#FFF4DE] transition hover:bg-white/10"
-                  >
-                    <Coffee className="h-3.5 w-3.5 text-[#F2C464]" />
-                    <span>Tavernă</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMoreMenuOpen(false);
-                      openTimelapse();
-                    }}
-                    className="flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-left text-xs font-bold text-[#FFF4DE] transition hover:bg-white/10"
-                  >
-                    <History className="h-3.5 w-3.5 text-[#E5B863]" />
-                    <span>Timelapse</span>
-                  </button>
-                </div>
-              )}
+              <button
+                type="button"
+                onClick={toggleLightDark}
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-black/[0.05] text-[#3A3A3C] transition hover:bg-black/[0.09] active:scale-95 sm:hidden landscape:hidden dark:bg-white/[0.09] dark:text-[#F5F5F7]"
+                aria-label="Comută Light/Dark Mode"
+              >
+                {isDark ? <Sun className="h-4 w-4 text-[#FFD60A]" /> : <Moon className="h-4 w-4" />}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setRemindersOpen(true)}
+                className="relative flex h-9 w-9 items-center justify-center rounded-full bg-black/[0.05] text-[#3A3A3C] transition hover:bg-black/[0.09] active:scale-95 sm:hidden landscape:hidden dark:bg-white/[0.09] dark:text-[#F5F5F7]"
+                aria-label="Remindere"
+              >
+                {reminderEval.dueItems.length > 0 ? (
+                  <BellRing className="h-4 w-4 text-[#FF9500]" />
+                ) : (
+                  <Bell className="h-4 w-4" />
+                )}
+                {reminderEval.dueItems.length > 0 && (
+                  <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#FF3B30] px-1 text-[9.5px] font-bold text-white tabular-nums">
+                    {reminderEval.dueItems.length}
+                  </span>
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setSettingsOpen(true)}
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-black/[0.05] text-[#3A3A3C] transition hover:bg-black/[0.09] active:scale-95 sm:hidden landscape:hidden dark:bg-white/[0.09] dark:text-[#F5F5F7]"
+                aria-label="Setări"
+              >
+                <Settings className="h-4 w-4" />
+              </button>
             </div>
           </div>
+        </header>
 
-          {/* Unmistakable Amber Pill when user left a past day selected (1-tap snap back to real Today!) */}
-          {isEditingPastDate && (
-            <div className="pointer-events-none fixed left-2 top-[6.6rem] z-30 sm:left-2.5 sm:top-[7.2rem] landscape:bottom-14 landscape:left-[4.5rem] landscape:top-auto">
-              <button
-                type="button"
-                onClick={resetToToday}
-                className="pointer-events-auto inline-flex items-center gap-1.5 rounded-2xl border border-[#F5D084] bg-[#4A300C]/95 px-2.5 py-1.5 text-[11px] font-extrabold text-[#FFF1CF] shadow-lg backdrop-blur-xs transition hover:bg-[#5E3E11] active:scale-95"
-                title="Ești în modul de editare zi trecută. Apasă ca să revii la ziua reală de azi."
-              >
-                <History className="h-3.5 w-3.5 text-[#F5D084]" />
-                <span>Editezi: {formatCompactDateRo(activeDate, todayISO)}</span>
-                <span className="ml-0.5 inline-flex items-center gap-0.5 rounded-lg bg-[#F5D084] px-1.5 py-0.5 text-[9.5px] font-black text-[#1E1409]">
-                  <RotateCcw className="h-2.5 w-2.5" /> Azi
-                </span>
-              </button>
+        {/* Main Scrollable Content Canvas */}
+        <main
+          ref={scrollRef}
+          className="ios-scroll safe-right flex-1 overflow-y-auto px-3.5 pb-28 pt-4 sm:px-6 sm:pb-8 landscape:pb-6"
+        >
+          {activeTab === 'today' && (
+            <TodayDashboard
+              onOpenTab={handleOpenTab}
+              onOpenLevelModal={() => setLevelModalOpen(true)}
+              onOpenQuickTool={(tool) => setQuickTool(tool)}
+            />
+          )}
+
+          {activeTab === 'nutrition' && (
+            <div className="ios-module-scope mx-auto w-full max-w-4xl space-y-3.5 pb-6">
+              <div className="ios-card overflow-hidden rounded-2xl">
+                <ActiveDateBar />
+              </div>
+              <ApothecaryModule />
             </div>
           )}
 
-          {/* Portrait Bottom-Left Strip: Standalone Player Level (Lv 1–100) + Live Clock (zero top-bar crowding!) */}
-          <div className="pointer-events-none fixed bottom-[5.15rem] left-2.5 z-20 flex items-center gap-1.5 sm:hidden landscape:hidden">
-            <button
-              type="button"
-              onClick={() => setLevelModalOpen(true)}
-              className="hud-glass pointer-events-auto flex items-center gap-1.5 rounded-2xl border border-[#E5B863]/55 px-2 py-1 text-left text-[#FFF4DE] transition active:scale-95"
-              title={`Nivelul tău: LV ${playerLevel.level} (${playerLevel.rankTitle})`}
-              aria-label={`Nivel Personal ${playerLevel.level} din 100`}
-            >
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#F2C464] to-[#A67123] text-[#1D150E]">
-                <Star className="h-3 w-3 fill-current" />
-              </span>
-              <div className="min-w-[54px]">
-                <div className="flex items-baseline justify-between gap-1 text-[10.5px] font-extrabold leading-none tabular-nums">
-                  <span className="text-[#F5D084]">LV {playerLevel.level}</span>
-                  <span className="text-[8.5px] font-bold text-[#D9C7AE]">
-                    {playerLevel.isMaxLevel ? 'MAX' : `${playerLevel.progressPercent}%`}
-                  </span>
-                </div>
-                <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-white/15">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#D8A754] to-[#F7D78A] transition-all duration-500"
-                    style={{ width: `${playerLevel.progressPercent}%` }}
-                  />
+          {activeTab === 'fitness' && (
+            <div className="ios-module-scope mx-auto w-full max-w-4xl space-y-3.5 pb-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setQuickTool('blacksmith')}
+                    className="ios-card inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold text-[#FA114F] transition hover:opacity-85 active:scale-95"
+                  >
+                    Recorduri (PR-uri)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setQuickTool('tennis_court')}
+                    className="ios-card inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold text-[#248A3D] transition hover:opacity-85 active:scale-95 dark:text-[#30D158]"
+                  >
+                    Jurnal Tenis
+                  </button>
                 </div>
               </div>
-            </button>
+              <BarracksModule />
+            </div>
+          )}
 
-            <LiveClockPill
-              compact
-              onClick={() => {
-                setSelectedSecondary(null);
-                setTavernaOpen(false);
-                setBuildMode(false);
-                setSelectedBuilding('clocktower');
-              }}
-              className="pointer-events-auto py-1"
+          {activeTab === 'life' && (
+            <LifeHubView
+              initialSubTab={lifeSubTab}
+              onOpenQuickTool={(tool) => setQuickTool(tool)}
             />
-          </div>
-        </>
-      )}
+          )}
 
-      {/* Discreet Google-Photos-style "În ziua asta, acum..." + Ready Wax-Seal Alert */}
-      {!anySheetOpen && !timelapseOpen && (
-        <OnThisDayWidget
-          onOpenCapsules={() => openChronicleTab('capsules')}
-          onOpenTimeMachine={() => openChronicleTab('timemachine')}
-        />
-      )}
+          {activeTab === 'progress' && (
+            <div className="ios-module-scope mx-auto w-full max-w-4xl pb-6">
+              <ChronicleModule
+                initialTab={progressInitialTab}
+                onNavigateBuilding={(b) => {
+                  if (b === 'citadel') handleOpenTab('today');
+                  else if (b === 'apothecary') handleOpenTab('nutrition');
+                  else if (b === 'barracks') handleOpenTab('fitness');
+                  else if (b === 'guild') handleOpenTab('life', 'career');
+                  else if (b === 'clocktower') handleOpenTab('life', 'sleep');
+                  else if (b === 'library') handleOpenTab('life', 'library');
+                  else handleOpenTab('progress', 'stats');
+                }}
+              />
+            </div>
+          )}
+        </main>
 
-      {/* RESPONSIVE NAVIGATION: Bottom Dock in Portrait | Compact Left Rail below Top Header in Landscape */}
-      {!timelapseOpen && (
+        {/* Floating Native iOS 5-Tab Bottom Bar (Portrait Mobile Only) */}
         <nav
-          aria-label="Clădirile Orașului"
-          className="safe-bottom safe-left pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-2 pb-2 landscape:bottom-2 landscape:left-0 landscape:right-auto landscape:top-16 landscape:flex-col landscape:justify-center landscape:px-2 landscape:pb-0"
+          aria-label="Bara de navigare"
+          className="safe-bottom pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-3 pb-2.5 sm:hidden landscape:hidden"
         >
-          <div className="hud-glass pointer-events-auto flex w-full max-w-md items-center justify-between gap-0.5 rounded-2xl p-1.5 landscape:max-h-full landscape:w-auto landscape:flex-col landscape:gap-0.5 landscape:overflow-y-auto landscape:p-1">
-            {NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
-              const active = selectedBuilding === item.id;
-              const b = city.buildings[item.id];
+          <div className="ios-tab-pill pointer-events-auto flex w-full max-w-md items-center justify-between gap-1 rounded-[26px] p-1.5">
+            {TABS.map((tab) => {
+              const Icon = tab.icon;
+              const active = activeTab === tab.id;
               return (
                 <button
-                  key={item.id}
+                  key={tab.id}
                   type="button"
-                  onClick={() => {
-                    setSelectedSecondary(null);
-                    setTavernaOpen(false);
-                    setBuildMode(false);
-                    setSelectedBuilding(active ? null : item.id);
-                  }}
-                  className={`relative flex flex-1 flex-col items-center justify-center rounded-xl px-1.5 py-1.5 transition landscape:w-11 landscape:flex-none landscape:py-1 ${
-                    active ? 'bg-[#D8A754] text-[#1F1711] shadow-sm' : 'text-[#E7DAC6] hover:bg-white/10'
+                  onClick={() => handleOpenTab(tab.id)}
+                  className={`relative flex flex-1 flex-col items-center justify-center rounded-[20px] py-1.5 transition active:scale-95 ${
+                    active
+                      ? 'bg-[#007AFF]/12 text-[#007AFF] dark:bg-[#0A84FF]/22 dark:text-[#409CFF]'
+                      : 'text-[#8E8E93]'
                   }`}
                 >
-                  <Icon className="h-4 w-4 landscape:h-3.5 landscape:w-3.5" />
-                  <span className="mt-0.5 text-[9px] font-bold tracking-tight landscape:text-[8px]">{item.short}</span>
-                  {item.id === 'citadel' && !active && (
-                    <span className="absolute -top-1 right-0.5 rounded-full bg-[#E5B863] px-1 text-[8px] font-extrabold leading-tight text-[#21170E] tabular-nums shadow">
-                      {todayHabitsDone}/11
+                  <Icon className="h-[20px] w-[20px]" />
+                  <span className="mt-0.5 text-[10px] font-semibold tracking-tight">{tab.label}</span>
+                  {tab.id === 'today' && !active && (
+                    <span className="absolute right-2 top-0.5 rounded-full bg-[#007AFF] px-1 text-[8.5px] font-bold leading-tight text-white tabular-nums">
+                      {todayHabitsDone}
                     </span>
-                  )}
-                  {item.id !== 'citadel' && b.progressPercent >= 75 && !active && (
-                    <Hammer className="absolute right-1 top-1 h-2.5 w-2.5 text-[#F2C464]" />
                   )}
                 </button>
               );
             })}
           </div>
         </nav>
-      )}
+      </div>
 
-      {/* Main 7 Buildings Sheet */}
-      <BuildingSheet
-        buildingId={selectedBuilding}
-        chronicleInitialTab={chronicleInitialTab}
-        onNavigateBuilding={(id) => {
-          setSelectedSecondary(null);
-          setTavernaOpen(false);
-          setBuildMode(false);
-          setSelectedBuilding(id);
-        }}
-        onClose={() => setSelectedBuilding(null)}
-      />
+      {/* Subtle Floating Apple-style Action Toast */}
+      <ToastOverlay toasts={toasts} />
 
-      {/* Taverna & Pavilionul de Cultură 1-Tap Sheet */}
-      <TavernaSheet open={tavernaOpen} onClose={() => setTavernaOpen(false)} />
-
-      {/* 4 Functional Secondary Building Modules (Fierăria, Atelier Foto, Moara de Apă, Teren Tenis) */}
-      <SecondaryBuildingSheet moduleId={selectedSecondary} onClose={() => setSelectedSecondary(null)} />
-
-      {/* Build Catalog & District Fog-of-War Unlock Modal */}
-      <BuildCatalogModal
-        slotId={activeSlotId}
-        districtToUnlock={districtModalId}
-        onClose={() => {
-          setActiveSlotId(null);
-          setDistrictModalId(null);
-        }}
-        onOpenSecondaryModule={(modId) => {
-          setBuildMode(false);
-          setSelectedSecondary(modId);
-        }}
-      />
-
-      {/* City Timelapse Floating Player */}
-      <TimelapseBar
-        open={timelapseOpen}
-        mode={timelapseMode}
-        onModeChange={(m) => {
-          setTimelapsePlaying(false);
-          setTimelapseMode(m);
-          setTimelapseDayIdx(0);
-        }}
-        startDate={tlStartDate}
-        endDate={tlEndDate}
-        dayIndex={tlClampedIdx}
-        totalDays={tlTotalDays}
-        currentDate={tlCurrentDate}
-        season={displayedCity.season}
-        townHallLevel={displayedCity.townHallLevel}
-        townHallTitle={displayedCity.townHallTitle}
-        population={displayedCity.population}
-        constructionsCount={displayedCity.stats.constructionsCount}
-        playing={timelapsePlaying}
-        onTogglePlay={() => setTimelapsePlaying((p) => !p)}
-        onChangeDayIndex={(idx) => setTimelapseDayIdx(idx)}
-        onClose={() => {
-          setTimelapsePlaying(false);
-          setTimelapseOpen(false);
-        }}
-      />
-
-      {/* Settings, Atmosphere, Seasons, Future Vision & Cloud Sync Modal */}
-      <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} />
-
-      {/* v10.3 Standalone Player Level (Lv 1 → 100) & Constant XP Breakdown Modal */}
-      <PlayerLevelModal
-        open={levelModalOpen}
-        playerLevel={playerLevel}
-        onClose={() => setLevelModalOpen(false)}
-      />
-
-      {/* v10.3 Global Level-Up Celebration Banner (visible even over open sheets!) */}
+      {/* Level-Up Celebration Banner */}
       {levelUpBanner && (
         <div className="pointer-events-none fixed inset-x-3 top-3 z-[60] flex justify-center">
           <div
@@ -713,17 +532,17 @@ const CronicaWorkspace: React.FC = () => {
               dismissLevelUpBanner();
               setLevelModalOpen(true);
             }}
-            className="pointer-events-auto flex cursor-pointer items-center gap-2.5 rounded-2xl border-2 border-[#F5D084] bg-gradient-to-r from-[#2A1E15] via-[#3A291B] to-[#2A1E15] px-3.5 py-2.5 text-[#FFF5E2] shadow-[0_12px_36px_rgba(0,0,0,0.55)] transition hover:scale-[1.02]"
+            className="animate-ios-pop pointer-events-auto flex cursor-pointer items-center gap-3 rounded-[22px] border border-white/20 bg-[#1C1C1E]/95 px-4 py-3 text-white shadow-2xl backdrop-blur-xl"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#F4C868] to-[#A67123] text-[#1D150E] shadow">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#007AFF] to-[#5856D6] text-white">
               <Sparkles className="h-5 w-5" />
             </span>
             <div className="min-w-0">
-              <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#F5D084]">
-                ★ Level Up!
+              <div className="text-[10px] font-bold uppercase tracking-wider text-[#64D2FF]">
+                Nivel Nou Atins!
               </div>
-              <div className="font-display text-sm font-bold text-[#FFF8EB]">
-                Ai atins Nivelul {levelUpBanner.level} · {levelUpBanner.rankTitle}
+              <div className="font-display text-sm font-bold">
+                Nivelul {levelUpBanner.level} · {levelUpBanner.rankTitle}
               </div>
             </div>
             <button
@@ -732,8 +551,8 @@ const CronicaWorkspace: React.FC = () => {
                 e.stopPropagation();
                 dismissLevelUpBanner();
               }}
-              aria-label="Închide notificarea de Level Up"
-              className="ml-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 text-[#E5D5BC] hover:bg-white/20"
+              aria-label="Închide notificarea"
+              className="ml-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 text-white/80 hover:bg-white/20"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -741,7 +560,20 @@ const CronicaWorkspace: React.FC = () => {
         </div>
       )}
 
-      {/* v9.0 Clopotul Cetății — Continuity Reminders & Daily Notifications Modal */}
+      {/* Quick Tools Sheet (PRs, Hydration Heatmap, Photo Studio, Tennis Journal) */}
+      <QuickToolSheet moduleId={quickTool} onClose={() => setQuickTool(null)} />
+
+      {/* Settings & Backup Modal */}
+      <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} />
+
+      {/* Personal Level (Lv 1 → 100) Modal */}
+      <PlayerLevelModal
+        open={levelModalOpen}
+        playerLevel={playerLevel}
+        onClose={() => setLevelModalOpen(false)}
+      />
+
+      {/* Smart Continuity Reminders Modal */}
       <RemindersModal
         open={remindersOpen}
         onClose={() => setRemindersOpen(false)}
@@ -756,7 +588,7 @@ const CronicaWorkspace: React.FC = () => {
         onTriggerTestBanner={(rule) => setActiveBanner({ rule, body: rule.body })}
       />
 
-      {/* v9.0 Floating In-App Continuity Reminder Banner */}
+      {/* In-App Floating Reminder Banner */}
       {!remindersOpen && !settingsOpen && (
         <ReminderBanner
           rule={activeBanner?.rule || null}
@@ -791,7 +623,7 @@ const CronicaWorkspace: React.FC = () => {
 export default function App() {
   return (
     <CronicaProvider>
-      <CronicaWorkspace />
+      <IosWorkspace />
     </CronicaProvider>
   );
 }
