@@ -1,0 +1,609 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  BookOpen,
+  Check,
+  ChevronDown,
+  ChevronUp,
+  Moon,
+  Pause,
+  Play,
+  Timer,
+} from 'lucide-react';
+import { useCronica } from '../../../context/CronicaContext';
+import { DAILY_HABITS } from '../../../data/biblia2027';
+import { playGentleChime } from '../../../lib/chime';
+import type { DailyLog, DeepWorkSession, HabitId } from '../../../types/cronica';
+
+interface DailyMindAndRoutineBlockProps {
+  activeDate: string;
+  activeLog: DailyLog;
+}
+
+const ANCHOR_HABIT_IDS: HabitId[] = [
+  'airplane_morning',
+  'phone_away_evening',
+  'evening_skincare',
+];
+
+const FOCUS_CATEGORIES: { id: DeepWorkSession['category']; label: string }[] = [
+  { id: 'fotografie', label: 'Fotografie' },
+  { id: 'qa', label: 'QA' },
+  { id: 'facultate', label: 'Facultate' },
+  { id: 'business', label: 'Business' },
+];
+
+function calcSleepHours(bed: string, wake: string): number {
+  const [bh, bm] = bed.split(':').map(Number);
+  const [wh, wm] = wake.split(':').map(Number);
+  if (Number.isNaN(bh) || Number.isNaN(wh)) return 8;
+  let start = bh * 60 + (bm || 0);
+  let end = wh * 60 + (wm || 0);
+  if (end <= start) end += 24 * 60;
+  return Number(((end - start) / 60).toFixed(1));
+}
+
+function shiftTime(hhmm: string, deltaMin: number): string {
+  const [h, m] = hhmm.split(':').map(Number);
+  const total = ((((h || 6) * 60 + (m || 0) + deltaMin) % 1440) + 1440) % 1440;
+  return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
+}
+
+export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> = ({
+  activeDate,
+  activeLog,
+}) => {
+  const {
+    state,
+    toggleHabit,
+    addDeepWorkSession,
+    logReadingSession,
+    updateDailyLog,
+  } = useCronica();
+
+  const [openRow, setOpenRow] = useState<'focus' | 'reading' | 'sleep' | null>(null);
+
+  // 1. Focus / Deep Work inline state + built-in live timer
+  const [focusCat, setFocusCat] = useState<DeepWorkSession['category']>('fotografie');
+  const [focusMin, setFocusMin] = useState<number>(30);
+  const [focusGoal, setFocusGoal] = useState('');
+  const [timerRunning, setTimerRunning] = useState(false);
+  const [timerSecLeft, setTimerSecLeft] = useState(0);
+
+  useEffect(() => {
+    if (!timerRunning || timerSecLeft <= 0) return;
+    const id = window.setInterval(() => {
+      setTimerSecLeft((s) => {
+        if (s <= 1) {
+          setTimerRunning(false);
+          playGentleChime('complete');
+          return 0;
+        }
+        return s - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [timerRunning, timerSecLeft]);
+
+  const dateFocusMinutes = useMemo(
+    () =>
+      state.deepWorkSessions
+        .filter((s) => s.date === activeDate)
+        .reduce((sum, s) => sum + s.durationMin, 0),
+    [state.deepWorkSessions, activeDate]
+  );
+
+  // 2. Reading inline state
+  const activeBooks = useMemo(
+    () => state.books.filter((b) => b.status !== 'finished'),
+    [state.books]
+  );
+  const [selectedBookId, setSelectedBookId] = useState<string>(
+    activeBooks[0]?.id || state.books[0]?.id || ''
+  );
+  const [pagesInput, setPagesInput] = useState<number>(15);
+  const [readMinInput, setReadMinInput] = useState<number>(20);
+
+  useEffect(() => {
+    if (!selectedBookId && activeBooks[0]) {
+      setSelectedBookId(activeBooks[0].id);
+    }
+  }, [activeBooks, selectedBookId]);
+
+  const currentBook =
+    state.books.find((b) => b.id === selectedBookId) || activeBooks[0] || state.books[0];
+
+  const datePagesRead = useMemo(
+    () =>
+      state.readingSessions
+        .filter((r) => r.date === activeDate)
+        .reduce((sum, r) => sum + r.pagesRead, 0),
+    [state.readingSessions, activeDate]
+  );
+
+  // 3. Sleep inline state (synced with activeDate)
+  const targetWake = state.profile.targetWakeTime || '06:30';
+  const defaultBedtime = useMemo(() => shiftTime(targetWake, -8 * 60), [targetWake]);
+
+  const [bedtime, setBedtime] = useState(activeLog.sleepBedtime || defaultBedtime);
+  const [waketime, setWaketime] = useState(activeLog.sleepWaketime || targetWake);
+  const [sleepQuality, setSleepQuality] = useState(activeLog.sleepQuality || 4);
+  const [energyScore, setEnergyScore] = useState(activeLog.energyScore || 7);
+
+  useEffect(() => {
+    setBedtime(activeLog.sleepBedtime || defaultBedtime);
+    setWaketime(activeLog.sleepWaketime || targetWake);
+    setSleepQuality(activeLog.sleepQuality || 4);
+    setEnergyScore(activeLog.energyScore || 7);
+  }, [activeDate, activeLog.updatedAt, defaultBedtime, targetWake]);
+
+  const previewSleepHours = calcSleepHours(bedtime, waketime);
+  const sleepLogged = Boolean(activeLog.sleepHours && activeLog.sleepHours > 0);
+
+  const anchorHabits = useMemo(
+    () => DAILY_HABITS.filter((h) => ANCHOR_HABIT_IDS.includes(h.id)),
+    []
+  );
+
+  const handleLogFocus = () => {
+    const minutesToSave =
+      timerSecLeft > 0
+        ? Math.max(5, Math.round((focusMin * 60 - timerSecLeft) / 60) || focusMin)
+        : focusMin;
+    addDeepWorkSession({
+      date: activeDate,
+      category: focusCat,
+      durationMin: minutesToSave,
+      goal: focusGoal.trim() || `Sesiune ${focusCat}`,
+      completed: true,
+    });
+    setTimerRunning(false);
+    setTimerSecLeft(0);
+    setFocusGoal('');
+    playGentleChime('complete');
+    setOpenRow(null);
+  };
+
+  const handleLogReading = (overridePages?: number) => {
+    if (!currentBook) return;
+    const pages = overridePages ?? pagesInput;
+    if (pages <= 0) return;
+    logReadingSession({
+      bookId: currentBook.id,
+      bookTitle: currentBook.title,
+      date: activeDate,
+      pagesRead: pages,
+      durationMin: overridePages ? Math.max(10, Math.round(pages * 1.2)) : readMinInput,
+    });
+    playGentleChime('complete');
+    setOpenRow(null);
+  };
+
+  const handleSaveSleep = () => {
+    updateDailyLog(
+      {
+        sleepBedtime: bedtime,
+        sleepWaketime: waketime,
+        sleepHours: previewSleepHours,
+        sleepQuality,
+        energyScore,
+      },
+      activeDate
+    );
+    playGentleChime('complete');
+    setOpenRow(null);
+  };
+
+  const isPlanB = activeLog.planMode === 'B';
+
+  return (
+    <section className="space-y-2">
+      <div className="flex items-center justify-between px-1">
+        <h2 className="text-xs font-semibold uppercase tracking-wider text-[#86868B]">
+          Focus, Somn & Rutină
+        </h2>
+        {timerSecLeft > 0 && (
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#FF9500]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#C86D00] tabular-nums dark:text-[#FFB340]">
+            <Timer className="h-3 w-3" />
+            {Math.floor(timerSecLeft / 60)}:{String(timerSecLeft % 60).padStart(2, '0')}
+          </span>
+        )}
+      </div>
+
+      <div className="ios-card divide-y divide-black/[0.06] overflow-hidden rounded-[24px] dark:divide-white/10">
+        {/* ROW 1: DEEP WORK / FOCUS */}
+        <div>
+          <div className="flex items-center gap-3 px-4 py-3.5">
+            <button
+              type="button"
+              onClick={() => toggleHabit('deep_work', activeDate)}
+              aria-label="Bifează Deep Work"
+              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition active:scale-90 ${
+                activeLog.habits.deep_work
+                  ? 'border-[#007AFF] bg-[#007AFF] text-white'
+                  : isPlanB
+                    ? 'border-[#FF9500]'
+                    : 'border-[#D1D1D6] dark:border-[#636366]'
+              }`}
+            >
+              {activeLog.habits.deep_work && <Check className="h-3.5 w-3.5 stroke-[3]" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setOpenRow((r) => (r === 'focus' ? null : 'focus'))}
+              className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left"
+            >
+              <div className="min-w-0">
+                <div
+                  className={`truncate text-[14px] font-semibold ${
+                    activeLog.habits.deep_work
+                      ? 'text-[#86868B] line-through'
+                      : 'text-[#1D1D1F] dark:text-white'
+                  }`}
+                >
+                  Focus / Deep Work
+                </div>
+                <div className="truncate text-xs text-[#86868B] tabular-nums">
+                  {dateFocusMinutes > 0
+                    ? `${dateFocusMinutes} min logate azi`
+                    : isPlanB
+                      ? 'Plan B: doar 15 minute fără telefon'
+                      : 'Fotografie, QA, Facultate sau Business'}
+                </div>
+              </div>
+              {openRow === 'focus' ? (
+                <ChevronUp className="h-4 w-4 shrink-0 text-[#86868B]" />
+              ) : (
+                <ChevronDown className="h-4 w-4 shrink-0 text-[#86868B]" />
+              )}
+            </button>
+          </div>
+
+          {openRow === 'focus' && (
+            <div className="space-y-3 border-t border-black/[0.05] bg-black/[0.015] px-4 py-3.5 dark:border-white/10 dark:bg-white/[0.02]">
+              <div className="flex flex-wrap gap-1.5">
+                {FOCUS_CATEGORIES.map((c) => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    onClick={() => setFocusCat(c.id)}
+                    className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
+                      focusCat === c.id
+                        ? 'bg-[#1D1D1F] text-white dark:bg-white dark:text-[#1C1C1E]'
+                        : 'bg-black/[0.05] text-[#6E6E73] dark:bg-white/10 dark:text-[#AEAEB2]'
+                    }`}
+                  >
+                    {c.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-1.5">
+                {[5, 15, 30, 45, 90].map((m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => {
+                      setFocusMin(m);
+                      setTimerRunning(false);
+                      setTimerSecLeft(0);
+                    }}
+                    className={`flex-1 rounded-xl py-1.5 text-xs font-semibold tabular-nums transition ${
+                      focusMin === m
+                        ? 'bg-[#007AFF] text-white'
+                        : 'bg-white/85 text-[#1D1D1F] dark:bg-[#1C1C1E] dark:text-[#E5E5EA]'
+                    }`}
+                  >
+                    {m}m
+                  </button>
+                ))}
+              </div>
+
+              <input
+                type="text"
+                value={focusGoal}
+                onChange={(e) => setFocusGoal(e.target.value)}
+                placeholder="Ce termini în sesiunea asta? (opțional)"
+                className="w-full rounded-2xl border border-black/[0.08] bg-white px-3.5 py-2 text-xs text-[#1D1D1F] outline-none focus:border-[#007AFF] dark:border-white/10 dark:bg-[#1C1C1E] dark:text-white"
+              />
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (timerRunning) {
+                      setTimerRunning(false);
+                    } else {
+                      if (timerSecLeft <= 0) setTimerSecLeft(focusMin * 60);
+                      setTimerRunning(true);
+                      playGentleChime('step');
+                    }
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-black/[0.06] px-3.5 py-2 text-xs font-semibold text-[#1D1D1F] transition active:scale-95 dark:bg-white/10 dark:text-white"
+                >
+                  {timerRunning ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+                  {timerRunning
+                    ? `${Math.floor(timerSecLeft / 60)}:${String(timerSecLeft % 60).padStart(2, '0')}`
+                    : `Timer ${focusMin}m`}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleLogFocus}
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#007AFF] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#0066D6] active:scale-[0.98]"
+                >
+                  <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+                  Loghează {focusMin} min ✓
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* ROW 2: READING */}
+        <div>
+          <div className="flex items-center gap-3 px-4 py-3.5">
+            <button
+              type="button"
+              onClick={() => toggleHabit('reading_15min', activeDate)}
+              aria-label="Bifează lectura de azi"
+              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition active:scale-90 ${
+                activeLog.habits.reading_15min
+                  ? 'border-[#007AFF] bg-[#007AFF] text-white'
+                  : isPlanB
+                    ? 'border-[#FF9500]'
+                    : 'border-[#D1D1D6] dark:border-[#636366]'
+              }`}
+            >
+              {activeLog.habits.reading_15min && <Check className="h-3.5 w-3.5 stroke-[3]" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setOpenRow((r) => (r === 'reading' ? null : 'reading'))}
+              className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left"
+            >
+              <div className="min-w-0">
+                <div
+                  className={`truncate text-[14px] font-semibold ${
+                    activeLog.habits.reading_15min
+                      ? 'text-[#86868B] line-through'
+                      : 'text-[#1D1D1F] dark:text-white'
+                  }`}
+                >
+                  Lectură
+                </div>
+                <div className="truncate text-xs text-[#86868B] tabular-nums">
+                  {currentBook
+                    ? `${currentBook.title} · p. ${currentBook.currentPage}/${currentBook.totalPages}${datePagesRead > 0 ? ` (+${datePagesRead} azi)` : ''}`
+                    : '15–20 min înainte de somn'}
+                </div>
+              </div>
+              {openRow === 'reading' ? (
+                <ChevronUp className="h-4 w-4 shrink-0 text-[#86868B]" />
+              ) : (
+                <ChevronDown className="h-4 w-4 shrink-0 text-[#86868B]" />
+              )}
+            </button>
+          </div>
+
+          {openRow === 'reading' && currentBook && (
+            <div className="space-y-3 border-t border-black/[0.05] bg-black/[0.015] px-4 py-3.5 dark:border-white/10 dark:bg-white/[0.02]">
+              {activeBooks.length > 1 && (
+                <select
+                  value={currentBook.id}
+                  onChange={(e) => setSelectedBookId(e.target.value)}
+                  className="w-full rounded-2xl border border-black/[0.08] bg-white px-3 py-2 text-xs font-medium text-[#1D1D1F] outline-none dark:border-white/10 dark:bg-[#1C1C1E] dark:text-white"
+                >
+                  {activeBooks.map((b) => (
+                    <option key={b.id} value={b.id}>
+                      {b.title} (p. {b.currentPage}/{b.totalPages})
+                    </option>
+                  ))}
+                </select>
+              )}
+
+              {/* 1-tap quick page buttons */}
+              <div className="flex items-center gap-1.5">
+                {[5, 10, 15, 20].map((p) => (
+                  <button
+                    key={p}
+                    type="button"
+                    onClick={() => handleLogReading(p)}
+                    className="flex-1 rounded-xl bg-white/90 py-2 text-xs font-semibold text-[#1D1D1F] shadow-2xs transition hover:bg-[#007AFF] hover:text-white active:scale-95 tabular-nums dark:bg-[#1C1C1E] dark:text-white"
+                  >
+                    +{p} pag
+                  </button>
+                ))}
+              </div>
+
+              {/* Custom pages & minutes */}
+              <div className="flex items-center gap-2">
+                <label className="flex flex-1 items-center justify-between rounded-xl bg-white/85 px-3 py-1.5 text-xs dark:bg-[#1C1C1E]">
+                  <span className="text-[#86868B]">Pagini</span>
+                  <input
+                    type="number"
+                    min={1}
+                    max={300}
+                    value={pagesInput}
+                    onChange={(e) => setPagesInput(Math.max(1, Number(e.target.value) || 1))}
+                    className="w-12 bg-transparent text-right font-bold text-[#1D1D1F] outline-none tabular-nums dark:text-white"
+                  />
+                </label>
+                <label className="flex flex-1 items-center justify-between rounded-xl bg-white/85 px-3 py-1.5 text-xs dark:bg-[#1C1C1E]">
+                  <span className="text-[#86868B]">Min</span>
+                  <input
+                    type="number"
+                    min={1}
+                    max={240}
+                    value={readMinInput}
+                    onChange={(e) => setReadMinInput(Math.max(1, Number(e.target.value) || 1))}
+                    className="w-12 bg-transparent text-right font-bold text-[#1D1D1F] outline-none tabular-nums dark:text-white"
+                  />
+                </label>
+                <button
+                  type="button"
+                  onClick={() => handleLogReading()}
+                  className="inline-flex items-center gap-1 rounded-full bg-[#007AFF] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#0066D6] active:scale-95"
+                >
+                  <BookOpen className="h-3.5 w-3.5" />
+                  Salvează
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* ROW 3: SLEEP & ENERGY */}
+        <div>
+          <div className="flex items-center gap-3 px-4 py-3.5">
+            <button
+              type="button"
+              onClick={() => setOpenRow((r) => (r === 'sleep' ? null : 'sleep'))}
+              aria-label="Deschide jurnal somn"
+              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition ${
+                sleepLogged
+                  ? 'border-[#5856D6] bg-[#5856D6] text-white'
+                  : 'border-[#D1D1D6] text-[#86868B] dark:border-[#636366]'
+              }`}
+            >
+              {sleepLogged ? <Check className="h-3.5 w-3.5 stroke-[3]" /> : <Moon className="h-3 w-3" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setOpenRow((r) => (r === 'sleep' ? null : 'sleep'))}
+              className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left"
+            >
+              <div className="min-w-0">
+                <div className="truncate text-[14px] font-semibold text-[#1D1D1F] dark:text-white">
+                  Somn & Energie
+                </div>
+                <div className="truncate text-xs text-[#86868B] tabular-nums">
+                  {sleepLogged
+                    ? `${activeLog.sleepHours}h (${activeLog.sleepBedtime || defaultBedtime}–${activeLog.sleepWaketime || targetWake})${activeLog.energyScore ? ` · Energie ${activeLog.energyScore}/10` : ''}`
+                    : `Neînregistrat · țintă 8h → ${targetWake}`}
+                </div>
+              </div>
+              {openRow === 'sleep' ? (
+                <ChevronUp className="h-4 w-4 shrink-0 text-[#86868B]" />
+              ) : (
+                <ChevronDown className="h-4 w-4 shrink-0 text-[#86868B]" />
+              )}
+            </button>
+          </div>
+
+          {openRow === 'sleep' && (
+            <div className="space-y-3 border-t border-black/[0.05] bg-black/[0.015] px-4 py-3.5 dark:border-white/10 dark:bg-white/[0.02]">
+              <div className="grid grid-cols-2 gap-2.5">
+                <label className="block rounded-2xl bg-white/85 px-3 py-2 dark:bg-[#1C1C1E]">
+                  <span className="block text-[10.5px] font-medium text-[#86868B]">Culcare</span>
+                  <input
+                    type="time"
+                    value={bedtime}
+                    onChange={(e) => setBedtime(e.target.value)}
+                    className="mt-0.5 w-full bg-transparent text-sm font-bold text-[#1D1D1F] outline-none tabular-nums dark:text-white"
+                  />
+                </label>
+                <label className="block rounded-2xl bg-white/85 px-3 py-2 dark:bg-[#1C1C1E]">
+                  <span className="block text-[10.5px] font-medium text-[#86868B]">Trezire</span>
+                  <input
+                    type="time"
+                    value={waketime}
+                    onChange={(e) => setWaketime(e.target.value)}
+                    className="mt-0.5 w-full bg-transparent text-sm font-bold text-[#1D1D1F] outline-none tabular-nums dark:text-white"
+                  />
+                </label>
+              </div>
+
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs text-[#86868B]">Calitate somn</span>
+                <div className="flex items-center gap-1">
+                  {[1, 2, 3, 4, 5].map((q) => (
+                    <button
+                      key={q}
+                      type="button"
+                      onClick={() => setSleepQuality(q)}
+                      className={`h-7 w-7 rounded-full text-xs font-bold tabular-nums transition ${
+                        sleepQuality === q
+                          ? 'bg-[#5856D6] text-white'
+                          : 'bg-white/85 text-[#6E6E73] dark:bg-[#1C1C1E] dark:text-[#AEAEB2]'
+                      }`}
+                    >
+                      {q}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between text-xs">
+                  <span className="text-[#86868B]">Energie azi</span>
+                  <span className="font-bold text-[#1D1D1F] tabular-nums dark:text-white">
+                    {energyScore}/10
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={1}
+                  max={10}
+                  value={energyScore}
+                  onChange={(e) => setEnergyScore(Number(e.target.value))}
+                  className="mt-1.5 w-full accent-[#5856D6]"
+                />
+              </div>
+
+              <button
+                type="button"
+                onClick={handleSaveSleep}
+                className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#5856D6] py-2.5 text-xs font-semibold text-white transition hover:bg-[#4947C2] active:scale-[0.98]"
+              >
+                <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+                Salvează somnul ({previewSleepHours}h) ✓
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* 3 CLEAN REMAINING ANCHOR HABITS (ZERO DUPLICATION WITH ABOVE BLOCKS) */}
+        {anchorHabits.map((h) => {
+          const checked = Boolean(activeLog.habits[h.id]);
+          return (
+            <button
+              key={h.id}
+              type="button"
+              onClick={() => toggleHabit(h.id, activeDate)}
+              className="flex w-full items-center gap-3 px-4 py-3.5 text-left transition hover:bg-black/[0.02] active:bg-black/[0.04] dark:hover:bg-white/[0.03]"
+            >
+              <span
+                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition ${
+                  checked
+                    ? 'border-[#007AFF] bg-[#007AFF] text-white'
+                    : isPlanB
+                      ? 'border-[#FF9500]'
+                      : 'border-[#D1D1D6] dark:border-[#636366]'
+                }`}
+              >
+                {checked && <Check className="h-3.5 w-3.5 stroke-[3]" />}
+              </span>
+              <div className="min-w-0 flex-1">
+                <div
+                  className={`text-[14px] font-medium ${
+                    checked
+                      ? 'text-[#86868B] line-through'
+                      : 'text-[#1D1D1F] dark:text-white'
+                  }`}
+                >
+                  {h.shortTitle}
+                </div>
+                {isPlanB && (
+                  <div className="mt-0.5 text-[11px] text-[#86868B]">{h.planB}</div>
+                )}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+};

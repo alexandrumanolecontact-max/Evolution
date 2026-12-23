@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useState } from 'react';
 import type {
   CycleId,
   DayKey,
@@ -8,6 +9,7 @@ import type {
 } from '../types/nutrition';
 
 const STORAGE_KEY = 'cronica_ios_nutrition_52w_v2';
+const PREFS_EVENT = 'cronica-nutrition-prefs-updated';
 
 export const DEFAULT_NUTRITION_PREFS: NutritionPreferencesState = {
   globalServings: 1,
@@ -64,9 +66,43 @@ export function saveNutritionPrefs(prefs: NutritionPreferencesState): void {
   if (typeof window === 'undefined') return;
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
+    window.dispatchEvent(new CustomEvent(PREFS_EVENT));
   } catch {
     // Ignore storage quota errors gracefully
   }
+}
+
+/**
+ * Reactive shared hook so TodayDashboard and Nutrition tabs always stay
+ * 100% live-synchronized when ticking shopping items, batch cooking, or supplements.
+ */
+export function useNutritionPrefs(): [
+  NutritionPreferencesState,
+  (updater: NutritionPreferencesState | ((prev: NutritionPreferencesState) => NutritionPreferencesState)) => void,
+] {
+  const [prefs, setPrefsState] = useState<NutritionPreferencesState>(() => loadNutritionPrefs());
+
+  useEffect(() => {
+    const syncFromStorage = () => setPrefsState(loadNutritionPrefs());
+    window.addEventListener(PREFS_EVENT, syncFromStorage);
+    window.addEventListener('storage', syncFromStorage);
+    return () => {
+      window.removeEventListener(PREFS_EVENT, syncFromStorage);
+      window.removeEventListener('storage', syncFromStorage);
+    };
+  }, []);
+
+  const updatePrefs = useCallback(
+    (updater: NutritionPreferencesState | ((prev: NutritionPreferencesState) => NutritionPreferencesState)) => {
+      const current = loadNutritionPrefs();
+      const next = typeof updater === 'function' ? updater(current) : updater;
+      saveNutritionPrefs(next);
+      setPrefsState(next);
+    },
+    []
+  );
+
+  return [prefs, updatePrefs];
 }
 
 export function createManualShoppingItem(

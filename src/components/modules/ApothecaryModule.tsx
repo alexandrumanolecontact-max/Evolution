@@ -13,10 +13,9 @@ import {
 } from '../../engine/nutritionEngine';
 import {
   createManualShoppingItem,
-  loadNutritionPrefs,
   makeLotPrefKey,
   makeSlotPrefKey,
-  saveNutritionPrefs,
+  useNutritionPrefs,
 } from '../../lib/nutritionStorage';
 import type {
   CycleId,
@@ -50,7 +49,7 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
   } = useCronica();
 
   const [tab, setTab] = useState<NutritionTabId>('today');
-  const [prefs, setPrefs] = useState<NutritionPreferencesState>(() => loadNutritionPrefs());
+  const [prefs, setPrefs] = useNutritionPrefs();
 
   const activeYear = useMemo(() => {
     const parsed = parseInt(activeDate.slice(0, 4), 10);
@@ -72,11 +71,6 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
     setSelectedWeek(currentWeekNum);
     setShoppingCycle(getDefaultShoppingCycleForDay(currentDayKey));
   }, [currentWeekNum, currentDayKey]);
-
-  // Persist nutrition preferences automatically in localStorage
-  useEffect(() => {
-    saveNutritionPrefs(prefs);
-  }, [prefs]);
 
   const todayPlan = useMemo(
     () => getResolvedDayPlan(currentWeekNum, currentDayKey, prefs, currentSeason),
