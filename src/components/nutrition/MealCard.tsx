@@ -139,7 +139,7 @@ export const MealCard: React.FC<MealCardProps> = ({
       {/* Badges row: Batch Lot Portion + Ready-in-Fridge badge + Protein Powder */}
       <div className="mt-2 flex flex-wrap items-center gap-1.5">
         {lotPortionLabel ? (
-          <span className="inline-flex items-center gap-1 rounded-full border border-[#FF9500]/65 bg-[#F7E8C9] px-2.5 py-0.5 text-[10.5px] font-extrabold text-[#B25000]">
+          <span className="inline-flex items-center gap-1 rounded-full border border-[#FF9500]/65 bg-[#FFF4E5] px-2.5 py-0.5 text-[10.5px] font-extrabold text-[#B25000]">
             <Flame className="h-3 w-3 shrink-0" />
             {lotPortionLabel}
           </span>
@@ -197,7 +197,7 @@ export const MealCard: React.FC<MealCardProps> = ({
                   <span className="min-w-0 text-[#3B3128]">
                     {ing.displayName}
                     {ing.lockedToSinglePerson && servings === 2 && (
-                      <span className="ml-1.5 inline-block whitespace-nowrap rounded bg-[#E0EEF4] px-1.5 py-0.5 text-[9.5px] font-bold text-[#25526B]">
+                      <span className="ml-1.5 inline-block whitespace-nowrap rounded bg-[#EDF5FF] px-1.5 py-0.5 text-[9.5px] font-bold text-[#25526B]">
                         strict 1 pers.
                       </span>
                     )}

@@ -147,7 +147,7 @@ export const NutritionAnnualPlanTab: React.FC<NutritionAnnualPlanTabProps> = ({
             className={`rounded-2xl border p-3 ${
               lot.isCooked
                 ? 'border-[#248A3D]/55 bg-[#EBF5EE]'
-                : 'border-[#FF9500]/60 bg-[#FBF6EA]'
+                : 'border-[#FF9500]/60 bg-[#FFFFFF]'
             }`}
           >
             <div className="flex items-center justify-between gap-1.5">
@@ -257,7 +257,7 @@ export const NutritionAnnualPlanTab: React.FC<NutritionAnnualPlanTabProps> = ({
                         <div className="flex flex-wrap items-center gap-1 text-[10px] font-bold text-[#248A3D]">
                           <span className="uppercase">{slot.slotLabel}</span>
                           {slot.lotPortionLabel && (
-                            <span className="rounded bg-[#F7E8C9] px-1.5 py-0.2 text-[#B25000]">
+                            <span className="rounded bg-[#FFF4E5] px-1.5 py-0.2 text-[#B25000]">
                               {slot.lotPortionLabel}
                             </span>
                           )}
@@ -267,7 +267,7 @@ export const NutritionAnnualPlanTab: React.FC<NutritionAnnualPlanTabProps> = ({
                             </span>
                           )}
                           {slot.meal.continePudraProteica && (
-                            <span className="rounded bg-[#E0EEF4] px-1.5 py-0.2 text-[#1F4B61]">
+                            <span className="rounded bg-[#EDF5FF] px-1.5 py-0.2 text-[#1F4B61]">
                               ⚡ Prot.
                             </span>
                           )}

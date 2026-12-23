@@ -242,7 +242,7 @@ export const ExerciseGuideModal: React.FC<ExerciseGuideModalProps> = ({
                 <strong>Respirație:</strong> {activeGuide.breathing}
               </div>
             </div>
-            <div className="flex items-start gap-2 rounded-xl border border-[#D9A78B] bg-[#FBF0E6] px-3 py-2 text-[11.5px] text-[#7D3617]">
+            <div className="flex items-start gap-2 rounded-xl border border-[#D9A78B] bg-[#FFF4E5] px-3 py-2 text-[11.5px] text-[#7D3617]">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#B85028]" />
               <div>
                 <strong>De evitat:</strong> {activeGuide.avoid}

@@ -133,7 +133,7 @@ export const YearMap2027View: React.FC<YearMap2027ViewProps> = ({
               key={row.cycle}
               className={`grid grid-cols-[54px_repeat(5,1fr)] items-center gap-1 rounded-xl border p-1 ${
                 row.isEval
-                  ? 'border-[#FF9500] bg-[#FBF2DC]'
+                  ? 'border-[#FF9500] bg-[#FFF4E5]'
                   : row.isDeload
                     ? 'border-[#8C75A6]/45 bg-[#F2EDF7]'
                     : 'border-[#E2D6C0] bg-[#FFFFFF]'

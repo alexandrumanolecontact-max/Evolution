@@ -224,7 +224,7 @@ export const WorldMapView: React.FC = () => {
                 key={t.id}
                 d={d}
                 fill="none"
-                stroke={t.mode === 'walking' ? '#248A3D' : '#B65F36'}
+                stroke={t.mode === 'walking' ? '#248A3D' : '#FA114F'}
                 strokeWidth={t.mode === 'walking' ? 2.4 : 1.8}
                 strokeDasharray={t.mode === 'driving' ? '4 3' : undefined}
                 strokeLinecap="round"
@@ -262,7 +262,7 @@ export const WorldMapView: React.FC = () => {
       </div>
 
       {/* Import Google Maps Timeline JSON / GPX + Sample Demo Button */}
-      <div className="space-y-2 rounded-2xl border border-[#D1D1D6] bg-[#F7EDD8] p-3.5">
+      <div className="space-y-2 rounded-2xl border border-[#D1D1D6] bg-[#FFF4E5] p-3.5">
         <div className="text-xs font-bold text-[#4C3A21]">
           Importă Google Maps Timeline (.json) sau Traseu GPS (.gpx)
         </div>
@@ -272,7 +272,7 @@ export const WorldMapView: React.FC = () => {
           <code>.gpx</code> (Strava / Garmin / Komoot).
         </p>
         <div className="flex flex-wrap gap-2">
-          <label className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#1C1C1E] px-3 py-2 text-xs font-bold text-[#FFFFFF] hover:bg-[#3F342B]">
+          <label className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#1C1C1E] px-3 py-2 text-xs font-bold text-[#FFFFFF] hover:bg-[#2C2C2E]">
             <Upload className="h-3.5 w-3.5 text-[#FF9500]" /> Alege JSON / GPX
             <input type="file" accept=".json,.gpx,application/json,application/gpx+xml" className="hidden" onChange={handleFileImport} />
           </label>
@@ -365,7 +365,7 @@ export const WorldMapView: React.FC = () => {
               type="button"
               onClick={() => setSelectedCityFilter(cName)}
               className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${
-                selectedCityFilter === cName ? 'bg-[#B65F36] text-white' : 'bg-[#F2F2F7] text-[#6E6E73]'
+                selectedCityFilter === cName ? 'bg-[#FA114F] text-white' : 'bg-[#F2F2F7] text-[#6E6E73]'
               }`}
             >
               {cName} ({info.count})

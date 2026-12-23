@@ -183,7 +183,7 @@ export const FitnessPlanEditor: React.FC = () => {
                     {ph.title}
                   </span>
                   <span
-                    style={{ backgroundColor: isCurrent ? ph.accent : '#E5D9C2' }}
+                    style={{ backgroundColor: isCurrent ? ph.accent : '#E5E5EA' }}
                     className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold tabular-nums ${
                       isCurrent ? 'text-white' : 'text-[#6E6E73]'
                     }`}

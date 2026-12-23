@@ -559,14 +559,14 @@ export const BarracksModule: React.FC<{
           <div className="rounded-2xl border border-[#D1D1D6] bg-[#FFFFFF] p-3.5">
             <div className="mb-2.5 flex items-center justify-between">
               <h4 className="flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-[#1C1C1E]">
-                <GitBranch className="h-4 w-4 text-[#FA114F]" /> Skill Tree — Sala
+                <GitBranch className="h-4 w-4 text-[#FA114F]" /> Progres pe Grupe
               </h4>
               {analytics.pullToPushRatio !== null && (
                 <span
                   className={`rounded-full px-2 py-0.5 text-[10px] font-bold tabular-nums ${
                     analytics.pullToPushRatio >= 1.1
                       ? 'bg-[#EBF5EE] text-[#1E7E34]'
-                      : 'bg-[#F7E6CA] text-[#7D521B]'
+                      : 'bg-[#FFF4E5] text-[#B25000]'
                   }`}
                 >
                   Tras/Împins: {analytics.pullToPushRatio}×
@@ -575,7 +575,7 @@ export const BarracksModule: React.FC<{
             </div>
             <div className="grid grid-cols-2 gap-2">
               {analytics.skillBranches.map((br) => (
-                <div key={br.id} className="rounded-xl border border-[#DED2BC] bg-[#F5EFE2] p-2.5">
+                <div key={br.id} className="rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] p-2.5">
                   <div className="flex items-center justify-between gap-1">
                     <span className="text-xs font-bold text-[#1C1C1E]">{br.name}</span>
                     <span
@@ -618,7 +618,7 @@ export const BarracksModule: React.FC<{
               const exPr = analytics.exercisePrs.find((p) => p.exerciseId === selectedExChartId);
               if (!exPr || exPr.history.length === 0) {
                 return (
-                  <div className="mt-3 rounded-xl border border-dashed border-[#D1D1D6] bg-[#F5EFE2] p-3 text-center text-xs text-[#6E6E73]">
+                  <div className="mt-3 rounded-xl border border-dashed border-[#D1D1D6] bg-[#F2F2F7] p-3 text-center text-xs text-[#6E6E73]">
                     Salvează sesiuni pentru acest exercițiu ca să vezi curba de progresie și 1RM estimat.
                   </div>
                 );
@@ -679,7 +679,7 @@ export const BarracksModule: React.FC<{
                   <div className="mt-0.5 h-1.5 overflow-hidden rounded-full bg-[#E5E5EA]">
                     <div
                       style={{ width: `${Math.max(2, m.percent)}%` }}
-                      className="h-full rounded-full bg-gradient-to-r from-[#FA114F] to-[#C99644]"
+                      className="h-full rounded-full bg-gradient-to-r from-[#FA114F] to-[#FF9500]"
                     />
                   </div>
                 </div>
@@ -704,7 +704,7 @@ export const BarracksModule: React.FC<{
                     <div className="truncate font-bold text-[#1C1C1E]">{pr.name}</div>
                     <div className="text-[10px] text-[#6E6E73]">{pr.group} · {pr.bestDate}</div>
                   </div>
-                  <span className="shrink-0 rounded-full bg-[#F7E6C2] px-2 py-0.5 text-[10.5px] font-extrabold text-[#7D5118] tabular-nums">
+                  <span className="shrink-0 rounded-full bg-[#FFF4E5] px-2 py-0.5 text-[10.5px] font-extrabold text-[#7D5118] tabular-nums">
                     {pr.maxWeightKg}kg × {pr.bestReps}
                   </span>
                 </button>
@@ -781,7 +781,7 @@ export const BarracksModule: React.FC<{
                           )}
                           <strong className="text-[#1C1C1E]">{w.title}</strong>
                           {w.isDeload && (
-                            <span className="rounded bg-[#ECE5F4] px-1.5 py-0.5 text-[9px] font-bold text-[#52436B]">
+                            <span className="rounded bg-[#F2EEFF] px-1.5 py-0.5 text-[9px] font-bold text-[#5856D6]">
                               Deload
                             </span>
                           )}
@@ -797,7 +797,7 @@ export const BarracksModule: React.FC<{
                             {w.prBrokenNames.map((pr, idx) => (
                               <span
                                 key={idx}
-                                className="inline-flex items-center gap-0.5 rounded-full bg-[#F7E6C2] px-2 py-0.5 text-[9.5px] font-extrabold text-[#7D5118]"
+                                className="inline-flex items-center gap-0.5 rounded-full bg-[#FFF4E5] px-2 py-0.5 text-[9.5px] font-extrabold text-[#7D5118]"
                               >
                                 <Sparkles className="h-2.5 w-2.5" /> PR: {pr}
                               </span>
@@ -899,7 +899,7 @@ export const BarracksModule: React.FC<{
                   setPrSubTab('pr');
                   setTab('skills');
                 }}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#007AFF] px-3 py-2 text-xs font-extrabold text-[#1E150D] transition hover:bg-[#E5B869]"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#007AFF] px-3 py-2 text-xs font-extrabold text-[#1E150D] transition hover:bg-[#FF9500]"
               >
                 <Trophy className="h-3.5 w-3.5" /> Vezi PR-uri & Grafice
               </button>
@@ -1136,7 +1136,7 @@ export const BarracksModule: React.FC<{
 
           {/* ACTIVE STEP COUNTDOWN TIMER BANNER (Warmup / Stretch holds) */}
           {stepTimerSec > 0 && (
-            <div className="flex items-center justify-between gap-2 rounded-xl border border-[#007AFF]/40 bg-[#E6F1F5] px-3 py-2 text-xs text-[#1D4254]">
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-[#007AFF]/40 bg-[#EDF5FF] px-3 py-2 text-xs text-[#1D4254]">
               <div className="flex min-w-0 items-center gap-2">
                 <Timer className="h-4 w-4 shrink-0 animate-pulse text-[#007AFF]" />
                 <span className="truncate font-bold">{stepTimerLabel}</span>
@@ -1182,7 +1182,7 @@ export const BarracksModule: React.FC<{
               {kneeMiniOpen && (
                 <div className="mt-2.5 space-y-1.5 border-t border-[#248A3D]/20 pt-2.5">
                   {kneeDoneToday && (
-                    <div className="rounded-xl bg-[#D7EBDC] px-2.5 py-1.5 text-[11px] font-bold text-[#1D472B]">
+                    <div className="rounded-xl bg-[#EBF5EE] px-2.5 py-1.5 text-[11px] font-bold text-[#1D472B]">
                       ✓ Blocul de Protecție Rotulă este salvat pe azi!
                     </div>
                   )}
@@ -1238,7 +1238,7 @@ export const BarracksModule: React.FC<{
                       type="button"
                       onClick={() => setKneeMiniStable(false)}
                       className={`flex-1 rounded-lg py-1.5 font-bold ${
-                        !kneeMiniStable ? 'bg-[#B65F36] text-white' : 'bg-white text-[#3A3A3C]'
+                        !kneeMiniStable ? 'bg-[#FA114F] text-white' : 'bg-white text-[#3A3A3C]'
                       }`}
                     >
                       Ușor disconfort
@@ -1266,7 +1266,7 @@ export const BarracksModule: React.FC<{
                       }}
                       className={`inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-[11px] font-extrabold ${
                         kneeDoneToday
-                          ? 'border border-[#248A3D]/40 bg-[#D7EBDC] text-[#1D472B]'
+                          ? 'border border-[#248A3D]/40 bg-[#EBF5EE] text-[#1D472B]'
                           : 'bg-[#1C1C1E] text-[#FFB340]'
                       }`}
                     >
@@ -1574,7 +1574,7 @@ export const BarracksModule: React.FC<{
                                 ? 'bg-[#F8E9C8] text-[#B25000]'
                                 : pres.progressionStatus === 'knee_hold'
                                   ? 'bg-[#FCE4DF] text-[#D70015]'
-                                  : 'bg-[#ECE5F4] text-[#52436B]'
+                                  : 'bg-[#F2EEFF] text-[#5856D6]'
                           }`}
                         >
                           {pres.progressionBadge}
@@ -1672,7 +1672,7 @@ export const BarracksModule: React.FC<{
                   className={`flex w-full items-center justify-between rounded-xl border px-3 py-2 text-xs font-bold transition ${
                     kneePainFree
                       ? 'border-[#248A3D]/40 bg-[#EBF5EE] text-[#224A30]'
-                      : 'border-[#B65F36] bg-[#FBE7E1] text-[#D70015]'
+                      : 'border-[#FA114F] bg-[#FBE7E1] text-[#D70015]'
                   }`}
                 >
                   <span className="flex items-center gap-1.5">

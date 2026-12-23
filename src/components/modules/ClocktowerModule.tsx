@@ -146,7 +146,7 @@ export const ClocktowerModule: React.FC = () => {
           <h4 className="flex items-center gap-1.5 font-display text-sm font-bold text-[#1C1C1E]">
             <Moon className="h-4 w-4 text-[#5856D6]" /> Jurnal Somn & Energie ({activeDate})
           </h4>
-          <span className="rounded-full bg-[#ECE5F4] px-2.5 py-0.5 text-xs font-bold text-[#52436B] tabular-nums">
+          <span className="rounded-full bg-[#F2EEFF] px-2.5 py-0.5 text-xs font-bold text-[#5856D6] tabular-nums">
             {previewHours} ore
           </span>
         </div>
@@ -186,7 +186,7 @@ export const ClocktowerModule: React.FC = () => {
               >
                 <Star
                   className={`h-5 w-5 ${
-                    n <= quality ? 'fill-[#D49B42] text-[#B37E29]' : 'text-[#CFC2AC]'
+                    n <= quality ? 'fill-[#FF9500] text-[#FF9500]' : 'text-[#D1D1D6]'
                   }`}
                 />
               </button>
@@ -310,7 +310,7 @@ export const ClocktowerModule: React.FC = () => {
       )}
 
       {/* Sleep Transition Protocol (Chapter 6) */}
-      <div className="rounded-2xl border border-[#FF9500]/50 bg-[#F7EDD8] p-3.5 text-xs leading-relaxed text-[#4C3A21]">
+      <div className="rounded-2xl border border-[#FF9500]/50 bg-[#FFF4E5] p-3.5 text-xs leading-relaxed text-[#4C3A21]">
         <strong>Protocol de tranziție a somnului:</strong> Dacă acum te culci la 01:00–02:00, nu forța 06:00 din prima
         zi! Începe la 07:30 și coboară culcarea + trezirea cu câte <strong>30 minute la fiecare 3–4 zile</strong> până te
         stabilizezi natural la 22:00–06:00 (8 ore reale).

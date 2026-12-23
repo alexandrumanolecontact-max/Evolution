@@ -333,7 +333,7 @@ export const DailyTelemetryCard: React.FC<DailyTelemetryCardProps> = ({ selected
 
           <button
             type="submit"
-            className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#FF9500] py-2.5 text-xs font-bold text-white transition hover:bg-[#996820] active:scale-[0.99]"
+            className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#FF9500] py-2.5 text-xs font-bold text-white transition hover:bg-[#C86D00] active:scale-[0.99]"
           >
             {savedNotice ? (
               <>

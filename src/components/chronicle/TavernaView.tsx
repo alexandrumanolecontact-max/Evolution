@@ -50,7 +50,7 @@ export const EXPERIENCE_CATEGORIES: {
     label: 'Restaurant / Cafenea',
     short: 'Localuri',
     placeholder: 'ex. Toujours Iași / Cafea de specialitate Copou',
-    color: '#8E5B24',
+    color: '#FF9500',
     bg: '#F6E8D3',
     icon: UtensilsCrossed,
   },
@@ -164,23 +164,23 @@ export const TavernaView: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Intro & Summary Counters */}
-      <div className="rounded-2xl border border-[#D1D1D6] bg-gradient-to-br from-[#EFE4CE] to-[#E6D6B8] p-3.5">
+      <div className="rounded-[24px] border border-[#E5E5EA] bg-[#FFFFFF] p-4 shadow-2xs">
         <div className="font-display text-sm font-bold text-[#1C1C1E]">
           Cultură & Timp Liber
         </div>
-        <p className="mt-0.5 text-xs leading-relaxed text-[#524336]">
+        <p className="mt-0.5 text-xs leading-relaxed text-[#6E6E73]">
           Viața nu e doar disciplină — păstrează aici filmele, serialele, localurile, jocurile și vacanțele care îți
-          fac anii frumoși. Intră automat în <strong>Time Machine</strong>, <strong>Cronicar</strong> și{' '}
-          <strong>Life Wrapped</strong>!
+          fac anii frumoși. Intră automat în <strong>Calendar</strong>, <strong>Jurnal</strong> și{' '}
+          <strong>Life Wrapped</strong>.
         </p>
 
         <div className="mt-3 grid grid-cols-4 gap-1.5 text-center">
-          <div className="rounded-xl bg-[#FFFFFF]/90 p-2">
-            <div className="font-display text-base font-bold text-[#7A4230] tabular-nums">{stats.filmsSeries}</div>
+          <div className="rounded-xl bg-[#F2F2F7] p-2">
+            <div className="font-display text-base font-bold text-[#FA114F] tabular-nums">{stats.filmsSeries}</div>
             <div className="text-[9px] font-bold uppercase text-[#6E6E73]">Filme/Ser.</div>
           </div>
-          <div className="rounded-xl bg-[#FFFFFF]/90 p-2">
-            <div className="font-display text-base font-bold text-[#8E5B24] tabular-nums">{stats.dining}</div>
+          <div className="rounded-xl bg-[#F2F2F7] p-2">
+            <div className="font-display text-base font-bold text-[#FF9500] tabular-nums">{stats.dining}</div>
             <div className="text-[9px] font-bold uppercase text-[#6E6E73]">Localuri</div>
           </div>
           <div className="rounded-xl bg-[#FFFFFF]/90 p-2">
@@ -292,7 +292,7 @@ export const TavernaView: React.FC = () => {
           </label>
           <button
             type="submit"
-            className="rounded-xl bg-[#8E5B24] px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#75491B]"
+            className="rounded-xl bg-[#FF9500] px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#75491B]"
           >
             Salvează în Cultură
           </button>

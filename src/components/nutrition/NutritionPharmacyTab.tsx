@@ -59,7 +59,7 @@ export const NutritionPharmacyTab: React.FC<NutritionPharmacyTabProps> = ({
   return (
     <div className="space-y-4">
       {/* Digestive & Anti-LDL Safety Rules */}
-      <div className="rounded-2xl border border-[#C67B4E]/55 bg-[#FBF0E6] p-3.5">
+      <div className="rounded-2xl border border-[#C67B4E]/55 bg-[#FFF4E5] p-3.5">
         <h4 className="flex items-center gap-1.5 font-display text-xs font-extrabold uppercase tracking-wider text-[#D70040]">
           <AlertTriangle className="h-4 w-4" /> Reguli de Siguranță Digestivă & Anti-LDL
         </h4>

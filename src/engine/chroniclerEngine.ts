@@ -116,11 +116,11 @@ function composeChapterText(
   const p1Parts: string[] = [];
   if (daysSinceOrigin <= 7) {
     p1Parts.push(
-      `În primele zile din ${cityName}, pașii au fost așezați cu grijă pe poteca de pământ. Ai adunat ${logs.length} ${logs.length === 1 ? 'zi' : 'zile'} trecute în cronică și ${waterLiters} litri de apă limpede din fântână.`
+      `În primele tale zile din ${cityName}, ai pus bazele rutinei noi. Ai înregistrat ${logs.length} ${logs.length === 1 ? 'zi' : 'zile'} în jurnal și ${waterLiters} litri de apă.`
     );
   } else {
     p1Parts.push(
-      `Pe parcursul ${kind === 'weekly' ? 'acestei săptămâni' : 'acestei luni'} din ${cityName}, ai ținut ritmul în ${logs.length} ${logs.length === 1 ? 'zi' : 'zile'} consemnate, adunând ${waterLiters} litri de apă și ${cleanDays} ${cleanDays === 1 ? 'zi curată' : 'zile curate'} pentru o inimă liniștită.`
+      `Pe parcursul ${kind === 'weekly' ? 'acestei săptămâni' : 'acestei luni'}, ai menținut ritmul în ${logs.length} ${logs.length === 1 ? 'zi' : 'zile'} consemnate, adunând ${waterLiters} litri de apă și ${cleanDays} ${cleanDays === 1 ? 'zi curată' : 'zile curate'} pentru sănătatea inimii.`
     );
   }
 
@@ -132,61 +132,61 @@ function composeChapterText(
           ? `${tonnageKg} kg ridicați`
           : 'mișcare și stabilitate';
     const prTail =
-      prNames.length > 0 ? `, iar fierarul încă vorbește despre recordul nou la ${prNames[0]}` : '';
+      prNames.length > 0 ? `, inclusiv un record personal nou la ${prNames[0]}` : '';
     p1Parts.push(
-      `În Cazarma de pe deal s-au adunat ${workoutsCount} ${workoutsCount === 1 ? 'antrenament' : 'antrenamente'} (${tonStr}${prTail}).`
+      `La antrenament ai adunat ${workoutsCount} ${workoutsCount === 1 ? 'sesiune' : 'sesiuni'} (${tonStr}${prTail}).`
     );
   }
 
   if (weightEnd !== null && weightStart !== null && Math.abs(weightEnd - weightStart) >= 0.3) {
     const diff = Number((weightEnd - weightStart).toFixed(1));
     if (diff < 0) {
-      p1Parts.push(`Cântarul a coborât blând spre ${weightEnd} kg (${diff} kg față de începutul perioadei).`);
+      p1Parts.push(`Cântarul a coborât spre ${weightEnd} kg (${diff} kg față de începutul perioadei).`);
     } else {
-      p1Parts.push(`Greutatea consemnată la final a fost ${weightEnd} kg.`);
+      p1Parts.push(`Greutatea înregistrată la final a fost ${weightEnd} kg.`);
     }
   }
   paragraphs.push(p1Parts.join(' '));
 
-  // Paragraph 2: Mind, Craft & Money
+  // Paragraph 2: Mind, Focus & Money
   const p2Parts: string[] = [];
   if (pagesRead > 0) {
     const finStr =
-      booksFinished.length > 0 ? `, închizând cu satisfacție coperta cărții „${booksFinished[0]}”` : '';
-    p2Parts.push(`Sub lampa caldă a Bibliotecii au trecut ${pagesRead} pagini reale${finStr}.`);
+      booksFinished.length > 0 ? `, terminând cartea „${booksFinished[0]}”` : '';
+    p2Parts.push(`La lectură ai parcurs ${pagesRead} pagini reale${finStr}.`);
   }
   if (deepWorkHours > 0 || incomeRon > 0) {
-    const dwStr = deepWorkHours > 0 ? `${deepWorkHours} ore de Deep Work fără distrageri` : '';
-    const incStr = incomeRon > 0 ? `${incomeRon.toLocaleString('ro-RO')} RON aduși în Trezorerie` : '';
+    const dwStr = deepWorkHours > 0 ? `${deepWorkHours} ore de Deep Work` : '';
+    const incStr = incomeRon > 0 ? `${incomeRon.toLocaleString('ro-RO')} RON încasați` : '';
     const joined = [dwStr, incStr].filter(Boolean).join(' și ');
-    p2Parts.push(`În Ghildă, munca așezată a produs ${joined}.`);
+    p2Parts.push(`Pe partea de carieră și focus, munca constantă a adus ${joined}.`);
   }
   if (builtNames.length > 0) {
     p2Parts.push(
-      `Valea și-a schimbat chipul ${periodWord}: pe ulițe au răsărit ${builtNames.slice(0, 3).join(', ')}.`
+      `În ${periodWord} ai marcat și noi repere: ${builtNames.slice(0, 3).join(', ')}.`
     );
   }
   if (p2Parts.length > 0) {
     paragraphs.push(p2Parts.join(' '));
   }
 
-  // Paragraph 3: Joyful Life — Taverna & Personal Memories
+  // Paragraph 3: Joyful Life — Culture & Personal Memories
   const p3Parts: string[] = [];
   if (experiences.length > 0) {
     const topExp = [...experiences].sort((a, b) => (b.rating || 0) - (a.rating || 0))[0];
     const withStr = topExp.withWhom ? ` (${topExp.withWhom})` : '';
     if (experiences.length === 1) {
       p3Parts.push(
-        `Dincolo de disciplină, Taverna a păstrat o seară de tihnă: „${topExp.title}”${withStr}, notată cu ${topExp.rating}★.`
+        `Dincolo de disciplină, ai păstrat și o experiență frumoasă: „${topExp.title}”${withStr}, notată cu ${topExp.rating}★.`
       );
     } else {
       p3Parts.push(
-        `Viața a avut și lumină caldă în Tavernă: ${experiences.length} experiențe păstrate în arhivă, în frunte cu „${topExp.title}”${withStr} (${topExp.rating}★).`
+        `Pe lângă rutină, ai salvat ${experiences.length} experiențe culturale și momente frumoase, în frunte cu „${topExp.title}”${withStr} (${topExp.rating}★).`
       );
     }
   }
   if (memoryTitles.length > 0) {
-    p3Parts.push(`În Piața Cronicilor a rămas gravată amintirea: „${memoryTitles[0]}”.`);
+    p3Parts.push(`În jurnal a rămas salvată amintirea: „${memoryTitles[0]}”.`);
   }
   if (p3Parts.length > 0) {
     paragraphs.push(p3Parts.join(' '));
@@ -200,7 +200,7 @@ function composeChapterText(
  */
 export function generateNarrativeChapters(state: CronicaState): ChronicleChapter[] {
   const originDate = getJourneyOriginDate(state);
-  const cityName = state.profile.cityName || 'Valea Cetății';
+  const cityName = state.profile.displayName || 'Cronica';
 
   // Collect all distinct activity dates across every domain
   const dateSet = new Set<string>();

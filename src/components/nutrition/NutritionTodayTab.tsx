@@ -345,7 +345,7 @@ export const NutritionTodayTab: React.FC<NutritionTodayTabProps> = ({
               className={`shrink-0 rounded-xl border px-2.5 py-1.5 text-[10.5px] font-bold transition ${
                 boostChecked
                   ? 'border-[#248A3D] bg-[#248A3D] text-white'
-                  : 'border-[#FF9500] bg-white text-[#B25000] hover:bg-[#F7E8C9]'
+                  : 'border-[#FF9500] bg-white text-[#B25000] hover:bg-[#FFF4E5]'
               }`}
             >
               {boostChecked ? 'Luat ✓' : '+160 kcal'}

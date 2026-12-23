@@ -500,7 +500,7 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
           </div>
           <div>
             <div className="text-[8.5px] font-bold uppercase text-[#6E6E73]">Focus</div>
-            <div className="text-xs font-extrabold text-[#9A6A22] tabular-nums">{monthSummary.deepWorkHours}h</div>
+            <div className="text-xs font-extrabold text-[#C86D00] tabular-nums">{monthSummary.deepWorkHours}h</div>
           </div>
         </div>
 
@@ -517,7 +517,7 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
             const isToday = iso === todayISO;
 
             // Heat-tinted background based on day completion
-            let cellTone = 'text-[#8C7E6E] hover:bg-[#F2ECE0]';
+            let cellTone = 'text-[#8C7E6E] hover:bg-[#F2F2F7]';
             if (isSel) {
               cellTone = 'bg-[#1C1C1E] text-[#FFFFFF] shadow-sm ring-2 ring-[#007AFF]';
             } else if (isToday) {
@@ -547,7 +547,7 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
                   {meta?.habitOk && <span className="h-1 w-1 rounded-full bg-[#248A3D]" />}
                   {meta?.workout && <span className="h-1 w-1 rounded-full bg-[#FA114F]" />}
                   {meta?.read && <span className="h-1 w-1 rounded-full bg-[#007AFF]" />}
-                  {meta?.deepWork && <span className="h-1 w-1 rounded-full bg-[#C48A2D]" />}
+                  {meta?.deepWork && <span className="h-1 w-1 rounded-full bg-[#FF9500]" />}
                   {(meta?.photo || meta?.travel) && <span className="h-1 w-1 rounded-full bg-[#E0A948]" />}
                   {meta?.exp && <span className="h-1 w-1 rounded-full bg-[#7E5291]" />}
                 </div>
@@ -568,7 +568,7 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
             <span className="h-2 w-2 rounded-full bg-[#007AFF]" /> Lectură
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-[#C48A2D]" /> Deep Work
+            <span className="h-2 w-2 rounded-full bg-[#FF9500]" /> Deep Work
           </span>
           <span className="inline-flex items-center gap-1">
             <span className="h-2 w-2 rounded-full bg-[#7E5291]" /> Cultură
@@ -674,7 +674,7 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
                   <button
                     type="button"
                     onClick={() => openDateInModule('apothecary')}
-                    className="rounded-lg border border-[#007AFF]/40 bg-[#E6F1F5] px-2 py-1 text-[10px] font-bold text-[#1F4E66] transition hover:bg-[#D5E8F0] active:scale-95"
+                    className="rounded-lg border border-[#007AFF]/40 bg-[#EDF5FF] px-2 py-1 text-[10px] font-bold text-[#1F4E66] transition hover:bg-[#EDF5FF] active:scale-95"
                   >
                     Meniu
                   </button>
@@ -847,7 +847,7 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
                       {capsule.dayNutrition.meals.map((m, idx) => (
                         <div
                           key={`${m.mealId}-${idx}`}
-                          className="flex flex-wrap items-center justify-between gap-1 rounded-lg bg-[#F5EFE2] px-2 py-1 text-[10px]"
+                          className="flex flex-wrap items-center justify-between gap-1 rounded-lg bg-[#F2F2F7] px-2 py-1 text-[10px]"
                         >
                           <span className="min-w-0 truncate text-[#1C1C1E]">
                             <strong className="text-[#248A3D]">{m.slotLabel}:</strong> {m.title}
@@ -880,7 +880,7 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
               <Dumbbell className="h-3.5 w-3.5" /> Antrenament ({capsule.dayWorkouts.length})
             </div>
             {capsule.dayWorkouts.map((w) => (
-              <div key={w.id} className="space-y-1 rounded-lg bg-[#F5EFE2] p-2 text-[#1C1C1E]">
+              <div key={w.id} className="space-y-1 rounded-lg bg-[#F2F2F7] p-2 text-[#1C1C1E]">
                 <div className="flex flex-wrap items-center justify-between gap-1">
                   <strong>{w.title}</strong>
                   <span className="text-[10.5px] font-semibold text-[#6E6E73] tabular-nums">
@@ -933,7 +933,7 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
             {capsule.dayReading.map((r) => {
               const pph = r.durationMin > 0 ? Math.round((r.pagesRead / r.durationMin) * 60) : 0;
               return (
-                <div key={r.id} className="rounded-lg bg-[#F5EFE2] px-2 py-1.5 text-[#1C1C1E]">
+                <div key={r.id} className="rounded-lg bg-[#F2F2F7] px-2 py-1.5 text-[#1C1C1E]">
                   <div className="flex flex-wrap items-center justify-between gap-1">
                     <strong>{r.bookTitle}</strong>
                     <span className="text-[10.5px] font-semibold text-[#007AFF] tabular-nums">
@@ -956,8 +956,8 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
               <Coins className="h-3.5 w-3.5" /> Deep Work & Finanțe
             </div>
             {capsule.dayDeepWork.map((dw) => (
-              <div key={dw.id} className="rounded-lg bg-[#F5EFE2] px-2 py-1 text-[#1C1C1E]">
-                <span className="font-bold text-[#9A6A22] tabular-nums">{dw.durationMin} min</span> ·{' '}
+              <div key={dw.id} className="rounded-lg bg-[#F2F2F7] px-2 py-1 text-[#1C1C1E]">
+                <span className="font-bold text-[#C86D00] tabular-nums">{dw.durationMin} min</span> ·{' '}
                 <strong>{dw.goal}</strong> <span className="text-[10.5px] text-[#6E6E73]">({dw.category})</span>
               </div>
             ))}
@@ -966,7 +966,7 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
               return (
                 <div
                   key={f.id}
-                  className={`rounded-lg bg-[#F5EFE2] px-2 py-1 font-semibold tabular-nums ${
+                  className={`rounded-lg bg-[#F2F2F7] px-2 py-1 font-semibold tabular-nums ${
                     isExpense ? 'text-[#9E3F31]' : 'text-[#2E583D]'
                   }`}
                 >
@@ -1051,7 +1051,7 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
               </div>
             )}
             {capsule.log.notes && (
-              <p className="rounded-lg bg-[#F5EFE2] px-2 py-1.5 italic text-[#3A3A3C]">„{capsule.log.notes}”</p>
+              <p className="rounded-lg bg-[#F2F2F7] px-2 py-1.5 italic text-[#3A3A3C]">„{capsule.log.notes}”</p>
             )}
           </div>
         )}
@@ -1203,7 +1203,7 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
                 {capsule.dayEvents.map((ev) => (
                   <div
                     key={ev.id}
-                    className="flex items-center justify-between gap-2 rounded-lg bg-[#F5EFE2] px-2 py-1 text-[11px]"
+                    className="flex items-center justify-between gap-2 rounded-lg bg-[#F2F2F7] px-2 py-1 text-[11px]"
                   >
                     <div className="flex min-w-0 items-center gap-1.5">
                       <span className="shrink-0 rounded bg-[#1C1C1E] px-1.5 py-0.5 text-[9.5px] font-bold text-[#FFB340] tabular-nums">

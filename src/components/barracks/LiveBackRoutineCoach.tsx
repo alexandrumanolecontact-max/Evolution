@@ -169,7 +169,7 @@ export const LiveBackRoutineCoach: React.FC<LiveBackRoutineCoachProps> = ({
     <div className="space-y-3">
       {/* Clear Done-for-Today Peace-of-Mind Banner */}
       {alreadyDoneToday && !playerActive && (
-        <div className="flex items-center justify-between gap-2 rounded-2xl border-2 border-[#248A3D]/55 bg-[#E0EFE3] p-3 text-xs text-[#1B4229]">
+        <div className="flex items-center justify-between gap-2 rounded-2xl border-2 border-[#248A3D]/55 bg-[#EBF5EE] p-3 text-xs text-[#1B4229]">
           <div className="flex items-center gap-2.5">
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#248A3D] text-white shadow-xs">
               <Check className="h-4 w-4 stroke-[3]" />
@@ -282,7 +282,7 @@ export const LiveBackRoutineCoach: React.FC<LiveBackRoutineCoachProps> = ({
         </div>
 
         {phaseConfig.microBreaksReminder && (
-          <div className="rounded-xl bg-[#E4F0E6] px-2.5 py-1.5 text-[10.5px] font-semibold text-[#234A31]">
+          <div className="rounded-xl bg-[#EBF5EE] px-2.5 py-1.5 text-[10.5px] font-semibold text-[#234A31]">
             <Sparkles className="mr-1 inline h-3 w-3" /> {phaseConfig.microBreaksReminder}
           </div>
         )}
@@ -297,7 +297,7 @@ export const LiveBackRoutineCoach: React.FC<LiveBackRoutineCoachProps> = ({
               <div
                 key={s.id}
                 className={`h-1.5 flex-1 rounded-full transition-all ${
-                  idx < stepIdx ? 'bg-[#7AD198]' : idx === stepIdx ? 'bg-[#F0CC83]' : 'bg-white/15'
+                  idx < stepIdx ? 'bg-[#7AD198]' : idx === stepIdx ? 'bg-[#FFB340]' : 'bg-white/15'
                 }`}
               />
             ))}
@@ -354,7 +354,7 @@ export const LiveBackRoutineCoach: React.FC<LiveBackRoutineCoachProps> = ({
             <div className="rounded-2xl border border-white/15 bg-black/30 p-3 text-center">
               <div className="flex items-center justify-between text-[10px] font-bold uppercase text-[#B5CDBF]">
                 <span className="inline-flex items-center gap-1">
-                  <Timer className="h-3.5 w-3.5 text-[#F0CC83]" /> Cronometru automat
+                  <Timer className="h-3.5 w-3.5 text-[#FFB340]" /> Cronometru automat
                 </span>
                 {currentTotalSets > 1 && (
                   <span className="tabular-nums">

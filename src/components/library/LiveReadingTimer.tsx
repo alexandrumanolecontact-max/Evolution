@@ -202,7 +202,7 @@ export const LiveReadingTimer: React.FC<LiveReadingTimerProps> = ({
         <button
           type="button"
           onClick={handleStart}
-          className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#007AFF] py-2.5 text-xs font-extrabold text-[#1E150D] shadow transition hover:bg-[#E5B869] active:scale-[0.99]"
+          className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-[#007AFF] py-2.5 text-xs font-semibold text-white shadow transition hover:bg-[#0066D6] active:scale-[0.99]"
         >
           <Play className="h-4 w-4 fill-current" /> Începe Sesiunea de Citit
         </button>
@@ -215,16 +215,16 @@ export const LiveReadingTimer: React.FC<LiveReadingTimerProps> = ({
     return (
       <form
         onSubmit={handleConfirmSave}
-        className="space-y-3 rounded-2xl border-2 border-[#007AFF] bg-[#FBF4E4] p-4 shadow-md"
+        className="space-y-3 rounded-[24px] border border-[#007AFF]/40 bg-[#FFFFFF] p-4 shadow-sm"
       >
         <div className="flex items-center justify-between gap-2">
           <div>
-            <div className="text-[10px] font-bold uppercase tracking-wider text-[#8A5F24]">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-[#007AFF]">
               Sesiune încheiată · {activeBook.title}
             </div>
             <h4 className="font-display text-sm font-bold text-[#1C1C1E]">La ce pagină ai ajuns?</h4>
           </div>
-          <span className="rounded-xl bg-[#1C1C1E] px-2.5 py-1 font-display text-sm font-bold text-[#FFB340] tabular-nums">
+          <span className="rounded-full bg-[#007AFF]/12 px-3 py-1 font-display text-sm font-bold text-[#007AFF] tabular-nums">
             {durationMin} min
           </span>
         </div>
@@ -263,7 +263,7 @@ export const LiveReadingTimer: React.FC<LiveReadingTimerProps> = ({
               key={delta}
               type="button"
               onClick={() => setEndPage(Math.min(activeBook.totalPages, activeBook.currentPage + delta))}
-              className="rounded-lg bg-[#F2F2F7] px-2.5 py-1 text-[11px] font-bold text-[#3A3A3C] hover:bg-[#DFD0B5] tabular-nums"
+              className="rounded-lg bg-[#F2F2F7] px-2.5 py-1 text-[11px] font-bold text-[#3A3A3C] hover:bg-[#E5E5EA] tabular-nums"
             >
               +{delta} pag.
             </button>

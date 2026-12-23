@@ -117,7 +117,7 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
     <div className="space-y-3">
       {/* CLEAR DONE-FOR-TODAY BANNER (persists across reloads!) */}
       {doneToday && todayEntry && (
-        <div className="flex items-center gap-2.5 rounded-2xl border-2 border-[#248A3D]/55 bg-[#E0EFE3] p-3 text-xs text-[#1B4229]">
+        <div className="flex items-center gap-2.5 rounded-2xl border-2 border-[#248A3D]/55 bg-[#EBF5EE] p-3 text-xs text-[#1B4229]">
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#248A3D] text-white shadow-xs">
             <Check className="h-4 w-4 stroke-[3]" />
           </div>
@@ -206,7 +206,7 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
                 className={`rounded-xl border px-1 py-1.5 text-center transition ${
                   isViewing
                     ? 'border-[#1C1C1E] bg-[#1C1C1E] text-[#FFB340]'
-                    : 'border-[#E2D6C0] bg-[#F2F2F7] text-[#3A3A3C] hover:bg-[#E4D6BC]'
+                    : 'border-[#E2D6C0] bg-[#F2F2F7] text-[#3A3A3C] hover:bg-[#E5E5EA]'
                 }`}
               >
                 <div className="flex items-center justify-center gap-0.5 text-[10px] font-extrabold">
@@ -228,7 +228,7 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
         </div>
 
         {gateNotice && (
-          <div className="flex items-start gap-1.5 rounded-xl border border-[#FF9500]/50 bg-[#FBF1DA] px-2.5 py-2 text-[10.5px] font-semibold text-[#6F4812]">
+          <div className="flex items-start gap-1.5 rounded-xl border border-[#FF9500]/50 bg-[#FFF4E5] px-2.5 py-2 text-[10.5px] font-semibold text-[#6F4812]">
             <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
             <span>{gateNotice}</span>
           </div>
@@ -237,7 +237,7 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
 
       {/* ACTIVE HOLD TIMER (if started on Wall Sit / Balance / Shadow Tennis) */}
       {timerSec > 0 && (
-        <div className="flex items-center justify-between gap-2 rounded-xl border border-[#248A3D]/40 bg-[#E4F0E6] px-3 py-2 text-xs text-[#1E462D]">
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-[#248A3D]/40 bg-[#EBF5EE] px-3 py-2 text-xs text-[#1E462D]">
           <div className="flex min-w-0 items-center gap-2">
             <Timer className="h-4 w-4 shrink-0 animate-pulse text-[#248A3D]" />
             <span className="truncate font-bold">{timerLabel}</span>
@@ -361,7 +361,7 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
               onClick={() => setSensationStable(false)}
               className={`rounded-xl border px-2 py-2 font-bold transition ${
                 !sensationStable
-                  ? 'border-[#B65F36] bg-[#B65F36] text-white'
+                  ? 'border-[#FA114F] bg-[#FA114F] text-white'
                   : 'border-[#D1D1D6] bg-[#FFFFFF] text-[#3A3A3C]'
               }`}
             >
@@ -373,7 +373,7 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
             onClick={handleSaveDrillSession}
             className={`flex w-full items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-extrabold shadow transition ${
               doneToday
-                ? 'border border-[#248A3D]/45 bg-[#DFEFE2] text-[#1F4A2F] hover:bg-[#D2E8D6]'
+                ? 'border border-[#248A3D]/45 bg-[#EBF5EE] text-[#1F4A2F] hover:bg-[#D2E8D6]'
                 : 'bg-[#1C1C1E] text-[#FFB340] hover:bg-[#3A3A3C]'
             }`}
           >
@@ -460,7 +460,7 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
                 key={crit.id}
                 className={`flex w-full items-start gap-2 rounded-xl border px-2 py-2 text-xs transition ${
                   passed
-                    ? 'border-[#248A3D]/45 bg-[#DFEFE2]'
+                    ? 'border-[#248A3D]/45 bg-[#EBF5EE]'
                     : 'border-[#E5E5EA] bg-[#FFFFFF] hover:border-[#B69868]'
                 }`}
               >

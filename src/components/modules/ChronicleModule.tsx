@@ -742,7 +742,7 @@ export const ChronicleModule: React.FC<{
                 key={a.id}
                 className={`rounded-2xl border p-3 ${
                   a.unlocked
-                    ? 'border-[#FF9500] bg-gradient-to-br from-[#FBF2DC] to-[#EFE0BE]'
+                    ? 'border-[#FF9500] bg-gradient-to-br from-[#FFF4E5] to-[#EFE0BE]'
                     : 'border-[#E5E5EA] bg-[#FFFFFF]'
                 }`}
               >
@@ -792,7 +792,7 @@ export const ChronicleModule: React.FC<{
                     {city.stats.totalDaysLogged}/{r.daysTarget} zile ({pct}%)
                   </span>
                 </div>
-                <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#E3D8C2]">
+                <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#E5E5EA]">
                   <div style={{ width: `${Math.max(3, pct)}%` }} className="h-full rounded-full bg-[#248A3D]" />
                 </div>
                 <dl className="mt-2.5 space-y-1.5 text-xs">

@@ -105,8 +105,8 @@ export function createDefaultReminderRules(): ReminderRule[] {
     },
     {
       id: 'rem-weekly-stats',
-      title: 'Raport Săptămânal RPG',
-      body: 'Vezi evoluția pe 7 zile, Radar-ul de caracter și capitolul nou din Cronicar!',
+      title: 'Sumar Săptămânal',
+      body: 'Vezi evoluția ta pe ultimele 7 zile, statisticile și rezumatul săptămânii.',
       time: '19:30',
       daysOfWeek: [7], // Duminică
       enabled: true,
@@ -130,6 +130,17 @@ export function createDefaultReminderSettings(): ReminderSettings {
   };
 }
 
+function sanitizeLegacyReminderRule(rule: ReminderRule): ReminderRule {
+  let title = rule.title;
+  let body = rule.body;
+  if (title === 'Hidratare & Fântâna Cetății') title = 'Hidratare & Apă';
+  if (title === 'Raport Săptămânal RPG') title = 'Sumar Săptămânal';
+  body = body
+    .replace('Antrenorul Live din Cazarmă', 'Antrenorul Live din Sală')
+    .replace('Radar-ul de caracter și capitolul nou din Cronicar!', 'statisticile și rezumatul săptămânii.');
+  return { ...rule, title, body };
+}
+
 export function resolveReminderSettings(raw?: ReminderSettings): ReminderSettings {
   if (!raw || !Array.isArray(raw.rules) || raw.rules.length === 0) {
     return createDefaultReminderSettings();
@@ -137,7 +148,7 @@ export function resolveReminderSettings(raw?: ReminderSettings): ReminderSetting
   return {
     ...createDefaultReminderSettings(),
     ...raw,
-    rules: raw.rules,
+    rules: raw.rules.map(sanitizeLegacyReminderRule),
   };
 }
 
@@ -510,7 +521,7 @@ export function buildRemindersIcsContent(settings: ReminderSettings, startDateIS
       `DTSTART;TZID=Europe/Bucharest:${ymd}T${hPad}${mPad}00`,
       `DTEND;TZID=Europe/Bucharest:${ymd}T${eh}${em}00`,
       `RRULE:FREQ=WEEKLY;BYDAY=${byDay}`,
-      `SUMMARY:${escapeIcsText(`🏰 Cronica: ${r.title}`)}`,
+      `SUMMARY:${escapeIcsText(`Cronica: ${r.title}`)}`,
       `DESCRIPTION:${escapeIcsText(r.body)}`,
       'BEGIN:VALARM',
       'ACTION:DISPLAY',

@@ -211,7 +211,7 @@ export const GuildModule: React.FC = () => {
   return (
     <div className="space-y-3">
       {/* Crisp 4-Tab Navigation First */}
-      <div className="grid grid-cols-4 gap-1 rounded-xl bg-[#E5E5EA] p-1">
+      <div className="ios-segmented grid grid-cols-4 gap-1 rounded-2xl p-1">
         {[
           { id: 'deepwork', label: 'Focus' },
           { id: 'plan', label: 'Plan' },
@@ -222,8 +222,10 @@ export const GuildModule: React.FC = () => {
             key={t.id}
             type="button"
             onClick={() => setTab(t.id as typeof tab)}
-            className={`rounded-lg px-1.5 py-2 text-[11px] font-bold transition ${
-              tab === t.id ? 'bg-[#1C1C1E] text-[#FFFFFF]' : 'text-[#6E6E73] hover:bg-[#D1D1D6]'
+            className={`rounded-xl px-1.5 py-2 text-[11px] font-semibold transition ${
+              tab === t.id
+                ? 'bg-white text-[#1D1D1F] shadow-2xs dark:bg-[#3A3A3C] dark:text-white'
+                : 'text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#98989D]'
             }`}
           >
             {t.label}
@@ -244,9 +246,9 @@ export const GuildModule: React.FC = () => {
           <button
             type="button"
             onClick={() => setShowSkillTree((v) => !v)}
-            className="inline-flex items-center gap-1 rounded-lg bg-[#FFFFFF] px-2 py-0.5 text-[10px] font-bold text-[#9A6A22]"
+            className="inline-flex items-center gap-1 rounded-lg bg-[#FFFFFF] px-2 py-0.5 text-[10px] font-bold text-[#C86D00]"
           >
-            <GitBranch className="h-3 w-3" /> Skill
+            <GitBranch className="h-3 w-3" /> Niveluri
           </button>
         </div>
 
@@ -258,7 +260,7 @@ export const GuildModule: React.FC = () => {
                 <div className="mt-0.5 font-display text-xs font-bold tabular-nums" style={{ color: sk.accent }}>
                   Lv {sk.lv}
                 </div>
-                <div className="mt-1 h-1 overflow-hidden rounded-full bg-[#D9CCB4]">
+                <div className="mt-1 h-1 overflow-hidden rounded-full bg-[#E5E5EA]">
                   <div style={{ width: `${Math.max(6, sk.pct)}%`, backgroundColor: sk.accent }} className="h-full rounded-full" />
                 </div>
               </div>
@@ -270,21 +272,21 @@ export const GuildModule: React.FC = () => {
       {tab === 'deepwork' && (
         <div className="space-y-3">
           {/* Interactive Focus Timer Card */}
-          <div className="rounded-2xl border border-[#E5E5EA] bg-[#1C1C1E] p-4 text-center text-[#FFFFFF]">
+          <div className="rounded-[24px] border border-white/10 bg-[#1C1C1E] p-5 text-center text-white shadow-sm">
             <div className="flex justify-center gap-1.5">
               {[
                 { m: 15, label: '15m Start' },
                 { m: 45, label: '45m Sprint' },
-                { m: 90, label: '90m Bloc Complet' },
+                { m: 90, label: '90m Bloc' },
               ].map((p) => (
                 <button
                   key={p.m}
                   type="button"
                   onClick={() => selectPreset(p.m)}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
+                  className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
                     presetMin === p.m
-                      ? 'bg-[#C99644] text-[#1E1610]'
-                      : 'bg-[#3D332B] text-[#D7C7B2] hover:bg-[#4B3F35]'
+                      ? 'bg-[#007AFF] text-white'
+                      : 'bg-white/10 text-white/75 hover:bg-white/15'
                   }`}
                 >
                   {p.label}
@@ -292,28 +294,28 @@ export const GuildModule: React.FC = () => {
               ))}
             </div>
 
-            <div className="my-4 font-display text-5xl font-bold tracking-wider text-[#F7DFAC] tabular-nums">
+            <div className="my-5 font-display text-5xl font-bold tracking-tight text-white tabular-nums">
               {minsDisplay}:{secsDisplay}
             </div>
 
-            <div className="mb-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <div className="mb-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
               <select
                 value={dwCategory}
                 onChange={(e) => setDwCategory(e.target.value as DeepWorkSession['category'])}
-                className="rounded-xl border border-[#5B4D40] bg-[#3B3129] px-3 py-2 text-xs font-semibold text-[#FFFFFF]"
+                className="rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-xs font-medium text-white"
               >
-                <option value="fotografie">Fotografie & Evenimente Iași</option>
-                <option value="qa">QA Automation (Aplicații / Proiect)</option>
-                <option value="business">Idei Business & Venit</option>
-                <option value="facultate">Facultate Construcții</option>
-                <option value="altele">Altele</option>
+                <option value="fotografie" className="bg-[#1C1C1E] text-white">Fotografie & Evenimente Iași</option>
+                <option value="qa" className="bg-[#1C1C1E] text-white">QA Automation (Aplicații / Proiect)</option>
+                <option value="business" className="bg-[#1C1C1E] text-white">Idei Business & Venit</option>
+                <option value="facultate" className="bg-[#1C1C1E] text-white">Facultate Construcții</option>
+                <option value="altele" className="bg-[#1C1C1E] text-white">Altele</option>
               </select>
               <input
                 type="text"
                 value={dwGoal}
                 onChange={(e) => setDwGoal(e.target.value)}
                 placeholder="Un singur obiectiv clar pt. sesiune..."
-                className="rounded-xl border border-[#5B4D40] bg-[#3B3129] px-3 py-2 text-xs text-[#FFFFFF] placeholder:text-[#A59684]"
+                className="rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-xs text-white placeholder:text-white/45"
               />
             </div>
 
@@ -321,7 +323,7 @@ export const GuildModule: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setRunning((r) => !r)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#C99644] px-5 py-2.5 text-sm font-bold text-[#1C1C1E] transition hover:bg-[#DBA752]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#007AFF] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0066D6]"
               >
                 {running ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
                 {running ? 'Pauză' : 'Pornește'}
@@ -332,7 +334,7 @@ export const GuildModule: React.FC = () => {
                   setRunning(false);
                   setSecondsLeft(presetMin * 60);
                 }}
-                className="rounded-xl bg-[#3D332B] p-2.5 text-[#D7C7B2] hover:bg-[#4B3F35]"
+                className="rounded-full bg-white/12 p-2.5 text-white/80 hover:bg-white/20"
                 aria-label="Resetează timer"
               >
                 <RotateCcw className="h-4 w-4" />
@@ -340,7 +342,7 @@ export const GuildModule: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleCompleteDeepWork(presetMin)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#248A3D] px-3.5 py-2.5 text-xs font-bold text-white hover:bg-[#2B4E37]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#34C759] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#28B84D]"
               >
                 <Check className="h-4 w-4" /> Loghează {presetMin}m
               </button>
@@ -538,7 +540,7 @@ export const GuildModule: React.FC = () => {
       {tab === 'treasury' && (
         <div className="space-y-3.5">
           {/* House Furnishing Fund Progress */}
-          <div className="rounded-2xl border border-[#FF9500]/60 bg-gradient-to-br from-[#F7EDD8] to-[#EFE1C2] p-3.5">
+          <div className="rounded-2xl border border-[#FF9500]/60 bg-gradient-to-br from-[#FFF4E5] to-[#EFE1C2] p-3.5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Home className="h-5 w-5 text-[#8A5D20]" />

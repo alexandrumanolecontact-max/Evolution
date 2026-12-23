@@ -16,10 +16,10 @@ const SEAL_STYLES: Record<
   TimeCapsuleLetter['sealColor'],
   { label: string; bg: string; ring: string; dark: string }
 > = {
-  crimson: { label: 'Ceară Roșie', bg: '#9B2C2C', ring: '#C54A4A', dark: '#63171B' },
-  gold: { label: 'Ceară Aurie', bg: '#B5802C', ring: '#E3B65B', dark: '#734E14' },
-  forest: { label: 'Ceară Alpină', bg: '#2E5B40', ring: '#538E6B', dark: '#1B3A28' },
-  royal: { label: 'Ceară Albastră', bg: '#324B6B', ring: '#597CA8', dark: '#1E3047' },
+  crimson: { label: 'Roșu', bg: '#FF3B30', ring: '#FF6961', dark: '#C02820' },
+  gold: { label: 'Portocaliu', bg: '#FF9500', ring: '#FFB340', dark: '#C86D00' },
+  forest: { label: 'Verde', bg: '#34C759', ring: '#63DA81', dark: '#248A3D' },
+  royal: { label: 'Albastru', bg: '#007AFF', ring: '#5AC8FA', dark: '#005EC4' },
 };
 
 const WaxSealEmblem: React.FC<{
@@ -109,7 +109,7 @@ export const TimeCapsulesView: React.FC = () => {
       title: 'Scrisoare de Test — Desigilare Instant',
       unlockDate: todayISO,
       sealColor: 'gold',
-      body: `Salut, eu cel din viitor! Aceasta este o scrisoare demonstrativă sigilată cu ceară ca să simți exact momentul în care rupi sigiliul după 6 luni sau 1 an. Când o scrii pe cea reală pe 4 ianuarie 2027, trece aici exact de ce ai pornit această schimbare și cum te simți!`,
+      body: `Salut, eu cel din viitor! Aceasta este o scrisoare demonstrativă ca să testezi momentul în care deschizi o capsulă după 6 luni sau 1 an. Când o scrii pe cea reală, notează exact de ce ai pornit această schimbare și cum te simți!`,
     });
   };
 
@@ -248,7 +248,7 @@ export const TimeCapsulesView: React.FC = () => {
 
         {/* Wax Seal Color Selector */}
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[10px] font-bold uppercase text-[#6E6E73]">Sigiliu:</span>
+          <span className="text-[10px] font-bold uppercase text-[#6E6E73]">Culoare:</span>
           {(Object.keys(SEAL_STYLES) as TimeCapsuleLetter['sealColor'][]).map((col) => (
             <button
               key={col}
@@ -274,7 +274,7 @@ export const TimeCapsulesView: React.FC = () => {
           required
           value={body}
           onChange={(e) => setBody(e.target.value)}
-          placeholder="Dragă eu din viitor, azi simt că... Îmi promit că... Unde sper să fim când rupi acest sigiliu..."
+          placeholder="Dragă eu din viitor, azi simt că... Îmi promit că... Unde sper să fim când deschizi această scrisoare..."
           className="w-full rounded-xl border border-[#D1D1D6] bg-white px-3 py-2 font-serif-editorial text-sm leading-relaxed text-[#1C1C1E]"
         />
 

@@ -239,7 +239,7 @@ export const LibraryModule: React.FC = () => {
   return (
     <div className="space-y-3">
       {/* Crisp 4-Tab Navigation First */}
-      <div className="grid grid-cols-4 gap-1 rounded-xl bg-[#E5E5EA] p-1">
+      <div className="ios-segmented grid grid-cols-4 gap-1 rounded-2xl p-1">
         {[
           { id: 'shelf', label: 'Cărți' },
           { id: 'quotes', label: 'Citate' },
@@ -250,8 +250,10 @@ export const LibraryModule: React.FC = () => {
             key={t.id}
             type="button"
             onClick={() => setTab(t.id as typeof tab)}
-            className={`rounded-lg px-1.5 py-2 text-[11px] font-bold transition ${
-              tab === t.id ? 'bg-[#1C1C1E] text-[#FFFFFF]' : 'text-[#6E6E73] hover:bg-[#D1D1D6]'
+            className={`rounded-xl px-1.5 py-2 text-[11px] font-semibold transition ${
+              tab === t.id
+                ? 'bg-white text-[#1D1D1F] shadow-2xs dark:bg-[#3A3A3C] dark:text-white'
+                : 'text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#98989D]'
             }`}
           >
             {t.label}
@@ -272,7 +274,7 @@ export const LibraryModule: React.FC = () => {
             onClick={() => setShowSkillTree((v) => !v)}
             className="inline-flex items-center gap-1 rounded-lg bg-[#FFFFFF] px-2 py-0.5 text-[10px] font-bold text-[#007AFF]"
           >
-            <GitBranch className="h-3 w-3" /> Skill
+            <GitBranch className="h-3 w-3" /> Niveluri
           </button>
         </div>
 
@@ -284,7 +286,7 @@ export const LibraryModule: React.FC = () => {
                 <div className="mt-0.5 font-display text-xs font-bold tabular-nums" style={{ color: sk.accent }}>
                   Lv {sk.lv}
                 </div>
-                <div className="mt-1 h-1 overflow-hidden rounded-full bg-[#D9CCB4]">
+                <div className="mt-1 h-1 overflow-hidden rounded-full bg-[#E5E5EA]">
                   <div style={{ width: `${Math.max(6, sk.pct)}%`, backgroundColor: sk.accent }} className="h-full rounded-full" />
                 </div>
               </div>
@@ -313,7 +315,7 @@ export const LibraryModule: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowManualLog((v) => !v)}
-                className="flex w-full items-center justify-center gap-1 rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] py-1.5 text-[11px] font-bold text-[#6E6E73] hover:bg-[#E5D9C2]"
+                className="flex w-full items-center justify-center gap-1 rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] py-1.5 text-[11px] font-bold text-[#6E6E73] hover:bg-[#E5E5EA]"
               >
                 <ScrollText className="h-3.5 w-3.5 text-[#007AFF]" />
                 {showManualLog
@@ -545,7 +547,7 @@ export const LibraryModule: React.FC = () => {
                             >
                               <Star
                                 className={`h-3.5 w-3.5 ${
-                                  n <= (book.rating || 0) ? 'fill-[#D49B42] text-[#B37E29]' : 'text-[#D3C6AE]'
+                                  n <= (book.rating || 0) ? 'fill-[#FF9500] text-[#FF9500]' : 'text-[#D3C6AE]'
                                 }`}
                               />
                             </button>
@@ -555,7 +557,7 @@ export const LibraryModule: React.FC = () => {
 
                       {/* Progress Bar */}
                       <div className="mt-2 flex items-center gap-2">
-                        <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#E3D8C2]">
+                        <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#E5E5EA]">
                           <div
                             style={{ width: `${pct}%`, backgroundColor: book.coverColor }}
                             className="h-full rounded-full transition-all duration-300"
@@ -608,7 +610,7 @@ export const LibraryModule: React.FC = () => {
 
                   {/* Expanded Chapter Notes & Favorite Quotes Drawer */}
                   {isExpanded && (
-                    <div className="mt-3 space-y-2.5 border-t border-[#E3D8C2] pt-3">
+                    <div className="mt-3 space-y-2.5 border-t border-[#E5E5EA] pt-3">
                       {/* Add Chapter Note */}
                       <div className="space-y-1.5 rounded-xl bg-[#F2F2F7] p-2.5">
                         <div className="text-[10px] font-bold uppercase text-[#6E6E73]">Adaugă Notiță de Capitol</div>
@@ -679,7 +681,7 @@ export const LibraryModule: React.FC = () => {
                         </div>
                       ))}
                       {(book.quotes || []).map((qt) => (
-                        <div key={qt.id} className="flex items-start justify-between gap-2 rounded-lg bg-[#F7EDD8] px-2.5 py-1.5 text-xs italic text-[#4A3820]">
+                        <div key={qt.id} className="flex items-start justify-between gap-2 rounded-lg bg-[#FFF4E5] px-2.5 py-1.5 text-xs italic text-[#4A3820]">
                           <span>
                             „{qt.text}” {qt.page ? `(p. ${qt.page})` : ''}
                           </span>
@@ -729,7 +731,7 @@ export const LibraryModule: React.FC = () => {
                   key={item.id}
                   className={`rounded-xl border p-3 text-xs ${
                     item.kind === 'citat'
-                      ? 'border-[#D9BE8F] bg-[#FBF2DC]'
+                      ? 'border-[#D9BE8F] bg-[#FFF4E5]'
                       : 'border-[#E5E5EA] bg-[#FFFFFF]'
                   }`}
                 >

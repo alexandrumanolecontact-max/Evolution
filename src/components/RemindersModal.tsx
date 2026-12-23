@@ -3,7 +3,6 @@ import {
   AlertTriangle,
   ArrowRight,
   Bell,
-  BellOff,
   BellRing,
   CalendarPlus,
   Check,
@@ -56,14 +55,14 @@ const WEEKDAY_BTNS = [
 ];
 
 const TARGET_LABELS: Record<ReminderTargetView, string> = {
-  citadel: 'Citadelă (Azi)',
-  barracks: 'Sală (Sală)',
-  apothecary: 'Apotecar (Meniu & Apă)',
-  library: 'Bibliotecă (Citit)',
-  guild: 'Ghildă (Deep Work)',
-  clocktower: 'Turn cu Ceas (Somn)',
-  chronicle: 'Progres & Arhivă',
-  stats: 'Statistici RPG',
+  citadel: 'Azi',
+  barracks: 'Sală',
+  apothecary: 'Nutriție & Apă',
+  library: 'Lectură',
+  guild: 'Focus & Bani',
+  clocktower: 'Somn',
+  chronicle: 'Progres & Jurnal',
+  stats: 'Statistici',
   taverna: 'Cultură',
 };
 
@@ -90,7 +89,6 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
   const [perm, setPerm] = useState<NotificationPermState>(() => getBrowserNotificationPermission());
   const [testNotice, setTestNotice] = useState<string | null>(null);
 
-  // Add custom reminder form
   const [newTitle, setNewTitle] = useState('');
   const [newBody, setNewBody] = useState('');
   const [newTime, setNewTime] = useState('15:00');
@@ -134,7 +132,7 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
     const rule: ReminderRule = {
       id: `rem-custom-${Date.now().toString(36)}`,
       title: newTitle.trim(),
-      body: newBody.trim() || 'Reminder personalizat pentru continuitatea ta zilnică.',
+      body: newBody.trim() || 'Reminder personalizat pentru rutina ta zilnică.',
       time: newTime || '15:00',
       daysOfWeek: newDays.length > 0 ? newDays : [1, 2, 3, 4, 5, 6, 7],
       enabled: true,
@@ -157,8 +155,8 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
     if (res === 'granted') {
       onUpdateSettings({ ...settings, browserNotificationsEnabled: true });
       await dispatchSystemNotification({
-        title: '🔔 Cronica — Remindere & Notificări activat!',
-        body: 'Vei primi remindere inteligente pentru continuitate (se opresc singure dacă ai bifat deja obiceiul).',
+        title: 'Cronica — Notificări activate',
+        body: 'Vei primi remindere discrete care se opresc automat dacă ai bifat deja obiceiul.',
         tag: 'cronica-welcome',
         targetView: 'citadel',
       });
@@ -169,8 +167,8 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
     if (settings.soundEnabled) playGentleChime('step');
     const testRule: ReminderRule = {
       id: 'rem-test-preview',
-      title: 'Test Remindere & Notificări',
-      body: 'Notificările zilnice pentru continuitate funcționează! Apasă pentru a intra direct pe Azi.',
+      title: 'Test Notificare',
+      body: 'Notificările zilnice funcționează. Apasă pentru a deschide ecranul Azi.',
       time: '00:00',
       daysOfWeek: [1, 2, 3, 4, 5, 6, 7],
       enabled: true,
@@ -187,59 +185,63 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
     });
     setTestNotice(
       sentNative
-        ? 'Notificare nativă + banner în aplicație trimise cu succes ✓'
-        : 'Banner în aplicație + semnal sonor testate ✓ (activează permisiunea browserului pentru notificări pe sistem)'
+        ? 'Notificare nativă + banner în aplicație trimise ✓'
+        : 'Banner în aplicație testat ✓ (activează permisiunea browserului pentru notificări pe sistem)'
     );
     window.setTimeout(() => setTestNotice(null), 4000);
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 backdrop-blur-xs sm:items-center sm:p-4">
-      <div className="ios-canvas ios-module-scope flex max-h-[90dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-[28px] border border-black/10 shadow-2xl sm:rounded-[28px] dark:border-white/15">
-        {/* Header */}
-        <div className="shrink-0 bg-[#1C1C1E] px-4 py-3.5 text-[#FFFFFF]">
+    <div
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 backdrop-blur-xs sm:items-center sm:p-4"
+      onClick={onClose}
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="ios-canvas flex max-h-[90dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-[28px] border border-black/10 shadow-2xl sm:rounded-[28px] dark:border-white/15"
+      >
+        {/* Clean Native iOS Frosted Header */}
+        <div className="ios-glass-bar shrink-0 border-b px-5 pb-3 pt-3">
+          <div className="mx-auto mb-2 h-1 w-9 rounded-full bg-black/15 sm:hidden dark:bg-white/20" />
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#FF9500] text-white">
-                {settings.masterEnabled ? <BellRing className="h-5 w-5" /> : <BellOff className="h-5 w-5" />}
-              </div>
-              <div>
-                <div className="text-[10px] font-bold uppercase tracking-widest text-[#FF9500]">
-                  Remindere & Notificări · Continuitate
-                </div>
-                <h2 className="font-display text-base font-bold text-[#FFFFFF]">
-                  Remindere & Notificări Zilnice
-                </h2>
-              </div>
+            <div>
+              <h2 className="font-display text-lg font-bold text-[#1D1D1F] dark:text-white">
+                Notificări & Remindere
+              </h2>
+              <p className="text-xs text-[#86868B]">
+                Se opresc automat când ai bifat deja activitatea
+              </p>
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/10 hover:bg-white/20"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-black/[0.06] text-[#6E6E73] hover:bg-black/10 dark:bg-white/10 dark:text-[#D1D1D6]"
               aria-label="Închide reminderele"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
-          {/* 3 Sub-Tabs */}
-          <div className="mt-3 grid grid-cols-3 gap-1 rounded-xl bg-black/30 p-1">
+          {/* Native iOS Segmented Control */}
+          <div className="ios-segmented mt-3 grid grid-cols-3 gap-1 rounded-xl p-1">
             {(
               [
                 {
                   id: 'today',
-                  label: evaluation.dueItems.length > 0 ? `Azi (${evaluation.dueItems.length}!)` : 'Azi & Acum',
+                  label: evaluation.dueItems.length > 0 ? `Azi (${evaluation.dueItems.length})` : 'Azi',
                 },
                 { id: 'rules', label: `Program (${enabledCount})` },
-                { id: 'phone', label: 'Telefon & .ics' },
+                { id: 'phone', label: 'Setări & .ics' },
               ] as const
             ).map((t) => (
               <button
                 key={t.id}
                 type="button"
                 onClick={() => setTab(t.id)}
-                className={`rounded-lg py-1.5 text-[11px] font-bold transition ${
-                  tab === t.id ? 'bg-[#007AFF] text-white' : 'text-[#D6C6AE] hover:bg-white/10'
+                className={`rounded-[10px] py-1.5 text-xs font-semibold transition ${
+                  tab === t.id
+                    ? 'bg-white text-[#1D1D1F] shadow-2xs dark:bg-[#3A3A3C] dark:text-white'
+                    : 'text-[#6E6E73] dark:text-[#98989D]'
                 }`}
               >
                 {t.label}
@@ -248,62 +250,59 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
           </div>
         </div>
 
-        {/* Body */}
-        <div className="cronica-scroll flex-1 space-y-3.5 overflow-y-auto p-4">
-          {/* TAB 1: TODAY'S LIVE CONTINUITY TIMELINE */}
+        {/* Scrollable Body */}
+        <div className="ios-scroll safe-bottom flex-1 space-y-4 overflow-y-auto p-4">
+          {/* TAB 1: TODAY'S TIMELINE */}
           {tab === 'today' && (
             <>
-              {/* Streak Shield Banner */}
+              {/* Calm Continuity Status Banner */}
               <div
-                className={`rounded-2xl border p-3.5 ${
+                className={`rounded-2xl p-4 ${
                   evaluation.streakRiskLevel === 'safe'
-                    ? 'border-[#248A3D]/40 bg-[#E6F1E7] text-[#1F422B]'
+                    ? 'bg-[#EBF5EE] text-[#1E7E34] dark:bg-[#30D158]/15 dark:text-[#30D158]'
                     : evaluation.streakRiskLevel === 'critical'
-                      ? 'border-[#B64734]/50 bg-[#FAE7E3] text-[#7D2418]'
-                      : 'border-[#D4B170] bg-[#FAF1DA] text-[#573E18]'
+                      ? 'bg-[#FFECEF] text-[#D70015] dark:bg-[#FF453A]/15 dark:text-[#FF6482]'
+                      : 'bg-[#FFF4E5] text-[#9A5300] dark:bg-[#FF9F0A]/15 dark:text-[#FFB340]'
                 }`}
               >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-start gap-2">
-                    {evaluation.streakRiskLevel === 'safe' ? (
-                      <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#2E6B42]" />
-                    ) : (
-                      <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#B65F24]" />
-                    )}
-                    <div>
-                      <div className="text-xs font-bold">
-                        Scut de Continuitate · {evaluation.streakRiskLevel === 'safe' ? 'Zi Câștigată ✓' : 'Protecție Streak'}
-                      </div>
-                      <p className="mt-0.5 text-[11px] leading-relaxed">{evaluation.streakMessage}</p>
+                <div className="flex items-start gap-2.5">
+                  {evaluation.streakRiskLevel === 'safe' ? (
+                    <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0" />
+                  ) : (
+                    <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" />
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <div className="text-xs font-bold">
+                      {evaluation.streakRiskLevel === 'safe' ? 'Zi validată ✓' : 'Protecție continuitate'}
                     </div>
+                    <p className="mt-0.5 text-xs leading-relaxed opacity-90">{evaluation.streakMessage}</p>
+                    {evaluation.streakRiskLevel !== 'safe' && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onClose();
+                          onNavigateTarget('citadel');
+                        }}
+                        className="mt-2.5 inline-flex items-center gap-1 rounded-full bg-[#007AFF] px-3.5 py-1.5 text-xs font-semibold text-white"
+                      >
+                        Deschide Azi <ArrowRight className="h-3.5 w-3.5" />
+                      </button>
+                    )}
                   </div>
                 </div>
-                {evaluation.streakRiskLevel !== 'safe' && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onClose();
-                      onNavigateTarget('citadel');
-                    }}
-                    className="mt-2 inline-flex items-center gap-1 rounded-xl bg-[#1C1C1E] px-3 py-1.5 text-[11px] font-bold text-[#FFB340] hover:bg-[#3A3A3C]"
-                  >
-                    Deschide Checklist-ul de Azi <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
-                )}
               </div>
 
               {evaluation.inQuietHours && (
-                <div className="flex items-center gap-2 rounded-xl border border-[#C6BEB0] bg-[#F2F2F7] px-3 py-2 text-[11px] font-semibold text-[#6E6E73]">
+                <div className="ios-card flex items-center gap-2 rounded-2xl px-3.5 py-2.5 text-xs text-[#6E6E73] dark:text-[#98989D]">
                   <Moon className="h-4 w-4 text-[#5856D6]" />
-                  Ore de liniște active ({settings.quietStart} – {settings.quietEnd}). Notificările sunt pe pauză.
+                  Ore de liniște active ({settings.quietStart} – {settings.quietEnd}).
                 </div>
               )}
 
-              {/* Today's Reminder Timeline */}
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 {evaluation.items.length === 0 ? (
-                  <div className="rounded-2xl border border-dashed border-[#D1D1D6] bg-[#FFFFFF] p-5 text-center text-xs text-[#6E6E73]">
-                    Niciun reminder activ programat pentru ziua de azi. Activează-le din tab-ul <strong>Program</strong>.
+                  <div className="ios-card rounded-2xl p-6 text-center text-xs text-[#86868B]">
+                    Niciun reminder programat pentru azi. Activează-le din tab-ul <strong>Program</strong>.
                   </div>
                 ) : (
                   evaluation.items.map((item) => {
@@ -313,62 +312,59 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                     return (
                       <div
                         key={item.rule.id}
-                        className={`rounded-2xl border p-3 transition ${
+                        className={`ios-card rounded-2xl p-3.5 transition ${
                           isDone
-                            ? 'border-[#248A3D]/35 bg-[#EAF2EB] opacity-85'
+                            ? 'opacity-65'
                             : isDue
-                              ? 'border-2 border-[#D4A03E] bg-[#FFF9E8] shadow-xs'
-                              : 'border-[#E5E5EA] bg-[#FFFFFF]'
+                              ? 'ring-1.5 ring-[#FF9500]/60'
+                              : ''
                         }`}
                       >
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="min-w-0 flex-1">
-                            <div className="flex flex-wrap items-center gap-1.5">
-                              <span className="inline-flex items-center gap-1 rounded-md bg-[#1C1C1E] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#FFB340] tabular-nums">
-                                <Clock className="h-2.5 w-2.5" /> {item.rule.time}
-                              </span>
-                              <span className="font-display text-xs font-bold text-[#1C1C1E]">
-                                {item.rule.title}
-                              </span>
-                              {isDone && (
-                                <span className="inline-flex items-center gap-0.5 rounded-full bg-[#248A3D] px-1.5 py-0.5 text-[9.5px] font-bold text-white">
-                                  <CheckCircle2 className="h-2.5 w-2.5" /> Făcut (auto-tăcut)
-                                </span>
-                              )}
-                              {isDue && (
-                                <span className="rounded-full bg-[#C48324] px-1.5 py-0.5 text-[9.5px] font-bold text-white">
-                                  ACUM
-                                </span>
-                              )}
-                              {item.status === 'upcoming' && (
-                                <span className="rounded-full bg-[#E5E5EA] px-1.5 py-0.5 text-[9.5px] font-bold text-[#6E6E73] tabular-nums">
-                                  {formatMinsUntil(item.minutesUntil)}
-                                </span>
-                              )}
-                              {isSnoozed && (
-                                <span className="rounded-full bg-[#E2D9EC] px-1.5 py-0.5 text-[9.5px] font-bold text-[#584573]">
-                                  Amânat
-                                </span>
-                              )}
-                              {item.status === 'dismissed' && (
-                                <span className="rounded-full bg-[#E5DDD0] px-1.5 py-0.5 text-[9.5px] font-semibold text-[#7A6B5C]">
-                                  Închis azi
-                                </span>
-                              )}
-                            </div>
-                            <p className="mt-1 text-[11px] leading-snug text-[#3A3A3C]">{item.dynamicBody}</p>
-                          </div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-black/[0.06] px-2.5 py-0.5 text-[11px] font-semibold text-[#1D1D1F] tabular-nums dark:bg-white/10 dark:text-white">
+                            <Clock className="h-3 w-3 opacity-70" /> {item.rule.time}
+                          </span>
+                          <span className="text-xs font-bold text-[#1D1D1F] dark:text-white">
+                            {item.rule.title}
+                          </span>
+                          {isDone && (
+                            <span className="inline-flex items-center gap-0.5 rounded-full bg-[#34C759]/15 px-2 py-0.5 text-[10px] font-semibold text-[#248A3D] dark:text-[#30D158]">
+                              <CheckCircle2 className="h-3 w-3" /> Bifat
+                            </span>
+                          )}
+                          {isDue && (
+                            <span className="rounded-full bg-[#FF9500] px-2 py-0.5 text-[10px] font-bold text-white">
+                              Acum
+                            </span>
+                          )}
+                          {item.status === 'upcoming' && (
+                            <span className="text-[11px] text-[#86868B] tabular-nums">
+                              {formatMinsUntil(item.minutesUntil)}
+                            </span>
+                          )}
+                          {isSnoozed && (
+                            <span className="rounded-full bg-[#5856D6]/15 px-2 py-0.5 text-[10px] font-semibold text-[#5856D6] dark:text-[#9E9CFF]">
+                              Amânat
+                            </span>
+                          )}
+                          {item.status === 'dismissed' && (
+                            <span className="text-[10.5px] text-[#86868B]">Închis azi</span>
+                          )}
                         </div>
 
+                        <p className="mt-1.5 text-xs leading-relaxed text-[#6E6E73] dark:text-[#98989D]">
+                          {item.dynamicBody}
+                        </p>
+
                         {!isDone && (
-                          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                          <div className="mt-2.5 flex flex-wrap items-center gap-2">
                             <button
                               type="button"
                               onClick={() => {
                                 onClose();
                                 onNavigateTarget(item.rule.targetView);
                               }}
-                              className="inline-flex items-center gap-1 rounded-lg bg-[#248A3D] px-2.5 py-1 text-[10.5px] font-bold text-white hover:bg-[#1E7E34]"
+                              className="inline-flex items-center gap-1 rounded-full bg-[#007AFF] px-3 py-1.5 text-[11px] font-semibold text-white transition active:scale-95"
                             >
                               {TARGET_LABELS[item.rule.targetView]} <ArrowRight className="h-3 w-3" />
                             </button>
@@ -380,7 +376,7 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                                     snoozeReminder(item.rule.id, 30);
                                     onRefreshEvaluation();
                                   }}
-                                  className="rounded-lg border border-[#D1D1D6] bg-white px-2.5 py-1 text-[10.5px] font-bold text-[#6E6E73] hover:bg-[#F2F2F7]"
+                                  className="rounded-full bg-black/[0.05] px-3 py-1.5 text-[11px] font-medium text-[#3A3A3C] dark:bg-white/10 dark:text-[#D1D1D6]"
                                 >
                                   Amână 30m
                                 </button>
@@ -390,9 +386,9 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                                     dismissReminderToday(item.rule.id, todayISO);
                                     onRefreshEvaluation();
                                   }}
-                                  className="rounded-lg border border-[#D1D1D6] bg-white px-2 py-1 text-[10.5px] font-semibold text-[#7A6B5C] hover:bg-[#F2F2F7]"
+                                  className="rounded-full px-2.5 py-1.5 text-[11px] font-medium text-[#86868B] hover:text-[#1D1D1F] dark:hover:text-white"
                                 >
-                                  Închide azi
+                                  Închide
                                 </button>
                               </>
                             )}
@@ -406,11 +402,11 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
             </>
           )}
 
-          {/* TAB 2: EDITABLE DAILY SCHEDULE & CUSTOM REMINDERS */}
+          {/* TAB 2: EDITABLE SCHEDULE */}
           {tab === 'rules' && (
-            <div className="space-y-3">
-              <div className="flex items-center justify-between gap-2 text-[11px] text-[#6E6E73]">
-                <span>Editează orele, zilele sau adaugă remindere proprii.</span>
+            <div className="space-y-4">
+              <div className="flex items-center justify-between gap-2 px-1 text-xs text-[#86868B]">
+                <span>Editează orele, zilele sau adaugă remindere noi.</span>
                 <button
                   type="button"
                   onClick={() =>
@@ -419,44 +415,50 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                       rules: createDefaultReminderRules(),
                     })
                   }
-                  className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#D1D1D6] bg-[#FFFFFF] px-2 py-1 text-[10px] font-bold text-[#6E6E73] hover:bg-white"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-full bg-black/[0.05] px-2.5 py-1 text-[11px] font-semibold text-[#1D1D1F] dark:bg-white/10 dark:text-white"
                 >
-                  <RotateCcw className="h-3 w-3" /> Reset Biblia 2027
+                  <RotateCcw className="h-3 w-3" /> Reset
                 </button>
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 {settings.rules.map((rule) => (
                   <div
                     key={rule.id}
-                    className={`space-y-2 rounded-2xl border p-3 ${
-                      rule.enabled ? 'border-[#E5E5EA] bg-[#FFFFFF]' : 'border-[#E2D8C7] bg-[#F2ECE0] opacity-70'
+                    className={`ios-card space-y-2.5 rounded-2xl p-3.5 transition ${
+                      rule.enabled ? '' : 'opacity-55'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-2">
+                      <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5">
                         <input
                           type="checkbox"
                           checked={rule.enabled}
                           onChange={(e) => updateRule(rule.id, { enabled: e.target.checked })}
-                          className="h-4 w-4 accent-[#248A3D]"
+                          className="h-4 w-4 accent-[#007AFF]"
                         />
-                        <span className="truncate font-display text-xs font-bold text-[#1C1C1E]">
-                          {rule.title}
-                        </span>
+                        <div className="min-w-0">
+                          <div className="truncate text-xs font-bold text-[#1D1D1F] dark:text-white">
+                            {rule.title}
+                          </div>
+                          <div className="text-[10.5px] text-[#86868B]">
+                            Deschide: {TARGET_LABELS[rule.targetView]}
+                          </div>
+                        </div>
                       </label>
+
                       <div className="flex items-center gap-1.5">
                         <input
                           type="time"
                           value={rule.time}
                           onChange={(e) => updateRule(rule.id, { time: e.target.value })}
-                          className="rounded-lg border border-[#D1D1D6] bg-white px-2 py-1 font-mono text-xs font-bold text-[#1C1C1E]"
+                          className="rounded-xl border border-[#D1D1D6] bg-[#F5F5F7] px-2.5 py-1 text-xs font-semibold text-[#1D1D1F] tabular-nums dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
                         />
                         {rule.isCustom && (
                           <button
                             type="button"
                             onClick={() => deleteRule(rule.id)}
-                            className="rounded-lg p-1 text-[#9E8B7A] hover:text-[#D70015]"
+                            className="rounded-full p-1 text-[#86868B] hover:text-[#FF3B30]"
                             aria-label="Șterge reminder"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
@@ -474,8 +476,10 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                               key={wb.d}
                               type="button"
                               onClick={() => toggleRuleDay(rule, wb.d)}
-                              className={`h-6 min-w-6 rounded-md px-1 text-[10px] font-bold transition ${
-                                on ? 'bg-[#1C1C1E] text-[#FFB340]' : 'bg-[#E5E5EA] text-[#6E6E73]'
+                              className={`h-6 min-w-6 rounded-full px-1 text-[10px] font-semibold transition ${
+                                on
+                                  ? 'bg-[#007AFF] text-white'
+                                  : 'bg-black/[0.05] text-[#6E6E73] dark:bg-white/10 dark:text-[#98989D]'
                               }`}
                             >
                               {wb.label}
@@ -483,15 +487,16 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                           );
                         })}
                       </div>
+
                       {rule.autoSilenceKind !== 'none' && (
-                        <label className="flex cursor-pointer items-center gap-1 text-[10px] font-semibold text-[#6E6E73]">
+                        <label className="flex cursor-pointer items-center gap-1.5 text-[10.5px] text-[#86868B]">
                           <input
                             type="checkbox"
                             checked={rule.smartSilence}
                             onChange={(e) => updateRule(rule.id, { smartSilence: e.target.checked })}
-                            className="h-3.5 w-3.5 accent-[#248A3D]"
+                            className="h-3.5 w-3.5 accent-[#34C759]"
                           />
-                          Auto-tace dacă e bifat
+                          Auto-oprește dacă e bifat
                         </label>
                       )}
                     </div>
@@ -499,13 +504,10 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                 ))}
               </div>
 
-              {/* Add Custom Reminder Form */}
-              <form
-                onSubmit={handleAddRule}
-                className="space-y-2.5 rounded-2xl border border-[#D1D1D6] bg-[#F2F2F7] p-3.5"
-              >
-                <div className="flex items-center gap-1.5 text-xs font-bold text-[#1C1C1E]">
-                  <Plus className="h-4 w-4 text-[#FF9500]" /> Adaugă Reminder Personalizat
+              {/* Add Custom Reminder */}
+              <form onSubmit={handleAddRule} className="ios-card space-y-2.5 rounded-2xl p-4">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-[#1D1D1F] dark:text-white">
+                  <Plus className="h-4 w-4 text-[#007AFF]" /> Reminder nou
                 </div>
                 <div className="grid grid-cols-[1fr_auto] gap-2">
                   <input
@@ -513,28 +515,28 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                     required
                     value={newTitle}
                     onChange={(e) => setNewTitle(e.target.value)}
-                    placeholder="ex. Meal Prep Duminică / Aplicații QA..."
-                    className="rounded-xl border border-[#D1D1D6] bg-white px-3 py-1.5 text-xs font-semibold"
+                    placeholder="ex. Pregătire mese Duminică..."
+                    className="rounded-xl border border-[#D1D1D6] bg-[#F5F5F7] px-3 py-2 text-xs font-medium text-[#1D1D1F] dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
                   />
                   <input
                     type="time"
                     value={newTime}
                     onChange={(e) => setNewTime(e.target.value)}
-                    className="rounded-xl border border-[#D1D1D6] bg-white px-2.5 py-1.5 font-mono text-xs font-bold"
+                    className="rounded-xl border border-[#D1D1D6] bg-[#F5F5F7] px-2.5 py-2 text-xs font-semibold tabular-nums dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
                   />
                 </div>
                 <input
                   type="text"
                   value={newBody}
                   onChange={(e) => setNewBody(e.target.value)}
-                  placeholder="Mesaj scurt motivant (opțional)..."
-                  className="w-full rounded-xl border border-[#D1D1D6] bg-white px-3 py-1.5 text-xs"
+                  placeholder="Mesaj scurt (opțional)..."
+                  className="w-full rounded-xl border border-[#D1D1D6] bg-[#F5F5F7] px-3 py-2 text-xs dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
                 />
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <select
                     value={newTarget}
                     onChange={(e) => setNewTarget(e.target.value as ReminderTargetView)}
-                    className="rounded-xl border border-[#D1D1D6] bg-white px-2.5 py-1.5 text-xs font-semibold"
+                    className="rounded-xl border border-[#D1D1D6] bg-[#F5F5F7] px-2.5 py-1.5 text-xs font-medium dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
                   >
                     {(Object.keys(TARGET_LABELS) as ReminderTargetView[]).map((k) => (
                       <option key={k} value={k}>
@@ -558,8 +560,10 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                                 : [...prev, wb.d].sort((a, b) => a - b)
                             )
                           }
-                          className={`h-6 min-w-6 rounded-md px-1 text-[10px] font-bold ${
-                            on ? 'bg-[#248A3D] text-white' : 'bg-white text-[#6E6E73]'
+                          className={`h-6 min-w-6 rounded-full px-1 text-[10px] font-semibold ${
+                            on
+                              ? 'bg-[#007AFF] text-white'
+                              : 'bg-black/[0.05] text-[#6E6E73] dark:bg-white/10 dark:text-[#98989D]'
                           }`}
                         >
                           {wb.label}
@@ -570,65 +574,63 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                 </div>
                 <button
                   type="submit"
-                  className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#FF9500] py-2 text-xs font-bold text-white hover:bg-[#996820]"
+                  className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#007AFF] py-2.5 text-xs font-semibold text-white transition hover:bg-[#0066D6]"
                 >
-                  <Plus className="h-3.5 w-3.5" /> Adaugă în Program
+                  <Plus className="h-3.5 w-3.5" /> Adaugă în program
                 </button>
               </form>
             </div>
           )}
 
-          {/* TAB 3: NATIVE BROWSER/PWA NOTIFICATIONS, QUIET HOURS & PHONE CALENDAR (.ICS) */}
+          {/* TAB 3: PHONE & .ICS SETTINGS */}
           {tab === 'phone' && (
-            <div className="space-y-3">
-              {/* Master + Sound + In-App Banner Toggles */}
-              <div className="space-y-2.5 rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3.5">
-                <label className="flex cursor-pointer items-center justify-between gap-2 text-xs font-bold text-[#1C1C1E]">
+            <div className="space-y-4">
+              <div className="ios-card divide-y divide-black/[0.06] overflow-hidden rounded-2xl dark:divide-white/10">
+                <label className="flex cursor-pointer items-center justify-between gap-2 px-4 py-3 text-xs font-semibold text-[#1D1D1F] dark:text-white">
                   <span className="flex items-center gap-2">
-                    <Bell className="h-4 w-4 text-[#FF9500]" /> Sistem Remindere Activ
+                    <Bell className="h-4 w-4 text-[#007AFF]" /> Remindere active
                   </span>
                   <input
                     type="checkbox"
                     checked={settings.masterEnabled}
                     onChange={(e) => onUpdateSettings({ ...settings, masterEnabled: e.target.checked })}
-                    className="h-4 w-4 accent-[#248A3D]"
+                    className="h-4 w-4 accent-[#007AFF]"
                   />
                 </label>
 
-                <label className="flex cursor-pointer items-center justify-between gap-2 border-t border-[#E5E5EA] pt-2 text-xs font-semibold text-[#3A3A3C]">
-                  <span>Banner discret în aplicație (cu Amână 30m)</span>
+                <label className="flex cursor-pointer items-center justify-between gap-2 px-4 py-3 text-xs font-medium text-[#1D1D1F] dark:text-white">
+                  <span>Banner discret în aplicație</span>
                   <input
                     type="checkbox"
                     checked={settings.inAppBannerEnabled}
                     onChange={(e) =>
                       onUpdateSettings({ ...settings, inAppBannerEnabled: e.target.checked })
                     }
-                    className="h-4 w-4 accent-[#248A3D]"
+                    className="h-4 w-4 accent-[#007AFF]"
                   />
                 </label>
 
-                <label className="flex cursor-pointer items-center justify-between gap-2 border-t border-[#E5E5EA] pt-2 text-xs font-semibold text-[#3A3A3C]">
-                  <span className="flex items-center gap-1.5">
+                <label className="flex cursor-pointer items-center justify-between gap-2 px-4 py-3 text-xs font-medium text-[#1D1D1F] dark:text-white">
+                  <span className="flex items-center gap-2">
                     {settings.soundEnabled ? (
-                      <Volume2 className="h-4 w-4 text-[#248A3D]" />
+                      <Volume2 className="h-4 w-4 text-[#34C759]" />
                     ) : (
-                      <VolumeX className="h-4 w-4 text-[#8E8E93]" />
+                      <VolumeX className="h-4 w-4 text-[#86868B]" />
                     )}
-                    Sunet clopoțel blând (Web Audio)
+                    Sunet discret
                   </span>
                   <input
                     type="checkbox"
                     checked={settings.soundEnabled}
                     onChange={(e) => onUpdateSettings({ ...settings, soundEnabled: e.target.checked })}
-                    className="h-4 w-4 accent-[#248A3D]"
+                    className="h-4 w-4 accent-[#007AFF]"
                   />
                 </label>
 
-                {/* Quiet Hours */}
-                <div className="border-t border-[#E5E5EA] pt-2">
-                  <label className="flex cursor-pointer items-center justify-between gap-2 text-xs font-semibold text-[#3A3A3C]">
-                    <span className="flex items-center gap-1.5">
-                      <Moon className="h-4 w-4 text-[#5856D6]" /> Ore de Liniște (fără alerte noaptea)
+                <div className="px-4 py-3">
+                  <label className="flex cursor-pointer items-center justify-between gap-2 text-xs font-medium text-[#1D1D1F] dark:text-white">
+                    <span className="flex items-center gap-2">
+                      <Moon className="h-4 w-4 text-[#5856D6]" /> Ore de liniște noaptea
                     </span>
                     <input
                       type="checkbox"
@@ -636,96 +638,97 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                       onChange={(e) =>
                         onUpdateSettings({ ...settings, quietHoursEnabled: e.target.checked })
                       }
-                      className="h-4 w-4 accent-[#248A3D]"
+                      className="h-4 w-4 accent-[#007AFF]"
                     />
                   </label>
                   {settings.quietHoursEnabled && (
-                    <div className="mt-2 flex items-center gap-2 text-xs">
-                      <span className="text-[#6E6E73]">De la:</span>
+                    <div className="mt-2.5 flex items-center gap-2 text-xs text-[#6E6E73]">
+                      <span>De la</span>
                       <input
                         type="time"
                         value={settings.quietStart}
                         onChange={(e) => onUpdateSettings({ ...settings, quietStart: e.target.value })}
-                        className="rounded-lg border border-[#D1D1D6] bg-white px-2 py-1 font-mono font-bold"
+                        className="rounded-xl border border-[#D1D1D6] bg-[#F5F5F7] px-2.5 py-1 font-semibold text-[#1D1D1F] dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
                       />
-                      <span className="text-[#6E6E73]">până la:</span>
+                      <span>până la</span>
                       <input
                         type="time"
                         value={settings.quietEnd}
                         onChange={(e) => onUpdateSettings({ ...settings, quietEnd: e.target.value })}
-                        className="rounded-lg border border-[#D1D1D6] bg-white px-2 py-1 font-mono font-bold"
+                        className="rounded-xl border border-[#D1D1D6] bg-[#F5F5F7] px-2.5 py-1 font-semibold text-[#1D1D1F] dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
                       />
                     </div>
                   )}
                 </div>
               </div>
 
-              {/* Native Browser / PWA Notification Permission Card */}
-              <div className="space-y-2.5 rounded-2xl border border-[#E5E5EA] bg-[#F2F2F7] p-3.5">
+              {/* Native Browser/PWA Permission */}
+              <div className="ios-card space-y-2.5 rounded-2xl p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-[#1C1C1E]">
-                    <Smartphone className="h-4 w-4 text-[#248A3D]" /> Notificări Browser & PWA
-                  </div>
+                  <span className="flex items-center gap-1.5 text-xs font-bold text-[#1D1D1F] dark:text-white">
+                    <Smartphone className="h-4 w-4 text-[#007AFF]" /> Notificări browser & telefon
+                  </span>
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                    className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${
                       perm === 'granted'
-                        ? 'bg-[#EBF5EE] text-[#244D32]'
+                        ? 'bg-[#EBF5EE] text-[#248A3D] dark:bg-[#30D158]/15 dark:text-[#30D158]'
                         : perm === 'denied'
-                          ? 'bg-[#FFECEF] text-[#D70015]'
-                          : 'bg-[#FFF4E5] text-[#8A5D1F]'
+                          ? 'bg-[#FFECEF] text-[#D70015] dark:bg-[#FF453A]/15 dark:text-[#FF6482]'
+                          : 'bg-[#F2F2F7] text-[#6E6E73] dark:bg-[#2C2C2E] dark:text-[#98989D]'
                     }`}
                   >
                     {perm === 'granted'
                       ? 'Permise ✓'
                       : perm === 'denied'
-                        ? 'Blocate în browser'
+                        ? 'Blocate'
                         : perm === 'unsupported'
                           ? 'Indisponibil'
                           : 'Neactivate'}
                   </span>
                 </div>
-                <p className="text-[11px] leading-relaxed text-[#3A3A3C]">
-                  Când ai aplicația deschisă pe telefon sau PC (sau instalată ca PWA pe ecranul principal), primești notificări native care se opresc automat dacă ai bifat deja obiceiul!
+                <p className="text-xs leading-relaxed text-[#6E6E73] dark:text-[#98989D]">
+                  Primești notificări native cât aplicația e deschisă sau instalată pe ecranul principal.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {perm !== 'granted' && perm !== 'unsupported' && (
                     <button
                       type="button"
                       onClick={handleRequestPerm}
-                      className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#248A3D] px-3 py-2 text-xs font-bold text-white hover:bg-[#1E7E34]"
+                      className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#007AFF] px-3.5 py-2 text-xs font-semibold text-white"
                     >
-                      <BellRing className="h-3.5 w-3.5" /> Activează Notificări
+                      <BellRing className="h-3.5 w-3.5" /> Activează
                     </button>
                   )}
                   <button
                     type="button"
                     onClick={handleTestNotification}
-                    className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#1C1C1E] px-3 py-2 text-xs font-bold text-[#FFB340] hover:bg-[#3A3A3C]"
+                    className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-black/[0.06] px-3.5 py-2 text-xs font-semibold text-[#1D1D1F] dark:bg-white/10 dark:text-white"
                   >
-                    <Check className="h-3.5 w-3.5" /> Trimite Notificare Test
+                    <Check className="h-3.5 w-3.5" /> Trimite test
                   </button>
                 </div>
                 {testNotice && (
-                  <div className="rounded-xl bg-[#E5F2E7] px-3 py-2 text-[11px] font-bold text-[#244D32]">
+                  <div className="rounded-xl bg-[#EBF5EE] px-3 py-2 text-xs font-medium text-[#1E7E34] dark:bg-[#30D158]/15 dark:text-[#30D158]">
                     {testNotice}
                   </div>
                 )}
               </div>
 
-              {/* 100% Lock-Screen Reliable Phone Calendar Export (.ics) */}
-              <div className="space-y-2.5 rounded-2xl border-2 border-[#D1D1D6] bg-gradient-to-br from-[#FCF6E6] to-[#F2E6CC] p-3.5">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-[#1C1C1E]">
-                  <CalendarPlus className="h-4 w-4 text-[#FF9500]" /> 100% Sigur cu Browserul Închis — Calendar Telefon (.ics)
+              {/* Calendar .ics Export */}
+              <div className="ios-card space-y-2.5 rounded-2xl p-4">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-[#1D1D1F] dark:text-white">
+                  <CalendarPlus className="h-4 w-4 text-[#FF9500]" /> Calendar telefon (.ics)
                 </div>
-                <p className="text-[11px] leading-relaxed text-[#3A3A3C]">
-                  Pe telefon (Android / iPhone), sistemul oprește tab-urile web închise peste noapte. Exportă o singură dată fișierul <code>.ics</code> și deschide-l în <strong>Google Calendar</strong> sau <strong>Apple Calendar</strong>: toate cele <strong>{enabledCount} remindere recurente</strong> vor suna nativ pe ecranul blocat, zi de zi, 100% gratuit!
+                <p className="text-xs leading-relaxed text-[#6E6E73] dark:text-[#98989D]">
+                  Exportă o singură dată fișierul <code>.ics</code> în Apple Calendar sau Google Calendar
+                  pentru ca cele <strong>{enabledCount} remindere</strong> să sune sigur și cu browserul închis.
                 </p>
                 <button
                   type="button"
                   onClick={() => downloadRemindersIcs(settings, todayISO)}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF9500] py-2.5 text-xs font-bold text-white shadow hover:bg-[#996820] active:scale-[0.99]"
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-[#1D1D1F] py-2.5 text-xs font-semibold text-white transition active:scale-[0.99] dark:bg-white dark:text-[#1C1C1E]"
                 >
-                  <CalendarPlus className="h-4 w-4" /> Exportă Reminderele în Calendarul Telefonului (.ics)
+                  <CalendarPlus className="h-4 w-4" /> Exportă în Calendar (.ics)
                 </button>
               </div>
             </div>

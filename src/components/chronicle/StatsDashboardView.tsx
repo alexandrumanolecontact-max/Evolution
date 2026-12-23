@@ -249,7 +249,7 @@ export const StatsDashboardView: React.FC = () => {
             <button
               type="button"
               onClick={() => setUseDemo(true)}
-              className="shrink-0 rounded-lg bg-[#FF9500] px-2.5 py-1 text-[10px] font-bold text-white hover:bg-[#996820]"
+              className="shrink-0 rounded-lg bg-[#FF9500] px-2.5 py-1 text-[10px] font-bold text-white hover:bg-[#C86D00]"
             >
               Vezi Demo 60z
             </button>
@@ -291,7 +291,7 @@ export const StatsDashboardView: React.FC = () => {
                 <PolarRadiusAxis domain={[0, 100]} tick={false} axisLine={false} />
                 <Tooltip contentStyle={TOOLTIP_STYLE} />
                 <Radar
-                  name="Scor RPG"
+                  name="Scor"
                   dataKey="score"
                   stroke="#E8B955"
                   strokeWidth={2.2}
@@ -632,7 +632,7 @@ export const StatsDashboardView: React.FC = () => {
             </ResponsiveContainer>
           </div>
         ) : (
-          <div className="rounded-xl border border-dashed border-[#D1D1D6] bg-[#F5EFE0] p-4 text-center text-xs text-[#6E6E73]">
+          <div className="rounded-xl border border-dashed border-[#D1D1D6] bg-[#F2F2F7] p-4 text-center text-xs text-[#6E6E73]">
             Bifează mesele zilnice în <strong>Meniu (Nutriție)</strong> — fiecare masă
             înregistrează automat caloriile, proteina, carbohidrații, grăsimile, saturatele și
             fibrele pentru graficele de aici!
@@ -726,8 +726,8 @@ export const StatsDashboardView: React.FC = () => {
             </ResponsiveContainer>
           </div>
         ) : (
-          <div className="rounded-xl border border-dashed border-[#D1D1D6] bg-[#F5EFE0] p-4 text-center text-xs text-[#6E6E73]">
-            Completează <strong>Check-in Telemetrie & Stare</strong> (15 secunde) din <strong>Citadelă → Azi</strong> ca să vezi aici graficele de energie, stres, durere spate, genunchi și digestie!
+          <div className="rounded-xl border border-dashed border-[#D1D1D6] bg-[#F2F2F7] p-4 text-center text-xs text-[#6E6E73]">
+            Completează <strong>Cum te simți azi?</strong> (15 secunde) din tab-ul <strong>Azi</strong> ca să vezi aici graficele de energie, stres, durere spate, genunchi și digestie!
           </div>
         )}
       </div>
@@ -842,7 +842,7 @@ export const StatsDashboardView: React.FC = () => {
             </ResponsiveContainer>
           </div>
         ) : (
-          <div className="rounded-xl border border-dashed border-[#D1D1D6] bg-[#F5EFE0] p-4 text-center text-xs text-[#6E6E73]">
+          <div className="rounded-xl border border-dashed border-[#D1D1D6] bg-[#F2F2F7] p-4 text-center text-xs text-[#6E6E73]">
             Adaugă cel puțin 2 măsurători în tab-ul <strong>Corp</strong> (la 14 zile) ca să apară curbele de slăbire, masă musculară și scădere LDL.
           </div>
         )}
@@ -899,11 +899,11 @@ export const StatsDashboardView: React.FC = () => {
           <span>Matricea de Consistență (Ultimele 12 Săptămâni)</span>
           <div className="flex items-center gap-1 text-[9px] font-semibold text-[#6E6E73]">
             <span>0</span>
-            <span className="h-2.5 w-2.5 rounded-xs bg-[#EAE1CF]" />
-            <span className="h-2.5 w-2.5 rounded-xs bg-[#C8DFC4]" />
+            <span className="h-2.5 w-2.5 rounded-xs bg-[#E5E5EA]" />
+            <span className="h-2.5 w-2.5 rounded-xs bg-[#EBF5EE]" />
             <span className="h-2.5 w-2.5 rounded-xs bg-[#7BB07E]" />
             <span className="h-2.5 w-2.5 rounded-xs bg-[#248A3D]" />
-            <span className="h-2.5 w-2.5 rounded-xs bg-[#D4A03E]" />
+            <span className="h-2.5 w-2.5 rounded-xs bg-[#FF9500]" />
             <span>11</span>
           </div>
         </div>
@@ -911,14 +911,14 @@ export const StatsDashboardView: React.FC = () => {
           {report.heatmapDays.map((cell) => {
             const bg =
               cell.level === 0
-                ? 'bg-[#EAE1CF]'
+                ? 'bg-[#E5E5EA]'
                 : cell.level === 1
-                  ? 'bg-[#C8DFC4]'
+                  ? 'bg-[#EBF5EE]'
                   : cell.level === 2
                     ? 'bg-[#7BB07E]'
                     : cell.level === 3
                       ? 'bg-[#248A3D]'
-                      : 'bg-[#D4A03E]';
+                      : 'bg-[#FF9500]';
             return (
               <div
                 key={cell.date}

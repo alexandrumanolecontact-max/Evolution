@@ -74,7 +74,7 @@ export const NarrativeChronicleView: React.FC = () => {
             onClick={() => setDemoPreview((v) => !v)}
             className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-[11px] font-bold transition ${
               demoPreview
-                ? 'border-[#8E5B24] bg-[#8E5B24] text-white'
+                ? 'border-[#FF9500] bg-[#FF9500] text-white'
                 : 'border-[#D1D1D6] bg-[#FFFFFF] text-[#3A3A3C] hover:bg-white'
             }`}
           >
@@ -92,7 +92,7 @@ export const NarrativeChronicleView: React.FC = () => {
             Prolog — Poiana Așteaptă Prima Pagină
           </div>
           <p className="mx-auto mt-1.5 max-w-sm font-serif-editorial text-sm italic leading-relaxed text-[#6E6E73]">
-            Îndată ce bifezi primul obicei, salvezi un antrenament sau notezi o seară în Cultură, Cronicarul va
+            Îndată ce bifezi primul obicei, salvezi un antrenament sau notezi o experiență, Jurnalul va
             compune automat primul tău capitol săptămânal și lunar. Apasă <strong>„Exemplu 2 Luni”</strong> mai sus
             ca să vezi cum va arăta jurnalul tău!
           </p>
@@ -134,7 +134,7 @@ export const NarrativeChronicleView: React.FC = () => {
                 {/* Literary Frieren Prose */}
                 <div className="mt-3 space-y-2.5 font-serif-editorial text-[15px] leading-relaxed text-[#332920]">
                   {ch.paragraphs.map((p, idx) => (
-                    <p key={idx} className={idx === 0 ? 'first-letter:float-left first-letter:mr-1.5 first-letter:font-display first-letter:text-2xl first-letter:font-bold first-letter:leading-none first-letter:text-[#8E5B24]' : ''}>
+                    <p key={idx} className={idx === 0 ? 'first-letter:float-left first-letter:mr-1.5 first-letter:font-display first-letter:text-2xl first-letter:font-bold first-letter:leading-none first-letter:text-[#FF9500]' : ''}>
                       {p}
                     </p>
                   ))}

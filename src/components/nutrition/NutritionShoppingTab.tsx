@@ -220,7 +220,7 @@ export const NutritionShoppingTab: React.FC<NutritionShoppingTabProps> = ({
             <p className="mt-0.5 text-[10.5px] leading-snug text-[#6E6E73]">
               {currentPlan.subtitle}
             </p>
-            <div className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#F7E8C9] px-2 py-0.5 text-[10px] font-bold text-[#B25000]">
+            <div className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#FFF4E5] px-2 py-0.5 text-[10px] font-bold text-[#B25000]">
               <Flame className="h-3 w-3" />
               Lot {activeCycle}: {currentPlan.lotMealTitle}
             </div>
@@ -263,7 +263,7 @@ export const NutritionShoppingTab: React.FC<NutritionShoppingTabProps> = ({
               className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-[11px] font-bold transition ${
                 copiedText
                   ? 'border-[#248A3D] bg-[#248A3D] text-white'
-                  : 'border-[#248A3D]/40 bg-[#EBF5EE] text-[#244A31] hover:bg-[#D5E6D1]'
+                  : 'border-[#248A3D]/40 bg-[#EBF5EE] text-[#244A31] hover:bg-[#EBF5EE]'
               }`}
             >
               {copiedText ? (
@@ -369,7 +369,7 @@ export const NutritionShoppingTab: React.FC<NutritionShoppingTabProps> = ({
 
         {/* Manual Items for This Cycle */}
         {cycleManualItems.length > 0 && (
-          <div className="rounded-2xl border border-[#FF9500]/55 bg-[#FBF6EA] p-3">
+          <div className="rounded-2xl border border-[#FF9500]/55 bg-[#FFFFFF] p-3">
             <div className="mb-2 text-xs font-extrabold text-[#B25000]">
               📝 Adăugate manual ({cycleManualItems.length})
             </div>
@@ -492,7 +492,7 @@ export const NutritionShoppingTab: React.FC<NutritionShoppingTabProps> = ({
                             >
                               {item.name}
                               {item.lockedToSinglePerson && (
-                                <span className="ml-1.5 inline-block whitespace-nowrap rounded bg-[#E0EEF4] px-1.5 py-0.5 text-[9px] font-bold text-[#1F4B61]">
+                                <span className="ml-1.5 inline-block whitespace-nowrap rounded bg-[#EDF5FF] px-1.5 py-0.5 text-[9px] font-bold text-[#1F4B61]">
                                   doza ta (1 pers.)
                                 </span>
                               )}

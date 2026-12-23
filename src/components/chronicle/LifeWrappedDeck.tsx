@@ -275,7 +275,7 @@ export const LifeWrappedDeck: React.FC = () => {
       id: 'taverna',
       bg: 'from-[#2D1F2E] via-[#462939] to-[#261B1A]',
       accent: '#F4B992',
-      tag: 'TAVERNA & CULTURĂ',
+      tag: 'CULTURĂ & TIMP LIBER',
       icon: Coffee,
       title: 'Partea Frumoasă a Vieții',
       subtitle: 'Filme · Localuri · Jocuri · Vacanțe',
@@ -349,7 +349,7 @@ export const LifeWrappedDeck: React.FC = () => {
           type="button"
           disabled={exporting}
           onClick={handleExportPng}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#1C1C1E] px-3.5 py-2 text-xs font-bold text-[#FFFFFF] shadow transition hover:bg-[#3F342B] active:scale-95 disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#1C1C1E] px-3.5 py-2 text-xs font-bold text-[#FFFFFF] shadow transition hover:bg-[#2C2C2E] active:scale-95 disabled:opacity-60"
         >
           <Download className="h-3.5 w-3.5 text-[#FF9500]" />
           {exporting ? 'Se generează...' : 'Exportă PNG'}
@@ -373,7 +373,7 @@ export const LifeWrappedDeck: React.FC = () => {
             >
               <div
                 className={`h-full rounded-full transition-all duration-300 ${
-                  idx <= slideIdx ? 'w-full bg-[#F0CC83]' : 'w-0'
+                  idx <= slideIdx ? 'w-full bg-[#FFB340]' : 'w-0'
                 }`}
               />
             </button>

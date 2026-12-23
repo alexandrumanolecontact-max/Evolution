@@ -354,12 +354,12 @@ function aggregateWindow(
 }
 
 function resolveRank(power: number): string {
-  if (power >= 480) return 'Legendă a Carpaților';
-  if (power >= 380) return 'Arhitect Imperial';
-  if (power >= 280) return 'Cavaler al Cetății';
-  if (power >= 180) return 'Meșter al Văii';
-  if (power >= 90) return 'Cercetaș Disciplinat';
-  return 'Învățăcel al Poienii';
+  if (power >= 480) return 'Legendă';
+  if (power >= 380) return 'Vârf de Formă';
+  if (power >= 280) return 'Elită';
+  if (power >= 180) return 'Disciplinat';
+  if (power >= 90) return 'Constant';
+  return 'Început';
 }
 
 export function computePeriodAnalytics(
@@ -681,7 +681,7 @@ export function computePeriodAnalytics(
       fullName: 'Forță & Corp',
       score: strScore,
       detail: `${city.stats.totalWorkouts} sesiuni · ${(city.stats.totalTonnageKg / 1000).toFixed(1)}t`,
-      color: '#A6543A',
+      color: '#FA114F',
     },
     {
       key: 'INT',
@@ -689,7 +689,7 @@ export function computePeriodAnalytics(
       fullName: 'Citit & Învățare',
       score: intScore,
       detail: `${city.stats.totalPagesRead} pag · ${city.stats.totalBooksFinished} cărți`,
-      color: '#486B82',
+      color: '#007AFF',
     },
     {
       key: 'VIT',
@@ -697,7 +697,7 @@ export function computePeriodAnalytics(
       fullName: 'Nutriție, Apă & LDL',
       score: vitScore,
       detail: `${city.stats.totalWaterLiters} L · ${city.stats.cleanDietDays}z curate`,
-      color: '#355E43',
+      color: '#34C759',
     },
     {
       key: 'WIL',
@@ -705,23 +705,23 @@ export function computePeriodAnalytics(
       fullName: 'Somn, Detox & Streak',
       score: wilScore,
       detail: `Streak ${city.bestStreak}z · ${Math.round(cur.habitsPct)}% ader.`,
-      color: '#695A82',
+      color: '#5856D6',
     },
     {
       key: 'GLD',
-      label: 'Avere',
+      label: 'Carieră',
       fullName: 'Deep Work, Foto & QA',
       score: gldScore,
       detail: `${city.stats.totalDeepWorkHours}h focus · ${city.stats.totalIncomeRon.toLocaleString('ro-RO')} RON`,
-      color: '#B57F2E',
+      color: '#FF9500',
     },
     {
       key: 'CHA',
       label: 'Cultură',
-      fullName: 'Viață, Tavernă & Moral',
+      fullName: 'Stare, Cultură & Moral',
       score: chaScore,
-      detail: `${(state.experiences || []).length} experiențe · ${state.memories.length} cronici`,
-      color: '#9E6E3B',
+      detail: `${(state.experiences || []).length} experiențe · ${state.memories.length} amintiri`,
+      color: '#00C7BE',
     },
   ];
 

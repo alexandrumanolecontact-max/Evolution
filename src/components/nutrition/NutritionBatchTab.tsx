@@ -146,7 +146,7 @@ export const NutritionBatchTab: React.FC<NutritionBatchTabProps> = ({
                 ? 'border-[#248A3D]/60 bg-[#EBF5EE]'
                 : isHighlighted
                   ? 'border-[#007AFF] bg-[#FDF6E6] ring-2 ring-[#007AFF]/50'
-                  : 'border-[#FF9500]/65 bg-[#FBF6EA]'
+                  : 'border-[#FF9500]/65 bg-[#FFFFFF]'
             }`}
           >
             {/* Header row: Lot badge + Cook day + Per-Lot [1 pers | 2 pers] toggle */}
@@ -266,7 +266,7 @@ export const NutritionBatchTab: React.FC<NutritionBatchTabProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenShoppingCycle(selectedWeek, lot.cycle)}
-                className="inline-flex items-center gap-1 rounded-xl border border-[#248A3D]/40 bg-[#EBF5EE] px-2.5 py-1.5 text-[11px] font-bold text-[#244A31] hover:bg-[#D5E6D1]"
+                className="inline-flex items-center gap-1 rounded-xl border border-[#248A3D]/40 bg-[#EBF5EE] px-2.5 py-1.5 text-[11px] font-bold text-[#244A31] hover:bg-[#EBF5EE]"
               >
                 <ShoppingBasket className="h-3.5 w-3.5" />
                 Lista de {lot.cycle === 'A' ? 'Duminică' : 'Miercuri'}
