@@ -179,6 +179,7 @@ export function mergeDailyLogs(local: DailyLog, remote: DailyLog): DailyLog {
   return {
     date: local.date || remote.date,
     planMode: remoteIsNewer ? remote.planMode : local.planMode,
+    vacationMode: remoteIsNewer ? remote.vacationMode : local.vacationMode,
     habits: mergedHabits,
     waterMl,
     gregerItems,

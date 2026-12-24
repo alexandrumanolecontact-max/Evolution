@@ -107,6 +107,8 @@ export interface LoggedMealNutrition {
 export interface DailyLog {
   date: string; // YYYY-MM-DD
   planMode: 'A' | 'B';
+  /** True when user is away / on vacation — pauses streak & excludes day from penalty/averages */
+  vacationMode?: boolean;
   habits: Partial<Record<HabitId, boolean>>;
   waterMl: number;
   gregerItems: string[];

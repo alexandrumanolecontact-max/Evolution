@@ -110,6 +110,8 @@ interface CronicaContextValue {
   getLogForDate: (date: string) => DailyLog;
   toggleHabit: (habitId: HabitId, date?: string) => void;
   setPlanMode: (mode: 'A' | 'B', date?: string) => void;
+  toggleVacationMode: (date?: string) => void;
+  setVacationRange: (startDate: string, endDate: string, active?: boolean) => void;
   addWater: (deltaMl: number, date?: string) => void;
   setWaterMl: (targetMl: number, date?: string) => void;
   toggleGregerItem: (itemId: string, date?: string) => void;
@@ -727,9 +729,75 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   const setPlanMode = useCallback(
     (mode: 'A' | 'B', date = getTodayISO()) => {
-      updateDailyLog({ planMode: mode }, date);
+      updateDailyLog({ planMode: mode, vacationMode: false }, date);
     },
     [updateDailyLog]
+  );
+
+  const toggleVacationMode = useCallback(
+    (date = getTodayISO()) => {
+      const nowIso = new Date().toISOString();
+      setState((prev) => {
+        const existing = prev.dailyLogs[date] || createDefaultDailyLog(date);
+        const nextVal = !existing.vacationMode;
+        pushToast(
+          nextVal
+            ? 'Mod concediu activ · streak și statistici protejate'
+            : 'Mod concediu dezactivat',
+          'citadel',
+          'wood'
+        );
+        return {
+          ...prev,
+          dailyLogs: {
+            ...prev.dailyLogs,
+            [date]: {
+              ...existing,
+              vacationMode: nextVal,
+              updatedAt: nowIso,
+            },
+          },
+        };
+      });
+    },
+    [pushToast]
+  );
+
+  const setVacationRange = useCallback(
+    (startDate: string, endDate: string, active = true) => {
+      if (!startDate || !endDate) return;
+      const from = startDate <= endDate ? startDate : endDate;
+      const to = startDate <= endDate ? endDate : startDate;
+      const span = Math.min(60, Math.max(0, daysBetweenISO(from, to)));
+      const nowIso = new Date().toISOString();
+
+      setState((prev) => {
+        const nextLogs = { ...prev.dailyLogs };
+        for (let i = 0; i <= span; i++) {
+          const d = addDaysISO(from, i);
+          const existing = nextLogs[d] || createDefaultDailyLog(d);
+          nextLogs[d] = {
+            ...existing,
+            vacationMode: active,
+            updatedAt: nowIso,
+          };
+        }
+        return {
+          ...prev,
+          dailyLogs: nextLogs,
+        };
+      });
+
+      const daysCount = span + 1;
+      pushToast(
+        active
+          ? `Concediu salvat: ${daysCount} ${daysCount === 1 ? 'zi' : 'zile'} protejate`
+          : `Concediu anulat pentru ${daysCount} ${daysCount === 1 ? 'zi' : 'zile'}`,
+        'citadel',
+        'wood'
+      );
+    },
+    [pushToast]
   );
 
   const addWater = useCallback(
@@ -2207,6 +2275,8 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
     getLogForDate,
     toggleHabit,
     setPlanMode,
+    toggleVacationMode,
+    setVacationRange,
     addWater,
     setWaterMl,
     toggleGregerItem,

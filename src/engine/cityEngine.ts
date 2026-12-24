@@ -109,8 +109,12 @@ export function daysBetweenISO(a: string, b: string): number {
   return Math.round(ms / 86400000);
 }
 
+export function isVacationDay(log: DailyLog | undefined): boolean {
+  return Boolean(log?.vacationMode);
+}
+
 export function isDaySuccessful(log: DailyLog | undefined): boolean {
-  if (!log) return false;
+  if (!log || log.vacationMode) return false;
   const completedCount = DAILY_HABITS.filter((h) => log.habits[h.id]).length;
   return log.planMode === 'B' ? completedCount >= 3 : completedCount >= 6;
 }
@@ -236,7 +240,7 @@ export function computeCityState(
     }
   }
 
-  // --- Streaks & "Never twice in a row" ---
+  // --- Streaks & "Never twice in a row" (vacation days pause & protect streaks without breaking or inflating them) ---
   let bestStreak = 0;
   let running = 0;
   const allDates = Object.keys(filteredDailyMap).sort();
@@ -245,7 +249,11 @@ export function computeCityState(
     const spanDays = Math.min(1825, Math.max(0, daysBetweenISO(firstDate, asOfDate)));
     for (let i = 0; i <= spanDays; i++) {
       const d = addDaysISO(firstDate, i);
-      if (isDaySuccessful(filteredDailyMap[d])) {
+      const dayLog = filteredDailyMap[d];
+      if (isVacationDay(dayLog)) {
+        continue;
+      }
+      if (isDaySuccessful(dayLog)) {
         running++;
         if (running > bestStreak) bestStreak = running;
       } else if (d !== asOfDate) {
@@ -257,7 +265,12 @@ export function computeCityState(
   let currentStreak = 0;
   let cursor = isDaySuccessful(filteredDailyMap[asOfDate]) ? asOfDate : addDaysISO(asOfDate, -1);
   for (let i = 0; i < 1825; i++) {
-    if (isDaySuccessful(filteredDailyMap[cursor])) {
+    const dayLog = filteredDailyMap[cursor];
+    if (isVacationDay(dayLog)) {
+      cursor = addDaysISO(cursor, -1);
+      continue;
+    }
+    if (isDaySuccessful(dayLog)) {
       currentStreak++;
       cursor = addDaysISO(cursor, -1);
     } else {
@@ -265,14 +278,20 @@ export function computeCityState(
     }
   }
 
-  // Missed consecutive days strictly AFTER the user's first recorded day
+  // Missed consecutive days strictly AFTER the user's first recorded day (vacation days are never penalized!)
   let missedConsecutiveDays = 0;
   const firstLoggedDate = allDates[0];
-  if (firstLoggedDate && !isDaySuccessful(filteredDailyMap[asOfDate])) {
-    for (let i = 1; i <= 7; i++) {
+  if (
+    firstLoggedDate &&
+    !isDaySuccessful(filteredDailyMap[asOfDate]) &&
+    !isVacationDay(filteredDailyMap[asOfDate])
+  ) {
+    for (let i = 1; i <= 14; i++) {
       const d = addDaysISO(asOfDate, -i);
       if (d < firstLoggedDate) break;
-      if (!isDaySuccessful(filteredDailyMap[d])) {
+      const dayLog = filteredDailyMap[d];
+      if (isVacationDay(dayLog)) continue;
+      if (!isDaySuccessful(dayLog)) {
         missedConsecutiveDays++;
       } else {
         break;

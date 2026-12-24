@@ -20,6 +20,7 @@ import {
   Flame,
   MapPin,
   Moon,
+  Palmtree,
   Search,
   Shuffle,
   Sparkles,
@@ -73,6 +74,7 @@ function formatHourMinute(occurredAt: string, fallbackHour: number): string {
 interface DayCellMeta {
   habitCount: number;
   habitOk: boolean;
+  vacation: boolean;
   hasLog: boolean;
   workout: boolean;
   read: boolean;
@@ -86,7 +88,8 @@ interface DayCellMeta {
 export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) => void }> = ({
   onNavigateBuilding,
 }) => {
-  const { state, todayISO, addWater, setWaterMl, toggleHabit, setActiveDate } = useCronica();
+  const { state, todayISO, addWater, setWaterMl, toggleHabit, toggleVacationMode, setActiveDate } =
+    useCronica();
   const [selectedDate, setSelectedDate] = useState(todayISO);
   const [monthCursor, setMonthCursor] = useState(todayISO.slice(0, 7)); // YYYY-MM
   const [searchQuery, setSearchQuery] = useState('');
@@ -109,6 +112,7 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
         map.set(d, {
           habitCount: 0,
           habitOk: false,
+          vacation: false,
           hasLog: false,
           workout: false,
           read: false,
@@ -126,7 +130,13 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
       const rec = touch(l.date);
       const count = DAILY_HABITS.filter((h) => l.habits[h.id]).length;
       rec.habitCount = count;
-      rec.hasLog = count > 0 || l.waterMl > 0 || Boolean(l.sleepHours) || Boolean(l.notes);
+      rec.vacation = Boolean(l.vacationMode);
+      rec.hasLog =
+        count > 0 ||
+        l.waterMl > 0 ||
+        Boolean(l.sleepHours) ||
+        Boolean(l.notes) ||
+        Boolean(l.vacationMode);
       if (isDaySuccessful(l)) rec.habitOk = true;
     });
     state.workouts.forEach((w) => {
@@ -520,6 +530,8 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
             let cellTone = 'text-[#8C7E6E] hover:bg-[#EFECE4]';
             if (isSel) {
               cellTone = 'bg-[#1E2925] text-[#FFFFFF] shadow-sm ring-2 ring-[#3B7A69]';
+            } else if (meta?.vacation) {
+              cellTone = 'bg-[#E3EFF4] text-[#2F6275] hover:bg-[#D2E5ED]';
             } else if (isToday) {
               cellTone = 'border border-[#C78A42] bg-[#F7E8C8] text-[#1E2623]';
             } else if (meta?.habitOk && meta.habitCount >= 8) {
@@ -544,6 +556,7 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
               >
                 <span>{Number(iso.slice(8))}</span>
                 <div className="mt-0.5 flex h-1.5 items-center gap-0.5">
+                  {meta?.vacation && <span className="h-1 w-1 rounded-full bg-[#4C8FA6]" />}
                   {meta?.habitOk && <span className="h-1 w-1 rounded-full bg-[#2D6A4E]" />}
                   {meta?.workout && <span className="h-1 w-1 rounded-full bg-[#C96E5B]" />}
                   {meta?.read && <span className="h-1 w-1 rounded-full bg-[#3B7A69]" />}
@@ -560,6 +573,9 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
         <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-t border-[#E4DFD4] pt-2 text-[9.5px] font-semibold text-[#606B66]">
           <span className="inline-flex items-center gap-1">
             <span className="h-2 w-2 rounded-full bg-[#2D6A4E]" /> Zi reușită
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span className="h-2 w-2 rounded-full bg-[#4C8FA6]" /> Concediu
           </span>
           <span className="inline-flex items-center gap-1">
             <span className="h-2 w-2 rounded-full bg-[#C96E5B]" /> Sală
@@ -593,7 +609,11 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
             <div>
               <div className="flex items-center gap-1.5 text-[9.5px] font-bold uppercase tracking-wider text-[#8D5C21]">
                 <Calendar className="h-3 w-3" /> Raportul Zilei
-                {capsule.daySuccess ? (
+                {capsule.log?.vacationMode ? (
+                  <span className="inline-flex items-center gap-0.5 rounded-full bg-[#4C8FA6] px-1.5 py-0.2 text-[8.5px] font-extrabold text-white">
+                    <Palmtree className="h-2.5 w-2.5" /> CONCEDIU
+                  </span>
+                ) : capsule.daySuccess ? (
                   <span className="rounded-full bg-[#2D6A4E] px-1.5 py-0.2 text-[8.5px] font-extrabold text-white">
                     ZI REUȘITĂ ✓
                   </span>
@@ -616,11 +636,26 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
             </button>
           </div>
 
-          <div className="flex items-center gap-1.5 rounded-full bg-[#3B7A69]/12 px-3 py-1.5 text-[10.5px] font-bold text-[#3B7A69]">
-            <Flame className="h-3.5 w-3.5 text-[#C78A42]" />
-            <span>
-              Streak {capsule.citySnapshot.currentStreak}z · {capsule.habitPercent}%
-            </span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => toggleVacationMode(selectedDate)}
+              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[10.5px] font-semibold transition active:scale-95 ${
+                capsule.log?.vacationMode
+                  ? 'bg-[#4C8FA6] text-white'
+                  : 'bg-[#FFFFFF] text-[#2F6275] hover:bg-[#E3EFF4]'
+              }`}
+              title="Pauzează streak-ul și exclude ziua din penalizări"
+            >
+              <Palmtree className="h-3 w-3" />
+              {capsule.log?.vacationMode ? 'În concediu ✓' : 'Mod concediu'}
+            </button>
+            <div className="flex items-center gap-1.5 rounded-full bg-[#3B7A69]/12 px-3 py-1.5 text-[10.5px] font-bold text-[#3B7A69]">
+              <Flame className="h-3.5 w-3.5 text-[#C78A42]" />
+              <span>
+                Streak {capsule.citySnapshot.currentStreak}z · {capsule.habitPercent}%
+              </span>
+            </div>
           </div>
         </div>
 

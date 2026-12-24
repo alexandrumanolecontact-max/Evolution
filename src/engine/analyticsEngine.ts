@@ -236,6 +236,7 @@ function aggregateWindow(
 ): WindowTotals {
   let habitsDoneTotal = 0;
   let loggedDays = 0;
+  let vacationDays = 0;
   let successfulDays = 0;
   let waterMlTotal = 0;
   const sleeps: number[] = [];
@@ -257,6 +258,20 @@ function aggregateWindow(
 
   for (const log of Object.values(state.dailyLogs)) {
     if (log.date < startDate || log.date > endDate) continue;
+    if (log.vacationMode) {
+      vacationDays++;
+      // Keep any optional real sleep/telemetry/water logged on vacation without penalizing habit/hydration averages
+      waterMlTotal += log.waterMl || 0;
+      if (typeof log.sleepHours === 'number' && log.sleepHours > 0) sleeps.push(log.sleepHours);
+      if (typeof log.energyScore === 'number') energies.push(log.energyScore);
+      if (typeof log.moodScore === 'number') moods.push(log.moodScore);
+      if (typeof log.stressScore === 'number') stresses.push(log.stressScore);
+      if (typeof log.backPainScore === 'number') backPains.push(log.backPainScore);
+      if (typeof log.kneeComfortScore === 'number') knees.push(log.kneeComfortScore);
+      if (typeof log.digestionScore === 'number') digestions.push(log.digestionScore);
+      if (typeof log.stepsCount === 'number' && log.stepsCount > 0) steps.push(log.stepsCount);
+      continue;
+    }
     loggedDays++;
     const done = DAILY_HABITS.filter((h) => log.habits[h.id]).length;
     habitsDoneTotal += done;
@@ -317,7 +332,8 @@ function aggregateWindow(
   );
   const eventXp = wEvents.reduce((s, e) => s + (e.xpDelta || 0), 0);
 
-  const denomDays = Math.max(1, loggedDays > 0 ? Math.min(spanDays, Math.max(loggedDays, 1)) : spanDays);
+  const effectiveSpanDays = Math.max(1, spanDays - vacationDays);
+  const denomDays = Math.max(1, loggedDays > 0 ? Math.min(effectiveSpanDays, Math.max(loggedDays, 1)) : effectiveSpanDays);
   const habitsPct = loggedDays > 0 ? (habitsDoneTotal / (loggedDays * DAILY_HABITS.length)) * 100 : 0;
 
   return {

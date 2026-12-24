@@ -52,11 +52,13 @@ export const LifeHubView: React.FC<LifeHubViewProps> = ({ initialSubTab }) => {
       const dLog = state.dailyLogs[date];
       const count = dLog ? DAILY_HABITS.filter((h) => dLog.habits[h.id]).length : 0;
       const success = isDaySuccessful(dLog);
+      const isVacation = Boolean(dLog?.vacationMode);
       return {
         dayNum: idx + 1,
         date,
         count,
         success,
+        isVacation,
         planMode: dLog?.planMode,
         isToday: date === todayISO,
         isFuture: date > todayISO,
@@ -127,18 +129,20 @@ export const LifeHubView: React.FC<LifeHubViewProps> = ({ initialSubTab }) => {
                     type="button"
                     disabled={d.isFuture}
                     onClick={() => setActiveDate(d.date)}
-                    title={`${d.date}: ${d.count}/11 obiceiuri`}
+                    title={`${d.date}: ${d.isVacation ? 'Mod concediu (protejat)' : `${d.count}/11 obiceiuri`}`}
                     className={`flex flex-col items-center justify-center rounded-xl py-2 text-[11px] font-bold transition tabular-nums disabled:opacity-40 ${
-                      d.success
-                        ? 'bg-[#4E9671] text-white'
-                        : d.isToday
-                          ? 'bg-[#3B7A69]/15 text-[#3B7A69] ring-1.5 ring-[#3B7A69]'
-                          : 'bg-[#EFECE4] text-[#3B4540] dark:bg-[#242C28] dark:text-[#CFD7D2]'
+                      d.isVacation
+                        ? 'bg-[#4C8FA6]/20 text-[#2F6275] dark:bg-[#4C8FA6]/30 dark:text-[#74B9CF]'
+                        : d.success
+                          ? 'bg-[#4E9671] text-white'
+                          : d.isToday
+                            ? 'bg-[#3B7A69]/15 text-[#3B7A69] ring-1.5 ring-[#3B7A69]'
+                            : 'bg-[#EFECE4] text-[#3B4540] dark:bg-[#242C28] dark:text-[#CFD7D2]'
                     }`}
                   >
                     <span>Z{d.dayNum}</span>
                     <span className="text-[9px] opacity-85">
-                      {d.success ? <CheckCircle2 className="h-3 w-3" /> : `${d.count}/11`}
+                      {d.isVacation ? 'Pauză' : d.success ? <CheckCircle2 className="h-3 w-3" /> : `${d.count}/11`}
                     </span>
                   </button>
                 ))}
