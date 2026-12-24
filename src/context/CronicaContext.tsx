@@ -127,6 +127,20 @@ interface CronicaContextValue {
     date?: string,
     mealNutrition?: LoggedMealNutrition
   ) => void;
+  logCustomMeal: (
+    entry: {
+      title: string;
+      targetSlotKey: 'extra' | 'nut_mic_dejun' | 'nut_pranz' | 'nut_gustare' | 'nut_cina';
+      kcal: number;
+      proteina: number;
+      carbohidrati: number;
+      grasimiTotale: number;
+      grasimiSaturate: number;
+      fibre: number;
+    },
+    date?: string
+  ) => void;
+  removeCustomMeal: (entryKey: string, date?: string) => void;
   syncStrengthBoostNutrition: (active: boolean, date?: string) => void;
   updateDailyLog: (patch: Partial<DailyLog>, date?: string) => void;
 
@@ -1222,6 +1236,181 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
     },
     [pushToast]
   );
+
+  const logCustomMeal = useCallback(
+    (
+      entry: {
+        title: string;
+        targetSlotKey: 'extra' | 'nut_mic_dejun' | 'nut_pranz' | 'nut_gustare' | 'nut_cina';
+        kcal: number;
+        proteina: number;
+        carbohidrati: number;
+        grasimiTotale: number;
+        grasimiSaturate: number;
+        fibre: number;
+      },
+      date = getTodayISO()
+    ) => {
+      const cleanTitle = entry.title.trim();
+      if (!cleanTitle) return;
+      const nowIso = new Date().toISOString();
+
+      const slotNames: Record<string, string> = {
+        nut_mic_dejun: 'Mic Dejun',
+        nut_pranz: 'Prânz',
+        nut_gustare: 'Gustare',
+        nut_cina: 'Cină',
+      };
+
+      const isReplace = entry.targetSlotKey !== 'extra';
+      const entryKey = isReplace ? entry.targetSlotKey : uid('custom_meal');
+      const slotLabel = isReplace ? `${slotNames[entry.targetSlotKey] || 'Masă'} (înlocuit)` : 'Masă în plus';
+
+      const mealObj: LoggedMealNutrition = {
+        mealId: entryKey,
+        title: cleanTitle,
+        slotLabel,
+        kcal: Math.max(0, Math.round(entry.kcal || 0)),
+        proteina: Math.max(0, Math.round((entry.proteina || 0) * 10) / 10),
+        carbohidrati: Math.max(0, Math.round((entry.carbohidrati || 0) * 10) / 10),
+        grasimiTotale: Math.max(0, Math.round((entry.grasimiTotale || 0) * 10) / 10),
+        grasimiSaturate: Math.max(0, Math.round((entry.grasimiSaturate || 0) * 10) / 10),
+        fibre: Math.max(0, Math.round((entry.fibre || 0) * 10) / 10),
+        loggedAt: nowIso,
+        isCustom: true,
+        replacesSlotKey: isReplace ? entry.targetSlotKey : undefined,
+      };
+
+      setState((prev) => {
+        const existing = prev.dailyLogs[date] || createDefaultDailyLog(date);
+        const curCompleted = existing.mealsCompleted || [];
+        const nextCompleted =
+          isReplace && !curCompleted.includes(entryKey)
+            ? [...curCompleted, entryKey]
+            : curCompleted;
+
+        const nextNutritionMap: Record<string, LoggedMealNutrition> = {
+          ...(existing.mealsNutritionLog || {}),
+        };
+        for (const k of nextCompleted) {
+          if (!nextNutritionMap[k] && k !== entryKey) {
+            const backfilled = resolveMealNutritionForKey(k, date);
+            if (backfilled) nextNutritionMap[k] = backfilled;
+          }
+        }
+        nextNutritionMap[entryKey] = mealObj;
+
+        const allEntries = Object.values(nextNutritionMap);
+        const sumKcal = Math.round(allEntries.reduce((s, m) => s + m.kcal, 0));
+        const sumProt = Math.round(allEntries.reduce((s, m) => s + m.proteina, 0));
+        const sumCarbs = Math.round(allEntries.reduce((s, m) => s + m.carbohidrati, 0));
+        const sumFat = Math.round(allEntries.reduce((s, m) => s + m.grasimiTotale, 0) * 10) / 10;
+        const sumSat = Math.round(allEntries.reduce((s, m) => s + m.grasimiSaturate, 0) * 10) / 10;
+        const sumFiber = Math.round(allEntries.reduce((s, m) => s + m.fibre, 0) * 10) / 10;
+
+        const nextHabits = { ...existing.habits };
+        if (nextCompleted.length >= 3) nextHabits.menu_respected = true;
+
+        pushToast(
+          `${slotLabel}: ${mealObj.title} (+${mealObj.kcal} kcal)`,
+          'apothecary',
+          'wood'
+        );
+
+        const ev = makeActivityEvent({
+          category: 'nutrition',
+          action: isReplace ? 'meal_replaced_custom' : 'meal_extra_custom',
+          label: `${slotLabel} — ${mealObj.title} (${mealObj.kcal} kcal · ${mealObj.proteina}g P)`,
+          date,
+          valueNum: mealObj.kcal,
+          unit: 'kcal',
+          xpDelta: 6,
+          meta: {
+            mealId: mealObj.mealId,
+            proteina: mealObj.proteina,
+            carbohidrati: mealObj.carbohidrati,
+            grasimiTotale: mealObj.grasimiTotale,
+            grasimiSaturate: mealObj.grasimiSaturate,
+            fibre: mealObj.fibre,
+            isCustom: true,
+          },
+          nowIso,
+        });
+
+        return {
+          ...prev,
+          activityEvents: prependEvent(prev.activityEvents || [], ev),
+          dailyLogs: {
+            ...prev.dailyLogs,
+            [date]: {
+              ...existing,
+              mealsCompleted: nextCompleted,
+              mealsNutritionLog: nextNutritionMap,
+              caloriesEst: sumKcal,
+              proteinGrams: sumProt,
+              carbsGrams: sumCarbs,
+              fatGrams: sumFat,
+              saturatedFatGrams: sumSat,
+              fiberGrams: sumFiber,
+              habits: nextHabits,
+              updatedAt: nowIso,
+            },
+          },
+          lastUpdatedAt: nowIso,
+        };
+      });
+    },
+    [pushToast]
+  );
+
+  const removeCustomMeal = useCallback((entryKey: string, date = getTodayISO()) => {
+    const nowIso = new Date().toISOString();
+    setState((prev) => {
+      const existing = prev.dailyLogs[date] || createDefaultDailyLog(date);
+      const nextCompleted = (existing.mealsCompleted || []).filter((k) => k !== entryKey);
+      const nextNutritionMap: Record<string, LoggedMealNutrition> = {
+        ...(existing.mealsNutritionLog || {}),
+      };
+      delete nextNutritionMap[entryKey];
+
+      const allEntries = Object.values(nextNutritionMap);
+      const hasNut = allEntries.length > 0;
+      const sumKcal = hasNut ? Math.round(allEntries.reduce((s, m) => s + m.kcal, 0)) : undefined;
+      const sumProt = hasNut ? Math.round(allEntries.reduce((s, m) => s + m.proteina, 0)) : undefined;
+      const sumCarbs = hasNut
+        ? Math.round(allEntries.reduce((s, m) => s + m.carbohidrati, 0))
+        : undefined;
+      const sumFat = hasNut
+        ? Math.round(allEntries.reduce((s, m) => s + m.grasimiTotale, 0) * 10) / 10
+        : undefined;
+      const sumSat = hasNut
+        ? Math.round(allEntries.reduce((s, m) => s + m.grasimiSaturate, 0) * 10) / 10
+        : undefined;
+      const sumFiber = hasNut
+        ? Math.round(allEntries.reduce((s, m) => s + m.fibre, 0) * 10) / 10
+        : undefined;
+
+      return {
+        ...prev,
+        dailyLogs: {
+          ...prev.dailyLogs,
+          [date]: {
+            ...existing,
+            mealsCompleted: nextCompleted,
+            mealsNutritionLog: hasNut ? nextNutritionMap : undefined,
+            caloriesEst: sumKcal,
+            proteinGrams: sumProt,
+            carbsGrams: sumCarbs,
+            fatGrams: sumFat,
+            saturatedFatGrams: sumSat,
+            fiberGrams: sumFiber,
+            updatedAt: nowIso,
+          },
+        },
+        lastUpdatedAt: nowIso,
+      };
+    });
+  }, []);
 
   const syncStrengthBoostNutrition = useCallback((active: boolean, date = getTodayISO()) => {
     const nowIso = new Date().toISOString();
@@ -2489,6 +2678,8 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
     setWaterMl,
     toggleGregerItem,
     toggleMealCompleted,
+    logCustomMeal,
+    removeCustomMeal,
     syncStrengthBoostNutrition,
     updateDailyLog,
     addWorkout,

@@ -102,6 +102,10 @@ export interface LoggedMealNutrition {
   grasimiSaturate: number;
   fibre: number;
   loggedAt?: string;
+  /** True when manually logged by user (extra meal or off-plan replacement) */
+  isCustom?: boolean;
+  /** Planned slot completionKey replaced by this custom meal (if replacing instead of extra) */
+  replacesSlotKey?: string;
 }
 
 export interface DailyLog {
