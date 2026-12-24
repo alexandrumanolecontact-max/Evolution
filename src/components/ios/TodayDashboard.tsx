@@ -14,16 +14,10 @@ import {
 } from 'lucide-react';
 import { useCronica } from '../../context/CronicaContext';
 import { PREP_CHECKLIST_ITEMS } from '../../data/biblia2027';
+import { resolveNutritionDay2027 } from '../../data/nutritionPlan2027';
 import { addDaysISO } from '../../engine/cityEngine';
 import { computeDailyRings, computeWeekRingsStrip } from '../../engine/dailyRingsEngine';
 import { computeOnThisDayMemories } from '../../engine/chroniclerEngine';
-import {
-  getDayKeyFromISO,
-  getResolvedDayPlan,
-  getSeasonForDate,
-  getWeekNumberOfYear,
-} from '../../engine/nutritionEngine';
-import { useNutritionPrefs } from '../../lib/nutritionStorage';
 import { formatCompactDateRo } from '../ActiveDateBar';
 import { DailyTelemetryCard } from '../citadel/DailyTelemetryCard';
 import { DailyPrepAndScheduleBlock } from './daily/DailyPrepAndScheduleBlock';
@@ -54,7 +48,6 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
     togglePrepChecklist,
   } = useCronica();
 
-  const [prefs, setPrefs] = useNutritionPrefs();
   const [showTelemetry, setShowTelemetry] = useState(false);
   const [showPrepChecklist, setShowPrepChecklist] = useState(false);
   const [showRoutineOnVacation, setShowRoutineOnVacation] = useState(false);
@@ -74,14 +67,14 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
     [state, activeDate, todayISO]
   );
 
-  // Live 52-week nutrition context for activeDate (shared reactively with Nutriție tab)
-  const weekNum = useMemo(() => getWeekNumberOfYear(activeDate), [activeDate]);
-  const dayKey = useMemo(() => getDayKeyFromISO(activeDate), [activeDate]);
-  const season = useMemo(() => getSeasonForDate(activeDate), [activeDate]);
-
-  const dayNutritionPlan = useMemo(
-    () => getResolvedDayPlan(weekNum, dayKey, prefs, season),
-    [weekNum, dayKey, prefs, season]
+  // Live 2027 Annual Batch Nutrition context (Sun–Tue / Wed–Sat, synced via CronicaState)
+  const resolvedNutritionDay = useMemo(
+    () =>
+      resolveNutritionDay2027(
+        activeDate,
+        state.profile.nutritionBatchPrefs?.selectedWeekOverride ?? null
+      ),
+    [activeDate, state.profile.nutritionBatchPrefs?.selectedWeekOverride]
   );
 
   const readyCapsules = useMemo(
@@ -364,11 +357,7 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
         <>
           <DailyPrepAndScheduleBlock
             activeDate={activeDate}
-            weekNum={weekNum}
-            dayKey={dayKey}
-            season={season}
-            prefs={prefs}
-            setPrefs={setPrefs}
+            resolvedDay={resolvedNutritionDay}
             onOpenTab={onOpenTab}
           />
 
@@ -381,9 +370,7 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
           <DailyNutritionBlock
             activeDate={activeDate}
             activeLog={activeLog}
-            dayPlan={dayNutritionPlan}
-            prefs={prefs}
-            setPrefs={setPrefs}
+            resolvedDay={resolvedNutritionDay}
           />
 
           <DailyMindAndRoutineBlock activeDate={activeDate} activeLog={activeLog} />

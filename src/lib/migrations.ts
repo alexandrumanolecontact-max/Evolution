@@ -36,8 +36,9 @@ import { dataUrlToBlob, putPhotoRecord } from './photoStore';
  *  • v8 — Smart Continuity Reminders & Daily Notifications (profile.reminderSettings synced in cronica_profiles)
  *  • v9 — 260-Session Non-Calendar 2027 Workout Engine (profile.workoutProgramState + session metadata on workouts)
  *  • v10 — 4-Phase Patella Stabilization & Return-to-Tennis Readiness Gate (profile.tennisKneeState)
+ *  • v11 — 2027 Annual Batch Cooking (Sun–Tue / Wed–Sat) Preferences (profile.nutritionBatchPrefs)
  */
-export const CURRENT_SCHEMA_VERSION = 10;
+export const CURRENT_SCHEMA_VERSION = 11;
 
 export interface MigrationResult {
   state: CronicaState;
@@ -336,6 +337,42 @@ export function runSyncSchemaUpgrades(
       },
     };
     cur = 10;
+  }
+
+  // --- v10 → v11: 2027 Annual Batch Cooking (Sun–Tue / Wed–Sat) Preferences ---
+  if (cur < 11) {
+    const nb = working.profile.nutritionBatchPrefs;
+    working = {
+      ...working,
+      profile: {
+        ...working.profile,
+        nutritionBatchPrefs: {
+          servingsMultiplier: nb?.servingsMultiplier === 2 ? 2 : 1,
+          checkedShoppingItemsByTrip:
+            nb?.checkedShoppingItemsByTrip && typeof nb.checkedShoppingItemsByTrip === 'object'
+              ? { ...nb.checkedShoppingItemsByTrip }
+              : {},
+          selectedWeekOverride:
+            nb?.selectedWeekOverride === 1 ||
+            nb?.selectedWeekOverride === 2 ||
+            nb?.selectedWeekOverride === 3 ||
+            nb?.selectedWeekOverride === 4
+              ? nb.selectedWeekOverride
+              : null,
+          supplementsCheckedByDate:
+            nb?.supplementsCheckedByDate && typeof nb.supplementsCheckedByDate === 'object'
+              ? { ...nb.supplementsCheckedByDate }
+              : {},
+          cookedTrips:
+            nb?.cookedTrips && typeof nb.cookedTrips === 'object' ? { ...nb.cookedTrips } : {},
+          cookedStepsByTrip:
+            nb?.cookedStepsByTrip && typeof nb.cookedStepsByTrip === 'object'
+              ? { ...nb.cookedStepsByTrip }
+              : {},
+        },
+      },
+    };
+    cur = 11;
   }
 
   // Always guarantee schemaVersion & version match CURRENT_SCHEMA_VERSION

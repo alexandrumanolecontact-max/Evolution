@@ -553,6 +553,15 @@ export interface ReminderSettings {
   rules: ReminderRule[];
 }
 
+export interface NutritionBatchPreferences {
+  servingsMultiplier: 1 | 2;
+  checkedShoppingItemsByTrip: Record<string, string[]>;
+  selectedWeekOverride?: 1 | 2 | 3 | 4 | null;
+  supplementsCheckedByDate?: Record<string, boolean>;
+  cookedTrips?: Record<string, boolean>;
+  cookedStepsByTrip?: Record<string, string[]>;
+}
+
 export interface UserProfile {
   displayName: string;
   cityName: string;
@@ -584,6 +593,8 @@ export interface UserProfile {
   workoutProgramState?: WorkoutProgramState;
   /** v10.2 4-Phase Patella Stabilization & Return-to-Tennis protocol state */
   tennisKneeState?: TennisKneeState;
+  /** v11.0 2027 Batch Cooking (Sun–Tue / Wed–Sat) preferences & per-trip shopping checks */
+  nutritionBatchPrefs?: NutritionBatchPreferences;
   updatedAt?: string;
 }
 

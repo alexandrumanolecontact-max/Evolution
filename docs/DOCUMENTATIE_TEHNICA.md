@@ -439,6 +439,20 @@ Pentru a susține ani de zile de utilizare continuă fără pierderi de date sau
 - **UI & Integrare (`BarracksModule.tsx`, `YearMap2027View.tsx`, `barracksAnalytics.ts`, `SettingsModal.tsx`):**
   - 5 tab-uri mobile curate (`S#X`, `260`, `Spate`, `PR`, `Istoric`), ID-uri canonice unificate în `barracksAnalytics.ts` (PR-uri, 1RM și Skill Tree neîntrerupte între faze), bifare automată a obiceiurilor din Citadelă și câmpuri editabile pentru greutatea barelor în Setări.
 
+## 22. Noutăți Arhitecturale `v11.0` — Sistem Anual de Nutriție & Batch Cooking 2027 (`Dum–Mar / Mie–Sâm`, `Schema v11`)
+
+- **Model Date & Motor Determinist (`src/data/nutritionPlan2027.ts`):**
+  - Rotație de 4 săptămâni (`S1–S4`) ancorată determinist la **Duminică, 3 ianuarie 2027** (`NUTRITION_ANCHOR_SUNDAY_ISO = '2027-01-03'`) pe fusul orar `Europe/Bucharest` (`computeAutoWeekIndex2027`, `resolveNutritionDay2027`).
+  - Structură strictă pe 2 loturi per săptămână: `sundayBatch` (`Dum–Mar`, `daysCount: 3`, `cookTimeMin: 55`) și `wednesdayBatch` (`Mie–Sâm`, `daysCount: 4`, `cookTimeMin: 60`, cu sub-split automat `early` Mie–Joi vs. `late` Vin–Sâm pentru cină și gustare).
+  - Adaptare sezonieră automată (`SEASONAL_ADAPTATIONS_2027`), listă de cumpărături per lot sincronizată pe raioane (`ShoppingCategory2027`), **Cămara Lunară** (`MONTHLY_PANTRY_ITEMS_2027`), ghid cronologic de **Gătit Paralel 60 min** (`ParallelCookStep2027`), formatare scalată `1× / 2×` (`formatScaledQuantity2027`) și validator automat de integritate (`validateNutritionPlan2027Integrity`).
+- **Schema `v11`, Migrare Non-Destructivă & Sync (`src/types/cronica.ts`, `src/lib/migrations.ts`, `src/lib/storage.ts`, `src/lib/outboxSync.ts`, `src/context/CronicaContext.tsx`):**
+  - `UserProfile.nutritionBatchPrefs` (`servingsMultiplier: 1 | 2`, `checkedShoppingItemsByTrip: Record<string, string[]>`, `selectedWeekOverride?: 1 | 2 | 3 | 4 | null`, `supplementsCheckedByDate`, `cookedTrips`, `cookedStepsByTrip`), chei per sesiune `YYYY-WXX-SUN` / `YYYY-WXX-WED`.
+  - `CURRENT_SCHEMA_VERSION = 11` cu migrare idempotentă `v10 → v11` și merge non-destructiv în `outboxSync.ts` (`nutrition_batch_prefs`).
+- **UI & Sincronizare Multi-Pagină (`ApothecaryModule.tsx`, `DailyPrepAndScheduleBlock.tsx`, `DailyNutritionBlock.tsx`, `TodayDashboard.tsx`, `nutritionEngine.ts`):**
+  - `ApothecaryModule.tsx` expune 4 tab-uri (`Azi`, `Gătit 60m`, `Listă`, `Farmacie`), banner automat Duminică/Miercuri, multiplicator `1× / 2×`, selector `S1–S4`, timer live de gătit paralel, pastilă zilnică de suplimente, contor apă (side-effect obiceiuri `#1` & `#6`), bifare mese (side-effect automat obicei `#4` la `≥ 3` mese), checklist Greger și jurnal analize LDL.
+  - Dashboard-ul `Azi` și `resolveMealNutritionForKey` (`nutritionEngine.ts`) consumă direct aceeași sursă `nutritionPlan2027.ts` + `CronicaState.profile.nutritionBatchPrefs`, garantând sincronizare live 100% între `Azi`, `Nutriție`, `Calendar` și `Statistici`.
+
+
 
 
 

@@ -3,6 +3,7 @@ import weeksJson from '../data/nutrition/weeks.json';
 import seasonsJson from '../data/nutrition/seasons.json';
 import supplementsJson from '../data/nutrition/supplementsAndGreger.json';
 import { getDayOfWeekRo } from './cityEngine';
+import { resolveNutritionDay2027 } from '../data/nutritionPlan2027';
 import { DEFAULT_NUTRITION_PREFS, makeLotPrefKey, makeSlotPrefKey } from '../lib/nutritionStorage';
 import type { DailyLog, LoggedMealNutrition } from '../types/cronica';
 import type {
@@ -816,6 +817,22 @@ export function resolveMealNutritionForKey(
   };
   const slot = slotMap[mealKey];
   if (!slot) return null;
+
+  const resolved2027 = resolveNutritionDay2027(isoDate);
+  const matched2027 = resolved2027.todayMeals.find((m) => m.slot === slot);
+  if (matched2027) {
+    return {
+      mealId: matched2027.id,
+      title: matched2027.title,
+      slotLabel: matched2027.slotLabel,
+      kcal: matched2027.macros1Pers.kcal,
+      proteina: matched2027.macros1Pers.proteina,
+      carbohidrati: matched2027.macros1Pers.carbohidrati,
+      grasimiTotale: matched2027.macros1Pers.grasimiTotale,
+      grasimiSaturate: matched2027.macros1Pers.grasimiSaturate,
+      fibre: matched2027.macros1Pers.fibre,
+    };
+  }
 
   const weekNum = getWeekNumberOfYear(isoDate);
   const dayKey = getDayKeyFromISO(isoDate);

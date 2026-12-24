@@ -298,6 +298,38 @@ export function mergeUserProfiles(local: UserProfile, remote: UserProfile): User
         },
       };
     })(),
+    nutritionBatchPrefs: (() => {
+      const ln = local.nutritionBatchPrefs;
+      const rn = remote.nutritionBatchPrefs;
+      if (!ln && !rn) return undefined;
+      if (!ln) return rn;
+      if (!rn) return ln;
+      const newer = remoteIsNewer ? rn : ln;
+      return {
+        servingsMultiplier: newer.servingsMultiplier === 2 ? (2 as const) : (1 as const),
+        selectedWeekOverride: newer.selectedWeekOverride ?? null,
+        checkedShoppingItemsByTrip: {
+          ...(ln.checkedShoppingItemsByTrip || {}),
+          ...(rn.checkedShoppingItemsByTrip || {}),
+          ...(newer.checkedShoppingItemsByTrip || {}),
+        },
+        supplementsCheckedByDate: {
+          ...(ln.supplementsCheckedByDate || {}),
+          ...(rn.supplementsCheckedByDate || {}),
+          ...(newer.supplementsCheckedByDate || {}),
+        },
+        cookedTrips: {
+          ...(ln.cookedTrips || {}),
+          ...(rn.cookedTrips || {}),
+          ...(newer.cookedTrips || {}),
+        },
+        cookedStepsByTrip: {
+          ...(ln.cookedStepsByTrip || {}),
+          ...(rn.cookedStepsByTrip || {}),
+          ...(newer.cookedStepsByTrip || {}),
+        },
+      };
+    })(),
     updatedAt: remoteIsNewer ? remote.updatedAt : local.updatedAt,
   };
 }
@@ -632,6 +664,7 @@ function toSqlRow(table: SyncTableName, userId: string, entity: unknown, updated
         reminder_settings: p.reminderSettings ?? null,
         workout_program_state: p.workoutProgramState ?? null,
         tennis_knee_state: p.tennisKneeState ?? null,
+        nutrition_batch_prefs: p.nutritionBatchPrefs ?? null,
         updated_at: updatedAt,
       };
     }
@@ -1045,6 +1078,7 @@ export function mergeRemoteDeltaIntoLocal(
       reminderSettings: r.reminder_settings || undefined,
       workoutProgramState: r.workout_program_state || undefined,
       tennisKneeState: r.tennis_knee_state || undefined,
+      nutritionBatchPrefs: r.nutrition_batch_prefs || undefined,
       updatedAt: r.updated_at,
     };
     profile = mergeUserProfiles(local.profile, remoteProfile);

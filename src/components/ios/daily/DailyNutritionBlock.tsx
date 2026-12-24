@@ -11,80 +11,64 @@ import {
 } from 'lucide-react';
 import { useCronica } from '../../../context/CronicaContext';
 import {
-  buildGeminiRecipePrompt,
-  DAILY_GREGER_CHECKLIST,
-  formatQuantity,
-} from '../../../engine/nutritionEngine';
+  buildMealGeminiPrompt2027,
+  DAILY_SUPPLEMENTS_2027,
+  formatScaledQuantity2027,
+  type BatchMealSpec2027,
+  type ResolvedActiveNutritionDay2027,
+} from '../../../data/nutritionPlan2027';
+import { DAILY_GREGER_CHECKLIST } from '../../../engine/nutritionEngine';
 import { copyTextToClipboard } from '../../../lib/nutritionStorage';
 import type { DailyLog } from '../../../types/cronica';
-import type {
-  NutritionPreferencesState,
-  ResolvedDayPlan,
-  ResolvedMealSlot,
-} from '../../../types/nutrition';
 
 interface DailyNutritionBlockProps {
   activeDate: string;
   activeLog: DailyLog;
-  dayPlan: ResolvedDayPlan;
-  prefs: NutritionPreferencesState;
-  setPrefs: (
-    updater:
-      | NutritionPreferencesState
-      | ((prev: NutritionPreferencesState) => NutritionPreferencesState)
-  ) => void;
+  resolvedDay: ResolvedActiveNutritionDay2027;
 }
 
 export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
   activeDate,
   activeLog,
-  dayPlan,
-  prefs,
-  setPrefs,
+  resolvedDay,
 }) => {
   const {
+    state,
     addWater,
     toggleMealCompleted,
     toggleHabit,
     toggleGregerItem,
-    syncStrengthBoostNutrition,
+    updateNutritionBatchPrefs,
+    toggleDailySupplements2027,
   } = useCronica();
 
-  const [expandedSlotKey, setExpandedSlotKey] = useState<string | null>(null);
+  const [expandedMealId, setExpandedMealId] = useState<string | null>(null);
   const [showGreger, setShowGreger] = useState(false);
-  const [copiedMealKey, setCopiedMealKey] = useState<string | null>(null);
+  const [copiedMealId, setCopiedMealId] = useState<string | null>(null);
 
-  const isForta = dayPlan.sport.tip === 'FORTA';
-  const boostChecked = Boolean(prefs.strengthBoostCheckedByDate[activeDate]);
-  const suppState = prefs.supplementsCheckedByDate[activeDate] || {};
+  const batchPrefs = state.profile.nutritionBatchPrefs;
+  const multiplier: 1 | 2 = batchPrefs?.servingsMultiplier === 2 ? 2 : 1;
+  const supplementsChecked = Boolean(batchPrefs?.supplementsCheckedByDate?.[activeDate]);
+
   const waterMl = activeLog.waterMl || 0;
   const waterPct = Math.min(100, Math.round((waterMl / 2000) * 100));
+  const mealsCompleted = activeLog.mealsCompleted || [];
 
   const eatenMacros = useMemo(() => {
-    const done = activeLog.mealsCompleted || [];
-    const base = dayPlan.slots.reduce(
-      (acc, slot) => {
-        if (!done.includes(slot.completionKey)) return acc;
+    return resolvedDay.todayMeals.reduce(
+      (acc, meal) => {
+        if (!mealsCompleted.includes(meal.completionKey)) return acc;
         return {
-          kcal: acc.kcal + slot.meal.macroPer1Persoana.kcal,
-          proteina: acc.proteina + slot.meal.macroPer1Persoana.proteina,
-          grasimiSaturate:
-            Math.round((acc.grasimiSaturate + slot.meal.macroPer1Persoana.grasimiSaturate) * 10) /
-            10,
+          kcal: acc.kcal + meal.macros1Pers.kcal,
+          proteina: acc.proteina + meal.macros1Pers.proteina,
         };
       },
-      { kcal: 0, proteina: 0, grasimiSaturate: 0 }
+      { kcal: 0, proteina: 0 }
     );
-    if (isForta && boostChecked) {
-      base.kcal += 160;
-      base.proteina += 3;
-      base.grasimiSaturate = Math.round((base.grasimiSaturate + 0.6) * 10) / 10;
-    }
-    return base;
-  }, [dayPlan.slots, activeLog.mealsCompleted, isForta, boostChecked]);
+  }, [resolvedDay.todayMeals, mealsCompleted]);
 
-  const mealsDoneCount = dayPlan.slots.filter((s) =>
-    (activeLog.mealsCompleted || []).includes(s.completionKey)
+  const mealsDoneCount = resolvedDay.todayMeals.filter((m) =>
+    mealsCompleted.includes(m.completionKey)
   ).length;
 
   const gregerDoneCount = DAILY_GREGER_CHECKLIST.filter((item) =>
@@ -93,60 +77,32 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
       : (activeLog.gregerItems || []).includes(item.id)
   ).length;
 
-  const toggleSupplement = (suppId: 'proteina' | 'creatina') => {
-    setPrefs((prev) => {
-      const current = prev.supplementsCheckedByDate[activeDate] || {};
-      return {
-        ...prev,
-        supplementsCheckedByDate: {
-          ...prev.supplementsCheckedByDate,
-          [activeDate]: {
-            ...current,
-            [suppId]: !current[suppId],
-          },
-        },
-      };
+  const handleToggleMeal = (meal: BatchMealSpec2027) => {
+    toggleMealCompleted(meal.completionKey, activeDate, {
+      mealId: meal.id,
+      title: meal.title,
+      slotLabel: meal.slotLabel,
+      kcal: meal.macros1Pers.kcal,
+      proteina: meal.macros1Pers.proteina,
+      carbohidrati: meal.macros1Pers.carbohidrati,
+      grasimiTotale: meal.macros1Pers.grasimiTotale,
+      grasimiSaturate: meal.macros1Pers.grasimiSaturate,
+      fibre: meal.macros1Pers.fibre,
     });
   };
 
-  const toggleBoost = () => {
-    const nextVal = !boostChecked;
-    setPrefs((prev) => ({
-      ...prev,
-      strengthBoostCheckedByDate: {
-        ...prev.strengthBoostCheckedByDate,
-        [activeDate]: nextVal,
-      },
-    }));
-    syncStrengthBoostNutrition(nextVal, activeDate);
-  };
-
-  const handleToggleMeal = (slot: ResolvedMealSlot) => {
-    toggleMealCompleted(slot.completionKey, activeDate, {
-      mealId: slot.meal.id,
-      title: slot.meal.titlu,
-      slotLabel: slot.slotLabel,
-      kcal: slot.meal.macroPer1Persoana.kcal,
-      proteina: slot.meal.macroPer1Persoana.proteina,
-      carbohidrati: slot.meal.macroPer1Persoana.carbohidrati,
-      grasimiTotale: slot.meal.macroPer1Persoana.grasimiTotale,
-      grasimiSaturate: slot.meal.macroPer1Persoana.grasimiSaturate,
-      fibre: slot.meal.macroPer1Persoana.fibre,
-    });
-  };
-
-  const handleCopyMealPrompt = async (slot: ResolvedMealSlot) => {
-    const prompt = buildGeminiRecipePrompt(slot, dayPlan.season);
+  const handleCopyMealPrompt = async (meal: BatchMealSpec2027) => {
+    const prompt = buildMealGeminiPrompt2027(meal, multiplier, resolvedDay.season);
     const ok = await copyTextToClipboard(prompt);
     if (ok) {
-      setCopiedMealKey(slot.completionKey);
-      window.setTimeout(() => setCopiedMealKey(null), 2200);
+      setCopiedMealId(meal.id);
+      window.setTimeout(() => setCopiedMealId(null), 2200);
     }
   };
 
   return (
     <section className="space-y-2">
-      {/* Header row with live 1-person macros + 1p / 2p toggle on one clean line */}
+      {/* Header row with live 1-person macros + 1× / 2× toggle on one clean line */}
       <div className="flex items-center justify-between gap-2 px-1">
         <div className="flex min-w-0 items-baseline gap-2">
           <h2 className="shrink-0 text-xs font-semibold uppercase tracking-wider text-[#848F8A]">
@@ -162,25 +118,25 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
             <button
               key={cnt}
               type="button"
-              onClick={() => setPrefs((prev) => ({ ...prev, globalServings: cnt }))}
+              onClick={() => updateNutritionBatchPrefs({ servingsMultiplier: cnt })}
               className={`rounded-full px-2 py-0.5 transition ${
-                prefs.globalServings === cnt
+                multiplier === cnt
                   ? 'bg-white text-[#1E2623] shadow-2xs dark:bg-[#2F3934] dark:text-white'
                   : 'text-[#848F8A]'
               }`}
             >
-              {cnt} pers
+              {cnt}×
             </button>
           ))}
         </div>
       </div>
 
       <div className="ios-card divide-y divide-black/[0.06] overflow-hidden rounded-[24px] dark:divide-white/10">
-        {/* TOP ROW: HYDRATION (auto-syncs water_morning & water_full habits) */}
+        {/* TOP ROW: HYDRATION (auto-syncs habits #1 & #6) */}
         <div className="p-4">
           <div className="flex items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-[#4C8FA6]/14 text-[#3B7A69] dark:text-[#74B9CF]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-[#4C8FA6]/14 text-[#4C8FA6] dark:text-[#74B9CF]">
                 <Droplets className="h-4.5 w-4.5" />
               </span>
               <div className="min-w-0">
@@ -240,19 +196,19 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
           </div>
         </div>
 
-        {/* 4 FIXED DAILY MEALS (1-tap check circle + tap row to expand ingredients & Gemini recipe) */}
-        {dayPlan.slots.map((slot) => {
-          const done = (activeLog.mealsCompleted || []).includes(slot.completionKey);
-          const isOpen = expandedSlotKey === slot.completionKey;
-          const m = slot.meal.macroPer1Persoana;
+        {/* 4 DAILY MEALS FROM 2027 BATCH PLAN (1-tap check + tap to expand) */}
+        {resolvedDay.todayMeals.map((meal) => {
+          const done = mealsCompleted.includes(meal.completionKey);
+          const isOpen = expandedMealId === meal.id;
+          const m = meal.macros1Pers;
 
           return (
-            <div key={slot.completionKey}>
+            <div key={meal.id}>
               <div className="flex items-center gap-3 px-4 py-3.5">
                 <button
                   type="button"
-                  onClick={() => handleToggleMeal(slot)}
-                  aria-label={`Bifează ${slot.slotLabel}`}
+                  onClick={() => handleToggleMeal(meal)}
+                  aria-label={`Bifează ${meal.slotLabel}`}
                   className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition active:scale-90 ${
                     done
                       ? 'border-[#4E9671] bg-[#4E9671] text-white'
@@ -264,11 +220,7 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
 
                 <button
                   type="button"
-                  onClick={() =>
-                    setExpandedSlotKey((cur) =>
-                      cur === slot.completionKey ? null : slot.completionKey
-                    )
-                  }
+                  onClick={() => setExpandedMealId((cur) => (cur === meal.id ? null : meal.id))}
                   className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left"
                 >
                   <div className="min-w-0">
@@ -279,13 +231,10 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
                           : 'text-[#1E2623] dark:text-white'
                       }`}
                     >
-                      {slot.meal.titlu}
+                      {meal.title}
                     </div>
-                    <div className="truncate text-[11px] text-[#848F8A]">
-                      {slot.slotLabel}
-                      {slot.lotCycle ? ` · Lot ${slot.lotCycle}${slot.isLotCooked ? ' ✓' : ''}` : ''}
-                      {' · '}
-                      {m.kcal} kcal · {m.proteina}g P
+                    <div className="truncate text-[11px] text-[#848F8A] tabular-nums">
+                      {meal.slotLabel} · {meal.prepStyle} · {m.kcal} kcal · {m.proteina}g P
                     </div>
                   </div>
                   {isOpen ? (
@@ -298,44 +247,41 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
 
               {isOpen && (
                 <div className="border-t border-black/[0.05] bg-black/[0.015] px-4 py-3.5 dark:border-white/10 dark:bg-white/[0.02]">
-                  {slot.lotPortionLabel && (
-                    <div className="mb-2 text-[11px] font-medium text-[#3B7A69] dark:text-[#74B9CF]">
-                      {slot.lotPortionLabel} {slot.isLotCooked ? '· gătit ✓' : '· de pregătit'}
-                    </div>
-                  )}
-
-                  {/* Scaled ingredients list */}
                   <div className="rounded-2xl bg-white/85 p-3 dark:bg-[#1B211E]">
                     <div className="mb-1.5 flex items-center justify-between text-[10.5px] font-semibold uppercase tracking-wider text-[#848F8A]">
-                      <span>Ingrediente ({slot.servings} pers.)</span>
-                      <span>~{slot.meal.timpMinute} min</span>
+                      <span>Ingrediente ({multiplier}×)</span>
+                      <span>{meal.portionsLabel}</span>
                     </div>
                     <div className="space-y-1 text-xs">
-                      {slot.ingredients.map((ing, idx) => (
+                      {meal.ingredients1Pers.map((ing, idx) => (
                         <div
-                          key={`${ing.normalizedName}-${idx}`}
+                          key={`${ing.name}-${idx}`}
                           className="flex items-center justify-between gap-2"
                         >
                           <span className="truncate text-[#1E2623] dark:text-[#E6E3DA]">
-                            {ing.displayName}
-                            {ing.lockedToSinglePerson && slot.servings === 2 && (
-                              <span className="ml-1 text-[10px] text-[#848F8A]">(1 pers.)</span>
+                            {ing.name}
+                            {ing.lockedToSinglePerson && multiplier === 2 && (
+                              <span className="ml-1 text-[10px] text-[#848F8A]">(1×)</span>
                             )}
                           </span>
                           <span className="shrink-0 font-medium text-[#848F8A] tabular-nums">
-                            {formatQuantity(ing.scaledQuantity, ing.unitate)}
+                            {formatScaledQuantity2027(
+                              ing.quantity,
+                              ing.unit,
+                              multiplier,
+                              Boolean(ing.lockedToSinglePerson)
+                            )}
                           </span>
                         </div>
                       ))}
                     </div>
 
-                    {slot.meal.condimente.length > 0 && (
+                    {meal.spices.length > 0 && (
                       <div className="mt-2 border-t border-black/[0.05] pt-2 text-[11px] text-[#848F8A] dark:border-white/10">
-                        Condimente: {slot.meal.condimente.join(', ')}
+                        Condimente: {meal.spices.join(', ')}
                       </div>
                     )}
 
-                    {/* All 6 macros (1 pers) */}
                     <div className="mt-2 flex flex-wrap gap-x-2.5 gap-y-1 border-t border-black/[0.05] pt-2 text-[10.5px] text-[#848F8A] tabular-nums dark:border-white/10">
                       <span>{m.kcal} kcal</span>
                       <span>P {m.proteina}g</span>
@@ -349,7 +295,7 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
                   <div className="mt-2.5 flex items-center gap-2">
                     <button
                       type="button"
-                      onClick={() => handleToggleMeal(slot)}
+                      onClick={() => handleToggleMeal(meal)}
                       className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full py-2 text-xs font-semibold transition active:scale-95 ${
                         done
                           ? 'bg-[#4E9671]/15 text-[#2D6A4E] dark:text-[#72C198]'
@@ -361,11 +307,11 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
                     </button>
                     <button
                       type="button"
-                      onClick={() => handleCopyMealPrompt(slot)}
+                      onClick={() => handleCopyMealPrompt(meal)}
                       className="inline-flex items-center gap-1 rounded-full bg-black/[0.05] px-3 py-2 text-xs font-semibold text-[#1E2623] transition hover:bg-black/10 active:scale-95 dark:bg-white/10 dark:text-white"
                     >
                       <Copy className="h-3.5 w-3.5" />
-                      {copiedMealKey === slot.completionKey ? 'Copiat ✓' : 'Rețetă Gemini'}
+                      {copiedMealId === meal.id ? 'Copiat ✓' : 'Rețetă Gemini'}
                     </button>
                   </div>
                 </div>
@@ -374,35 +320,21 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
           );
         })}
 
-        {/* BOTTOM STRIP: SUPPLEMENTS + NUTRITION HABITS + OPTIONAL GREGER */}
+        {/* BOTTOM STRIP: SUPPLEMENTS + NUTRITION HABITS + GREGER */}
         <div className="space-y-3 p-4">
           <div className="flex flex-wrap gap-2">
-            {/* Whey 22g */}
+            {/* Daily Supplements (2 scoops protein + creatine) */}
             <button
               type="button"
-              onClick={() => toggleSupplement('proteina')}
+              onClick={() => toggleDailySupplements2027(activeDate)}
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition active:scale-95 ${
-                suppState.proteina
+                supplementsChecked
                   ? 'bg-[#4E9671]/15 text-[#2D6A4E] dark:text-[#72C198]'
                   : 'bg-black/[0.05] text-[#1E2623] dark:bg-white/10 dark:text-white'
               }`}
             >
-              {suppState.proteina && <Check className="h-3 w-3 stroke-[3]" />}
-              Whey 22g
-            </button>
-
-            {/* Creatine 2.4g */}
-            <button
-              type="button"
-              onClick={() => toggleSupplement('creatina')}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition active:scale-95 ${
-                suppState.creatina
-                  ? 'bg-[#4E9671]/15 text-[#2D6A4E] dark:text-[#72C198]'
-                  : 'bg-black/[0.05] text-[#1E2623] dark:bg-white/10 dark:text-white'
-              }`}
-            >
-              {suppState.creatina && <Check className="h-3 w-3 stroke-[3]" />}
-              Creatină 2.4g
+              {supplementsChecked && <Check className="h-3 w-3 stroke-[3]" />}
+              {DAILY_SUPPLEMENTS_2027.shortLabel}
             </button>
 
             {/* Zero Junk habit */}
@@ -432,22 +364,6 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
               {activeLog.habits.menu_respected && <Check className="h-3 w-3 stroke-[3]" />}
               Meniu LDL
             </button>
-
-            {/* Optional Strength Day Boost */}
-            {isForta && (
-              <button
-                type="button"
-                onClick={toggleBoost}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition active:scale-95 ${
-                  boostChecked
-                    ? 'bg-[#C78A42]/20 text-[#8D5C21] dark:text-[#E3AA64]'
-                    : 'bg-black/[0.05] text-[#1E2623] dark:bg-white/10 dark:text-white'
-                }`}
-              >
-                {boostChecked && <Check className="h-3 w-3 stroke-[3]" />}
-                Boost Forță +160
-              </button>
-            )}
           </div>
 
           {/* Subtle collapsible Dr. Greger checklist */}

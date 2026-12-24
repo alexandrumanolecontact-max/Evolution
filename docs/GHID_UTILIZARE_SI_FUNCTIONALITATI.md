@@ -284,6 +284,27 @@ Ca să nu rupi niciodată lanțul din uitare, ai acum în bara de sus a hărții
 - **Calculator Exact de Discuri & Progresie Inteligentă:** lângă fiecare exercițiu vezi exact ce discuri să pui din setul tău (`6×2 kg + 8×1 kg` + `2×2 kg fixe`), plus greutatea totală reală cu bară (`1.5 kg` ganteră / `5.5 kg` bară Z — editabile în **Setări**). Aplicația urcă automat la `+2 kg` când atingi plafonul de repetări fără dureri, trece pe metode de Tempo când atingi plafonul de discuri și protejează rotulele dacă bifezi disconfort ușor.
 - **Harta Anului 2027 (`Tab 260`):** vezi toate cele 4 faze × 13 cicluri, cu bife verzi pe sesiunile făcute, Deload-uri evidențiate și previzualizare/încărcare la 1 tap pentru orice sesiune!
 
+---
+
+## 18. Sistemul Anual de Nutriție & Batch Cooking 2027 — Program Dum–Mar / Mie–Sâm (v11.0)
+
+Modulul **Nutriție** (`ApothecaryModule.tsx`) și dashboard-ul **Azi** sunt aliniate strict pe cele 2 sesiuni săptămânale de cumpărături & gătit:
+- **Sesiunea 1 (Duminică):** Cumpărături + Gătit Duminică → acoperă exact **3 zile: Duminică, Luni, Marți** (ultima porție marți seara, ~55 min gătit paralel).
+- **Sesiunea 2 (Miercuri):** Cumpărături + Gătit Miercuri → acoperă exact **4 zile: Miercuri, Joi, Vineri, Sâmbătă** (ultima porție sâmbătă seara, ~60 min gătit paralel, cu cine și gustări diferențiate automat *Mie–Joi* vs. *Vin–Sâm*).
+- **Rotație Automată de 4 Săptămâni (`S1–S4`) + Adaptare Sezonieră:**
+  - Calculată automat de la **Duminică, 3 ianuarie 2027** (`Europe/Bucharest`), cu selector manual `S1 / S2 / S3 / S4` și revenire rapidă pe `Auto`:
+    - **S1** — Mediteranean & Reconfortant
+    - **S2** — Asiatic Blând & Italienesc Curat
+    - **S3** — Românesc Sănătos & Grecesc
+    - **S4** — Tex-Mex Blând & Bistro
+  - Badge automat de sezon (*Iarnă / Primăvară / Vară / Toamnă*) cu 4 înlocuiri concrete sezoniere pentru legume și fructe.
+- **Banner Automat Duminică & Miercuri:** în zilele de cumpărături și gătit apare un card dedicat cu 2 acțiuni instant — *„Deschide Lista de Cumpărături”* și *„Mod Gătit Paralel (55/60 min)”*.
+- **Multiplicator `1× (Doar eu)` vs. `2× (2 pers)`:** dublează instant toate cantitățile numerice din lista de cumpărături și rețete (`540 g → 1.08 kg`), păstrând macro-urile afișate strict pentru 1 persoană (~2.000–2.100 kcal, ~145–155 g proteină, `< 14 g` grăsimi saturate/zi) și suplimentele blocate la `1×`.
+- **Mod Gătit Paralel în 60 Minute:** ghid cronologic în 4 pași paraleli (`Min 0 → Min 45`) cu timer integrat și bifare persistentă per lot, plus rețete scalate și copiere 1-tap pentru Gemini.
+- **Listă de Cumpărături Persistentă per Sesiune (`YYYY-WXX-SUN` / `YYYY-WXX-WED`):** grupată pe raioane (*Carne & Pește*, *Lactate & Ouă*, *Legume & Fructe*, *Pâine & Conserve*), cu *„Ascunde bifate”*, *„Resetează lista”*, copiere rapidă și secțiune pliabilă **Cămara Lunară** de verificat înainte de plecare.
+- **Meniu Azi, Apă, Suplimente, Greger & Analize LDL:** bifarea a `≥ 3` mese validează automat obiceiul `#4` (*Meniu respectat*), contorul de apă actualizează automat obiceiurile `#1` și `#6`, iar tab-ul **Farmacie** păstrează regulile digestive, condimentele Greger și jurnalul analizelor LDL.
+
+
 
 
 

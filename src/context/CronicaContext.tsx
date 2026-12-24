@@ -19,6 +19,7 @@ import type {
   FinancialEntry,
   HabitId,
   LoggedMealNutrition,
+  NutritionBatchPreferences,
   OutreachContact,
   PhotoPackageItem,
   PortfolioShot,
@@ -104,6 +105,12 @@ interface CronicaContextValue {
   toggleShoppingItem: (id: string) => void;
   resetShoppingList: () => void;
   toggleMealPrepItem: (id: string) => void;
+  updateNutritionBatchPrefs: (patch: Partial<NutritionBatchPreferences>) => void;
+  toggleTripShoppingItem: (tripKey: string, itemId: string) => void;
+  resetTripShoppingItems: (tripKey: string) => void;
+  toggleDailySupplements2027: (date?: string) => void;
+  toggleCookedTrip: (tripKey: string) => void;
+  toggleCookedStep: (tripKey: string, stepId: string) => void;
   replaceFullState: (next: CronicaState) => void;
 
   // Daily Logs & Habits
@@ -624,6 +631,201 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
       },
       lastUpdatedAt: nowIso,
     }));
+  }, []);
+
+  const updateNutritionBatchPrefs = useCallback(
+    (patch: Partial<NutritionBatchPreferences>) => {
+      const nowIso = new Date().toISOString();
+      setState((prev) => {
+        const cur: NutritionBatchPreferences = prev.profile.nutritionBatchPrefs || {
+          servingsMultiplier: 1,
+          checkedShoppingItemsByTrip: {},
+          selectedWeekOverride: null,
+          supplementsCheckedByDate: {},
+          cookedTrips: {},
+          cookedStepsByTrip: {},
+        };
+        return {
+          ...prev,
+          profile: {
+            ...prev.profile,
+            nutritionBatchPrefs: {
+              ...cur,
+              ...patch,
+            },
+            updatedAt: nowIso,
+          },
+          lastUpdatedAt: nowIso,
+        };
+      });
+    },
+    []
+  );
+
+  const toggleTripShoppingItem = useCallback((tripKey: string, itemId: string) => {
+    const nowIso = new Date().toISOString();
+    setState((prev) => {
+      const cur: NutritionBatchPreferences = prev.profile.nutritionBatchPrefs || {
+        servingsMultiplier: 1,
+        checkedShoppingItemsByTrip: {},
+        selectedWeekOverride: null,
+        supplementsCheckedByDate: {},
+        cookedTrips: {},
+        cookedStepsByTrip: {},
+      };
+      const list = cur.checkedShoppingItemsByTrip[tripKey] || [];
+      const exists = list.includes(itemId);
+      const nextList = exists ? list.filter((x) => x !== itemId) : [...list, itemId];
+      return {
+        ...prev,
+        profile: {
+          ...prev.profile,
+          nutritionBatchPrefs: {
+            ...cur,
+            checkedShoppingItemsByTrip: {
+              ...cur.checkedShoppingItemsByTrip,
+              [tripKey]: nextList,
+            },
+          },
+          updatedAt: nowIso,
+        },
+        lastUpdatedAt: nowIso,
+      };
+    });
+  }, []);
+
+  const resetTripShoppingItems = useCallback((tripKey: string) => {
+    const nowIso = new Date().toISOString();
+    setState((prev) => {
+      const cur: NutritionBatchPreferences = prev.profile.nutritionBatchPrefs || {
+        servingsMultiplier: 1,
+        checkedShoppingItemsByTrip: {},
+        selectedWeekOverride: null,
+        supplementsCheckedByDate: {},
+        cookedTrips: {},
+        cookedStepsByTrip: {},
+      };
+      const nextMap = { ...cur.checkedShoppingItemsByTrip };
+      delete nextMap[tripKey];
+      return {
+        ...prev,
+        profile: {
+          ...prev.profile,
+          nutritionBatchPrefs: {
+            ...cur,
+            checkedShoppingItemsByTrip: nextMap,
+          },
+          updatedAt: nowIso,
+        },
+        lastUpdatedAt: nowIso,
+      };
+    });
+  }, []);
+
+  const toggleDailySupplements2027 = useCallback(
+    (date = getTodayISO()) => {
+      const nowIso = new Date().toISOString();
+      setState((prev) => {
+        const cur: NutritionBatchPreferences = prev.profile.nutritionBatchPrefs || {
+          servingsMultiplier: 1,
+          checkedShoppingItemsByTrip: {},
+          selectedWeekOverride: null,
+          supplementsCheckedByDate: {},
+          cookedTrips: {},
+          cookedStepsByTrip: {},
+        };
+        const supMap = cur.supplementsCheckedByDate || {};
+        const nextVal = !supMap[date];
+        if (nextVal) {
+          pushToast('+10 XP · Proteină 22g + Creatină 2.4g ✓', 'apothecary', 'wood');
+        }
+        return {
+          ...prev,
+          profile: {
+            ...prev.profile,
+            nutritionBatchPrefs: {
+              ...cur,
+              supplementsCheckedByDate: {
+                ...supMap,
+                [date]: nextVal,
+              },
+            },
+            updatedAt: nowIso,
+          },
+          lastUpdatedAt: nowIso,
+        };
+      });
+    },
+    [pushToast]
+  );
+
+  const toggleCookedTrip = useCallback(
+    (tripKey: string) => {
+      const nowIso = new Date().toISOString();
+      setState((prev) => {
+        const cur: NutritionBatchPreferences = prev.profile.nutritionBatchPrefs || {
+          servingsMultiplier: 1,
+          checkedShoppingItemsByTrip: {},
+          selectedWeekOverride: null,
+          supplementsCheckedByDate: {},
+          cookedTrips: {},
+          cookedStepsByTrip: {},
+        };
+        const cooked = cur.cookedTrips || {};
+        const nextVal = !cooked[tripKey];
+        if (nextVal) {
+          pushToast('+25 XP · Lot Batch Cooking finalizat ✓', 'apothecary', 'wood');
+        }
+        return {
+          ...prev,
+          profile: {
+            ...prev.profile,
+            nutritionBatchPrefs: {
+              ...cur,
+              cookedTrips: {
+                ...cooked,
+                [tripKey]: nextVal,
+              },
+            },
+            updatedAt: nowIso,
+          },
+          lastUpdatedAt: nowIso,
+        };
+      });
+    },
+    [pushToast]
+  );
+
+  const toggleCookedStep = useCallback((tripKey: string, stepId: string) => {
+    const nowIso = new Date().toISOString();
+    setState((prev) => {
+      const cur: NutritionBatchPreferences = prev.profile.nutritionBatchPrefs || {
+        servingsMultiplier: 1,
+        checkedShoppingItemsByTrip: {},
+        selectedWeekOverride: null,
+        supplementsCheckedByDate: {},
+        cookedTrips: {},
+        cookedStepsByTrip: {},
+      };
+      const map = cur.cookedStepsByTrip || {};
+      const list = map[tripKey] || [];
+      const exists = list.includes(stepId);
+      return {
+        ...prev,
+        profile: {
+          ...prev.profile,
+          nutritionBatchPrefs: {
+            ...cur,
+            cookedStepsByTrip: {
+              ...map,
+              [tripKey]: exists ? list.filter((x) => x !== stepId) : [...list, stepId],
+            },
+          },
+          updatedAt: nowIso,
+        },
+        lastUpdatedAt: nowIso,
+      };
+    });
   }, []);
 
   const replaceFullState = useCallback(
@@ -2271,6 +2473,12 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
     toggleShoppingItem,
     resetShoppingList,
     toggleMealPrepItem,
+    updateNutritionBatchPrefs,
+    toggleTripShoppingItem,
+    resetTripShoppingItems,
+    toggleDailySupplements2027,
+    toggleCookedTrip,
+    toggleCookedStep,
     replaceFullState,
     getLogForDate,
     toggleHabit,
