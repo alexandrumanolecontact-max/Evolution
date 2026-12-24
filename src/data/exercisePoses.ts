@@ -7,6 +7,8 @@
  * highlights, and curved terracotta motion arrows.
  */
 
+import { GYM_EXERCISE_SCENES, type GymExerciseSceneId } from './exercisePosesGym';
+
 export type Pt = [number, number];
 
 export interface AthletePose {
@@ -35,6 +37,8 @@ export type ExercisePropType =
   | 'bench_flat_left'
   | 'bench_flat_right'
   | 'bench_30'
+  | 'bench_45'
+  | 'bench_80'
   | 'bench_80_left'
   | 'wall_left'
   | 'wall_right'
@@ -49,7 +53,9 @@ export type ExercisePropType =
   | 'db_both'
   | 'db_2kg_both'
   | 'db_hip'
-  | 'ezbar_hips';
+  | 'db_chest'
+  | 'ezbar_hips'
+  | 'ezbar_hands';
 
 export type MuscleHighlight =
   | 'glutes'
@@ -59,8 +65,12 @@ export type MuscleHighlight =
   | 'calves'
   | 'core'
   | 'upper_back'
+  | 'lats'
   | 'chest'
   | 'shoulders'
+  | 'biceps'
+  | 'triceps'
+  | 'forearms'
   | 'hip_flexor'
   | 'neck'
   | 'outer_hip';
@@ -71,6 +81,7 @@ export interface MotionArrowSpec {
 }
 
 export type ExerciseSceneId =
+  | GymExerciseSceneId
   | 'single_leg_rdl'
   | 'hip_thrust'
   | 'single_leg_hip_thrust'
@@ -145,6 +156,7 @@ function pose(p: AthletePose): AthletePose {
 }
 
 export const EXERCISE_SCENES: Record<ExerciseSceneId, ExerciseSceneDef> = {
+  ...GYM_EXERCISE_SCENES,
   // =========================================================================
   // LOWER STRENGTH, UNILATERAL & CARDIO
   // =========================================================================

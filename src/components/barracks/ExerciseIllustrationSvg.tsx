@@ -8,9 +8,23 @@ import {
   type Pt,
 } from '../../data/exercisePoses';
 
+export interface ExercisePhaseInfo {
+  t: number; // 0..1 position between Start and Finish
+  phase: 'start' | 'concentric' | 'peak' | 'eccentric';
+  phaseLabel: string;
+  breathHint: string;
+}
+
 interface ExerciseIllustrationSvgProps {
   sceneId: ExerciseSceneId;
   animated?: boolean;
+  /** Playback speed multiplier (0.6 = slow study, 1 = natural tempo, 1.4 = brisk) */
+  speed?: number;
+  /** Optional manual phase override (0..1) for frame-by-frame scrubber inspection */
+  manualT?: number | null;
+  showGhost?: boolean;
+  showGuides?: boolean;
+  onPhaseChange?: (info: ExercisePhaseInfo) => void;
   className?: string;
   compact?: boolean;
 }
@@ -50,7 +64,7 @@ function lerpPose(a: AthletePose, b: AthletePose, t: number): AthletePose {
 
 /**
  * Computes a smooth tapered anatomical capsule SVG path between two joints (r1 → r2)
- * so limbs look like illustrated musculature rather than stick lines.
+ * with slightly sculpted muscular contour rather than flat stick strokes.
  */
 function taperedCapsulePath(p1: Pt, p2: Pt, r1: number, r2: number): string {
   const dx = p2[0] - p1[0];
@@ -59,9 +73,12 @@ function taperedCapsulePath(p1: Pt, p2: Pt, r1: number, r2: number): string {
   if (len < 0.5) {
     return `M ${p1[0] - r1} ${p1[1]} A ${r1} ${r1} 0 1 0 ${p1[0] + r1} ${p1[1]} A ${r1} ${r1} 0 1 0 ${p1[0] - r1} ${p1[1]} Z`;
   }
-  // Outward clockwise normal in SVG (y-down) coordinates so arc sweep=1 rounds OUTWARD smoothly
   const nx = dy / len;
   const ny = -dx / len;
+  const midX = (p1[0] + p2[0]) * 0.5;
+  const midY = (p1[1] + p2[1]) * 0.5;
+  const rMid = (r1 + r2) * 0.53;
+
   const ax = p1[0] + nx * r1;
   const ay = p1[1] + ny * r1;
   const bx = p2[0] + nx * r2;
@@ -70,171 +87,251 @@ function taperedCapsulePath(p1: Pt, p2: Pt, r1: number, r2: number): string {
   const cy = p2[1] - ny * r2;
   const dx2 = p1[0] - nx * r1;
   const dy2 = p1[1] - ny * r1;
+
+  // Gentle organic belly curve along limb mid-point
+  const ctrl1x = midX + nx * rMid;
+  const ctrl1y = midY + ny * rMid;
+  const ctrl2x = midX - nx * rMid;
+  const ctrl2y = midY - ny * rMid;
+
   return [
     `M ${ax.toFixed(1)} ${ay.toFixed(1)}`,
-    `L ${bx.toFixed(1)} ${by.toFixed(1)}`,
+    `Q ${ctrl1x.toFixed(1)} ${ctrl1y.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`,
     `A ${r2.toFixed(1)} ${r2.toFixed(1)} 0 0 1 ${cx.toFixed(1)} ${cy.toFixed(1)}`,
-    `L ${dx2.toFixed(1)} ${dy2.toFixed(1)}`,
+    `Q ${ctrl2x.toFixed(1)} ${ctrl2y.toFixed(1)} ${dx2.toFixed(1)} ${dy2.toFixed(1)}`,
     `A ${r1.toFixed(1)} ${r1.toFixed(1)} 0 0 1 ${ax.toFixed(1)} ${ay.toFixed(1)}`,
     'Z',
   ].join(' ');
 }
 
-function renderBackgroundProps(props: ExercisePropType[]) {
+function renderBackgroundProps(props: ExercisePropType[], uid: string, beltPhase: number) {
   return (
     <g>
-      {/* Subtle Floor Baseline */}
-      <line x1="22" y1="264" x2="338" y2="264" stroke="#D3CEC2" strokeWidth="1.5" strokeLinecap="round" />
+      {/* Crisp Architectural Studio Floor Line & Perspective Ticks */}
+      <line x1="18" y1="264" x2="342" y2="264" stroke="#BFCFC9" strokeWidth="1.5" strokeLinecap="round" />
+      <g opacity="0.35" stroke="#B4C6C0" strokeWidth="1">
+        <line x1="64" y1="264" x2="42" y2="286" />
+        <line x1="122" y1="264" x2="112" y2="286" />
+        <line x1="180" y1="264" x2="180" y2="286" />
+        <line x1="238" y1="264" x2="248" y2="286" />
+        <line x1="296" y1="264" x2="318" y2="286" />
+        <line x1="32" y1="276" x2="328" y2="276" strokeDasharray="3 5" />
+      </g>
 
-      {/* Back Wall (full rear architectural plane for front-facing Wall Angels) */}
+      {/* Back Wall (for front-facing Wall Angels) */}
       {props.includes('wall_back') && (
         <g>
-          <rect x="64" y="18" width="232" height="246" rx="4" fill="#EFECE4" stroke="#C5B69D" strokeWidth="1.5" />
-          <rect x="64" y="246" width="232" height="18" fill="#E3D6BE" stroke="#C5B69D" strokeWidth="1" />
+          <rect x="64" y="18" width="232" height="246" rx="6" fill="#EBF2F0" stroke="#C0D2CC" strokeWidth="1.5" />
+          <line x1="180" y1="22" x2="180" y2="262" stroke="#CFE0DA" strokeWidth="1" strokeDasharray="4 4" />
+          <rect x="64" y="246" width="232" height="18" fill="#DCE7E3" stroke="#C0D2CC" strokeWidth="1" />
         </g>
       )}
 
       {/* Wall Left */}
       {props.includes('wall_left') && (
         <g>
-          <rect x="24" y="18" width="66" height="246" fill="#EFECE4" stroke="#BEB099" strokeWidth="1.5" />
-          <line x1="90" y1="18" x2="90" y2="264" stroke="#7E6E5A" strokeWidth="2.5" />
-          <rect x="24" y="246" width="66" height="18" fill="#E2D5BE" />
+          <rect x="24" y="18" width="66" height="246" rx="4" fill="#E8F0EE" stroke="#B7C9C3" strokeWidth="1.5" />
+          <line x1="90" y1="18" x2="90" y2="264" stroke="#536B64" strokeWidth="2.8" strokeLinecap="round" />
+          <rect x="24" y="246" width="66" height="18" fill="#D5E2DE" />
         </g>
       )}
 
       {/* Wall Right */}
       {props.includes('wall_right') && (
         <g>
-          <rect x="270" y="18" width="66" height="246" fill="#EFECE4" stroke="#BEB099" strokeWidth="1.5" />
-          <line x1="270" y1="18" x2="270" y2="264" stroke="#7E6E5A" strokeWidth="2.5" />
-          <rect x="270" y="246" width="66" height="18" fill="#E2D5BE" />
+          <rect x="270" y="18" width="66" height="246" rx="4" fill="#E8F0EE" stroke="#B7C9C3" strokeWidth="1.5" />
+          <line x1="270" y1="18" x2="270" y2="264" stroke="#536B64" strokeWidth="2.8" strokeLinecap="round" />
+          <rect x="270" y="246" width="66" height="18" fill="#D5E2DE" />
         </g>
       )}
 
       {/* Doorframe */}
       {props.includes('doorframe') && (
         <g>
-          <rect x="164" y="16" width="22" height="248" fill="#D9C5A3" stroke="#5A4837" strokeWidth="2" rx="2" />
-          <line x1="175" y1="16" x2="175" y2="264" stroke="#B79E78" strokeWidth="1.2" />
+          <rect x="164" y="16" width="22" height="248" fill="#D4C2A6" stroke="#4D4238" strokeWidth="2" rx="3" />
+          <line x1="175" y1="16" x2="175" y2="264" stroke="#B19A78" strokeWidth="1.2" />
+          <line x1="168" y1="16" x2="168" y2="264" stroke="#EFE4D2" strokeWidth="1" opacity="0.65" />
         </g>
       )}
 
-      {/* Yoga Mat */}
+      {/* Modern Sage-Emerald Yoga Mat */}
       {props.includes('mat') && (
-        <path
-          d="M 42 260 L 318 260 L 326 266 L 34 266 Z"
-          fill="#8E897E"
-          stroke="#4A443C"
-          strokeWidth="1.4"
-          strokeLinejoin="round"
-        />
+        <g>
+          <path
+            d="M 40 259 L 320 259 L 330 267 L 30 267 Z"
+            fill={`url(#matGrad-${uid})`}
+            stroke="#224D42"
+            strokeWidth="1.4"
+            strokeLinejoin="round"
+          />
+          <line x1="48" y1="261.5" x2="312" y2="261.5" stroke="#85DFBE" strokeWidth="1" opacity="0.55" />
+        </g>
       )}
 
-      {/* Folded Cushioned Yoga Mat (for knee comfort!) */}
+      {/* Folded Cushioned Yoga Mat (knee protection!) */}
       {props.includes('folded_mat') && (
         <g>
           <path
-            d="M 48 259 L 312 259 L 318 265 L 42 265 Z"
-            fill="#8E897E"
-            stroke="#4A443C"
+            d="M 46 259 L 314 259 L 322 266 L 38 266 Z"
+            fill={`url(#matGrad-${uid})`}
+            stroke="#224D42"
             strokeWidth="1.3"
           />
-          <rect x="112" y="251" width="64" height="9" rx="3" fill="#6F7F71" stroke="#3D4C3F" strokeWidth="1.4" />
+          <rect x="110" y="250" width="68" height="10" rx="3.5" fill="#2E7A65" stroke="#194439" strokeWidth="1.5" />
+          <line x1="116" y1="253" x2="172" y2="253" stroke="#8CE4C3" strokeWidth="1.1" opacity="0.7" />
         </g>
       )}
 
       {/* Low Step / Plate (5–15 cm) */}
       {props.includes('step_low') && (
         <g>
-          <rect x="132" y="236" width="66" height="28" rx="4" fill="#A99982" stroke="#473D32" strokeWidth="1.8" />
-          <rect x="132" y="236" width="66" height="7" rx="2" fill="#5D554D" stroke="#2C2C2E" strokeWidth="1.4" />
+          <rect x="132" y="236" width="66" height="28" rx="4" fill="#3B4947" stroke="#1E2726" strokeWidth="1.8" />
+          <rect x="132" y="236" width="66" height="7" rx="2.5" fill="#2E856E" stroke="#1B4F41" strokeWidth="1.3" />
+          <line x1="138" y1="239" x2="192" y2="239" stroke="#90E6C5" strokeWidth="1" opacity="0.6" />
         </g>
       )}
 
       {/* Clock Reach Compass Ellipse on Floor */}
       {props.includes('clock_ring') && (
-        <g opacity="0.65">
-          <ellipse cx="174" cy="256" rx="98" ry="14" fill="none" stroke="#B59B74" strokeWidth="1.5" strokeDasharray="4 4" />
-          <circle cx="174" cy="242" r="2.8" fill="#C6583C" />
-          <circle cx="272" cy="256" r="2.8" fill="#C6583C" />
-          <circle cx="174" cy="270" r="2.8" fill="#C6583C" />
-          <circle cx="76" cy="256" r="2.8" fill="#C6583C" />
+        <g opacity="0.78">
+          <ellipse cx="174" cy="256" rx="98" ry="14" fill="#2F95B8" fillOpacity="0.06" stroke="#2F95B8" strokeWidth="1.5" strokeDasharray="4 4" />
+          <circle cx="174" cy="242" r="3.2" fill="#E06D53" />
+          <circle cx="272" cy="256" r="3.2" fill="#E06D53" />
+          <circle cx="174" cy="270" r="3.2" fill="#E06D53" />
+          <circle cx="76" cy="256" r="3.2" fill="#E06D53" />
         </g>
       )}
 
-      {/* Flat Weight Bench — Center */}
+      {/* Modern Flat Weight Bench — Center */}
       {props.includes('bench_flat') && (
         <g>
-          <rect x="122" y="186" width="116" height="16" rx="5" fill="#5D554D" stroke="#2C2C2E" strokeWidth="1.8" />
-          <rect x="136" y="202" width="12" height="58" fill="#9BA6A0" stroke="#2C2C2E" strokeWidth="1.6" />
-          <rect x="212" y="202" width="12" height="58" fill="#9BA6A0" stroke="#2C2C2E" strokeWidth="1.6" />
-          <rect x="126" y="256" width="32" height="7" rx="2" fill="#4A433C" />
-          <rect x="202" y="256" width="32" height="7" rx="2" fill="#4A433C" />
+          <rect x="136" y="200" width="12" height="59" rx="2" fill={`url(#steelGrad-${uid})`} stroke="#24302E" strokeWidth="1.5" />
+          <rect x="212" y="200" width="12" height="59" rx="2" fill={`url(#steelGrad-${uid})`} stroke="#24302E" strokeWidth="1.5" />
+          <rect x="148" y="220" width="64" height="6" rx="2" fill="#7D8E8A" stroke="#24302E" strokeWidth="1.2" />
+          <rect x="124" y="256" width="36" height="8" rx="3" fill="#263130" />
+          <rect x="200" y="256" width="36" height="8" rx="3" fill="#263130" />
+          <rect x="120" y="184" width="120" height="18" rx="6" fill={`url(#padGrad-${uid})`} stroke="#1C2524" strokeWidth="1.8" />
+          <line x1="128" y1="188.5" x2="232" y2="188.5" stroke="#6E827E" strokeWidth="1.3" opacity="0.55" />
         </g>
       )}
 
-      {/* Flat Weight Bench — Left (Hip Thrust, Bulgarian Split Squat) */}
+      {/* Modern Flat Weight Bench — Left */}
       {props.includes('bench_flat_left') && (
         <g>
-          <rect x="34" y="186" width="106" height="16" rx="5" fill="#5D554D" stroke="#2C2C2E" strokeWidth="1.8" />
-          <rect x="48" y="202" width="11" height="58" fill="#9BA6A0" stroke="#2C2C2E" strokeWidth="1.6" />
-          <rect x="114" y="202" width="11" height="58" fill="#9BA6A0" stroke="#2C2C2E" strokeWidth="1.6" />
-          <rect x="40" y="256" width="28" height="7" rx="2" fill="#4A433C" />
-          <rect x="106" y="256" width="28" height="7" rx="2" fill="#4A433C" />
+          <rect x="48" y="200" width="11" height="59" rx="2" fill={`url(#steelGrad-${uid})`} stroke="#24302E" strokeWidth="1.5" />
+          <rect x="114" y="200" width="11" height="59" rx="2" fill={`url(#steelGrad-${uid})`} stroke="#24302E" strokeWidth="1.5" />
+          <rect x="38" y="256" width="30" height="8" rx="3" fill="#263130" />
+          <rect x="104" y="256" width="30" height="8" rx="3" fill="#263130" />
+          <rect x="34" y="184" width="106" height="18" rx="6" fill={`url(#padGrad-${uid})`} stroke="#1C2524" strokeWidth="1.8" />
+          <line x1="42" y1="188.5" x2="132" y2="188.5" stroke="#6E827E" strokeWidth="1.2" opacity="0.55" />
         </g>
       )}
 
-      {/* Flat Weight Bench — Right (Step-Up, Bench Thoracic Extension) */}
+      {/* Modern Flat Weight Bench — Right */}
       {props.includes('bench_flat_right') && (
         <g>
-          <rect x="202" y="196" width="122" height="16" rx="5" fill="#5D554D" stroke="#2C2C2E" strokeWidth="1.8" />
-          <rect x="218" y="212" width="11" height="48" fill="#9BA6A0" stroke="#2C2C2E" strokeWidth="1.6" />
-          <rect x="296" y="212" width="11" height="48" fill="#9BA6A0" stroke="#2C2C2E" strokeWidth="1.6" />
-          <rect x="208" y="256" width="30" height="7" rx="2" fill="#4A433C" />
-          <rect x="286" y="256" width="30" height="7" rx="2" fill="#4A433C" />
+          <rect x="218" y="210" width="11" height="49" rx="2" fill={`url(#steelGrad-${uid})`} stroke="#24302E" strokeWidth="1.5" />
+          <rect x="296" y="210" width="11" height="49" rx="2" fill={`url(#steelGrad-${uid})`} stroke="#24302E" strokeWidth="1.5" />
+          <rect x="206" y="256" width="32" height="8" rx="3" fill="#263130" />
+          <rect x="284" y="256" width="32" height="8" rx="3" fill="#263130" />
+          <rect x="202" y="194" width="122" height="18" rx="6" fill={`url(#padGrad-${uid})`} stroke="#1C2524" strokeWidth="1.8" />
+          <line x1="210" y1="198.5" x2="316" y2="198.5" stroke="#6E827E" strokeWidth="1.2" opacity="0.55" />
         </g>
       )}
 
-      {/* 30-Degree Incline Weight Bench (Prone Y-T-W) */}
+      {/* 30-Degree Incline Weight Bench */}
       {props.includes('bench_30') && (
         <g>
-          <polygon points="116,204 232,126 240,138 124,216" fill="#5D554D" stroke="#2C2C2E" strokeWidth="1.8" />
-          <line x1="196" y1="164" x2="218" y2="258" stroke="#9BA6A0" strokeWidth="9" strokeLinecap="round" />
-          <line x1="196" y1="164" x2="218" y2="258" stroke="#2C2C2E" strokeWidth="1.6" />
-          <line x1="138" y1="204" x2="122" y2="258" stroke="#9BA6A0" strokeWidth="9" strokeLinecap="round" />
-          <rect x="108" y="256" width="128" height="7" rx="3" fill="#4A433C" />
+          <line x1="196" y1="164" x2="218" y2="258" stroke="#859691" strokeWidth="9" strokeLinecap="round" />
+          <line x1="196" y1="164" x2="218" y2="258" stroke="#24302E" strokeWidth="1.6" />
+          <line x1="138" y1="204" x2="122" y2="258" stroke="#859691" strokeWidth="9" strokeLinecap="round" />
+          <rect x="108" y="255" width="128" height="9" rx="4" fill="#263130" />
+          <polygon points="116,204 232,124 242,138 126,218" fill={`url(#padGrad-${uid})`} stroke="#1C2524" strokeWidth="1.8" strokeLinejoin="round" />
+          <line x1="126" y1="203" x2="230" y2="132" stroke="#6E827E" strokeWidth="1.3" opacity="0.55" />
         </g>
       )}
 
-      {/* Fitronic D6000 Motorized Incline Treadmill */}
+      {/* 45-Degree Incline Weight Bench (for Incline Bicep Curl) */}
+      {props.includes('bench_45') && (
+        <g>
+          <line x1="146" y1="158" x2="124" y2="258" stroke="#859691" strokeWidth="8.5" strokeLinecap="round" />
+          <line x1="196" y1="200" x2="212" y2="258" stroke="#859691" strokeWidth="8.5" strokeLinecap="round" />
+          <rect x="112" y="255" width="114" height="9" rx="4" fill="#263130" />
+          {/* Backrest 45° */}
+          <polygon points="116,120 130,110 186,184 172,196" fill={`url(#padGrad-${uid})`} stroke="#1C2524" strokeWidth="1.8" strokeLinejoin="round" />
+          {/* Seat */}
+          <rect x="170" y="186" width="52" height="16" rx="5" fill={`url(#padGrad-${uid})`} stroke="#1C2524" strokeWidth="1.8" />
+        </g>
+      )}
+
+      {/* 80-Degree Upright Seated Bench (for OHP & Overhead Triceps) */}
+      {props.includes('bench_80') && (
+        <g>
+          <rect x="142" y="200" width="10" height="58" rx="2" fill={`url(#steelGrad-${uid})`} stroke="#24302E" strokeWidth="1.5" />
+          <rect x="192" y="200" width="10" height="58" rx="2" fill={`url(#steelGrad-${uid})`} stroke="#24302E" strokeWidth="1.5" />
+          <rect x="130" y="255" width="84" height="9" rx="4" fill="#263130" />
+          {/* Tall 80° Backrest */}
+          <polygon points="128,96 144,94 156,192 140,194" fill={`url(#padGrad-${uid})`} stroke="#1C2524" strokeWidth="1.8" strokeLinejoin="round" />
+          {/* Seat */}
+          <rect x="144" y="186" width="64" height="16" rx="5" fill={`url(#padGrad-${uid})`} stroke="#1C2524" strokeWidth="1.8" />
+        </g>
+      )}
+
+      {/* Modern Motorized Incline Treadmill with Animated Belt */}
       {props.includes('treadmill') && (
         <g>
-          {/* Incline Deck */}
-          <polygon points="74,254 274,198 280,214 78,264" fill="#4F4943" stroke="#2D2620" strokeWidth="2" />
-          <line x1="84" y1="251" x2="268" y2="201" stroke="#857B70" strokeWidth="2.5" strokeDasharray="8 6" />
-          {/* Console Upright Post & Screen */}
-          <path d="M 262 204 L 278 106 L 292 106 L 276 206 Z" fill="#9BA6A0" stroke="#2C2C2E" strokeWidth="1.8" />
-          <path d="M 232 132 L 276 116" stroke="#5D554D" strokeWidth="6" strokeLinecap="round" />
-          <polygon points="264,90 306,82 308,108 266,112" fill="#3A332D" stroke="#231D18" strokeWidth="1.8" />
-          <rect x="272" y="93" width="26" height="10" rx="2" fill="#8CC49E" opacity="0.8" />
-          {/* Front Wheel Foot */}
-          <circle cx="272" cy="256" r="8" fill="#3D3630" />
-          <line x1="272" y1="212" x2="272" y2="256" stroke="#6E655B" strokeWidth="6" />
+          <polygon points="74,254 274,198 280,214 78,264" fill="#263332" stroke="#16201F" strokeWidth="2" strokeLinejoin="round" />
+          <line
+            x1="84"
+            y1="251"
+            x2="268"
+            y2="201"
+            stroke="#5CC5A5"
+            strokeWidth="2.6"
+            strokeDasharray="9 8"
+            strokeDashoffset={(-beltPhase * 34).toFixed(1)}
+            opacity="0.75"
+          />
+          <path d="M 262 204 L 278 106 L 292 106 L 276 206 Z" fill={`url(#steelGrad-${uid})`} stroke="#1E2827" strokeWidth="1.7" />
+          <path d="M 232 132 L 276 116" stroke="#364644" strokeWidth="6" strokeLinecap="round" />
+          <polygon points="264,90 308,82 310,108 266,112" fill="#182625" stroke="#0F1817" strokeWidth="1.8" />
+          <rect x="272" y="93" width="28" height="10" rx="2.5" fill="#4BD19B" opacity="0.9" />
+          <circle cx="272" cy="256" r="8" fill="#24302E" />
+          <line x1="272" y1="212" x2="272" y2="256" stroke="#536562" strokeWidth="6" />
         </g>
       )}
     </g>
   );
 }
 
-function renderDumbbellAt(pt: Pt, small = false) {
+function renderDumbbellAt(pt: Pt, small = false, vertical = false) {
   const w = small ? 12 : 17;
-  const h = small ? 10 : 16;
+  const h = small ? 11 : 17;
   return (
-    <g transform={`translate(${pt[0].toFixed(1)}, ${pt[1].toFixed(1)})`}>
-      <line x1={-w} y1="0" x2={w} y2="0" stroke="#2C2C2E" strokeWidth="3.5" strokeLinecap="round" />
-      <rect x={-w - 2} y={-h / 2} width={small ? 6 : 8} height={h} rx="2.5" fill="#4B453F" stroke="#26201B" strokeWidth="1.4" />
-      <rect x={w - (small ? 4 : 6)} y={-h / 2} width={small ? 6 : 8} height={h} rx="2.5" fill="#4B453F" stroke="#26201B" strokeWidth="1.4" />
+    <g transform={`translate(${pt[0].toFixed(1)}, ${pt[1].toFixed(1)}) rotate(${vertical ? 90 : 0})`}>
+      {/* Knurled chrome handle */}
+      <line x1={-w} y1="0" x2={w} y2="0" stroke="#9AA9A5" strokeWidth="4.2" strokeLinecap="round" />
+      <line x1={-w + 4} y1="-0.8" x2={w - 4} y2="-0.8" stroke="#E4EEEC" strokeWidth="1.2" strokeLinecap="round" />
+      {/* Left rubber hex/round head */}
+      <rect x={-w - 3} y={-h / 2} width={small ? 7 : 9} height={h} rx="3" fill="#2A3434" stroke="#121818" strokeWidth="1.5" />
+      <line x1={-w} y1={-h / 2 + 2.5} x2={-w} y2={h / 2 - 2.5} stroke="#5B6E6C" strokeWidth="1.2" strokeLinecap="round" />
+      {/* Right rubber head */}
+      <rect x={w - (small ? 4 : 6)} y={-h / 2} width={small ? 7 : 9} height={h} rx="3" fill="#2A3434" stroke="#121818" strokeWidth="1.5" />
+      <line x1={w + 1} y1={-h / 2 + 2.5} x2={w + 1} y2={h / 2 - 2.5} stroke="#5B6E6C" strokeWidth="1.2" strokeLinecap="round" />
+    </g>
+  );
+}
+
+function renderEzBarAtHands(lWrist: Pt, rWrist: Pt) {
+  const mid = mixPt(lWrist, rWrist, 0.5);
+  return (
+    <g transform={`translate(${mid[0].toFixed(1)}, ${mid[1].toFixed(1)})`}>
+      {/* Chrome EZ shaft */}
+      <line x1="-22" y1="0" x2="22" y2="0" stroke="#A4B3AF" strokeWidth="4" strokeLinecap="round" />
+      {/* Sculpted bumper plates side profile */}
+      <circle cx="0" cy="0" r="14" fill="#2A3636" stroke="#121919" strokeWidth="1.8" />
+      <circle cx="0" cy="0" r="9.5" fill="none" stroke="#4D6360" strokeWidth="1.2" />
+      <circle cx="0" cy="0" r="3.4" fill="#D2DFDC" stroke="#1C2626" strokeWidth="1" />
     </g>
   );
 }
@@ -242,43 +339,63 @@ function renderDumbbellAt(pt: Pt, small = false) {
 function renderEzBarAtHips(pelvis: Pt) {
   return (
     <g transform={`translate(${pelvis[0].toFixed(1)}, ${(pelvis[1] - 6).toFixed(1)})`}>
-      <rect x="-14" y="-8" width="28" height="16" rx="5" fill="#7D756A" stroke="#2C2C2E" strokeWidth="1.4" />
-      <circle cx="0" cy="0" r="19" fill="#524B44" stroke="#2A231E" strokeWidth="2" />
-      <circle cx="0" cy="0" r="11" fill="#6B6259" stroke="#2A231E" strokeWidth="1.2" />
-      <circle cx="0" cy="0" r="3.5" fill="#CFC7B8" />
+      <rect x="-15" y="-9" width="30" height="18" rx="6" fill="#2E7A65" stroke="#173D34" strokeWidth="1.4" />
+      <circle cx="0" cy="0" r="19" fill="#2A3636" stroke="#121919" strokeWidth="2" />
+      <circle cx="0" cy="0" r="12" fill="#3B4B4A" stroke="#182221" strokeWidth="1.3" />
+      <circle cx="0" cy="0" r="4" fill="#D5E3DF" />
     </g>
   );
 }
 
-function renderMuscleHighlights(pose: AthletePose, highlights: MuscleHighlight[]) {
+/**
+ * Dynamic Anatomical Muscle Activation Heatmap:
+ * Glowing radial aura + crisp curved muscle-fiber striations that intensify smoothly
+ * as `activation` approaches peak contraction (1.0)!
+ */
+function renderMuscleHighlights(
+  pose: AthletePose,
+  highlights: MuscleHighlight[],
+  uid: string,
+  activation: number
+) {
+  const glowOpacity = (0.34 + activation * 0.54).toFixed(2);
+  const fiberOpacity = (0.45 + activation * 0.5).toFixed(2);
+
   const glow = (pt: Pt, rx: number, ry: number, rot = 0) => (
-    <ellipse
-      cx={pt[0]}
-      cy={pt[1]}
-      rx={rx}
-      ry={ry}
-      transform={`rotate(${rot.toFixed(1)} ${pt[0].toFixed(1)} ${pt[1].toFixed(1)})`}
-      fill="#C95D42"
-      opacity="0.48"
-    />
+    <g transform={`translate(${pt[0].toFixed(1)}, ${pt[1].toFixed(1)}) rotate(${rot.toFixed(1)})`}>
+      <ellipse cx="0" cy="0" rx={rx * 1.25} ry={ry * 1.25} fill={`url(#muscleGlow-${uid})`} opacity={glowOpacity} />
+      <ellipse cx="0" cy="0" rx={rx * 0.78} ry={ry * 0.72} fill="#FF6B4A" opacity={(0.22 + activation * 0.34).toFixed(2)} />
+      {/* Explicit directional muscle fiber striations */}
+      <g stroke="#FFF1EC" strokeWidth="1.05" strokeLinecap="round" opacity={fiberOpacity}>
+        <path d={`M ${(-rx * 0.55).toFixed(1)} ${(-ry * 0.32).toFixed(1)} Q 0 ${(-ry * 0.48).toFixed(1)} ${(rx * 0.55).toFixed(1)} ${(-ry * 0.32).toFixed(1)}`} fill="none" />
+        <path d={`M ${(-rx * 0.65).toFixed(1)} 0 Q 0 ${(-ry * 0.1).toFixed(1)} ${(rx * 0.65).toFixed(1)} 0`} fill="none" />
+        <path d={`M ${(-rx * 0.55).toFixed(1)} ${(ry * 0.32).toFixed(1)} Q 0 ${(ry * 0.48).toFixed(1)} ${(rx * 0.55).toFixed(1)} ${(ry * 0.32).toFixed(1)}`} fill="none" />
+      </g>
+    </g>
   );
 
   const torsoMid = mixPt(pose.neck, pose.pelvis, 0.48);
-  const upperBackMid = mixPt(pose.neck, pose.pelvis, 0.3);
-  const quadMidR = mixPt(pose.rHip, pose.rKnee, 0.55);
-  const quadMidL = mixPt(pose.lHip, pose.lKnee, 0.55);
+  const upperBackMid = mixPt(pose.neck, pose.pelvis, 0.28);
+  const latsMid = mixPt(pose.rShoulder, pose.pelvis, 0.42);
+  const quadMidR = mixPt(pose.rHip, pose.rKnee, 0.52);
+  const quadMidL = mixPt(pose.lHip, pose.lKnee, 0.52);
   const vmoPtR = mixPt(pose.rHip, pose.rKnee, 0.84);
   const vmoPtL = mixPt(pose.lHip, pose.lKnee, 0.84);
   const calfMidR = mixPt(pose.rKnee, pose.rAnkle, 0.42);
+  const bicepMidR = mixPt(pose.rShoulder, pose.rElbow, 0.52);
+  const forearmMidR = mixPt(pose.rElbow, pose.rWrist, 0.45);
+
   const angleRThigh = (Math.atan2(pose.rKnee[1] - pose.rHip[1], pose.rKnee[0] - pose.rHip[0]) * 180) / Math.PI;
   const angleRShin = (Math.atan2(pose.rAnkle[1] - pose.rKnee[1], pose.rAnkle[0] - pose.rKnee[0]) * 180) / Math.PI;
   const angleTorso = (Math.atan2(pose.pelvis[1] - pose.neck[1], pose.pelvis[0] - pose.neck[0]) * 180) / Math.PI;
+  const angleUpperArm = (Math.atan2(pose.rElbow[1] - pose.rShoulder[1], pose.rElbow[0] - pose.rShoulder[0]) * 180) / Math.PI;
+  const angleForearm = (Math.atan2(pose.rWrist[1] - pose.rElbow[1], pose.rWrist[0] - pose.rElbow[0]) * 180) / Math.PI;
 
   return (
     <g className="pointer-events-none">
       {highlights.includes('glutes') && glow(pose.rHip, 15, 11, angleTorso)}
       {highlights.includes('outer_hip') && glow(pose.rHip, 13, 13, 0)}
-      {highlights.includes('hamstrings') && glow(mixPt(pose.rHip, pose.rKnee, 0.48), 18, 8, angleRThigh)}
+      {highlights.includes('hamstrings') && glow(mixPt(pose.rHip, pose.rKnee, 0.48), 18, 8.5, angleRThigh)}
       {highlights.includes('quads') && (
         <>
           {glow(quadMidR, 17, 9, angleRThigh)}
@@ -287,22 +404,54 @@ function renderMuscleHighlights(pose: AthletePose, highlights: MuscleHighlight[]
       )}
       {highlights.includes('vmo') && (
         <>
-          {glow(vmoPtR, 10, 8, angleRThigh)}
-          {pose.facing === 'front' && glow(vmoPtL, 10, 8, 90)}
+          {glow(vmoPtR, 10.5, 8, angleRThigh)}
+          {pose.facing === 'front' && glow(vmoPtL, 10.5, 8, 90)}
         </>
       )}
       {highlights.includes('calves') && glow(calfMidR, 14, 7.5, angleRShin)}
-      {highlights.includes('core') && glow(mixPt(torsoMid, pose.pelvis, 0.35), 16, 11, angleTorso)}
-      {highlights.includes('upper_back') && glow(upperBackMid, 16, 12, angleTorso)}
-      {highlights.includes('chest') && glow(mixPt(pose.lShoulder, pose.rShoulder, 0.5), 16, 10, 0)}
+      {highlights.includes('core') && glow(mixPt(torsoMid, pose.pelvis, 0.34), 16, 10.5, angleTorso)}
+      {highlights.includes('upper_back') && glow(upperBackMid, 16, 11.5, angleTorso)}
+      {highlights.includes('lats') && glow(latsMid, 16, 10, angleTorso)}
+      {highlights.includes('chest') && glow(mixPt(pose.lShoulder, pose.rShoulder, 0.5), 16, 10.5, angleTorso * 0.2)}
       {highlights.includes('shoulders') && (
         <>
-          {glow(pose.rShoulder, 11, 10, 0)}
-          {pose.facing === 'front' && glow(pose.lShoulder, 11, 10, 0)}
+          {glow(pose.rShoulder, 11.5, 10, 0)}
+          {pose.facing === 'front' && glow(pose.lShoulder, 11.5, 10, 0)}
         </>
       )}
+      {highlights.includes('biceps') && glow(bicepMidR, 12, 7.5, angleUpperArm)}
+      {highlights.includes('triceps') && glow(bicepMidR, 12.5, 7.5, angleUpperArm)}
+      {highlights.includes('forearms') && glow(forearmMidR, 11, 6, angleForearm)}
       {highlights.includes('hip_flexor') && glow(mixPt(pose.pelvis, pose.lKnee, 0.3), 13, 8, angleRThigh)}
-      {highlights.includes('neck') && glow(pose.neck, 9, 8, 0)}
+      {highlights.includes('neck') && glow(pose.neck, 9.5, 8, 0)}
+    </g>
+  );
+}
+
+/**
+ * Explicit Spine Alignment & Active Joint Hinge Blueprint Overlay
+ * Shows a clean subtle emerald axis along the spine + delicate joint rings on knee & elbow
+ * so neutral posture and joint hinge mechanics are visually explicit.
+ */
+function renderPostureGuideOverlay(p: AthletePose, activation: number) {
+  const pulseR = 6.2 + activation * 2.2;
+  return (
+    <g className="pointer-events-none" opacity="0.72">
+      <line
+        x1={p.neck[0]}
+        y1={p.neck[1]}
+        x2={p.pelvis[0]}
+        y2={p.pelvis[1]}
+        stroke="#2E856E"
+        strokeWidth="1.7"
+        strokeDasharray="3.5 3.5"
+        strokeLinecap="round"
+      />
+      <circle cx={p.neck[0]} cy={p.neck[1]} r="2.8" fill="#5CC5A5" stroke="#FFFFFF" strokeWidth="1" />
+      <circle cx={p.pelvis[0]} cy={p.pelvis[1]} r="3.2" fill="#5CC5A5" stroke="#FFFFFF" strokeWidth="1" />
+      {/* Subtle active hinge cues on near elbow & near knee */}
+      <circle cx={p.rElbow[0]} cy={p.rElbow[1]} r={pulseR.toFixed(1)} fill="none" stroke="#2F95B8" strokeWidth="1.1" strokeDasharray="2.5 2.5" opacity="0.55" />
+      <circle cx={p.rKnee[0]} cy={p.rKnee[1]} r={pulseR.toFixed(1)} fill="none" stroke="#2F95B8" strokeWidth="1.1" strokeDasharray="2.5 2.5" opacity="0.55" />
     </g>
   );
 }
@@ -311,43 +460,58 @@ function renderAthletePose(
   p: AthletePose,
   props: ExercisePropType[],
   highlights: MuscleHighlight[],
+  uid: string,
+  activation: number,
   isGhost = false
 ) {
-  const ink = '#2C2C2E';
-  const skinNear = '#EAC5A5';
-  const skinFar = '#D8AF8C';
-  const shirtNear = '#C8BDB0';
-  const shirtFar = '#B5A99B';
-  const shortsNear = '#4B6750';
-  const shortsFar = '#3B523F';
-  const shoeFill = '#F0EAE0';
-  const shoeSole = '#7E7264';
-  const hair = '#4A3626';
+  const ink = isGhost ? '#5A857D' : '#1A2422';
+  const skinNear = isGhost ? '#94BEB5' : `url(#skinNear-${uid})`;
+  const skinFar = isGhost ? '#86B0A7' : `url(#skinFar-${uid})`;
+  const shirtNear = isGhost ? '#88B4AB' : `url(#shirtNear-${uid})`;
+  const shirtFar = isGhost ? '#7AA69D' : `url(#shirtFar-${uid})`;
+  const shortsNear = isGhost ? '#7AA69D' : `url(#shortsNear-${uid})`;
+  const shortsFar = isGhost ? '#6D9890' : `url(#shortsFar-${uid})`;
+  const hair = isGhost ? '#5A857D' : '#2E2622';
 
   const drawShoe = (knee: Pt, ankle: Pt, far: boolean) => {
     const dir = p.facing === 'left' ? -1 : p.facing === 'front' ? (far ? -0.45 : 0.45) : 1;
-    const footLen = p.facing === 'front' ? 13 : 19;
+    const footLen = p.facing === 'front' ? 14 : 20;
     const dx = dir * footLen;
     const dy = p.facing === 'up' || p.facing === 'down' ? (ankle[1] < 245 ? -7 : 3) : 4;
-    const angle = p.facing === 'up' && ankle[1] < 235
-      ? (Math.atan2(ankle[1] - knee[1], ankle[0] - knee[0]) * 180) / Math.PI - 65
-      : 0;
+    const angle =
+      p.facing === 'up' && ankle[1] < 235
+        ? (Math.atan2(ankle[1] - knee[1], ankle[0] - knee[0]) * 180) / Math.PI - 65
+        : 0;
+    const sign = dir < 0 ? -1 : 1;
     return (
       <g transform={`translate(${ankle[0].toFixed(1)}, ${ankle[1].toFixed(1)}) rotate(${angle.toFixed(1)})`}>
+        {/* White athletic ankle sock collar */}
+        {!isGhost && (
+          <rect x="-5.5" y="-8.5" width="11" height="6" rx="2.5" fill={far ? '#DFE7E5' : '#F6FAF9'} stroke={ink} strokeWidth="1.2" />
+        )}
+        {/* Sculpted modern running shoe */}
         <path
-          d={`M ${(-6 * (dir < 0 ? -1 : 1)).toFixed(1)} -4 Q ${(dx * 0.5).toFixed(1)} -7 ${(dx + 4 * (dir < 0 ? -1 : 1)).toFixed(1)} ${dy} L ${(dx + 4 * (dir < 0 ? -1 : 1)).toFixed(1)} ${dy + 5} L ${(-7 * (dir < 0 ? -1 : 1)).toFixed(1)} ${dy + 5} Z`}
-          fill={far ? '#DFD7C8' : shoeFill}
+          d={`M ${(-6.5 * sign).toFixed(1)} -4 Q ${(dx * 0.48).toFixed(1)} -7.5 ${(dx + 4.5 * sign).toFixed(1)} ${dy} L ${(dx + 4.5 * sign).toFixed(1)} ${dy + 5.5} L ${(-7.5 * sign).toFixed(1)} ${dy + 5.5} Z`}
+          fill={isGhost ? '#8BB5AC' : far ? '#DCE4E2' : '#F4F8F7'}
           stroke={ink}
-          strokeWidth="1.5"
+          strokeWidth="1.45"
           strokeLinejoin="round"
         />
+        {/* Emerald athletic heel accent */}
+        {!isGhost && (
+          <path
+            d={`M ${(-6.5 * sign).toFixed(1)} -3.5 L ${(-1.5 * sign).toFixed(1)} -3.5 L ${(-2.5 * sign).toFixed(1)} ${dy + 2.5} L ${(-7 * sign).toFixed(1)} ${dy + 2.5} Z`}
+            fill={far ? '#256958' : '#2E856E'}
+          />
+        )}
+        {/* Cushioned midsole */}
         <line
-          x1={-7 * (dir < 0 ? -1 : 1)}
-          y1={dy + 4.5}
-          x2={dx + 4 * (dir < 0 ? -1 : 1)}
-          y2={dy + 4.5}
-          stroke={shoeSole}
-          strokeWidth="2.5"
+          x1={-7.5 * sign}
+          y1={dy + 4.8}
+          x2={dx + 4.5 * sign}
+          y2={dy + 4.8}
+          stroke={isGhost ? '#6D9890' : '#253230'}
+          strokeWidth="2.6"
           strokeLinecap="round"
         />
       </g>
@@ -360,53 +524,79 @@ function renderAthletePose(
     const shorts = far ? shortsFar : shortsNear;
     return (
       <g>
-        {/* Shin */}
-        <path d={taperedCapsulePath(knee, ankle, 8.2, 5.4)} fill={skin} stroke={ink} strokeWidth="1.6" />
-        {/* Lower Thigh Skin */}
-        <path d={taperedCapsulePath(hip, knee, 12.2, 8.4)} fill={skin} stroke={ink} strokeWidth="1.6" />
-        {/* Forest-Green Athletic Shorts Sleeve */}
-        <path d={taperedCapsulePath(hip, shortsEnd, 13.6, 11.4)} fill={shorts} stroke={ink} strokeWidth="1.6" />
-        {/* Shoe */}
+        {/* Sculpted Shin / Calf */}
+        <path d={taperedCapsulePath(knee, ankle, 8.4, 5.2)} fill={skin} stroke={ink} strokeWidth="1.5" />
+        {/* Thigh */}
+        <path d={taperedCapsulePath(hip, knee, 12.6, 8.4)} fill={skin} stroke={ink} strokeWidth="1.5" />
+        {/* Subtle knee cap joint contour */}
+        {!isGhost && !far && (
+          <circle cx={knee[0]} cy={knee[1]} r="4.2" fill="#FFF3E6" opacity="0.28" />
+        )}
+        {/* Athletic Performance Shorts */}
+        <path d={taperedCapsulePath(hip, shortsEnd, 13.8, 11.5)} fill={shorts} stroke={ink} strokeWidth="1.55" />
+        {/* Crisp Emerald Side Stripe on Shorts */}
+        {!isGhost && !far && (
+          <line
+            x1={hip[0]}
+            y1={hip[1]}
+            x2={shortsEnd[0]}
+            y2={shortsEnd[1]}
+            stroke="#5CC5A5"
+            strokeWidth="2"
+            strokeLinecap="round"
+            opacity="0.72"
+          />
+        )}
+        {/* Sneaker */}
         {drawShoe(knee, ankle, far)}
       </g>
     );
   };
 
   const drawArm = (shoulder: Pt, elbow: Pt, wrist: Pt, far: boolean) => {
-    const sleeveEnd = mixPt(shoulder, elbow, 0.42);
+    const sleeveEnd = mixPt(shoulder, elbow, 0.44);
     const skin = far ? skinFar : skinNear;
     const shirt = far ? shirtFar : shirtNear;
     return (
       <g>
         {/* Forearm */}
-        <path d={taperedCapsulePath(elbow, wrist, 6.8, 4.8)} fill={skin} stroke={ink} strokeWidth="1.5" />
+        <path d={taperedCapsulePath(elbow, wrist, 6.8, 4.6)} fill={skin} stroke={ink} strokeWidth="1.45" />
         {/* Upper Arm */}
-        <path d={taperedCapsulePath(shoulder, elbow, 9.2, 6.8)} fill={skin} stroke={ink} strokeWidth="1.5" />
-        {/* Short T-Shirt Sleeve */}
-        <path d={taperedCapsulePath(shoulder, sleeveEnd, 10.6, 8.8)} fill={shirt} stroke={ink} strokeWidth="1.5" />
-        {/* Hand */}
-        <circle cx={wrist[0]} cy={wrist[1]} r="5" fill={skin} stroke={ink} strokeWidth="1.4" />
+        <path d={taperedCapsulePath(shoulder, elbow, 9.4, 6.8)} fill={skin} stroke={ink} strokeWidth="1.45" />
+        {/* Performance Raglan Sleeve */}
+        <path d={taperedCapsulePath(shoulder, sleeveEnd, 10.8, 9.0)} fill={shirt} stroke={ink} strokeWidth="1.5" />
+        {/* Sleeve hem highlight */}
+        {!isGhost && !far && (
+          <circle cx={shoulder[0]} cy={shoulder[1]} r="5" fill="#7CE0BE" opacity="0.16" />
+        )}
+        {/* Sculpted Hand / Grip */}
+        <circle cx={wrist[0]} cy={wrist[1]} r="5.1" fill={skin} stroke={ink} strokeWidth="1.4" />
+        {!isGhost && !far && (
+          <circle cx={wrist[0] + 1.5} cy={wrist[1] - 1.2} r="1.8" fill="#FFF2E4" opacity="0.45" />
+        )}
       </g>
     );
   };
 
-  // Torso polygon: connects shoulders and pelvis smoothly
   const isFront = p.facing === 'front';
   const torsoPath = isFront
-    ? `M ${p.lShoulder[0] - 5} ${p.lShoulder[1] - 4} L ${p.rShoulder[0] + 5} ${p.rShoulder[1] - 4} L ${p.rHip[0] + 4} ${p.rHip[1] + 4} L ${p.lHip[0] - 4} ${p.lHip[1] + 4} Z`
-    : taperedCapsulePath(mixPt(p.lShoulder, p.rShoulder, 0.5), p.pelvis, 14.5, 13.2);
+    ? `M ${p.lShoulder[0] - 6.5} ${p.lShoulder[1] - 4} L ${p.rShoulder[0] + 6.5} ${p.rShoulder[1] - 4} L ${p.rHip[0] + 4.5} ${p.rHip[1] + 4} L ${p.lHip[0] - 4.5} ${p.lHip[1] + 4} Z`
+    : taperedCapsulePath(mixPt(p.lShoulder, p.rShoulder, 0.5), p.pelvis, 16.4, 12.6);
 
-  // Shorts waistband / pelvis bridge
   const pelvisBridge = isFront
     ? `M ${p.lHip[0] - 7} ${p.lHip[1] - 6} L ${p.rHip[0] + 7} ${p.rHip[1] - 6} L ${p.rHip[0] + 9} ${p.rHip[1] + 10} L ${p.lHip[0] - 9} ${p.lHip[1] + 10} Z`
-    : taperedCapsulePath(mixPt(p.pelvis, p.neck, 0.14), p.pelvis, 13.2, 14.0);
+    : taperedCapsulePath(mixPt(p.pelvis, p.neck, 0.14), p.pelvis, 13.4, 14.2);
 
-  // Head + short dark hair cap
-  const hairAngle = p.facing === 'left' ? -15 : p.facing === 'up' ? -75 : p.facing === 'down' ? 70 : 12;
+  const hairAngle =
+    p.facing === 'left' ? -15 : p.facing === 'up' ? -78 : p.facing === 'down' ? 72 : 12;
+  const facingSign = p.facing === 'left' ? -1 : 1;
 
   return (
-    <g opacity={isGhost ? 0.24 : 1}>
-      {/* Far Arm & Far Leg (behind torso) */}
+    <g
+      opacity={isGhost ? 0.16 : 1}
+      strokeDasharray={isGhost ? '3 3' : undefined}
+    >
+      {/* Far Arm & Equipment */}
       {drawArm(p.lShoulder, p.lElbow, p.lWrist, true)}
       {!isGhost && (props.includes('db_both') || props.includes('db_far')) && renderDumbbellAt(p.lWrist, false)}
       {!isGhost && props.includes('db_2kg_both') && renderDumbbellAt(p.lWrist, true)}
@@ -415,46 +605,90 @@ function renderAthletePose(
       {/* Neck */}
       <path d={taperedCapsulePath(p.head, p.neck, 6.2, 7.2)} fill={skinNear} stroke={ink} strokeWidth="1.4" />
 
-      {/* Torso Athletic T-Shirt */}
-      <path d={torsoPath} fill={shirtNear} stroke={ink} strokeWidth="1.7" strokeLinejoin="round" />
+      {/* Performance Athletic Torso */}
+      <path d={torsoPath} fill={shirtNear} stroke={ink} strokeWidth="1.65" strokeLinejoin="round" />
+
+      {/* Crisp Crew Collar Trim */}
+      {!isGhost && (
+        <ellipse
+          cx={p.neck[0]}
+          cy={p.neck[1] + 3}
+          rx={isFront ? 9.5 : 7}
+          ry="3.2"
+          fill="none"
+          stroke="#7FE0BF"
+          strokeWidth="1.6"
+          opacity="0.72"
+        />
+      )}
 
       {/* Pelvis / Shorts Waistband */}
       <path d={pelvisBridge} fill={shortsNear} stroke={ink} strokeWidth="1.6" strokeLinejoin="round" />
 
       {/* Rolled Towel Between Knees (Wall Sit) */}
       {!isGhost && props.includes('towel_knee') && (
-        <ellipse cx={p.rKnee[0] - 8} cy={p.rKnee[1] - 2} rx="10" ry="7" fill="#F4EDE0" stroke="#7A6D5C" strokeWidth="1.5" />
+        <ellipse cx={p.rKnee[0] - 8} cy={p.rKnee[1] - 2} rx="10" ry="7" fill="#F2F7F5" stroke="#4D6E65" strokeWidth="1.5" />
       )}
 
       {/* Near Leg */}
       {drawLeg(p.rHip, p.rKnee, p.rAnkle, false)}
 
-      {/* Anatomical Terracotta Muscle Highlights (solid pose only) */}
-      {!isGhost && renderMuscleHighlights(p, highlights)}
+      {/* Dynamic Pulsing Anatomical Muscle Heatmap */}
+      {!isGhost && renderMuscleHighlights(p, highlights, uid, activation)}
 
-      {/* Equipment at Hips (Hip Thrust EZ-Bar or Single-Leg Dumbbell) */}
+      {/* Hip Equipment (Hip Thrust EZ-Bar or Single-Leg Dumbbell) */}
       {!isGhost && props.includes('ezbar_hips') && renderEzBarAtHips(p.pelvis)}
       {!isGhost && props.includes('db_hip') && renderDumbbellAt([p.pelvis[0] + 4, p.pelvis[1] - 8], false)}
 
-      {/* Sculpted Head + Short Dark Hair */}
+      {/* Expressive Sculpted Head Profile (shows clear gaze direction!) */}
       <g transform={`translate(${p.head[0].toFixed(1)}, ${p.head[1].toFixed(1)}) rotate(${hairAngle})`}>
-        <circle cx="0" cy="0" r="14" fill={skinNear} stroke={ink} strokeWidth="1.7" />
-        {/* Hair cap */}
+        {/* Subtle profile nose silhouette so gaze direction is unmistakable */}
+        {!isFront && !isGhost && (
+          <path
+            d={`M ${(12.5 * facingSign).toFixed(1)} -2 L ${(16.2 * facingSign).toFixed(1)} 1.5 L ${(12.5 * facingSign).toFixed(1)} 3.8 Z`}
+            fill={skinNear}
+            stroke={ink}
+            strokeWidth="1.2"
+            strokeLinejoin="round"
+          />
+        )}
+        <circle cx="0" cy="0" r="13.8" fill={skinNear} stroke={ink} strokeWidth="1.65" />
+        {/* Ear detail */}
+        {!isFront && !isGhost && (
+          <circle cx={-3.5 * facingSign} cy="1.8" r="2.6" fill="#DFB491" stroke={ink} strokeWidth="1" />
+        )}
+        {/* Modern styled hair silhouette + highlight sheen */}
         <path
           d={
-            p.facing === 'front'
-              ? 'M -13.5 -3 C -13 -16, 13 -16, 13.5 -3 C 9 -9, -9 -9, -13.5 -3 Z'
+            isFront
+              ? 'M -13.5 -3 C -13 -16.5, 13 -16.5, 13.5 -3 C 9 -9, -9 -9, -13.5 -3 Z'
               : p.facing === 'left'
-                ? 'M -12 -6 C -6 -16, 13 -15, 14 -1 C 12 4, 8 7, 5 4 C 3 -4, -5 -7, -12 -6 Z'
-                : 'M 12 -6 C 6 -16, -13 -15, -14 -1 C -12 4, -8 7, -5 4 C -3 -4, 5 -7, 12 -6 Z'
+                ? 'M -12 -6 C -6 -16.5, 13 -15.5, 14 -1 C 12 4.5, 8 7, 5 4 C 3 -4, -5 -7, -12 -6 Z'
+                : 'M 12 -6 C 6 -16.5, -13 -15.5, -14 -1 C -12 4.5, -8 7, -5 4 C -3 -4, 5 -7, 12 -6 Z'
           }
           fill={hair}
           stroke={ink}
           strokeWidth="1.2"
         />
+        {!isGhost && (
+          <path
+            d={isFront ? 'M -7 -10 Q 0 -13 7 -10' : `M ${(-6 * facingSign).toFixed(1)} -10 Q 0 -13 ${(6 * facingSign).toFixed(1)} -9`}
+            fill="none"
+            stroke="#FFFFFF"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+            opacity="0.24"
+          />
+        )}
       </g>
 
-      {/* Near Arm (in front of torso) */}
+      {/* Chest Goblet Dumbbell / Pullover Dumbbell */}
+      {!isGhost && props.includes('db_chest') && renderDumbbellAt(mixPt(p.lWrist, p.rWrist, 0.5), false, true)}
+
+      {/* EZ-Bar Held in Hands */}
+      {!isGhost && props.includes('ezbar_hands') && renderEzBarAtHands(p.lWrist, p.rWrist)}
+
+      {/* Near Arm & Equipment */}
       {drawArm(p.rShoulder, p.rElbow, p.rWrist, false)}
       {!isGhost && (props.includes('db_both') || props.includes('db_near')) && renderDumbbellAt(p.rWrist, false)}
       {!isGhost && props.includes('db_2kg_both') && renderDumbbellAt(p.rWrist, true)}
@@ -465,116 +699,280 @@ function renderAthletePose(
 export const ExerciseIllustrationSvg: React.FC<ExerciseIllustrationSvgProps> = ({
   sceneId,
   animated = false,
+  speed = 1,
+  manualT = null,
+  showGhost = true,
+  showGuides = true,
+  onPhaseChange,
   className = '',
   compact = false,
 }) => {
   const uid = useId().replace(/:/g, '');
   const scene = EXERCISE_SCENES[sceneId];
-  const [phaseT, setPhaseT] = useState(1);
+  const [animState, setAnimState] = useState<{
+    t: number;
+    u: number;
+    phase: ExercisePhaseInfo['phase'];
+  }>({ t: 1, u: 0.55, phase: 'peak' });
 
   useEffect(() => {
-    if (!animated) {
-      setPhaseT(1);
+    if (manualT !== null) {
+      const clamped = Math.max(0, Math.min(1, manualT));
+      const phase: ExercisePhaseInfo['phase'] =
+        clamped < 0.08 ? 'start' : clamped > 0.92 ? 'peak' : 'concentric';
+      setAnimState({ t: clamped, u: clamped * 0.5, phase });
+      onPhaseChange?.({
+        t: clamped,
+        phase,
+        phaseLabel:
+          phase === 'start'
+            ? 'Poziție Start'
+            : phase === 'peak'
+              ? 'Punct maxim (Contracție)'
+              : `Control manual (${Math.round(clamped * 100)}%)`,
+        breathHint: clamped > 0.5 ? 'Expiră pe efort' : 'Inspiră controlat',
+      });
       return;
     }
+
+    if (!animated) {
+      setAnimState({ t: 1, u: 0.55, phase: 'peak' });
+      onPhaseChange?.({
+        t: 1,
+        phase: 'peak',
+        phaseLabel: 'Poziție finală',
+        breathHint: 'Pauză — apasă Redă pentru mișcare',
+      });
+      return;
+    }
+
     let rafId = 0;
-    const cycle = scene.cycleMs || 2600;
+    const safeSpeed = Math.max(0.35, Math.min(2.2, speed));
+    const cycle = (scene.cycleMs || 2600) / safeSpeed;
     const startTs = performance.now();
+    let lastReportedPhase: ExercisePhaseInfo['phase'] | null = null;
 
     const tick = (now: number) => {
       const elapsed = (now - startTs) % cycle;
       const u = elapsed / cycle;
-      // Smooth athletic tempo: 0..0.15 pause at start, 0.15..0.48 move to finish, 0.48..0.68 pause at finish, 0.68..1.0 return smoothly
+      // Smooth athletic tempo: 0..0.14 start pause, 0.14..0.48 concentric, 0.48..0.68 peak hold, 0.68..1.0 eccentric return
       let t = 0;
-      if (u < 0.15) {
+      let phase: ExercisePhaseInfo['phase'] = 'start';
+      if (u < 0.14) {
         t = 0;
+        phase = 'start';
       } else if (u < 0.48) {
-        const local = (u - 0.15) / 0.33;
+        const local = (u - 0.14) / 0.34;
         t = 0.5 - 0.5 * Math.cos(Math.PI * local);
+        phase = 'concentric';
       } else if (u < 0.68) {
         t = 1;
+        phase = 'peak';
       } else {
         const local = (u - 0.68) / 0.32;
         t = 0.5 + 0.5 * Math.cos(Math.PI * local);
+        phase = 'eccentric';
       }
-      setPhaseT(t);
+
+      setAnimState({ t, u, phase });
+
+      if (onPhaseChange && phase !== lastReportedPhase) {
+        lastReportedPhase = phase;
+        onPhaseChange({
+          t,
+          phase,
+          phaseLabel:
+            phase === 'start'
+              ? 'Poziție Start'
+              : phase === 'concentric'
+                ? 'Execuție activă'
+                : phase === 'peak'
+                  ? 'Menține contracția (1s)'
+                  : 'Revenire lentă controlată',
+          breathHint:
+            phase === 'concentric' || phase === 'peak'
+              ? 'Expiră pe efort'
+              : 'Inspiră controlat',
+        });
+      }
+
       rafId = window.requestAnimationFrame(tick);
     };
 
     rafId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(rafId);
-  }, [animated, scene.cycleMs]);
+  }, [animated, speed, manualT, scene.cycleMs, onPhaseChange]);
 
-  const currentPose = animated ? lerpPose(scene.start, scene.end, phaseT) : scene.end;
+  const phaseT = animState.t;
+  const currentPose = animated || manualT !== null ? lerpPose(scene.start, scene.end, phaseT) : scene.end;
   const arrowMarkerId = `arr-${uid}`;
   const arrowStartMarkerId = `arrs-${uid}`;
+
+  // Dynamic floor shadow tracks athlete pelvis X smoothly
+  const shadowCx = Math.max(90, Math.min(270, currentPose.pelvis[0]));
 
   return (
     <svg
       viewBox="0 0 360 300"
       className={`block h-full w-full select-none ${className}`}
       role="img"
-      aria-label={`Ilustrație exercițiu ${sceneId}`}
+      aria-label={`Animație exercițiu ${sceneId}`}
     >
       <defs>
-        <radialGradient id={`bg-${uid}`} cx="50%" cy="46%" r="60%">
-          <stop offset="0%" stopColor="#FDFBF4" />
-          <stop offset="100%" stopColor="#F4ECD9" />
+        {/* Clean Modern Athletic Studio Backdrop */}
+        <radialGradient id={`bg-${uid}`} cx="50%" cy="38%" r="68%">
+          <stop offset="0%" stopColor="#FAFDFC" />
+          <stop offset="68%" stopColor="#EFF6F4" />
+          <stop offset="100%" stopColor="#E1ECE9" />
         </radialGradient>
+
+        {/* Subtle Studio Ceiling Spotlight */}
+        <radialGradient id={`spot-${uid}`} cx="50%" cy="0%" r="62%">
+          <stop offset="0%" stopColor="#61CF93" stopOpacity="0.14" />
+          <stop offset="60%" stopColor="#2F95B8" stopOpacity="0.05" />
+          <stop offset="100%" stopColor="#2F95B8" stopOpacity="0" />
+        </radialGradient>
+
+        {/* Sculpted Skin Shading Gradients */}
+        <linearGradient id={`skinNear-${uid}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#F5D3B4" />
+          <stop offset="100%" stopColor="#DFAC84" />
+        </linearGradient>
+        <linearGradient id={`skinFar-${uid}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#DFB38F" />
+          <stop offset="100%" stopColor="#C4916B" />
+        </linearGradient>
+
+        {/* Cronica Performance Techwear Tee */}
+        <linearGradient id={`shirtNear-${uid}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#2E856E" />
+          <stop offset="100%" stopColor="#1B5246" />
+        </linearGradient>
+        <linearGradient id={`shirtFar-${uid}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#206050" />
+          <stop offset="100%" stopColor="#153E35" />
+        </linearGradient>
+
+        {/* Deep Slate Performance Shorts */}
+        <linearGradient id={`shortsNear-${uid}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#324042" />
+          <stop offset="100%" stopColor="#1B2426" />
+        </linearGradient>
+        <linearGradient id={`shortsFar-${uid}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#243032" />
+          <stop offset="100%" stopColor="#151D1E" />
+        </linearGradient>
+
+        {/* Equipment Materials */}
+        <linearGradient id={`matGrad-${uid}`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#36846F" />
+          <stop offset="50%" stopColor="#469D85" />
+          <stop offset="100%" stopColor="#2F7562" />
+        </linearGradient>
+        <linearGradient id={`padGrad-${uid}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#3F4C4B" />
+          <stop offset="100%" stopColor="#212A29" />
+        </linearGradient>
+        <linearGradient id={`steelGrad-${uid}`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#A6B5B1" />
+          <stop offset="50%" stopColor="#D2DFDC" />
+          <stop offset="100%" stopColor="#7C8D89" />
+        </linearGradient>
+
+        {/* Glowing Anatomical Muscle Activation Radial Gradient */}
+        <radialGradient id={`muscleGlow-${uid}`} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#FF6B4A" stopOpacity="0.85" />
+          <stop offset="60%" stopColor="#E06D53" stopOpacity="0.38" />
+          <stop offset="100%" stopColor="#E06D53" stopOpacity="0" />
+        </radialGradient>
+
+        {/* Crisp Arrowhead Markers */}
         <marker
           id={arrowMarkerId}
           viewBox="0 0 10 10"
           refX="7"
           refY="5"
-          markerWidth={compact ? 5 : 6}
-          markerHeight={compact ? 5 : 6}
+          markerWidth={compact ? 5 : 6.2}
+          markerHeight={compact ? 5 : 6.2}
           orient="auto-start-reverse"
         >
-          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#C6583C" />
+          <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#E06D53" />
         </marker>
         <marker
           id={arrowStartMarkerId}
           viewBox="0 0 10 10"
           refX="3"
           refY="5"
-          markerWidth={compact ? 5 : 6}
-          markerHeight={compact ? 5 : 6}
+          markerWidth={compact ? 5 : 6.2}
+          markerHeight={compact ? 5 : 6.2}
           orient="auto"
         >
-          <path d="M 9 1.5 L 1.5 5 L 9 8.5 z" fill="#C6583C" />
+          <path d="M 9 1.5 L 1.2 5 L 9 8.5 z" fill="#E06D53" />
         </marker>
       </defs>
 
-      {/* Warm Parchment Handbook Card Background (matches Wave 1 JPEGs!) */}
+      {/* Studio Background & Ambient Spotlight */}
       <rect x="0" y="0" width="360" height="300" fill={`url(#bg-${uid})`} />
+      <rect x="0" y="0" width="360" height="300" fill={`url(#spot-${uid})`} />
 
-      {/* Ground Soft Shadow */}
-      <ellipse cx="180" cy="264" rx="112" ry="8" fill="#DFD3BC" opacity="0.7" />
+      {/* Grounded Dynamic Floor Shadow */}
+      <ellipse cx={shadowCx} cy="265" rx="92" ry="7.5" fill="#183A32" opacity="0.11" />
+      <ellipse cx={shadowCx} cy="265" rx="52" ry="4" fill="#183A32" opacity="0.12" />
 
-      {/* Home Equipment Props */}
-      {renderBackgroundProps(scene.props)}
+      {/* Detailed Home Equipment Props */}
+      {renderBackgroundProps(scene.props, uid, animState.u)}
 
-      {/* Ghosted Start Pose Reference */}
-      {renderAthletePose(scene.start, scene.props, [], true)}
+      {/* Clean Blueprint Start Reference Silhouette */}
+      {showGhost && renderAthletePose(scene.start, scene.props, [], uid, 0, true)}
 
-      {/* Solid Animated / Finish Pose */}
-      {renderAthletePose(currentPose, scene.props, scene.highlights, false)}
+      {/* Solid Animated Athlete with Sculpted Gradients & Dynamic Muscle Glow */}
+      {renderAthletePose(currentPose, scene.props, scene.highlights, uid, phaseT, false)}
 
-      {/* Curved Terracotta Motion Arrows */}
-      <g opacity={compact ? 0.9 : 0.95}>
+      {/* Explicit Neutral Spine / Alignment Blueprint Axis */}
+      {showGuides && !compact && renderPostureGuideOverlay(currentPose, phaseT)}
+
+      {/* Animated Luminous Motion Trajectory Arrows */}
+      <g opacity={compact ? 0.92 : 0.96}>
         {scene.arrows.map((a, idx) => (
-          <path
-            key={idx}
-            d={a.d}
-            fill="none"
-            stroke="#C6583C"
-            strokeWidth={compact ? 3.2 : 2.8}
-            strokeLinecap="round"
-            markerEnd={`url(#${arrowMarkerId})`}
-            markerStart={a.bidirectional ? `url(#${arrowStartMarkerId})` : undefined}
-          />
+          <g key={idx}>
+            {/* Soft terracotta aura rail */}
+            <path
+              d={a.d}
+              fill="none"
+              stroke="#E06D53"
+              strokeWidth={compact ? 5.2 : 6.2}
+              strokeLinecap="round"
+              opacity="0.18"
+            />
+            {/* Crisp animated directional flow line */}
+            <path
+              d={a.d}
+              fill="none"
+              stroke="#E06D53"
+              strokeWidth={compact ? 2.8 : 2.5}
+              strokeLinecap="round"
+              strokeDasharray={compact ? undefined : '7 4'}
+              strokeDashoffset={compact ? undefined : (-animState.u * 44).toFixed(1)}
+              markerEnd={`url(#${arrowMarkerId})`}
+              markerStart={a.bidirectional ? `url(#${arrowStartMarkerId})` : undefined}
+            />
+          </g>
         ))}
       </g>
+
+      {/* Razor-Thin Live Tempo Progress Bar Along Bottom Edge (Full View Only) */}
+      {!compact && (
+        <g>
+          <rect x="0" y="296" width="360" height="4" fill="#183A32" opacity="0.08" />
+          <rect
+            x="0"
+            y="296"
+            width={Math.max(4, phaseT * 360)}
+            height="4"
+            fill={animState.phase === 'peak' ? '#E06D53' : '#2E856E'}
+          />
+        </g>
+      )}
     </svg>
   );
 };

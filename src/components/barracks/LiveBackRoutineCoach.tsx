@@ -290,31 +290,35 @@ export const LiveBackRoutineCoach: React.FC<LiveBackRoutineCoachProps> = ({
 
       {/* GUIDED STEP-BY-STEP PLAYER (WHEN ACTIVE) */}
       {playerActive && currentStep ? (
-        <div className="space-y-3 rounded-2xl border-2 border-[#68B082] bg-[#1F2F25] p-4 text-[#FFFFFF] shadow-lg">
+        <div className="space-y-3 rounded-[26px] border border-white/15 bg-gradient-to-br from-[#163B32] via-[#1D4E44] to-[#1A394C] p-4 text-white shadow-[0_16px_38px_-14px_rgba(22,59,50,0.55)]">
           {/* Progress Segments */}
           <div className="flex gap-1">
             {steps.map((s, idx) => (
               <div
                 key={s.id}
-                className={`h-1.5 flex-1 rounded-full transition-all ${
-                  idx < stepIdx ? 'bg-[#7AD198]' : idx === stepIdx ? 'bg-[#E3AA64]' : 'bg-white/15'
+                className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
+                  idx < stepIdx
+                    ? 'bg-[#61CF93]'
+                    : idx === stepIdx
+                      ? 'bg-gradient-to-r from-[#FFE08A] to-[#F4977E]'
+                      : 'bg-white/15'
                 }`}
               />
             ))}
           </div>
 
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#9BE0B3] tabular-nums">
+            <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#9BEAC5] tabular-nums">
               Ex. {stepIdx + 1} / {steps.length} · {currentStep.equipmentTag}
             </span>
-            <span className="rounded-full bg-white/12 px-2 py-0.5 text-[10px] font-bold text-[#E3AA64]">
+            <span className="rounded-full bg-white/12 px-2.5 py-0.5 text-[10px] font-bold text-[#FFE08A]">
               Plan {planMode}
             </span>
           </div>
 
           <div>
             <h4 className="font-display text-base font-bold leading-snug text-white">{currentStep.name}</h4>
-            <div className="mt-0.5 text-xs font-bold text-[#F2CA7A]">
+            <div className="mt-0.5 text-xs font-bold text-[#FFE08A]">
               {planMode === 'B' && currentStep.planBPrescription
                 ? currentStep.planBPrescription
                 : currentStep.prescription}
@@ -327,17 +331,18 @@ export const LiveBackRoutineCoach: React.FC<LiveBackRoutineCoachProps> = ({
             onClick={() =>
               onOpenVisualGuide?.(resolveExerciseGuide(currentStep.id, currentStep.name), currentStep.name)
             }
-            className="relative block w-full overflow-hidden rounded-2xl border border-[#D3CEC2]/60 bg-[#FFFFFF] shadow-inner transition hover:brightness-[0.98]"
-            title="Apasă pentru ghidul detaliat în 3 pași"
+            className="group relative block w-full overflow-hidden rounded-2xl border border-white/20 bg-[#EFF6F4] shadow-md transition hover:brightness-[0.99]"
+            title="Apasă pentru ghidul detaliat cu control pas-cu-pas"
           >
             <div className="aspect-[6/4] w-full">
               <ExerciseVisualFrame
                 guide={resolveExerciseGuide(currentStep.id, currentStep.name)}
                 animated
+                showGuides
               />
             </div>
-            <span className="pointer-events-none absolute bottom-1.5 right-2 rounded-full bg-[#1E2925]/80 px-2 py-0.5 text-[9.5px] font-bold text-[#E3AA64]">
-              Apasă pt. pași detaliați
+            <span className="pointer-events-none absolute bottom-2 right-2 rounded-full bg-[#163B32]/88 px-2.5 py-1 text-[10px] font-bold text-[#A8EED0] shadow backdrop-blur-xs">
+              Apasă pt. pași & control viteză
             </span>
           </button>
 

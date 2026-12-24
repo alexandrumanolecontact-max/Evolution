@@ -25,7 +25,12 @@ import {
 } from '../../../data/workoutPlan2027';
 import { calculatePlateLoading } from '../../../engine/plateCalculator';
 import { playGentleChime } from '../../../lib/chime';
+import type { ExerciseVisualGuide } from '../../../data/exerciseGuides';
 import type { DailyLog, LoggedExercise } from '../../../types/cronica';
+import {
+  ExerciseGuideModal,
+  ExerciseGuideThumbButton,
+} from '../../barracks/ExerciseGuideModal';
 import { SmoothCollapse } from '../SmoothCollapse';
 import type { AppTabId } from '../TodayDashboard';
 
@@ -48,6 +53,10 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
   const [workoutExChecked, setWorkoutExChecked] = useState<Record<string, boolean>>({});
   const [weightOverrides, setWeightOverrides] = useState<Record<string, number>>({});
   const [kneePainFree, setKneePainFree] = useState(true);
+  const [activeGuide, setActiveGuide] = useState<{
+    guide: ExerciseVisualGuide;
+    title?: string;
+  } | null>(null);
 
   const [timerLabel, setTimerLabel] = useState<string | null>(null);
   const [timerSecLeft, setTimerSecLeft] = useState(0);
@@ -348,7 +357,7 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
                         onClick={() =>
                           setBackChecked((prev) => ({ ...prev, [ex.id]: !prev[ex.id] }))
                         }
-                        className={`mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border transition ${
+                        className={`mt-1 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border transition ${
                           done
                             ? 'animate-check-pop border-[#38A169] bg-[#38A169] text-white'
                             : 'border-[#D3CEC2] dark:border-[#58655E]'
@@ -356,6 +365,12 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
                       >
                         {done && <Check className="h-3 w-3 stroke-[3]" />}
                       </button>
+                      <ExerciseGuideThumbButton
+                        exerciseId={ex.id}
+                        exerciseName={ex.name}
+                        size="sm"
+                        onOpen={(guide, title) => setActiveGuide({ guide, title })}
+                      />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-baseline justify-between gap-2">
                           <span
@@ -504,7 +519,7 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
                                 [p.spec.id]: !prev[p.spec.id],
                               }))
                             }
-                            className={`mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border transition ${
+                            className={`mt-1 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border transition ${
                               done
                                 ? 'animate-check-pop border-[#38A169] bg-[#38A169] text-white'
                                 : 'border-[#D3CEC2] dark:border-[#58655E]'
@@ -512,6 +527,13 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
                           >
                             {done && <Check className="h-3 w-3 stroke-[3]" />}
                           </button>
+
+                          <ExerciseGuideThumbButton
+                            exerciseId={p.spec.id}
+                            exerciseName={p.spec.name}
+                            size="sm"
+                            onOpen={(guide, title) => setActiveGuide({ guide, title })}
+                          />
 
                           <div className="min-w-0 flex-1">
                             <div className="flex items-baseline justify-between gap-2">
@@ -744,7 +766,7 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
                         onClick={() =>
                           setKneeChecked((prev) => ({ ...prev, [drill.id]: !prev[drill.id] }))
                         }
-                        className={`mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border transition ${
+                        className={`mt-1 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border transition ${
                           done
                             ? 'animate-check-pop border-[#38A169] bg-[#38A169] text-white'
                             : 'border-[#D3CEC2] dark:border-[#58655E]'
@@ -752,6 +774,12 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
                       >
                         {done && <Check className="h-3 w-3 stroke-[3]" />}
                       </button>
+                      <ExerciseGuideThumbButton
+                        exerciseId={drill.id}
+                        exerciseName={drill.name}
+                        size="sm"
+                        onOpen={(guide, title) => setActiveGuide({ guide, title })}
+                      />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-baseline justify-between gap-2">
                           <span
@@ -820,6 +848,12 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
           </div>
         )}
       </div>
+
+      <ExerciseGuideModal
+        guide={activeGuide?.guide ?? null}
+        displayTitle={activeGuide?.title}
+        onClose={() => setActiveGuide(null)}
+      />
     </section>
   );
 };

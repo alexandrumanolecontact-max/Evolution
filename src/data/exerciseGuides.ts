@@ -44,6 +44,7 @@ export const EXERCISE_GUIDES: Record<string, ExerciseVisualGuide> = {
     equipment: 'Bancă 0° · 2 gantere',
     muscles: ['Piept (pectoral)', 'Umeri anteriori', 'Triceps'],
     imagePath: IMG('db_flat_press'),
+    sceneId: 'db_flat_press',
     steps: [
       'Așază-te pe spate pe banca orizontală cu tălpile bine fixate pe podea și omoplații strânși sub tine.',
       'Coboară controlat ganterele lângă linia pieptului, păstrând coatele la ~45° față de trunchi (nu în T larg).',
@@ -59,6 +60,7 @@ export const EXERCISE_GUIDES: Record<string, ExerciseVisualGuide> = {
     equipment: 'Bancă 30° · 2 gantere',
     muscles: ['Piept superior', 'Umeri anteriori', 'Triceps'],
     imagePath: IMG('db_incline_press'),
+    sceneId: 'db_incline_press',
     steps: [
       'Reglează spătarul băncii la 30°, lipește spatele și strânge ușor omoplații.',
       'Coboară ganterele controlat (2–3s) spre partea superioară a pieptului, coatele ușor în față la ~45°.',
@@ -74,6 +76,7 @@ export const EXERCISE_GUIDES: Record<string, ExerciseVisualGuide> = {
     equipment: 'Saltea / Gantere (deficit)',
     muscles: ['Piept', 'Triceps', 'Umeri', 'Core'],
     imagePath: IMG('pushups'),
+    sceneId: 'pushups',
     steps: [
       'Poziționează palmele puțin mai lat decât umerii și întinde corpul ca o scândură rigidă (abdomen & fesieri încordați).',
       'Coboară controlat pieptul spre podea păstrând coatele la ~45° pe lângă corp (nu lăsa bazinul să atârne).',
@@ -89,6 +92,7 @@ export const EXERCISE_GUIDES: Record<string, ExerciseVisualGuide> = {
     equipment: 'Bancă 0° + Saltea',
     muscles: ['Piept superior', 'Umeri anteriori', 'Triceps', 'Core'],
     imagePath: IMG('decline_pushups'),
+    sceneId: 'decline_pushups',
     steps: [
       'Așază vârfurile picioarelor pe bancă și palmele pe saltea sub linia umerilor, menținând trunchiul perfect drept.',
       'Încordează abdomenul și coboară controlat pieptul spre podea cu coatele la ~45°.',
@@ -104,6 +108,7 @@ export const EXERCISE_GUIDES: Record<string, ExerciseVisualGuide> = {
     equipment: 'Bancă 80° · 2 gantere',
     muscles: ['Umeri (deltoid anterior/lateral)', 'Triceps', 'Trapez superior'],
     imagePath: IMG('db_seated_ohp'),
+    sceneId: 'db_seated_ohp',
     steps: [
       'Stai sprijinit cu spatele pe banca ridicată la ~80°, tălpile ferme pe podea și abdomenul încordat.',
       'Pornește cu ganterele la nivelul urechilor, coatele ușor aduse în față (30° în planul omoplatului).',
@@ -119,6 +124,7 @@ export const EXERCISE_GUIDES: Record<string, ExerciseVisualGuide> = {
     equipment: 'Saltea / Bancă',
     muscles: ['Umeri (deltoizi)', 'Triceps', 'Piept superior'],
     imagePath: IMG('pike_pushups'),
+    sceneId: 'pike_pushups',
     steps: [
       'Ridică șoldurile sus formând un „V” inversat (picioarele aproape întinse, palmele pe saltea la lățimea umerilor).',
       'Îndoaie coatele și coboară fruntea ușor ÎNAINTEA liniei palmelor (formând un triunghi, nu drept între palme).',
@@ -134,6 +140,7 @@ export const EXERCISE_GUIDES: Record<string, ExerciseVisualGuide> = {
     equipment: 'Bancă 30° · 2 gantere',
     muscles: ['Piept (întindere pectorală)', 'Umeri anteriori'],
     imagePath: IMG('db_chest_fly'),
+    sceneId: 'db_chest_fly',
     steps: [
       'Întinde-te pe banca la 30° cu ganterele sus deasupra pieptului, palmele orientate una spre alta și coatele ușor îndoite (15–20°).',
       'Deschide brațele larg lateral într-un arc controlat (3s) până simți o întindere confortabilă în piept.',
@@ -149,6 +156,7 @@ export const EXERCISE_GUIDES: Record<string, ExerciseVisualGuide> = {
     equipment: 'Ganterele fixe 2 kg',
     muscles: ['Deltoid lateral (lățime umeri)'],
     imagePath: IMG('db_lat_raise'),
+    sceneId: 'db_lat_raise',
     steps: [
       'Stai în picioare drept cu ganterele fixe de 2 kg lângă coapse, coatele foarte ușor îndoite.',
       'Ridică brațele lateral (ușor aduse 15° în față) până ajung paralele cu podeaua, fără balans din spate.',
@@ -164,6 +172,7 @@ export const EXERCISE_GUIDES: Record<string, ExerciseVisualGuide> = {
     equipment: 'Bancă 30° · Ganterele fixe 2 kg',
     muscles: ['Deltoid posterior', 'Romboizi', 'Trapez mediu (postură)'],
     imagePath: IMG('db_rear_delt_fly'),
+    sceneId: 'db_rear_delt_fly',
     steps: [
       'Așază-te cu pieptul lipit de banca înclinată la 30°, picioarele sprijinite în spate, brațele atârnând vertical cu ganterele de 2 kg.',
       'Ridică brațele larg lateral (palmele spre podea sau ușor spre interior) strângând omoplații în spate.',
@@ -179,6 +188,7 @@ export const EXERCISE_GUIDES: Record<string, ExerciseVisualGuide> = {
     equipment: 'Bancă 0° · Bara în Z',
     muscles: ['Triceps (toate cele 3 capete)'],
     imagePath: IMG('ez_skullcrusher'),
+    sceneId: 'ez_skullcrusher',
     steps: [
       'Întinde-te pe banca orizontală ținând bara Z cu priză interioară, brațele ușor înclinate spre spate (10° dincolo de verticală).',
       'Păstrând coatele complet fixe, îndoaie doar antebrațele și coboară bara controlat spre frunte / creștet.',
@@ -194,6 +204,7 @@ export const EXERCISE_GUIDES: Record<string, ExerciseVisualGuide> = {
     equipment: 'Bancă 80° · Bara în Z',
     muscles: ['Triceps (capul lung — întindere maximă)'],
     imagePath: IMG('ez_overhead_tricep'),
+    sceneId: 'ez_overhead_tricep',
     steps: [
       'Stai cu spatele sprijinit pe banca la 80° și ridică bara Z deasupra capului cu priză interioară.',
       'Ținând coatele orientate în față (nu larg lateral), coboară bara lent în spatele capului până la întindere completă.',
@@ -209,6 +220,7 @@ export const EXERCISE_GUIDES: Record<string, ExerciseVisualGuide> = {
     equipment: 'Bancă 0° · 1 ganteră grea',
     muscles: ['Piept', 'Triceps', 'Core anti-rotație'],
     imagePath: IMG('db_one_arm_press'),
+    sceneId: 'db_one_arm_press',
     steps: [
       'Întinde-te pe banca orizontală cu o singură ganteră grea într-o mână; cealaltă mână stă pe abdomen/șold pentru echilibru.',
       'Încordează tare abdomenul și tălpile ca să nu te rotești pe bancă, apoi coboară gantera controlat lângă piept.',
@@ -224,6 +236,7 @@ export const EXERCISE_GUIDES: Record<string, ExerciseVisualGuide> = {
     equipment: 'Bancă 0° · 1 ganteră',
     muscles: ['Marele dorsal (spate)', 'Romboizi', 'Biceps', 'Postură'],
     imagePath: IMG('db_one_arm_row'),
+    sceneId: 'db_one_arm_row',
     steps: [
       'Sprijină palma și genunchiul stâng pe banca orizontală, piciorul drept ferm pe podea, spatele perfect drept paralel cu solul.',
       'Trage gantera cu mâna dreaptă în sus și ușor ÎNAPOI spre buzunarul șoldului (nu drept spre umăr).',
@@ -239,6 +252,7 @@ export const EXERCISE_GUIDES: Record<string, ExerciseVisualGuide> = {
     equipment: 'Bara în Z',
     muscles: ['Spate mediu & superior', 'Dorsali', 'Biceps', 'Erectori spinali'],
     imagePath: IMG('ez_bent_row'),
+    sceneId: 'ez_bent_row',
     steps: [
       'Îndoaie ușor genunchii și apleacă trunchiul din șolduri la ~45°, păstrând coloana perfect dreaptă și pieptul deschis.',
       'Prinde bara Z confortabil (priză pronată sau semi-supinată) și trage-o spre buric/coastele inferioare.',
@@ -254,6 +268,7 @@ export const EXERCISE_GUIDES: Record<string, ExerciseVisualGuide> = {
     equipment: 'Bancă 30° · 2 gantere',
     muscles: ['Spate superior & mediu', 'Romboizi', 'Dorsali'],
     imagePath: IMG('db_chest_supported_row'),
+    sceneId: 'db_chest_supported_row',
     steps: [
       'Întinde-te cu pieptul sprijinit de banca la 30° (zero presiune pe lombar!), ținând cele 2 gantere vertical sub umeri.',
       'Trage ambele gantere în sus spre coaste, ducând coatele înapoi și strângând omoplații.',
@@ -269,6 +284,7 @@ export const EXERCISE_GUIDES: Record<string, ExerciseVisualGuide> = {
     equipment: 'Bancă 0° · 1 ganteră sau Bara Z',
     muscles: ['Dorsali', 'Cutie toracică / mobilitate umeri', 'Piept'],
     imagePath: IMG('db_pullover'),
+    sceneId: 'db_pullover',
     steps: [
       'Întinde-te pe spate pe banca orizontală cu tălpile pe podea și ține o ganteră vertical cu ambele mâini deasupra pieptului.',
       'Cu coatele foarte ușor îndoite și abdomenul strâns (coastele jos), coboară greutatea într-un arc larg în spatele capului.',
@@ -284,6 +300,7 @@ export const EXERCISE_GUIDES: Record<string, ExerciseVisualGuide> = {
     equipment: 'Bara în Z',
     muscles: ['Biceps', 'Brahial', 'Antebrațe'],
     imagePath: IMG('ez_bicep_curl'),
+    sceneId: 'ez_bicep_curl',
     steps: [
       'Stai drept, prinde bara Z pe zonele înclinate naturale (protejează încheieturile) și lipește coatele pe lângă coaste.',
       'Ridică bara controlat spre umeri fără să balansezi spatele sau să duci coatele mult în față.',
@@ -299,6 +316,7 @@ export const EXERCISE_GUIDES: Record<string, ExerciseVisualGuide> = {
     equipment: '2 gantere',
     muscles: ['Brahioradial (antebraț)', 'Brahial', 'Biceps'],
     imagePath: IMG('db_hammer_curl'),
+    sceneId: 'db_hammer_curl',
     steps: [
       'Stai drept cu ganterele lângă coapse, palmele orientate una spre alta (degetele mari în sus — priză neutră).',
       'Flexează coatele ridicând ganterele spre umeri, menținând coatele fixe pe lângă corp.',
@@ -314,6 +332,7 @@ export const EXERCISE_GUIDES: Record<string, ExerciseVisualGuide> = {
     equipment: 'Bancă 45° · 2 gantere',
     muscles: ['Biceps (capul lung — întindere profundă)'],
     imagePath: IMG('db_incline_curl'),
+    sceneId: 'db_incline_curl',
     steps: [
       'Așază spătarul la 45° și lasă brațele să atârne vertical ușor în spatele liniei trunchiului, palmele în față.',
       'Ridică ganterele menținând coatele trase ușor în spate (nu le împinge în față!).',
@@ -329,6 +348,7 @@ export const EXERCISE_GUIDES: Record<string, ExerciseVisualGuide> = {
     equipment: 'Bancă 0° · Bara în Z',
     muscles: ['Antebrațe (flexori / extensori)', 'Forță priză'],
     imagePath: IMG('ez_forearm_curl'),
+    sceneId: 'ez_forearm_curl',
     steps: [
       'Stai pe marginea băncii și sprijină antebrațele pe coapse, cu încheieturile trecând ușor peste genunchi.',
       'Coboară controlat bara Z din încheieturi (fără să scapi priza), apoi flexează ferm încheieturile în sus.',
@@ -344,6 +364,7 @@ export const EXERCISE_GUIDES: Record<string, ExerciseVisualGuide> = {
     equipment: 'Bancă 0° · 1 ganteră (sau fără greutate)',
     muscles: ['Cvadriceps', 'Fesieri', 'Core'],
     imagePath: IMG('box_squat'),
+    sceneId: 'box_squat',
     steps: [
       'Stai cu spatele la bancă, picioarele puțin mai late decât umerii, vârfurile orientate ușor spre exterior (~15°) și o ganteră strânsă la piept.',
       'Împinge șoldurile înapoi și coboară controlat (2–3s) până atingi ușor banca — GENUNCHII merg strict pe direcția vârfurilor!',
@@ -359,6 +380,7 @@ export const EXERCISE_GUIDES: Record<string, ExerciseVisualGuide> = {
     equipment: '1 ganteră grea (opțional discuri 1 kg sub călcâie)',
     muscles: ['Cvadriceps', 'Fesieri', 'Core'],
     imagePath: IMG('goblet_squat'),
+    sceneId: 'goblet_squat',
     steps: [
       'Ține o ganteră vertical lipită de piept cu coatele în jos, picioarele la lățimea umerilor, vârfurile ușor deschise.',
       'Coboară lent (3–4s) cu pieptul sus și genunchii urmând exact linia degetului 2–3 de la picioare, până la paralelă.',
@@ -374,6 +396,7 @@ export const EXERCISE_GUIDES: Record<string, ExerciseVisualGuide> = {
     equipment: 'Bara în Z (sau 2 gantere)',
     muscles: ['Ischiogambieri (biceps femural)', 'Fesieri', 'Spate inferior'],
     imagePath: IMG('db_rdl'),
+    sceneId: 'db_rdl',
     steps: [
       'Stai cu picioarele la lățimea șoldurilor, genunchii foarte ușor deblocați (10–15°, ficși pe toată mișcarea) și bara Z lipită de coapse.',
       'Împinge șoldurile ORIZONTAL înapoi (ca să închizi o ușă cu fundul) menținând spatele 100% drept; bara alunecă lipită de picioare până la mijlocul tibiei.',
@@ -389,6 +412,7 @@ export const EXERCISE_GUIDES: Record<string, ExerciseVisualGuide> = {
     equipment: 'Bara în Z sau 2 gantere',
     muscles: ['Ischiogambieri', 'Fesieri (corectare asimetrii stânga-dreapta)'],
     imagePath: IMG('b_stance_rdl'),
+    sceneId: 'b_stance_rdl',
     steps: [
       'Așază piciorul de lucru plat în față și piciorul din spate ușor retras pe vârf (doar 20% greutate, ca o crică de echilibru).',
       'Păstrând 80% din greutate pe piciorul din față și spatele perfect drept, împinge șoldul înapoi coborând greutatea pe lângă tibia din față.',
