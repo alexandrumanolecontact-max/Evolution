@@ -24,8 +24,10 @@ import { NarrativeChronicleView } from '../chronicle/NarrativeChronicleView';
 import { TimeCapsulesView } from '../chronicle/TimeCapsulesView';
 import { TavernaView } from '../chronicle/TavernaView';
 import { StatsDashboardView } from '../chronicle/StatsDashboardView';
+import { ConstellationSkyCard } from '../ios/ConstellationSkyCard';
 
 export type ChronicleTabId =
+  | 'sky'
   | 'stats'
   | 'chronicler'
   | 'capsules'
@@ -41,8 +43,9 @@ export type ChronicleTabId =
 
 export const ChronicleModule: React.FC<{
   initialTab?: ChronicleTabId;
+  initialTabNonce?: number;
   onNavigateBuilding?: (id: BuildingId) => void;
-}> = ({ initialTab, onNavigateBuilding }) => {
+}> = ({ initialTab, initialTabNonce, onNavigateBuilding }) => {
   const {
     state,
     city,
@@ -57,7 +60,7 @@ export const ChronicleModule: React.FC<{
 
   useEffect(() => {
     if (initialTab) setTab(initialTab);
-  }, [initialTab]);
+  }, [initialTab, initialTabNonce]);
 
   const readyCapsulesCount = useMemo(
     () => (state.timeCapsules || []).filter((c) => !c.openedAt && c.unlockDate <= todayISO).length,
@@ -196,6 +199,7 @@ export const ChronicleModule: React.FC<{
     { id: ChronicleTabId; label: string }[]
   > = {
     stats_group: [
+      { id: 'sky', label: '✨ Cerul Tău' },
       { id: 'stats', label: 'Statistici' },
       { id: 'insights', label: 'Insights' },
       { id: 'measurements', label: 'Corp' },
@@ -279,6 +283,16 @@ export const ChronicleModule: React.FC<{
           </div>
         )}
       </div>
+
+      {/* LIVING SKY MOTIVATION SANCTUARY */}
+      {tab === 'sky' && (
+        <div key="sky" className="animate-view-enter">
+          <ConstellationSkyCard
+            variant="full"
+            onJumpToDate={() => onNavigateBuilding?.('citadel')}
+          />
+        </div>
+      )}
 
       {/* v7.0 RPG QUANTIFIED-SELF STATISTICS & CHARTS CENTER */}
       {tab === 'stats' && <StatsDashboardView />}

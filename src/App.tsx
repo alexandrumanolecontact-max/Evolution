@@ -150,6 +150,7 @@ const IosWorkspace: React.FC = () => {
   const [activeTab, setActiveTab] = useState<AppTabId>('today');
   const [lifeSubTab, setLifeSubTab] = useState<LifeSubTabId>('career');
   const [progressInitialTab, setProgressInitialTab] = useState<ChronicleTabId | undefined>(undefined);
+  const [progressTabNonce, setProgressTabNonce] = useState(0);
   const [quickTool, setQuickTool] = useState<SecondaryModuleId | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [levelModalOpen, setLevelModalOpen] = useState(false);
@@ -164,6 +165,7 @@ const IosWorkspace: React.FC = () => {
     }
     if (tab === 'progress' && subTab) {
       setProgressInitialTab(subTab as ChronicleTabId);
+      setProgressTabNonce((n) => n + 1);
     }
     scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
@@ -562,6 +564,16 @@ const IosWorkspace: React.FC = () => {
                 <div className="animate-card-rise stagger-2 no-scrollbar flex items-center gap-2 overflow-x-auto pb-0.5">
                   <button
                     type="button"
+                    onClick={() => {
+                      setProgressInitialTab('sky');
+                      setProgressTabNonce((n) => n + 1);
+                    }}
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#7269C4]/25 bg-[#7269C4]/10 px-3.5 py-2 text-xs font-semibold text-[#5249A2] transition hover:bg-[#7269C4]/18 active:scale-95 dark:border-[#A39CE8]/25 dark:bg-[#A39CE8]/15 dark:text-[#BDB7F4]"
+                  >
+                    <Sparkles className="h-3.5 w-3.5 text-[#7269C4] dark:text-[#A39CE8]" /> Cerul Tău
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => setQuickTool('blacksmith')}
                     className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#E06D53]/25 bg-[#E06D53]/10 px-3.5 py-2 text-xs font-semibold text-[#B84A32] transition hover:bg-[#E06D53]/18 active:scale-95 dark:border-[#EE8F78]/25 dark:bg-[#EE8F78]/15 dark:text-[#F4A693]"
                   >
@@ -586,6 +598,7 @@ const IosWorkspace: React.FC = () => {
                 <div className="ios-module-scope animate-card-rise stagger-3">
                   <ChronicleModule
                     initialTab={progressInitialTab}
+                    initialTabNonce={progressTabNonce}
                     onNavigateBuilding={(b) => {
                       if (b === 'citadel') handleOpenTab('today');
                       else if (b === 'apothecary') handleOpenTab('nutrition');

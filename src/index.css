@@ -299,6 +299,61 @@
   }
 }
 
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes auroraDrift {
+  0%, 100% {
+    transform: translateX(-18px) scaleY(1);
+    opacity: 0.62;
+  }
+  50% {
+    transform: translateX(22px) scaleY(1.08);
+    opacity: 0.92;
+  }
+}
+
+@keyframes shootingStarGlide {
+  0%, 72% {
+    transform: translate(0px, 0px);
+    opacity: 0;
+  }
+  76% {
+    opacity: 1;
+  }
+  88% {
+    transform: translate(155px, 62px);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(155px, 62px);
+    opacity: 0;
+  }
+}
+
+@keyframes beaconRingPulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.78;
+  }
+  70% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
 @keyframes sparkleBurst {
   0% {
     opacity: 1;
@@ -373,6 +428,28 @@
 
 .animate-wave-slow {
   animation: waveFlow 7s linear infinite;
+}
+
+.animate-star-twinkle {
+  animation: starTwinkle 3.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.animate-aurora-drift {
+  animation: auroraDrift 9.5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.animate-shooting-star {
+  animation: shootingStarGlide 7.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+}
+
+.animate-beacon-pulse {
+  animation: beaconRingPulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 .animate-wave-reverse {

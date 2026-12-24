@@ -22,6 +22,7 @@ import { computeOnThisDayMemories } from '../../engine/chroniclerEngine';
 import { formatCompactDateRo } from '../ActiveDateBar';
 import { DailyTelemetryCard } from '../citadel/DailyTelemetryCard';
 import { DailyHeroCard } from './DailyHeroCard';
+import { ConstellationSkyCard } from './ConstellationSkyCard';
 import { SmoothCollapse } from './SmoothCollapse';
 import { DailyPrepAndScheduleBlock } from './daily/DailyPrepAndScheduleBlock';
 import { DailyFitnessBlock } from './daily/DailyFitnessBlock';
@@ -226,6 +227,14 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
           onActivateVacation={() => {
             if (!isVacation) toggleVacationMode(activeDate);
           }}
+        />
+      </div>
+
+      {/* 2A. LIVING SKY MOTIVATION SANCTUARY (COMPACT LIVE CONSTELLATION) */}
+      <div className="animate-card-rise stagger-3">
+        <ConstellationSkyCard
+          variant="compact"
+          onOpenFullSky={() => onOpenTab('progress', 'sky')}
         />
       </div>
 
