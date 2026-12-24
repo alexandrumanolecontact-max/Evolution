@@ -96,8 +96,8 @@ export function computeDailyRings(state: CronicaState, dateISO: string): DailyRi
               ? 'Recuperare'
               : '0% Azi',
     detailLabel: moveParts.length > 0 ? moveParts.join(' · ') : 'Antrenament + 10 min Spate',
-    colorStart: '#FA114F',
-    colorEnd: '#FF4F7B',
+    colorStart: '#C96E5B',
+    colorEnd: '#DE8877',
     trackColor: 'rgba(250, 17, 79, 0.16)',
   };
 
@@ -122,7 +122,7 @@ export function computeDailyRings(state: CronicaState, dateISO: string): DailyRi
     closed: nutritionRaw >= 100,
     valueLabel: `${(waterMl / 1000).toFixed(1)}L · ${mealsCount}/4`,
     detailLabel: `${waterMl} ml apă · ${mealsCount}/4 mese${habits.no_junk ? ' · 0 junk ✓' : ''}`,
-    colorStart: '#28CD41',
+    colorStart: '#4E9671',
     colorEnd: '#8CEB34',
     trackColor: 'rgba(48, 209, 88, 0.16)',
   };
@@ -170,8 +170,8 @@ export function computeDailyRings(state: CronicaState, dateISO: string): DailyRi
     closed: mindRaw >= 100,
     valueLabel: `${habitsDone}/${habitsTotal}`,
     detailLabel: mindParts.join(' · '),
-    colorStart: '#007AFF',
-    colorEnd: '#32ADE6',
+    colorStart: '#3B7A69',
+    colorEnd: '#4C8FA6',
     trackColor: 'rgba(0, 122, 255, 0.16)',
   };
 

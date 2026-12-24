@@ -99,27 +99,27 @@ export const GuildModule: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* 1. Daily 3-Hour Work Progress Card */}
-      <div className="rounded-[24px] border border-[#E5E5EA] bg-[#FFFFFF] p-4 shadow-2xs">
+      <div className="rounded-[24px] border border-[#E4DFD4] bg-[#FFFFFF] p-4 shadow-2xs">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Clock className="h-4 w-4 text-[#FF9500]" />
-            <span className="font-display text-sm font-bold text-[#1C1C1E]">
+            <Clock className="h-4 w-4 text-[#C78A42]" />
+            <span className="font-display text-sm font-bold text-[#1E2623]">
               Ținta zilei: {activeLog.planMode === 'B' ? '45 min (Zi grea)' : '3 ore de lucru'}
             </span>
           </div>
-          <span className="font-display text-sm font-bold text-[#FF9500] tabular-nums">
+          <span className="font-display text-sm font-bold text-[#C78A42] tabular-nums">
             {formatHm(todayMinutes)} / {activeLog.planMode === 'B' ? '45m' : '3h'}
           </span>
         </div>
 
-        <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[#F2F2F7]">
+        <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[#EFECE4]">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-[#FF9500] to-[#34C759] transition-all duration-500"
+            className="h-full rounded-full bg-gradient-to-r from-[#C78A42] to-[#4E9671] transition-all duration-500"
             style={{ width: `${todayPct}%` }}
           />
         </div>
 
-        <div className="mt-2 flex items-center justify-between text-[11px] text-[#6E6E73] tabular-nums">
+        <div className="mt-2 flex items-center justify-between text-[11px] text-[#606B66] tabular-nums">
           <span>
             {remainingMin > 0
               ? `Mai rămân ${formatHm(remainingMin)} azi`
@@ -130,7 +130,7 @@ export const GuildModule: React.FC = () => {
       </div>
 
       {/* 2. Clean Dark iOS Focus Timer */}
-      <div className="rounded-[24px] border border-white/10 bg-[#1C1C1E] p-5 text-center text-white shadow-sm">
+      <div className="rounded-[24px] border border-white/10 bg-gradient-to-br from-[#21302A] to-[#17211D] p-5 text-center text-white shadow-sm">
         <div className="flex flex-wrap justify-center gap-1.5">
           {[
             { m: 15, label: '15m' },
@@ -145,7 +145,7 @@ export const GuildModule: React.FC = () => {
               onClick={() => selectPreset(p.m)}
               className={`rounded-full px-3 py-1 text-xs font-semibold tabular-nums transition ${
                 presetMin === p.m
-                  ? 'bg-[#007AFF] text-white'
+                  ? 'bg-[#3B7A69] text-white'
                   : 'bg-white/10 text-white/75 hover:bg-white/15'
               }`}
             >
@@ -164,7 +164,7 @@ export const GuildModule: React.FC = () => {
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder="Notiță opțională (poți lăsa gol)..."
-            className="w-full rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-xs text-white placeholder:text-white/45 outline-none focus:border-[#007AFF]"
+            className="w-full rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-xs text-white placeholder:text-white/45 outline-none focus:border-[#3B7A69]"
           />
         </div>
 
@@ -172,7 +172,7 @@ export const GuildModule: React.FC = () => {
           <button
             type="button"
             onClick={() => setRunning((r) => !r)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#007AFF] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0066D6]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#3B7A69] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#2E6455]"
           >
             {running ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
             {running ? 'Pauză' : 'Pornește'}
@@ -191,7 +191,7 @@ export const GuildModule: React.FC = () => {
           <button
             type="button"
             onClick={() => handleCompleteWork(presetMin)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#34C759] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#28B84D]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#4E9671] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#3E805E]"
           >
             <Check className="h-4 w-4" /> Loghează {presetMin}m
           </button>
@@ -199,28 +199,28 @@ export const GuildModule: React.FC = () => {
       </div>
 
       {/* 3. Last 7 Days Work Hours Chart */}
-      <div className="rounded-[24px] border border-[#E5E5EA] bg-[#FFFFFF] p-4">
-        <div className="mb-2 flex items-center justify-between text-xs font-bold text-[#1C1C1E]">
+      <div className="rounded-[24px] border border-[#E4DFD4] bg-[#FFFFFF] p-4">
+        <div className="mb-2 flex items-center justify-between text-xs font-bold text-[#1E2623]">
           <span>Ultimele 7 zile (ore de lucru)</span>
-          <span className="text-[11px] font-medium text-[#8E8E93]">Țintă: 3h / zi</span>
+          <span className="text-[11px] font-medium text-[#848F8A]">Țintă: 3h / zi</span>
         </div>
         <div className="h-36 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={last7DaysData} margin={{ top: 8, right: 6, left: -24, bottom: 0 }}>
-              <XAxis dataKey="day" tick={{ fontSize: 10, fill: '#8E8E93' }} />
-              <YAxis tick={{ fontSize: 10, fill: '#8E8E93' }} domain={[0, (max: number) => Math.max(3.5, Math.ceil(max))]} />
+              <XAxis dataKey="day" tick={{ fontSize: 10, fill: '#848F8A' }} />
+              <YAxis tick={{ fontSize: 10, fill: '#848F8A' }} domain={[0, (max: number) => Math.max(3.5, Math.ceil(max))]} />
               <Tooltip
                 formatter={(v: number) => [`${v} ore`, 'Lucru']}
                 contentStyle={{
-                  backgroundColor: '#1C1C1E',
+                  backgroundColor: '#1E2623',
                   border: 'none',
                   borderRadius: '10px',
                   color: '#FFFFFF',
                   fontSize: '11px',
                 }}
               />
-              <ReferenceLine y={3} stroke="#34C759" strokeDasharray="3 3" />
-              <Bar dataKey="ore" fill="#FF9500" radius={[6, 6, 0, 0]} />
+              <ReferenceLine y={3} stroke="#4E9671" strokeDasharray="3 3" />
+              <Bar dataKey="ore" fill="#C78A42" radius={[6, 6, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -229,21 +229,21 @@ export const GuildModule: React.FC = () => {
       {/* 4. Recent Work Sessions (Clean, No Project Categories) */}
       {state.deepWorkSessions.length > 0 && (
         <div className="space-y-1.5">
-          <h4 className="px-1 font-display text-xs font-bold uppercase text-[#6E6E73]">
+          <h4 className="px-1 font-display text-xs font-bold uppercase text-[#606B66]">
             Sesiuni Recente
           </h4>
           {state.deepWorkSessions.slice(0, 10).map((s) => (
             <div
               key={s.id}
-              className="flex items-center justify-between rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] px-3.5 py-2.5 text-xs"
+              className="flex items-center justify-between rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] px-3.5 py-2.5 text-xs"
             >
               <div className="min-w-0">
-                <div className="truncate font-semibold text-[#1C1C1E]">
+                <div className="truncate font-semibold text-[#1E2623]">
                   {s.goal || 'Sesiune de lucru'}
                 </div>
-                <div className="text-[11px] text-[#8E8E93] tabular-nums">{s.date}</div>
+                <div className="text-[11px] text-[#848F8A] tabular-nums">{s.date}</div>
               </div>
-              <span className="shrink-0 rounded-full bg-[#FF9500]/15 px-2.5 py-0.5 font-bold text-[#C86D00] tabular-nums">
+              <span className="shrink-0 rounded-full bg-[#C78A42]/15 px-2.5 py-0.5 font-bold text-[#8D5C21] tabular-nums">
                 {formatHm(s.durationMin)}
               </span>
             </div>

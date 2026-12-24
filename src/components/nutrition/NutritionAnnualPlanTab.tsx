@@ -77,13 +77,13 @@ export const NutritionAnnualPlanTab: React.FC<NutritionAnnualPlanTabProps> = ({
   return (
     <div className="space-y-3">
       {/* Week Selector S1..S52 */}
-      <div className="rounded-2xl border border-[#D1D1D6] bg-[#F2F2F7] p-3">
+      <div className="rounded-2xl border border-[#D3CEC2] bg-[#EFECE4] p-3">
         <div className="flex items-center justify-between gap-2">
           <button
             type="button"
             disabled={selectedWeek <= 1}
             onClick={() => onSelectWeek(Math.max(1, selectedWeek - 1))}
-            className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#D1D1D6] bg-white text-[#1C1C1E] disabled:opacity-40"
+            className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#D3CEC2] bg-white text-[#1E2623] disabled:opacity-40"
             aria-label="Săptămâna anterioară"
           >
             <ChevronLeft className="h-4 w-4" />
@@ -91,11 +91,11 @@ export const NutritionAnnualPlanTab: React.FC<NutritionAnnualPlanTabProps> = ({
 
           <div className="min-w-0 flex-1 text-center">
             <div className="flex items-center justify-center gap-1.5">
-              <CalendarDays className="h-3.5 w-3.5 shrink-0 text-[#248A3D]" />
+              <CalendarDays className="h-3.5 w-3.5 shrink-0 text-[#2D6A4E]" />
               <select
                 value={selectedWeek}
                 onChange={(e) => onSelectWeek(Number(e.target.value))}
-                className="w-full max-w-[235px] truncate rounded-lg border border-[#D1D1D6] bg-white px-2 py-1 text-xs font-extrabold text-[#1C1C1E]"
+                className="w-full max-w-[235px] truncate rounded-lg border border-[#D3CEC2] bg-white px-2 py-1 text-xs font-extrabold text-[#1E2623]"
                 aria-label="Alege săptămâna din an"
               >
                 {Array.from({ length: 52 }, (_, i) => i + 1).map((w) => (
@@ -105,9 +105,9 @@ export const NutritionAnnualPlanTab: React.FC<NutritionAnnualPlanTabProps> = ({
                 ))}
               </select>
             </div>
-            <div className="mt-1 text-[11px] font-semibold text-[#6E6E73]">
+            <div className="mt-1 text-[11px] font-semibold text-[#606B66]">
               {rotationPlan.nume} · Sezon:{' '}
-              <strong className="text-[#248A3D]">{season.nume}</strong> ({dateRange})
+              <strong className="text-[#2D6A4E]">{season.nume}</strong> ({dateRange})
             </div>
           </div>
 
@@ -115,23 +115,23 @@ export const NutritionAnnualPlanTab: React.FC<NutritionAnnualPlanTabProps> = ({
             type="button"
             disabled={selectedWeek >= 52}
             onClick={() => onSelectWeek(Math.min(52, selectedWeek + 1))}
-            className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#D1D1D6] bg-white text-[#1C1C1E] disabled:opacity-40"
+            className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#D3CEC2] bg-white text-[#1E2623] disabled:opacity-40"
             aria-label="Săptămâna următoare"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[#E5E5EA] pt-2 text-[10.5px] text-[#524438]">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[#E4DFD4] pt-2 text-[10.5px] text-[#524438]">
           <span>
-            <Sparkles className="mr-1 inline h-3 w-3 text-[#007AFF]" />
+            <Sparkles className="mr-1 inline h-3 w-3 text-[#3B7A69]" />
             {season.sfatSezon}
           </span>
           {selectedWeek !== currentWeekNum && (
             <button
               type="button"
               onClick={() => onSelectWeek(currentWeekNum)}
-              className="shrink-0 rounded-lg bg-[#248A3D] px-2 py-0.5 text-[10px] font-bold text-white"
+              className="shrink-0 rounded-lg bg-[#2D6A4E] px-2 py-0.5 text-[10px] font-bold text-white"
             >
               Săpt. curentă (S{currentWeekNum})
             </button>
@@ -146,12 +146,12 @@ export const NutritionAnnualPlanTab: React.FC<NutritionAnnualPlanTabProps> = ({
             key={lot.cycle}
             className={`rounded-2xl border p-3 ${
               lot.isCooked
-                ? 'border-[#248A3D]/55 bg-[#EBF5EE]'
-                : 'border-[#FF9500]/60 bg-[#FFFFFF]'
+                ? 'border-[#2D6A4E]/55 bg-[#EBF4EE]'
+                : 'border-[#C78A42]/60 bg-[#FFFFFF]'
             }`}
           >
             <div className="flex items-center justify-between gap-1.5">
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#007AFF] px-2 py-0.5 text-[10px] font-extrabold text-white">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#3B7A69] px-2 py-0.5 text-[10px] font-extrabold text-white">
                 <Flame className="h-3 w-3" /> {lot.lotLabel} · {lot.daysCount} zile
               </span>
               <button
@@ -161,21 +161,21 @@ export const NutritionAnnualPlanTab: React.FC<NutritionAnnualPlanTabProps> = ({
                 }
                 className={`rounded-lg px-2 py-0.5 text-[10.5px] font-extrabold ${
                   lot.servings === 2
-                    ? 'bg-[#007AFF] text-white'
-                    : 'bg-[#F2F2F7] text-[#3A3A3C]'
+                    ? 'bg-[#3B7A69] text-white'
+                    : 'bg-[#EFECE4] text-[#3B4540]'
                 }`}
               >
                 {lot.servings} pers ({lot.totalPortions} porții)
               </button>
             </div>
-            <div className="mt-1.5 text-xs font-extrabold leading-snug text-[#1C1C1E]">
+            <div className="mt-1.5 text-xs font-extrabold leading-snug text-[#1E2623]">
               {lot.meal.titlu}
             </div>
-            <div className="mt-0.5 text-[10.5px] text-[#6E6E73]">
+            <div className="mt-0.5 text-[10.5px] text-[#606B66]">
               Gătit {lot.cookDayLabel} · Prânz {lot.daysLabel}
             </div>
             {lot.isCooked && (
-              <div className="mt-1 inline-flex items-center gap-1 text-[10px] font-bold text-[#1E7E34]">
+              <div className="mt-1 inline-flex items-center gap-1 text-[10px] font-bold text-[#2D6A4E]">
                 <Refrigerator className="h-3 w-3" /> Gătit & gata în frigider ✓
               </div>
             )}
@@ -183,14 +183,14 @@ export const NutritionAnnualPlanTab: React.FC<NutritionAnnualPlanTabProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenShoppingCycle(selectedWeek, lot.cycle)}
-                className="flex-1 inline-flex items-center justify-center gap-1 rounded-lg border border-[#248A3D]/40 bg-white px-2 py-1 text-[10.5px] font-bold text-[#1E7E34]"
+                className="flex-1 inline-flex items-center justify-center gap-1 rounded-lg border border-[#2D6A4E]/40 bg-white px-2 py-1 text-[10.5px] font-bold text-[#2D6A4E]"
               >
                 <ShoppingBasket className="h-3 w-3" /> Listă
               </button>
               <button
                 type="button"
                 onClick={() => onOpenBatchCycle(selectedWeek, lot.cycle)}
-                className="flex-1 inline-flex items-center justify-center gap-1 rounded-lg border border-[#FF9500]/60 bg-white px-2 py-1 text-[10.5px] font-bold text-[#B25000]"
+                className="flex-1 inline-flex items-center justify-center gap-1 rounded-lg border border-[#C78A42]/60 bg-white px-2 py-1 text-[10.5px] font-bold text-[#8D5C21]"
               >
                 <ChefHat className="h-3 w-3" /> Gătit
               </button>
@@ -210,17 +210,17 @@ export const NutritionAnnualPlanTab: React.FC<NutritionAnnualPlanTabProps> = ({
               key={dp.dayKey}
               className={`rounded-2xl border p-3 ${
                 isTodayRow
-                  ? 'border-[#248A3D] bg-[#EDF5EA] ring-1 ring-[#248A3D]/30'
-                  : 'border-[#E5E5EA] bg-[#FFFFFF]'
+                  ? 'border-[#2D6A4E] bg-[#EDF5EA] ring-1 ring-[#2D6A4E]/30'
+                  : 'border-[#E4DFD4] bg-[#FFFFFF]'
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-1.5 pb-2">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="font-display text-sm font-extrabold text-[#1C1C1E]">
+                  <span className="font-display text-sm font-extrabold text-[#1E2623]">
                     {dp.dayLabel}
                   </span>
                   {isTodayRow && (
-                    <span className="rounded-full bg-[#248A3D] px-2 py-0.5 text-[9.5px] font-bold text-white">
+                    <span className="rounded-full bg-[#2D6A4E] px-2 py-0.5 text-[9.5px] font-bold text-white">
                       AZI
                     </span>
                   )}
@@ -233,11 +233,11 @@ export const NutritionAnnualPlanTab: React.FC<NutritionAnnualPlanTabProps> = ({
                   >
                     {dp.sport.tip}
                   </span>
-                  <span className="rounded-full bg-[#F2F2F7] px-2 py-0.5 text-[9.5px] font-bold text-[#B25000]">
+                  <span className="rounded-full bg-[#EFECE4] px-2 py-0.5 text-[9.5px] font-bold text-[#8D5C21]">
                     Ciclul {dp.sport.ciclu} · {dp.sport.portieLot}
                   </span>
                 </div>
-                <span className="text-[10.5px] font-bold text-[#6E6E73] tabular-nums">
+                <span className="text-[10.5px] font-bold text-[#606B66] tabular-nums">
                   {dp.totalMacros1Pers.kcal} kcal · {dp.totalMacros1Pers.proteina}g P ·{' '}
                   {dp.totalMacros1Pers.grasimiSaturate}g sat
                 </span>
@@ -251,28 +251,28 @@ export const NutritionAnnualPlanTab: React.FC<NutritionAnnualPlanTabProps> = ({
                   return (
                     <div
                       key={slot.slot}
-                      className="flex items-start justify-between gap-2 rounded-xl border border-[#E5E5EA] bg-white/85 p-2"
+                      className="flex items-start justify-between gap-2 rounded-xl border border-[#E4DFD4] bg-white/85 p-2"
                     >
                       <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-1 text-[10px] font-bold text-[#248A3D]">
+                        <div className="flex flex-wrap items-center gap-1 text-[10px] font-bold text-[#2D6A4E]">
                           <span className="uppercase">{slot.slotLabel}</span>
                           {slot.lotPortionLabel && (
-                            <span className="rounded bg-[#FFF4E5] px-1.5 py-0.2 text-[#B25000]">
+                            <span className="rounded bg-[#FAF1E4] px-1.5 py-0.2 text-[#8D5C21]">
                               {slot.lotPortionLabel}
                             </span>
                           )}
                           {slot.isLotCooked && (
-                            <span className="rounded bg-[#248A3D] px-1.5 py-0.2 text-white">
+                            <span className="rounded bg-[#2D6A4E] px-1.5 py-0.2 text-white">
                               În frigider ✓
                             </span>
                           )}
                           {slot.meal.continePudraProteica && (
-                            <span className="rounded bg-[#EDF5FF] px-1.5 py-0.2 text-[#1F4B61]">
+                            <span className="rounded bg-[#EAF2EF] px-1.5 py-0.2 text-[#1F4B61]">
                               ⚡ Prot.
                             </span>
                           )}
                         </div>
-                        <div className="mt-0.5 text-xs font-bold leading-snug text-[#1C1C1E]">
+                        <div className="mt-0.5 text-xs font-bold leading-snug text-[#1E2623]">
                           {slot.meal.titlu}
                         </div>
                       </div>
@@ -290,8 +290,8 @@ export const NutritionAnnualPlanTab: React.FC<NutritionAnnualPlanTabProps> = ({
                           }}
                           className={`rounded-lg px-2 py-1 text-[10.5px] font-extrabold tabular-nums transition ${
                             slot.servings === 2
-                              ? 'bg-[#007AFF] text-white'
-                              : 'bg-[#F2F2F7] text-[#3A3A3C]'
+                              ? 'bg-[#3B7A69] text-white'
+                              : 'bg-[#EFECE4] text-[#3B4540]'
                           }`}
                           title={
                             slot.lotCycle
@@ -315,8 +315,8 @@ export const NutritionAnnualPlanTab: React.FC<NutritionAnnualPlanTabProps> = ({
                           }}
                           className={`rounded-lg border p-1.5 transition ${
                             isCopied
-                              ? 'border-[#248A3D] bg-[#248A3D] text-white'
-                              : 'border-[#DECFA8] bg-[#FFFFFF] text-[#6E6E73] hover:bg-[#F2F2F7]'
+                              ? 'border-[#2D6A4E] bg-[#2D6A4E] text-white'
+                              : 'border-[#DECFA8] bg-[#FFFFFF] text-[#606B66] hover:bg-[#EFECE4]'
                           }`}
                           title="Copiază pt. Gemini"
                           aria-label="Copiază pt. Gemini"

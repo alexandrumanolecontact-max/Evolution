@@ -128,17 +128,17 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
           <div className="mx-auto mb-2 h-1 w-9 rounded-full bg-black/15 sm:hidden dark:bg-white/20" />
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="font-display text-lg font-extrabold text-[#1C1C1E] dark:text-white">
+              <h2 className="font-display text-lg font-extrabold text-[#1E2623] dark:text-white">
                 Setări & Date
               </h2>
-              <p className="text-xs text-[#8E8E93]">
+              <p className="text-xs text-[#848F8A]">
                 Profil personal, temă iOS, backup JSON și stocare locală (v{state.schemaVersion})
               </p>
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-black/[0.06] text-[#6E6E73] hover:bg-black/10 dark:bg-white/10 dark:text-[#D1D1D6]"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-black/[0.06] text-[#606B66] hover:bg-black/10 dark:bg-white/10 dark:text-[#CFD7D2]"
               aria-label="Închide setările"
             >
               <X className="h-4 w-4" />
@@ -149,7 +149,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
         <div className="ios-scroll safe-bottom flex-1 space-y-4 overflow-y-auto p-4">
           {/* 1. Appearance (Light / Dark / System iOS) */}
           <section className="ios-card space-y-2.5 rounded-2xl p-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#8E8E93]">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#848F8A]">
               Aspect iOS (Temă)
             </h3>
             <div className="ios-segmented grid grid-cols-3 gap-1 rounded-xl p-1">
@@ -169,8 +169,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
                     onClick={() => setMode(opt.id)}
                     className={`flex items-center justify-center gap-1.5 rounded-[10px] py-2 text-xs font-bold transition ${
                       active
-                        ? 'bg-white text-[#1C1C1E] shadow-xs dark:bg-[#3A3A3C] dark:text-white'
-                        : 'text-[#6E6E73] dark:text-[#98989D]'
+                        ? 'bg-white text-[#1E2623] shadow-xs dark:bg-[#2F3934] dark:text-white'
+                        : 'text-[#606B66] dark:text-[#9BA6A0]'
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5" />
@@ -183,36 +183,36 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
 
           {/* 2. Personal Profile & Home Gym Equipment */}
           <section className="ios-card space-y-3 rounded-2xl p-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#8E8E93]">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#848F8A]">
               Profil & Obiective
             </h3>
             <div className="grid grid-cols-2 gap-2.5">
               <label className="block">
-                <span className="text-[11px] font-semibold text-[#6E6E73] dark:text-[#98989D]">
+                <span className="text-[11px] font-semibold text-[#606B66] dark:text-[#9BA6A0]">
                   Numele Tău
                 </span>
                 <input
                   type="text"
                   value={state.profile.displayName}
                   onChange={(e) => updateProfile({ displayName: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-[#D1D1D6] bg-[#F8F8FA] px-3 py-2 text-xs font-bold text-[#1C1C1E] dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
+                  className="mt-1 w-full rounded-xl border border-[#D3CEC2] bg-[#F6F4EE] px-3 py-2 text-xs font-bold text-[#1E2623] dark:border-white/15 dark:bg-[#242C28] dark:text-white"
                 />
               </label>
               <label className="block">
-                <span className="text-[11px] font-semibold text-[#6E6E73] dark:text-[#98989D]">
+                <span className="text-[11px] font-semibold text-[#606B66] dark:text-[#9BA6A0]">
                   Oraș / Locație
                 </span>
                 <input
                   type="text"
                   value={state.profile.location}
                   onChange={(e) => updateProfile({ location: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-[#D1D1D6] bg-[#F8F8FA] px-3 py-2 text-xs font-bold text-[#1C1C1E] dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
+                  className="mt-1 w-full rounded-xl border border-[#D3CEC2] bg-[#F6F4EE] px-3 py-2 text-xs font-bold text-[#1E2623] dark:border-white/15 dark:bg-[#242C28] dark:text-white"
                 />
               </label>
             </div>
 
             <label className="block">
-              <span className="text-[11px] font-semibold text-[#6E6E73] dark:text-[#98989D]">
+              <span className="text-[11px] font-semibold text-[#606B66] dark:text-[#9BA6A0]">
                 Start Provocare 30 Zile
               </span>
               <div className="mt-1 flex gap-1.5">
@@ -220,21 +220,21 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
                   type="date"
                   value={state.profile.challengeStartDate}
                   onChange={(e) => updateProfile({ challengeStartDate: e.target.value })}
-                  className="w-full rounded-xl border border-[#D1D1D6] bg-[#F8F8FA] px-2.5 py-2 text-xs font-bold text-[#1C1C1E] tabular-nums dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
+                  className="w-full rounded-xl border border-[#D3CEC2] bg-[#F6F4EE] px-2.5 py-2 text-xs font-bold text-[#1E2623] tabular-nums dark:border-white/15 dark:bg-[#242C28] dark:text-white"
                 />
                 <button
                   type="button"
                   onClick={() => updateProfile({ challengeStartDate: todayISO })}
-                  className="shrink-0 rounded-xl bg-[#007AFF] px-3 text-[10.5px] font-bold text-white"
+                  className="shrink-0 rounded-xl bg-[#3B7A69] px-3 text-[10.5px] font-bold text-white"
                 >
                   Azi
                 </button>
               </div>
             </label>
 
-            <div className="grid grid-cols-2 gap-2.5 border-t border-[#E5E5EA] pt-3 dark:border-white/10">
+            <div className="grid grid-cols-2 gap-2.5 border-t border-[#E4DFD4] pt-3 dark:border-white/10">
               <label className="block">
-                <span className="text-[11px] font-semibold text-[#6E6E73] dark:text-[#98989D]">
+                <span className="text-[11px] font-semibold text-[#606B66] dark:text-[#9BA6A0]">
                   Bară ganteră goală (kg)
                 </span>
                 <input
@@ -248,11 +248,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
                       dumbbellHandleKg: Math.max(0, Number(e.target.value) || 0),
                     })
                   }
-                  className="mt-1 w-full rounded-xl border border-[#D1D1D6] bg-[#F8F8FA] px-3 py-2 text-xs font-bold text-[#1C1C1E] tabular-nums dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
+                  className="mt-1 w-full rounded-xl border border-[#D3CEC2] bg-[#F6F4EE] px-3 py-2 text-xs font-bold text-[#1E2623] tabular-nums dark:border-white/15 dark:bg-[#242C28] dark:text-white"
                 />
               </label>
               <label className="block">
-                <span className="text-[11px] font-semibold text-[#6E6E73] dark:text-[#98989D]">
+                <span className="text-[11px] font-semibold text-[#606B66] dark:text-[#9BA6A0]">
                   Bară în Z goală (kg)
                 </span>
                 <input
@@ -266,7 +266,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
                       ezBarKg: Math.max(0, Number(e.target.value) || 0),
                     })
                   }
-                  className="mt-1 w-full rounded-xl border border-[#D1D1D6] bg-[#F8F8FA] px-3 py-2 text-xs font-bold text-[#1C1C1E] tabular-nums dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
+                  className="mt-1 w-full rounded-xl border border-[#D3CEC2] bg-[#F6F4EE] px-3 py-2 text-xs font-bold text-[#1E2623] tabular-nums dark:border-white/15 dark:bg-[#242C28] dark:text-white"
                 />
               </label>
             </div>
@@ -274,10 +274,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
 
           {/* 3. Backup & Restore JSON (100% compatible with original Cronica backups!) */}
           <section className="ios-card space-y-2.5 rounded-2xl p-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#8E8E93]">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#848F8A]">
               Backup & Transfer Date (JSON)
             </h3>
-            <p className="text-xs leading-relaxed text-[#6E6E73] dark:text-[#98989D]">
+            <p className="text-xs leading-relaxed text-[#606B66] dark:text-[#9BA6A0]">
               Această versiune are o bază de date locală complet separată (nu afectează aplicația veche).
               Poți importa oricând un backup JSON exportat din versiunea anterioară <strong>Cronica</strong>!
             </p>
@@ -285,17 +285,17 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
               <button
                 type="button"
                 onClick={() => exportStateAsJsonFile(state)}
-                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#007AFF] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#0066D6] active:scale-95"
+                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#3B7A69] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#2E6455] active:scale-95"
               >
                 <Download className="h-4 w-4" /> Exportă Backup
               </button>
-              <label className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#F2F2F7] px-4 py-2.5 text-xs font-bold text-[#1C1C1E] transition hover:bg-[#E5E5EA] dark:bg-[#2C2C2E] dark:text-white">
-                <Upload className="h-4 w-4 text-[#007AFF]" /> Importă JSON
+              <label className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#EFECE4] px-4 py-2.5 text-xs font-bold text-[#1E2623] transition hover:bg-[#E4DFD4] dark:bg-[#242C28] dark:text-white">
+                <Upload className="h-4 w-4 text-[#3B7A69]" /> Importă JSON
                 <input type="file" accept="application/json" className="hidden" onChange={handleImport} />
               </label>
             </div>
             {importMsg && (
-              <div className="rounded-xl bg-[#34C759]/12 px-3 py-2 text-xs font-semibold text-[#1E7E34] dark:text-[#30D158]">
+              <div className="rounded-xl bg-[#4E9671]/12 px-3 py-2 text-xs font-semibold text-[#2D6A4E] dark:text-[#72C198]">
                 {importMsg}
               </div>
             )}
@@ -304,45 +304,45 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
           {/* 4. Local DB Diagnostics */}
           <section className="ios-card space-y-3 rounded-2xl p-4">
             <div className="flex items-center justify-between">
-              <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#8E8E93]">
-                <Database className="h-3.5 w-3.5 text-[#34C759]" /> Baza de Date Locală
+              <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#848F8A]">
+                <Database className="h-3.5 w-3.5 text-[#4E9671]" /> Baza de Date Locală
               </h3>
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#34C759]/12 px-2.5 py-0.5 text-[10.5px] font-bold text-[#248A3D] dark:text-[#30D158]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#4E9671]/12 px-2.5 py-0.5 text-[10.5px] font-bold text-[#2D6A4E] dark:text-[#72C198]">
                 <ShieldCheck className="h-3 w-3" /> Schema v{state.schemaVersion}
               </span>
             </div>
 
             <div className="grid grid-cols-3 gap-2">
-              <div className="rounded-xl bg-[#F2F2F7] p-2.5 dark:bg-[#2C2C2E]">
-                <div className="flex items-center gap-1 text-[10px] font-bold uppercase text-[#8E8E93]">
-                  <Layers className="h-3 w-3 text-[#007AFF]" /> Outbox
+              <div className="rounded-xl bg-[#EFECE4] p-2.5 dark:bg-[#242C28]">
+                <div className="flex items-center gap-1 text-[10px] font-bold uppercase text-[#848F8A]">
+                  <Layers className="h-3 w-3 text-[#3B7A69]" /> Outbox
                 </div>
-                <div className="mt-0.5 font-display text-base font-bold text-[#1C1C1E] tabular-nums dark:text-white">
+                <div className="mt-0.5 font-display text-base font-bold text-[#1E2623] tabular-nums dark:text-white">
                   {outboxStats.pendingCount}
                 </div>
-                <div className="text-[10px] text-[#8E8E93]">în așteptare</div>
+                <div className="text-[10px] text-[#848F8A]">în așteptare</div>
               </div>
 
-              <div className="rounded-xl bg-[#F2F2F7] p-2.5 dark:bg-[#2C2C2E]">
-                <div className="flex items-center gap-1 text-[10px] font-bold uppercase text-[#8E8E93]">
-                  <HardDrive className="h-3 w-3 text-[#FF9500]" /> Poze Blob
+              <div className="rounded-xl bg-[#EFECE4] p-2.5 dark:bg-[#242C28]">
+                <div className="flex items-center gap-1 text-[10px] font-bold uppercase text-[#848F8A]">
+                  <HardDrive className="h-3 w-3 text-[#C78A42]" /> Poze Blob
                 </div>
-                <div className="mt-0.5 font-display text-base font-bold text-[#1C1C1E] tabular-nums dark:text-white">
+                <div className="mt-0.5 font-display text-base font-bold text-[#1E2623] tabular-nums dark:text-white">
                   {photoStats.count}
                 </div>
-                <div className="text-[10px] text-[#8E8E93] tabular-nums">{photoMb} MB</div>
+                <div className="text-[10px] text-[#848F8A] tabular-nums">{photoMb} MB</div>
               </div>
 
-              <div className="rounded-xl bg-[#F2F2F7] p-2.5 dark:bg-[#2C2C2E]">
-                <div className="text-[10px] font-bold uppercase text-[#8E8E93]">JSON</div>
-                <div className="mt-0.5 font-display text-base font-bold text-[#34C759] tabular-nums">
+              <div className="rounded-xl bg-[#EFECE4] p-2.5 dark:bg-[#242C28]">
+                <div className="text-[10px] font-bold uppercase text-[#848F8A]">JSON</div>
+                <div className="mt-0.5 font-display text-base font-bold text-[#4E9671] tabular-nums">
                   {jsonStateKb} KB
                 </div>
-                <div className="text-[10px] text-[#8E8E93]">IndexedDB</div>
+                <div className="text-[10px] text-[#848F8A]">IndexedDB</div>
               </div>
             </div>
 
-            <div className="text-[11px] text-[#6E6E73] dark:text-[#98989D]">
+            <div className="text-[11px] text-[#606B66] dark:text-[#9BA6A0]">
               {ALL_SYNC_TABLES.length} tabele structurate · {(state.activityEvents || []).length}{' '}
               evenimente salvate · Ultimul sync cloud: {lastSyncLabel}
             </div>
@@ -351,15 +351,15 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
           {/* 5. Optional Supabase Cloud Sync */}
           <section className="ios-card space-y-2.5 rounded-2xl p-4">
             <div className="flex items-center justify-between">
-              <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#8E8E93]">
+              <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#848F8A]">
                 {cloudUser ? (
-                  <Cloud className="h-4 w-4 text-[#34C759]" />
+                  <Cloud className="h-4 w-4 text-[#4E9671]" />
                 ) : (
-                  <CloudOff className="h-4 w-4 text-[#8E8E93]" />
+                  <CloudOff className="h-4 w-4 text-[#848F8A]" />
                 )}
                 Cloud Sync (Opțional)
               </h3>
-              <span className="rounded-full bg-[#F2F2F7] px-2.5 py-0.5 text-[10px] font-bold text-[#6E6E73] dark:bg-[#2C2C2E] dark:text-[#98989D]">
+              <span className="rounded-full bg-[#EFECE4] px-2.5 py-0.5 text-[10px] font-bold text-[#606B66] dark:bg-[#242C28] dark:text-[#9BA6A0]">
                 {syncStatus === 'synced'
                   ? 'Sincronizat ✓'
                   : syncStatus === 'syncing'
@@ -369,31 +369,31 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
             </div>
 
             {!cloudConfigured ? (
-              <div className="rounded-xl bg-[#F2F2F7] p-3 text-xs leading-relaxed text-[#6E6E73] dark:bg-[#2C2C2E] dark:text-[#98989D]">
+              <div className="rounded-xl bg-[#EFECE4] p-3 text-xs leading-relaxed text-[#606B66] dark:bg-[#242C28] dark:text-[#9BA6A0]">
                 Rulează 100% privat în <strong>IndexedDB local</strong>. Când vrei sincronizare cloud
                 între telefon și PC, adaugă <code>VITE_SUPABASE_URL</code> și{' '}
                 <code>VITE_SUPABASE_ANON_KEY</code> în variabilele de mediu.
               </div>
             ) : cloudUser ? (
-              <div className="space-y-2 rounded-xl bg-[#34C759]/12 p-3 text-xs">
-                <div className="font-bold text-[#1E7E34] dark:text-[#30D158]">
+              <div className="space-y-2 rounded-xl bg-[#4E9671]/12 p-3 text-xs">
+                <div className="font-bold text-[#2D6A4E] dark:text-[#72C198]">
                   Conectat ca: {cloudUser.email}
                 </div>
                 {(syncError || outboxStats.lastError) && (
-                  <div className="text-[#FF3B30]">{syncError || outboxStats.lastError}</div>
+                  <div className="text-[#C2524B]">{syncError || outboxStats.lastError}</div>
                 )}
                 <div className="flex gap-2">
                   <button
                     type="button"
                     onClick={syncNow}
-                    className="inline-flex items-center gap-1 rounded-full bg-[#34C759] px-3.5 py-1.5 text-xs font-bold text-white"
+                    className="inline-flex items-center gap-1 rounded-full bg-[#4E9671] px-3.5 py-1.5 text-xs font-bold text-white"
                   >
                     <RefreshCw className="h-3.5 w-3.5" /> Sincronizează
                   </button>
                   <button
                     type="button"
                     onClick={signOutCloud}
-                    className="inline-flex items-center gap-1 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1C1C1E] dark:bg-[#2C2C2E] dark:text-white"
+                    className="inline-flex items-center gap-1 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1E2623] dark:bg-[#242C28] dark:text-white"
                   >
                     <LogOut className="h-3.5 w-3.5" /> Deconectare
                   </button>
@@ -407,7 +407,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email cont Supabase"
-                  className="w-full rounded-xl border border-[#D1D1D6] bg-[#F8F8FA] px-3 py-2 text-xs dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
+                  className="w-full rounded-xl border border-[#D3CEC2] bg-[#F6F4EE] px-3 py-2 text-xs dark:border-white/15 dark:bg-[#242C28] dark:text-white"
                 />
                 <input
                   type="password"
@@ -415,20 +415,20 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Parolă"
-                  className="w-full rounded-xl border border-[#D1D1D6] bg-[#F8F8FA] px-3 py-2 text-xs dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
+                  className="w-full rounded-xl border border-[#D3CEC2] bg-[#F6F4EE] px-3 py-2 text-xs dark:border-white/15 dark:bg-[#242C28] dark:text-white"
                 />
-                {authMsg && <div className="text-xs font-semibold text-[#007AFF]">{authMsg}</div>}
+                {authMsg && <div className="text-xs font-semibold text-[#3B7A69]">{authMsg}</div>}
                 <div className="flex gap-2">
                   <button
                     type="submit"
-                    className="flex-1 rounded-full bg-[#007AFF] py-2 text-xs font-bold text-white"
+                    className="flex-1 rounded-full bg-[#3B7A69] py-2 text-xs font-bold text-white"
                   >
                     Autentificare
                   </button>
                   <button
                     type="button"
                     onClick={handleSignUp}
-                    className="flex-1 rounded-full bg-[#F2F2F7] py-2 text-xs font-bold text-[#1C1C1E] dark:bg-[#2C2C2E] dark:text-white"
+                    className="flex-1 rounded-full bg-[#EFECE4] py-2 text-xs font-bold text-[#1E2623] dark:bg-[#242C28] dark:text-white"
                   >
                     Creează Cont
                   </button>

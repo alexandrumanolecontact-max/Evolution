@@ -117,8 +117,8 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
                 onClick={() => setActiveDate(day.date)}
                 className={`flex flex-col items-center rounded-2xl py-2 transition active:scale-95 disabled:opacity-30 ${
                   selected
-                    ? 'bg-[#1D1D1F] text-white shadow-sm dark:bg-white dark:text-[#1C1C1E]'
-                    : 'text-[#6E6E73] hover:bg-black/[0.04] dark:text-[#98989D] dark:hover:bg-white/[0.06]'
+                    ? 'bg-[#23332D] text-[#FCFBF8] shadow-sm dark:bg-[#EAE6DC] dark:text-[#1A2420]'
+                    : 'text-[#606B66] hover:bg-black/[0.04] dark:text-[#9BA6A0] dark:hover:bg-white/[0.06]'
                 }`}
               >
                 <span className="text-[10px] font-semibold uppercase tracking-wide opacity-75">
@@ -128,11 +128,11 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
                 <span
                   className={`mt-1 h-1.5 w-1.5 rounded-full ${
                     strongDay
-                      ? 'bg-[#34C759]'
+                      ? 'bg-[#4E9671]'
                       : hasActivity
                         ? selected
-                          ? 'bg-[#64D2FF] dark:bg-[#007AFF]'
-                          : 'bg-[#007AFF]'
+                          ? 'bg-[#74B9CF] dark:bg-[#3B7A69]'
+                          : 'bg-[#3B7A69]'
                         : 'bg-transparent'
                   }`}
                 />
@@ -143,14 +143,14 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
 
         {/* Date-return strip ONLY when inspecting a past day */}
         {isEditingPastDate && (
-          <div className="flex items-center justify-between rounded-2xl bg-[#FFF4E5] px-3.5 py-2 text-xs text-[#9A5300] dark:bg-[#FF9F0A]/15 dark:text-[#FFB340]">
+          <div className="flex items-center justify-between rounded-2xl bg-[#FAF1E4] px-3.5 py-2 text-xs text-[#8D5C21] dark:bg-[#E3AA64]/15 dark:text-[#E3AA64]">
             <span className="font-medium">
               Vizualizezi <strong>{formatCompactDateRo(activeDate, todayISO)}</strong>
             </span>
             <button
               type="button"
               onClick={resetToToday}
-              className="inline-flex items-center gap-1 rounded-full bg-[#007AFF] px-3 py-1 text-[11px] font-semibold text-white"
+              className="inline-flex items-center gap-1 rounded-full bg-[#3B7A69] px-3 py-1 text-[11px] font-semibold text-white"
             >
               <RotateCcw className="h-3 w-3" /> Înapoi la Azi
             </button>
@@ -163,14 +163,14 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
             <div className="flex items-baseline gap-2">
-              <span className="font-display text-lg font-bold tracking-tight text-[#1D1D1F] tabular-nums dark:text-white">
+              <span className="font-display text-lg font-bold tracking-tight text-[#1E2623] tabular-nums dark:text-white">
                 {summary.habitsDone}
-                <span className="text-sm font-medium text-[#86868B]">/{summary.habitsTotal}</span>
+                <span className="text-sm font-medium text-[#848F8A]">/{summary.habitsTotal}</span>
               </span>
-              <span className="text-xs font-semibold text-[#007AFF] tabular-nums dark:text-[#409CFF]">
+              <span className="text-xs font-semibold text-[#3B7A69] tabular-nums dark:text-[#68B59E]">
                 {summary.vitalityScore}%
               </span>
-              <span className="truncate text-xs text-[#86868B]">
+              <span className="truncate text-xs text-[#848F8A]">
                 · {dayMoodText}
                 {city.currentStreak > 0 ? ` · ${city.currentStreak}z` : ''}
               </span>
@@ -183,8 +183,8 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
               onClick={() => setPlanMode('A', activeDate)}
               className={`rounded-full px-2.5 py-0.5 transition ${
                 activeLog.planMode === 'A'
-                  ? 'bg-white text-[#1D1D1F] shadow-2xs dark:bg-[#3A3A3C] dark:text-white'
-                  : 'text-[#86868B]'
+                  ? 'bg-white text-[#1E2623] shadow-2xs dark:bg-[#2F3934] dark:text-white'
+                  : 'text-[#848F8A]'
               }`}
             >
               Normal
@@ -194,8 +194,8 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
               onClick={() => setPlanMode('B', activeDate)}
               className={`rounded-full px-2.5 py-0.5 transition ${
                 activeLog.planMode === 'B'
-                  ? 'bg-white text-[#FF9500] shadow-2xs dark:bg-[#3A3A3C] dark:text-[#FFB340]'
-                  : 'text-[#86868B]'
+                  ? 'bg-white text-[#C78A42] shadow-2xs dark:bg-[#2F3934] dark:text-[#E3AA64]'
+                  : 'text-[#848F8A]'
               }`}
             >
               Zi grea
@@ -205,7 +205,7 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
 
         <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.06] dark:bg-white/10">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-[#007AFF] to-[#34C759] transition-all duration-700 ease-out"
+            className="h-full rounded-full bg-gradient-to-r from-[#3B7A69] via-[#4E9671] to-[#6FAF8B] transition-all duration-700 ease-out"
             style={{
               width: `${Math.max(summary.vitalityScore > 0 ? 4 : 0, summary.vitalityScore)}%`,
             }}
@@ -252,12 +252,12 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
             className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left"
           >
             <div className="flex items-center gap-3">
-              <Activity className="h-4.5 w-4.5 text-[#5856D6]" />
+              <Activity className="h-4.5 w-4.5 text-[#6F6AA6]" />
               <div>
-                <div className="text-sm font-medium text-[#1D1D1F] dark:text-white">
+                <div className="text-sm font-medium text-[#1E2623] dark:text-white">
                   Cum te simți azi?
                 </div>
-                <div className="text-[11px] text-[#86868B]">
+                <div className="text-[11px] text-[#848F8A]">
                   {hasTelemetryValues
                     ? 'Check-in completat — apasă pentru editare'
                     : 'Energie, spate, genunchi, pași și notițe'}
@@ -265,9 +265,9 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
               </div>
             </div>
             {showTelemetry ? (
-              <ChevronUp className="h-4 w-4 text-[#86868B]" />
+              <ChevronUp className="h-4 w-4 text-[#848F8A]" />
             ) : (
-              <ChevronDown className="h-4 w-4 text-[#86868B]" />
+              <ChevronDown className="h-4 w-4 text-[#848F8A]" />
             )}
           </button>
           {showTelemetry && (
@@ -284,20 +284,20 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
             className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left"
           >
             <div className="flex items-center gap-3">
-              <Shield className="h-4.5 w-4.5 text-[#007AFF]" />
+              <Shield className="h-4.5 w-4.5 text-[#3B7A69]" />
               <div>
-                <div className="text-sm font-medium text-[#1D1D1F] dark:text-white">
+                <div className="text-sm font-medium text-[#1E2623] dark:text-white">
                   Pregătire 2027
                 </div>
-                <div className="text-[11px] text-[#86868B] tabular-nums">
+                <div className="text-[11px] text-[#848F8A] tabular-nums">
                   {prepDoneCount} din {PREP_CHECKLIST_ITEMS.length} bifate
                 </div>
               </div>
             </div>
             {showPrepChecklist ? (
-              <ChevronUp className="h-4 w-4 text-[#86868B]" />
+              <ChevronUp className="h-4 w-4 text-[#848F8A]" />
             ) : (
-              <ChevronDown className="h-4 w-4 text-[#86868B]" />
+              <ChevronDown className="h-4 w-4 text-[#848F8A]" />
             )}
           </button>
           {showPrepChecklist && (
@@ -314,15 +314,15 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
                     <span
                       className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border ${
                         done
-                          ? 'border-[#34C759] bg-[#34C759] text-white'
-                          : 'border-[#D1D1D6] dark:border-[#636366]'
+                          ? 'border-[#4E9671] bg-[#4E9671] text-white'
+                          : 'border-[#D3CEC2] dark:border-[#58655E]'
                       }`}
                     >
                       {done && <Check className="h-3 w-3 stroke-[3]" />}
                     </span>
                     <span
                       className={`flex-1 ${
-                        done ? 'text-[#86868B] line-through' : 'text-[#1D1D1F] dark:text-white'
+                        done ? 'text-[#848F8A] line-through' : 'text-[#1E2623] dark:text-white'
                       }`}
                     >
                       {item.title}
@@ -344,16 +344,16 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
               onClick={() => onOpenTab('progress', 'capsules')}
               className="ios-card flex w-full items-center gap-3 rounded-[22px] px-4 py-3.5 text-left transition active:scale-[0.99]"
             >
-              <MailOpen className="h-5 w-5 shrink-0 text-[#FF2D55]" />
+              <MailOpen className="h-5 w-5 shrink-0 text-[#C96E5B]" />
               <div className="min-w-0 flex-1">
-                <div className="text-[11px] font-semibold text-[#FF2D55]">
+                <div className="text-[11px] font-semibold text-[#C96E5B]">
                   Capsulă gata de deschis
                 </div>
-                <div className="truncate text-sm font-semibold text-[#1D1D1F] dark:text-white">
+                <div className="truncate text-sm font-semibold text-[#1E2623] dark:text-white">
                   {readyCapsules[0].title}
                 </div>
               </div>
-              <ChevronRight className="h-4 w-4 text-[#C7C7CC]" />
+              <ChevronRight className="h-4 w-4 text-[#C6C0B4]" />
             </button>
           )}
           {topFlashback && (
@@ -362,16 +362,16 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
               onClick={() => onOpenTab('progress', 'timemachine')}
               className="ios-card flex w-full items-center gap-3 rounded-[22px] px-4 py-3.5 text-left transition active:scale-[0.99]"
             >
-              <CalendarHeart className="h-5 w-5 shrink-0 text-[#5856D6]" />
+              <CalendarHeart className="h-5 w-5 shrink-0 text-[#6F6AA6]" />
               <div className="min-w-0 flex-1">
-                <div className="text-[11px] font-semibold text-[#5856D6]">
+                <div className="text-[11px] font-semibold text-[#6F6AA6]">
                   În ziua asta · {topFlashback.horizonLabel}
                 </div>
-                <div className="truncate text-sm font-semibold text-[#1D1D1F] dark:text-white">
+                <div className="truncate text-sm font-semibold text-[#1E2623] dark:text-white">
                   {topFlashback.memoryTitle || topFlashback.experienceTitle || topFlashback.date}
                 </div>
               </div>
-              <ChevronRight className="h-4 w-4 text-[#C7C7CC]" />
+              <ChevronRight className="h-4 w-4 text-[#C6C0B4]" />
             </button>
           )}
         </section>

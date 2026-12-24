@@ -17,7 +17,7 @@ import { addDaysISO, daysBetweenISO } from '../../engine/cityEngine';
 import type { BookItem } from '../../types/cronica';
 import { LiveReadingTimer } from '../library/LiveReadingTimer';
 
-const COVER_COLORS = ['#248A3D', '#007AFF', '#8C4E32', '#6C4A6E', '#9C7336', '#2F4858'];
+const COVER_COLORS = ['#2D6A4E', '#3B7A69', '#8C4E32', '#6C4A6E', '#9C7336', '#2F4858'];
 const DAY_NAMES = ['', 'Luni', 'Marți', 'Miercuri', 'Joi', 'Vineri', 'Sâmbătă', 'Duminică'];
 const STATUS_LABELS: Record<BookItem['status'], string> = {
   queued: 'De citit',
@@ -136,9 +136,9 @@ export const LibraryModule: React.FC = () => {
       return { lv, pct, p };
     };
     return [
-      { id: 'h', name: 'Sănătate & Minte', accent: '#248A3D', ...toLv(buckets.health) },
-      { id: 'b', name: 'Proiecte & Strategie', accent: '#FF9500', ...toLv(buckets.business) },
-      { id: 's', name: 'Știință & Construcții', accent: '#007AFF', ...toLv(buckets.science) },
+      { id: 'h', name: 'Sănătate & Minte', accent: '#2D6A4E', ...toLv(buckets.health) },
+      { id: 'b', name: 'Proiecte & Strategie', accent: '#C78A42', ...toLv(buckets.business) },
+      { id: 's', name: 'Știință & Construcții', accent: '#3B7A69', ...toLv(buckets.science) },
     ];
   }, [state.books, state.readingSessions, state.facultyCourses]);
 
@@ -252,8 +252,8 @@ export const LibraryModule: React.FC = () => {
             onClick={() => setTab(t.id as typeof tab)}
             className={`rounded-xl px-1.5 py-2 text-[11px] font-semibold transition ${
               tab === t.id
-                ? 'bg-white text-[#1D1D1F] shadow-2xs dark:bg-[#3A3A3C] dark:text-white'
-                : 'text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#98989D]'
+                ? 'bg-white text-[#1E2623] shadow-2xs dark:bg-[#2F3934] dark:text-white'
+                : 'text-[#606B66] hover:text-[#1E2623] dark:text-[#9BA6A0]'
             }`}
           >
             {t.label}
@@ -262,31 +262,31 @@ export const LibraryModule: React.FC = () => {
       </div>
 
       {/* Compact 1-Line KPI Strip + Collapsible Skill Tree */}
-      <div className="rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] px-3 py-2">
+      <div className="rounded-xl border border-[#E4DFD4] bg-[#EFECE4] px-3 py-2">
         <div className="flex items-center justify-between gap-2 text-[11px] tabular-nums">
-          <div className="flex items-center gap-3 text-[#3A3A3C]">
-            <span><strong className="text-[#1C1C1E]">{city.stats.totalPagesRead}</strong> pag</span>
-            <span><strong className="text-[#007AFF]">{readingPace.pagesPerDay}</strong> p/zi</span>
-            <span><strong className="text-[#248A3D]">{city.stats.totalBooksFinished}/{state.books.length}</strong> cărți</span>
+          <div className="flex items-center gap-3 text-[#3B4540]">
+            <span><strong className="text-[#1E2623]">{city.stats.totalPagesRead}</strong> pag</span>
+            <span><strong className="text-[#3B7A69]">{readingPace.pagesPerDay}</strong> p/zi</span>
+            <span><strong className="text-[#2D6A4E]">{city.stats.totalBooksFinished}/{state.books.length}</strong> cărți</span>
           </div>
           <button
             type="button"
             onClick={() => setShowSkillTree((v) => !v)}
-            className="inline-flex items-center gap-1 rounded-lg bg-[#FFFFFF] px-2 py-0.5 text-[10px] font-bold text-[#007AFF]"
+            className="inline-flex items-center gap-1 rounded-lg bg-[#FFFFFF] px-2 py-0.5 text-[10px] font-bold text-[#3B7A69]"
           >
             <GitBranch className="h-3 w-3" /> Niveluri
           </button>
         </div>
 
         {showSkillTree && (
-          <div className="mt-2 grid grid-cols-3 gap-1.5 border-t border-[#E5E5EA] pt-2">
+          <div className="mt-2 grid grid-cols-3 gap-1.5 border-t border-[#E4DFD4] pt-2">
             {librarySkills.map((sk) => (
               <div key={sk.id} className="rounded-lg bg-[#FFFFFF] p-2 text-center">
-                <div className="truncate text-[10px] font-bold text-[#1C1C1E]">{sk.name}</div>
+                <div className="truncate text-[10px] font-bold text-[#1E2623]">{sk.name}</div>
                 <div className="mt-0.5 font-display text-xs font-bold tabular-nums" style={{ color: sk.accent }}>
                   Lv {sk.lv}
                 </div>
-                <div className="mt-1 h-1 overflow-hidden rounded-full bg-[#E5E5EA]">
+                <div className="mt-1 h-1 overflow-hidden rounded-full bg-[#E4DFD4]">
                   <div style={{ width: `${Math.max(6, sk.pct)}%`, backgroundColor: sk.accent }} className="h-full rounded-full" />
                 </div>
               </div>
@@ -315,9 +315,9 @@ export const LibraryModule: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowManualLog((v) => !v)}
-                className="flex w-full items-center justify-center gap-1 rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] py-1.5 text-[11px] font-bold text-[#6E6E73] hover:bg-[#E5E5EA]"
+                className="flex w-full items-center justify-center gap-1 rounded-xl border border-[#E4DFD4] bg-[#EFECE4] py-1.5 text-[11px] font-bold text-[#606B66] hover:bg-[#E4DFD4]"
               >
-                <ScrollText className="h-3.5 w-3.5 text-[#007AFF]" />
+                <ScrollText className="h-3.5 w-3.5 text-[#3B7A69]" />
                 {showManualLog
                   ? 'Ascunde introducerea manuală'
                   : isEditingPastDate
@@ -328,12 +328,12 @@ export const LibraryModule: React.FC = () => {
               {showManualLog && (
                 <form
                   onSubmit={handleLogReading}
-                  className="space-y-2.5 rounded-2xl border border-[#D1D1D6] bg-[#F2F2F7] p-3.5"
+                  className="space-y-2.5 rounded-2xl border border-[#D3CEC2] bg-[#EFECE4] p-3.5"
                 >
                   <select
                     value={selectedBookId}
                     onChange={(e) => setSelectedBookId(e.target.value)}
-                    className="w-full rounded-xl border border-[#D1D1D6] bg-white px-3 py-2 text-xs font-semibold text-[#1C1C1E]"
+                    className="w-full rounded-xl border border-[#D3CEC2] bg-white px-3 py-2 text-xs font-semibold text-[#1E2623]"
                   >
                     {state.books.map((b) => (
                       <option key={b.id} value={b.id}>
@@ -343,25 +343,25 @@ export const LibraryModule: React.FC = () => {
                   </select>
                   <div className="grid grid-cols-2 gap-2">
                     <label className="block">
-                      <span className="text-[11px] font-semibold text-[#6E6E73]">Pagini citite</span>
+                      <span className="text-[11px] font-semibold text-[#606B66]">Pagini citite</span>
                       <input
                         type="number"
                         min={1}
                         max={500}
                         value={pagesRead}
                         onChange={(e) => setPagesRead(Number(e.target.value) || 0)}
-                        className="mt-1 w-full rounded-xl border border-[#D1D1D6] bg-white px-3 py-2 text-sm font-bold text-[#1C1C1E] tabular-nums"
+                        className="mt-1 w-full rounded-xl border border-[#D3CEC2] bg-white px-3 py-2 text-sm font-bold text-[#1E2623] tabular-nums"
                       />
                     </label>
                     <label className="block">
-                      <span className="text-[11px] font-semibold text-[#6E6E73]">Minute</span>
+                      <span className="text-[11px] font-semibold text-[#606B66]">Minute</span>
                       <input
                         type="number"
                         min={2}
                         max={360}
                         value={minutesRead}
                         onChange={(e) => setMinutesRead(Number(e.target.value) || 0)}
-                        className="mt-1 w-full rounded-xl border border-[#D1D1D6] bg-white px-3 py-2 text-sm font-bold text-[#1C1C1E] tabular-nums"
+                        className="mt-1 w-full rounded-xl border border-[#D3CEC2] bg-white px-3 py-2 text-sm font-bold text-[#1E2623] tabular-nums"
                       />
                     </label>
                   </div>
@@ -370,11 +370,11 @@ export const LibraryModule: React.FC = () => {
                     value={sessionNote}
                     onChange={(e) => setSessionNote(e.target.value)}
                     placeholder="Notiță rapidă de sesiune (opțional)..."
-                    className="w-full rounded-xl border border-[#D1D1D6] bg-white px-3 py-2 text-xs text-[#1C1C1E]"
+                    className="w-full rounded-xl border border-[#D3CEC2] bg-white px-3 py-2 text-xs text-[#1E2623]"
                   />
                   <button
                     type="submit"
-                    className="w-full rounded-xl bg-[#007AFF] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#0066CC]"
+                    className="w-full rounded-xl bg-[#3B7A69] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#2E6455]"
                   >
                     Salvează Lectura (+{Math.round(pagesRead * 1.5)} XP)
                   </button>
@@ -392,7 +392,7 @@ export const LibraryModule: React.FC = () => {
                   type="button"
                   onClick={() => setStatusFilter(st)}
                   className={`rounded-full px-2.5 py-1 text-[10px] font-bold transition ${
-                    statusFilter === st ? 'bg-[#1C1C1E] text-[#FFFFFF]' : 'bg-[#F2F2F7] text-[#6E6E73]'
+                    statusFilter === st ? 'bg-[#1E2925] text-[#FFFFFF]' : 'bg-[#EFECE4] text-[#606B66]'
                   }`}
                 >
                   {st === 'all' ? 'Toate' : STATUS_LABELS[st]}
@@ -402,21 +402,21 @@ export const LibraryModule: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowAddBook((v) => !v)}
-              className="inline-flex items-center gap-1 rounded-lg bg-[#1C1C1E] px-2.5 py-1.5 text-xs font-bold text-[#FFFFFF]"
+              className="inline-flex items-center gap-1 rounded-lg bg-[#1E2925] px-2.5 py-1.5 text-xs font-bold text-[#FFFFFF]"
             >
               <Plus className="h-3.5 w-3.5" /> Carte
             </button>
           </div>
 
           {showAddBook && (
-            <form onSubmit={handleAddBook} className="space-y-2.5 rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3.5">
+            <form onSubmit={handleAddBook} className="space-y-2.5 rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] p-3.5">
               <input
                 type="text"
                 required
                 value={newTitle}
                 onChange={(e) => setNewTitle(e.target.value)}
                 placeholder="Titlul cărții (din biblioteca ta fizică)..."
-                className="w-full rounded-xl border border-[#D1D1D6] bg-white px-3 py-2 text-xs font-semibold text-[#1C1C1E]"
+                className="w-full rounded-xl border border-[#D3CEC2] bg-white px-3 py-2 text-xs font-semibold text-[#1E2623]"
               />
               <div className="grid grid-cols-2 gap-2">
                 <input
@@ -424,7 +424,7 @@ export const LibraryModule: React.FC = () => {
                   value={newAuthor}
                   onChange={(e) => setNewAuthor(e.target.value)}
                   placeholder="Autor"
-                  className="rounded-xl border border-[#D1D1D6] bg-white px-3 py-2 text-xs text-[#1C1C1E]"
+                  className="rounded-xl border border-[#D3CEC2] bg-white px-3 py-2 text-xs text-[#1E2623]"
                 />
                 <input
                   type="number"
@@ -432,14 +432,14 @@ export const LibraryModule: React.FC = () => {
                   value={newTotalPages}
                   onChange={(e) => setNewTotalPages(Number(e.target.value) || 200)}
                   placeholder="Total pagini"
-                  className="rounded-xl border border-[#D1D1D6] bg-white px-3 py-2 text-xs font-bold text-[#1C1C1E] tabular-nums"
+                  className="rounded-xl border border-[#D3CEC2] bg-white px-3 py-2 text-xs font-bold text-[#1E2623] tabular-nums"
                 />
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <select
                   value={newCategory}
                   onChange={(e) => setNewCategory(e.target.value)}
-                  className="rounded-xl border border-[#D1D1D6] bg-white px-2.5 py-1.5 text-xs"
+                  className="rounded-xl border border-[#D3CEC2] bg-white px-2.5 py-1.5 text-xs"
                 >
                   <option value="Sănătate & Longevitate">Sănătate & Longevitate</option>
                   <option value="Business & Fotografie">Business & Fotografie</option>
@@ -450,7 +450,7 @@ export const LibraryModule: React.FC = () => {
                 <select
                   value={newStatus}
                   onChange={(e) => setNewStatus(e.target.value as BookItem['status'])}
-                  className="rounded-xl border border-[#D1D1D6] bg-white px-2.5 py-1.5 text-xs"
+                  className="rounded-xl border border-[#D3CEC2] bg-white px-2.5 py-1.5 text-xs"
                 >
                   <option value="reading">În curs</option>
                   <option value="queued">De citit</option>
@@ -466,12 +466,12 @@ export const LibraryModule: React.FC = () => {
                       onClick={() => setNewColor(c)}
                       style={{ backgroundColor: c }}
                       className={`h-6 w-6 rounded-full border-2 ${
-                        newColor === c ? 'border-[#1C1C1E] scale-110' : 'border-transparent'
+                        newColor === c ? 'border-[#1E2623] scale-110' : 'border-transparent'
                       }`}
                     />
                   ))}
                 </div>
-                <button type="submit" className="rounded-xl bg-[#248A3D] px-4 py-2 text-xs font-bold text-white">
+                <button type="submit" className="rounded-xl bg-[#2D6A4E] px-4 py-2 text-xs font-bold text-white">
                   Pune pe Raft
                 </button>
               </div>
@@ -488,7 +488,7 @@ export const LibraryModule: React.FC = () => {
               const isExpanded = expandedBookId === book.id;
 
               return (
-                <div key={book.id} className="rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3 shadow-xs">
+                <div key={book.id} className="rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] p-3 shadow-xs">
                   <div className="flex gap-3">
                     <div
                       style={{ backgroundColor: book.coverColor }}
@@ -500,15 +500,15 @@ export const LibraryModule: React.FC = () => {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-1.5">
                         <div>
-                          <div className="text-sm font-bold leading-tight text-[#1C1C1E]">{book.title}</div>
-                          <div className="text-xs text-[#6E6E73]">
-                            {book.author} · <span className="text-[#007AFF]">{book.category}</span>
+                          <div className="text-sm font-bold leading-tight text-[#1E2623]">{book.title}</div>
+                          <div className="text-xs text-[#606B66]">
+                            {book.author} · <span className="text-[#3B7A69]">{book.category}</span>
                           </div>
                         </div>
                         <button
                           type="button"
                           onClick={() => deleteBook(book.id)}
-                          className="rounded-lg p-1 text-[#8E8E93] hover:text-[#FF3B30]"
+                          className="rounded-lg p-1 text-[#848F8A] hover:text-[#C2524B]"
                           aria-label="Șterge carte"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -530,7 +530,7 @@ export const LibraryModule: React.FC = () => {
                                 })
                               }
                               className={`rounded-md px-1.5 py-0.5 text-[9px] font-bold ${
-                                book.status === st ? 'bg-[#248A3D] text-white' : 'bg-[#F2F2F7] text-[#6E6E73]'
+                                book.status === st ? 'bg-[#2D6A4E] text-white' : 'bg-[#EFECE4] text-[#606B66]'
                               }`}
                             >
                               {STATUS_LABELS[st]}
@@ -547,7 +547,7 @@ export const LibraryModule: React.FC = () => {
                             >
                               <Star
                                 className={`h-3.5 w-3.5 ${
-                                  n <= (book.rating || 0) ? 'fill-[#FF9500] text-[#FF9500]' : 'text-[#D3C6AE]'
+                                  n <= (book.rating || 0) ? 'fill-[#C78A42] text-[#C78A42]' : 'text-[#D3C6AE]'
                                 }`}
                               />
                             </button>
@@ -557,13 +557,13 @@ export const LibraryModule: React.FC = () => {
 
                       {/* Progress Bar */}
                       <div className="mt-2 flex items-center gap-2">
-                        <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#E5E5EA]">
+                        <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#E4DFD4]">
                           <div
                             style={{ width: `${pct}%`, backgroundColor: book.coverColor }}
                             className="h-full rounded-full transition-all duration-300"
                           />
                         </div>
-                        <span className="text-[11px] font-bold text-[#3A3A3C] tabular-nums">
+                        <span className="text-[11px] font-bold text-[#3B4540] tabular-nums">
                           {book.currentPage}/{book.totalPages} p.
                         </span>
                       </div>
@@ -580,7 +580,7 @@ export const LibraryModule: React.FC = () => {
                       )}
 
                       {book.status === 'finished' && (
-                        <div className="mt-1 text-[10px] font-bold text-[#248A3D]">
+                        <div className="mt-1 text-[10px] font-bold text-[#2D6A4E]">
                           <CheckCircle2 className="mr-1 inline h-3 w-3" /> Finalizată {book.finishedAt || ''}
                         </div>
                       )}
@@ -589,7 +589,7 @@ export const LibraryModule: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setExpandedBookId(isExpanded ? null : book.id)}
-                          className="font-bold text-[#007AFF] underline"
+                          className="font-bold text-[#3B7A69] underline"
                         >
                           {isExpanded
                             ? 'Ascunde capitole & citate'
@@ -610,24 +610,24 @@ export const LibraryModule: React.FC = () => {
 
                   {/* Expanded Chapter Notes & Favorite Quotes Drawer */}
                   {isExpanded && (
-                    <div className="mt-3 space-y-2.5 border-t border-[#E5E5EA] pt-3">
+                    <div className="mt-3 space-y-2.5 border-t border-[#E4DFD4] pt-3">
                       {/* Add Chapter Note */}
-                      <div className="space-y-1.5 rounded-xl bg-[#F2F2F7] p-2.5">
-                        <div className="text-[10px] font-bold uppercase text-[#6E6E73]">Adaugă Notiță de Capitol</div>
+                      <div className="space-y-1.5 rounded-xl bg-[#EFECE4] p-2.5">
+                        <div className="text-[10px] font-bold uppercase text-[#606B66]">Adaugă Notiță de Capitol</div>
                         <div className="flex gap-1.5">
                           <input
                             type="text"
                             value={chapterLabel}
                             onChange={(e) => setChapterLabel(e.target.value)}
                             placeholder="Cap. 4"
-                            className="w-20 rounded-lg border border-[#D1D1D6] bg-white px-2 py-1 text-xs"
+                            className="w-20 rounded-lg border border-[#D3CEC2] bg-white px-2 py-1 text-xs"
                           />
                           <input
                             type="text"
                             value={chapterText}
                             onChange={(e) => setChapterText(e.target.value)}
                             placeholder="Ideea principală a capitolului..."
-                            className="flex-1 rounded-lg border border-[#D1D1D6] bg-white px-2 py-1 text-xs"
+                            className="flex-1 rounded-lg border border-[#D3CEC2] bg-white px-2 py-1 text-xs"
                           />
                           <button
                             type="button"
@@ -636,7 +636,7 @@ export const LibraryModule: React.FC = () => {
                               setChapterLabel('');
                               setChapterText('');
                             }}
-                            className="rounded-lg bg-[#007AFF] px-2.5 py-1 text-xs font-bold text-white"
+                            className="rounded-lg bg-[#3B7A69] px-2.5 py-1 text-xs font-bold text-white"
                           >
                             +
                           </button>
@@ -644,22 +644,22 @@ export const LibraryModule: React.FC = () => {
                       </div>
 
                       {/* Add Favorite Quote */}
-                      <div className="space-y-1.5 rounded-xl bg-[#F2F2F7] p-2.5">
-                        <div className="text-[10px] font-bold uppercase text-[#6E6E73]">Salvează Citat Favorit</div>
+                      <div className="space-y-1.5 rounded-xl bg-[#EFECE4] p-2.5">
+                        <div className="text-[10px] font-bold uppercase text-[#606B66]">Salvează Citat Favorit</div>
                         <div className="flex gap-1.5">
                           <input
                             type="text"
                             value={quoteText}
                             onChange={(e) => setQuoteText(e.target.value)}
                             placeholder="„Citatul care te-a marcat...”"
-                            className="flex-1 rounded-lg border border-[#D1D1D6] bg-white px-2 py-1 text-xs"
+                            className="flex-1 rounded-lg border border-[#D3CEC2] bg-white px-2 py-1 text-xs"
                           />
                           <input
                             type="number"
                             value={quotePage}
                             onChange={(e) => setQuotePage(e.target.value)}
                             placeholder="pag."
-                            className="w-14 rounded-lg border border-[#D1D1D6] bg-white px-2 py-1 text-xs tabular-nums"
+                            className="w-14 rounded-lg border border-[#D3CEC2] bg-white px-2 py-1 text-xs tabular-nums"
                           />
                           <button
                             type="button"
@@ -668,7 +668,7 @@ export const LibraryModule: React.FC = () => {
                               setQuoteText('');
                               setQuotePage('');
                             }}
-                            className="rounded-lg bg-[#007AFF] px-2.5 py-1 text-xs font-bold text-white"
+                            className="rounded-lg bg-[#3B7A69] px-2.5 py-1 text-xs font-bold text-white"
                           >
                             +
                           </button>
@@ -677,18 +677,18 @@ export const LibraryModule: React.FC = () => {
 
                       {(book.chapterNotes || []).map((cn) => (
                         <div key={cn.id} className="rounded-lg bg-white/80 px-2.5 py-1.5 text-xs">
-                          <span className="font-bold text-[#007AFF]">{cn.chapter}:</span> {cn.text}
+                          <span className="font-bold text-[#3B7A69]">{cn.chapter}:</span> {cn.text}
                         </div>
                       ))}
                       {(book.quotes || []).map((qt) => (
-                        <div key={qt.id} className="flex items-start justify-between gap-2 rounded-lg bg-[#FFF4E5] px-2.5 py-1.5 text-xs italic text-[#4A3820]">
+                        <div key={qt.id} className="flex items-start justify-between gap-2 rounded-lg bg-[#FAF1E4] px-2.5 py-1.5 text-xs italic text-[#4A3820]">
                           <span>
                             „{qt.text}” {qt.page ? `(p. ${qt.page})` : ''}
                           </span>
                           <button
                             type="button"
                             onClick={() => deleteBookQuote(book.id, qt.id)}
-                            className="text-[#8E8E93] hover:text-[#FF3B30]"
+                            className="text-[#848F8A] hover:text-[#C2524B]"
                           >
                             <Trash2 className="h-3 w-3" />
                           </button>
@@ -707,18 +707,18 @@ export const LibraryModule: React.FC = () => {
       {tab === 'quotes' && (
         <div className="space-y-3">
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-[#8E8E93]" />
+            <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-[#848F8A]" />
             <input
               type="text"
               value={quoteSearch}
               onChange={(e) => setQuoteSearch(e.target.value)}
               placeholder="Caută în toate citatele și notițele tale pe capitole..."
-              className="w-full rounded-xl border border-[#D1D1D6] bg-[#FFFFFF] py-2 pl-8 pr-3 text-xs text-[#1C1C1E]"
+              className="w-full rounded-xl border border-[#D3CEC2] bg-[#FFFFFF] py-2 pl-8 pr-3 text-xs text-[#1E2623]"
             />
           </div>
           {allQuotesAndNotes.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#D1D1D6] bg-[#FFFFFF] p-5 text-center text-xs text-[#6E6E73]">
-              <Quote className="mx-auto h-5 w-5 text-[#C86D00]" />
+            <div className="rounded-2xl border border-dashed border-[#D3CEC2] bg-[#FFFFFF] p-5 text-center text-xs text-[#606B66]">
+              <Quote className="mx-auto h-5 w-5 text-[#8D5C21]" />
               <div className="mt-1.5">
                 Deschide <strong>Capitole & Citate</strong> pe orice carte din tab-ul <strong>Goodreads</strong> ca să
                 salvezi citate favorite și notițe căutabile!
@@ -731,8 +731,8 @@ export const LibraryModule: React.FC = () => {
                   key={item.id}
                   className={`rounded-xl border p-3 text-xs ${
                     item.kind === 'citat'
-                      ? 'border-[#D9BE8F] bg-[#FFF4E5]'
-                      : 'border-[#E5E5EA] bg-[#FFFFFF]'
+                      ? 'border-[#D9BE8F] bg-[#FAF1E4]'
+                      : 'border-[#E4DFD4] bg-[#FFFFFF]'
                   }`}
                 >
                   <div className="flex items-center justify-between text-[10px] font-bold text-[#7A5B2C]">
@@ -741,7 +741,7 @@ export const LibraryModule: React.FC = () => {
                     </span>
                     <span>{item.date}</span>
                   </div>
-                  <p className={`mt-1 leading-relaxed text-[#1C1C1E] ${item.kind === 'citat' ? 'italic' : ''}`}>
+                  <p className={`mt-1 leading-relaxed text-[#1E2623] ${item.kind === 'citat' ? 'italic' : ''}`}>
                     {item.kind === 'citat' ? `„${item.text}”` : item.text}
                   </p>
                 </div>
@@ -754,21 +754,21 @@ export const LibraryModule: React.FC = () => {
       {tab === 'log' && (
         <div className="space-y-2">
           {state.readingSessions.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#D1D1D6] bg-[#FFFFFF] p-6 text-center text-xs text-[#6E6E73]">
+            <div className="rounded-2xl border border-dashed border-[#D3CEC2] bg-[#FFFFFF] p-6 text-center text-xs text-[#606B66]">
               Încă nu ai înregistrat o sesiune de citit. Înregistrează chiar 15 minute diseară din „Cum să nu mori” sau
               orice carte din bibliotecă!
             </div>
           ) : (
             state.readingSessions.map((s) => (
-              <div key={s.id} className="rounded-xl border border-[#E5E5EA] bg-[#FFFFFF] p-3">
-                <div className="flex items-center justify-between text-xs font-bold text-[#1C1C1E]">
+              <div key={s.id} className="rounded-xl border border-[#E4DFD4] bg-[#FFFFFF] p-3">
+                <div className="flex items-center justify-between text-xs font-bold text-[#1E2623]">
                   <span>{s.bookTitle}</span>
                   <span className="rounded-full bg-[#E3ECF0] px-2 py-0.5 text-[#335266] tabular-nums">
                     +{s.pagesRead} pag. · {s.durationMin} min
                   </span>
                 </div>
-                <div className="mt-0.5 text-[11px] text-[#6E6E73]">{s.date}</div>
-                {s.note && <p className="mt-1 text-xs italic text-[#3A3A3C]">„{s.note}”</p>}
+                <div className="mt-0.5 text-[11px] text-[#606B66]">{s.date}</div>
+                {s.note && <p className="mt-1 text-xs italic text-[#3B4540]">„{s.note}”</p>}
               </div>
             ))
           )}
@@ -777,26 +777,26 @@ export const LibraryModule: React.FC = () => {
 
       {tab === 'faculty' && (
         <div className="space-y-3.5">
-          <div className="rounded-2xl border border-[#E5E5EA] bg-[#F2F2F7] p-3.5 text-xs leading-relaxed text-[#4C4035]">
-            <GraduationCap className="mr-1.5 inline h-4 w-4 text-[#007AFF]" />
+          <div className="rounded-2xl border border-[#E4DFD4] bg-[#EFECE4] p-3.5 text-xs leading-relaxed text-[#4C4035]">
+            <GraduationCap className="mr-1.5 inline h-4 w-4 text-[#3B7A69]" />
             <strong>Facultatea de Construcții — Principiul 80/20 (12–16h/săpt.):</strong> Prezență la laboratoare și
             proiecte predate la termen, examene luate curat — fără perfecționism care să-ți consume energia de Deep Work.
           </div>
 
-          <form onSubmit={handleAddCourse} className="space-y-2 rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3">
-            <div className="text-xs font-bold text-[#1C1C1E]">Adaugă materie / laborator în orar</div>
+          <form onSubmit={handleAddCourse} className="space-y-2 rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] p-3">
+            <div className="text-xs font-bold text-[#1E2623]">Adaugă materie / laborator în orar</div>
             <input
               type="text"
               value={courseName}
               onChange={(e) => setCourseName(e.target.value)}
               placeholder="ex. Mecanica Construcțiilor — Laborator"
-              className="w-full rounded-xl border border-[#D1D1D6] bg-white px-3 py-2 text-xs text-[#1C1C1E]"
+              className="w-full rounded-xl border border-[#D3CEC2] bg-white px-3 py-2 text-xs text-[#1E2623]"
             />
             <div className="grid grid-cols-3 gap-2">
               <select
                 value={courseDay}
                 onChange={(e) => setCourseDay(Number(e.target.value))}
-                className="rounded-xl border border-[#D1D1D6] bg-white px-2 py-1.5 text-xs text-[#1C1C1E]"
+                className="rounded-xl border border-[#D3CEC2] bg-white px-2 py-1.5 text-xs text-[#1E2623]"
               >
                 {[1, 2, 3, 4, 5].map((d) => (
                   <option key={d} value={d}>
@@ -809,12 +809,12 @@ export const LibraryModule: React.FC = () => {
                 value={courseSlot}
                 onChange={(e) => setCourseSlot(e.target.value)}
                 placeholder="10:00–12:00"
-                className="rounded-xl border border-[#D1D1D6] bg-white px-2 py-1.5 text-xs text-[#1C1C1E]"
+                className="rounded-xl border border-[#D3CEC2] bg-white px-2 py-1.5 text-xs text-[#1E2623]"
               />
               <select
                 value={courseType}
                 onChange={(e) => setCourseType(e.target.value as typeof courseType)}
-                className="rounded-xl border border-[#D1D1D6] bg-white px-2 py-1.5 text-xs text-[#1C1C1E]"
+                className="rounded-xl border border-[#D3CEC2] bg-white px-2 py-1.5 text-xs text-[#1E2623]"
               >
                 <option value="laborator">Laborator</option>
                 <option value="curs">Curs</option>
@@ -822,7 +822,7 @@ export const LibraryModule: React.FC = () => {
                 <option value="examen">Examen</option>
               </select>
             </div>
-            <button type="submit" className="w-full rounded-xl bg-[#007AFF] py-2 text-xs font-bold text-white">
+            <button type="submit" className="w-full rounded-xl bg-[#3B7A69] py-2 text-xs font-bold text-white">
               Adaugă în Orar
             </button>
           </form>
@@ -831,13 +831,13 @@ export const LibraryModule: React.FC = () => {
             {state.facultyCourses.map((c) => (
               <div
                 key={c.id}
-                className="flex items-center justify-between gap-2 rounded-xl border border-[#E5E5EA] bg-[#FFFFFF] p-3"
+                className="flex items-center justify-between gap-2 rounded-xl border border-[#E4DFD4] bg-[#FFFFFF] p-3"
               >
                 <div>
-                  <div className="text-xs font-bold text-[#1C1C1E]">{c.name}</div>
-                  <div className="mt-0.5 text-[11px] text-[#6E6E73]">
+                  <div className="text-xs font-bold text-[#1E2623]">{c.name}</div>
+                  <div className="mt-0.5 text-[11px] text-[#606B66]">
                     {DAY_NAMES[c.dayOfWeek]} · {c.timeSlot} ·{' '}
-                    <span className="font-semibold uppercase text-[#007AFF]">{c.type}</span> ·{' '}
+                    <span className="font-semibold uppercase text-[#3B7A69]">{c.type}</span> ·{' '}
                     <strong>{c.completedSessions} prezențe</strong>
                   </div>
                 </div>
@@ -845,14 +845,14 @@ export const LibraryModule: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => incrementFacultySession(c.id)}
-                    className="rounded-lg bg-[#248A3D] px-2.5 py-1.5 text-[11px] font-bold text-white"
+                    className="rounded-lg bg-[#2D6A4E] px-2.5 py-1.5 text-[11px] font-bold text-white"
                   >
                     +1 Prezență
                   </button>
                   <button
                     type="button"
                     onClick={() => deleteFacultyCourse(c.id)}
-                    className="rounded-lg p-1.5 text-[#8E8E93] hover:text-[#FF3B30]"
+                    className="rounded-lg p-1.5 text-[#848F8A] hover:text-[#C2524B]"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>

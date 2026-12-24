@@ -1,27 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#1C1C1E" />
-      <stop offset="100%" stop-color="#0A0A0C" />
+      <stop offset="0%" stop-color="#22332D" />
+      <stop offset="100%" stop-color="#15201C" />
     </linearGradient>
-    <linearGradient id="r1" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FF375F" />
-      <stop offset="100%" stop-color="#FA114F" />
+    <linearGradient id="sage" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7BC4AB" />
+      <stop offset="100%" stop-color="#3B7A69" />
     </linearGradient>
-    <linearGradient id="r2" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#A6FF00" />
-      <stop offset="100%" stop-color="#30D158" />
+    <linearGradient id="clay" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E5A28E" />
+      <stop offset="100%" stop-color="#C96E5B" />
     </linearGradient>
-    <linearGradient id="r3" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#00F5EA" />
-      <stop offset="100%" stop-color="#0A84FF" />
+    <linearGradient id="mist" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9BD0DF" />
+      <stop offset="100%" stop-color="#4C8FA6" />
     </linearGradient>
   </defs>
   <rect width="120" height="120" rx="28" fill="url(#bg)" />
-  <circle cx="60" cy="60" r="42" fill="none" stroke="rgba(250,17,79,0.22)" stroke-width="9" />
-  <circle cx="60" cy="60" r="42" fill="none" stroke="url(#r1)" stroke-width="9" stroke-linecap="round" stroke-dasharray="220 264" transform="rotate(-90 60 60)" />
-  <circle cx="60" cy="60" r="30" fill="none" stroke="rgba(48,209,88,0.22)" stroke-width="9" />
-  <circle cx="60" cy="60" r="30" fill="none" stroke="url(#r2)" stroke-width="9" stroke-linecap="round" stroke-dasharray="155 188" transform="rotate(-90 60 60)" />
-  <circle cx="60" cy="60" r="18" fill="none" stroke="rgba(10,132,255,0.22)" stroke-width="9" />
-  <circle cx="60" cy="60" r="18" fill="none" stroke="url(#r3)" stroke-width="9" stroke-linecap="round" stroke-dasharray="92 113" transform="rotate(-90 60 60)" />
+  <circle cx="60" cy="60" r="40" fill="none" stroke="rgba(123,196,171,0.2)" stroke-width="8" />
+  <circle cx="60" cy="60" r="40" fill="none" stroke="url(#sage)" stroke-width="8" stroke-linecap="round" stroke-dasharray="198 252" transform="rotate(-90 60 60)" />
+  <circle cx="60" cy="60" r="28" fill="none" stroke="rgba(229,162,142,0.2)" stroke-width="8" />
+  <circle cx="60" cy="60" r="28" fill="none" stroke="url(#clay)" stroke-width="8" stroke-linecap="round" stroke-dasharray="135 176" transform="rotate(-90 60 60)" />
+  <circle cx="60" cy="60" r="16" fill="none" stroke="rgba(155,208,223,0.22)" stroke-width="8" />
+  <circle cx="60" cy="60" r="16" fill="none" stroke="url(#mist)" stroke-width="8" stroke-linecap="round" stroke-dasharray="78 100" transform="rotate(-90 60 60)" />
 </svg>

@@ -205,17 +205,17 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
           <div className="mx-auto mb-2 h-1 w-9 rounded-full bg-black/15 sm:hidden dark:bg-white/20" />
           <div className="flex items-center justify-between gap-2">
             <div>
-              <h2 className="font-display text-lg font-bold text-[#1D1D1F] dark:text-white">
+              <h2 className="font-display text-lg font-bold text-[#1E2623] dark:text-white">
                 Notificări & Remindere
               </h2>
-              <p className="text-xs text-[#86868B]">
+              <p className="text-xs text-[#848F8A]">
                 Se opresc automat când ai bifat deja activitatea
               </p>
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-black/[0.06] text-[#6E6E73] hover:bg-black/10 dark:bg-white/10 dark:text-[#D1D1D6]"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-black/[0.06] text-[#606B66] hover:bg-black/10 dark:bg-white/10 dark:text-[#CFD7D2]"
               aria-label="Închide reminderele"
             >
               <X className="h-4 w-4" />
@@ -240,8 +240,8 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                 onClick={() => setTab(t.id)}
                 className={`rounded-[10px] py-1.5 text-xs font-semibold transition ${
                   tab === t.id
-                    ? 'bg-white text-[#1D1D1F] shadow-2xs dark:bg-[#3A3A3C] dark:text-white'
-                    : 'text-[#6E6E73] dark:text-[#98989D]'
+                    ? 'bg-white text-[#1E2623] shadow-2xs dark:bg-[#2F3934] dark:text-white'
+                    : 'text-[#606B66] dark:text-[#9BA6A0]'
                 }`}
               >
                 {t.label}
@@ -259,10 +259,10 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
               <div
                 className={`rounded-2xl p-4 ${
                   evaluation.streakRiskLevel === 'safe'
-                    ? 'bg-[#EBF5EE] text-[#1E7E34] dark:bg-[#30D158]/15 dark:text-[#30D158]'
+                    ? 'bg-[#EBF4EE] text-[#2D6A4E] dark:bg-[#72C198]/15 dark:text-[#72C198]'
                     : evaluation.streakRiskLevel === 'critical'
-                      ? 'bg-[#FFECEF] text-[#D70015] dark:bg-[#FF453A]/15 dark:text-[#FF6482]'
-                      : 'bg-[#FFF4E5] text-[#9A5300] dark:bg-[#FF9F0A]/15 dark:text-[#FFB340]'
+                      ? 'bg-[#FAECE9] text-[#B84B44] dark:bg-[#E07A73]/15 dark:text-[#FF6482]'
+                      : 'bg-[#FAF1E4] text-[#8D5C21] dark:bg-[#E3AA64]/15 dark:text-[#E3AA64]'
                 }`}
               >
                 <div className="flex items-start gap-2.5">
@@ -283,7 +283,7 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                           onClose();
                           onNavigateTarget('citadel');
                         }}
-                        className="mt-2.5 inline-flex items-center gap-1 rounded-full bg-[#007AFF] px-3.5 py-1.5 text-xs font-semibold text-white"
+                        className="mt-2.5 inline-flex items-center gap-1 rounded-full bg-[#3B7A69] px-3.5 py-1.5 text-xs font-semibold text-white"
                       >
                         Deschide Azi <ArrowRight className="h-3.5 w-3.5" />
                       </button>
@@ -293,15 +293,15 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
               </div>
 
               {evaluation.inQuietHours && (
-                <div className="ios-card flex items-center gap-2 rounded-2xl px-3.5 py-2.5 text-xs text-[#6E6E73] dark:text-[#98989D]">
-                  <Moon className="h-4 w-4 text-[#5856D6]" />
+                <div className="ios-card flex items-center gap-2 rounded-2xl px-3.5 py-2.5 text-xs text-[#606B66] dark:text-[#9BA6A0]">
+                  <Moon className="h-4 w-4 text-[#6F6AA6]" />
                   Ore de liniște active ({settings.quietStart} – {settings.quietEnd}).
                 </div>
               )}
 
               <div className="space-y-2.5">
                 {evaluation.items.length === 0 ? (
-                  <div className="ios-card rounded-2xl p-6 text-center text-xs text-[#86868B]">
+                  <div className="ios-card rounded-2xl p-6 text-center text-xs text-[#848F8A]">
                     Niciun reminder programat pentru azi. Activează-le din tab-ul <strong>Program</strong>.
                   </div>
                 ) : (
@@ -316,43 +316,43 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                           isDone
                             ? 'opacity-65'
                             : isDue
-                              ? 'ring-1.5 ring-[#FF9500]/60'
+                              ? 'ring-1.5 ring-[#C78A42]/60'
                               : ''
                         }`}
                       >
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="inline-flex items-center gap-1 rounded-full bg-black/[0.06] px-2.5 py-0.5 text-[11px] font-semibold text-[#1D1D1F] tabular-nums dark:bg-white/10 dark:text-white">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-black/[0.06] px-2.5 py-0.5 text-[11px] font-semibold text-[#1E2623] tabular-nums dark:bg-white/10 dark:text-white">
                             <Clock className="h-3 w-3 opacity-70" /> {item.rule.time}
                           </span>
-                          <span className="text-xs font-bold text-[#1D1D1F] dark:text-white">
+                          <span className="text-xs font-bold text-[#1E2623] dark:text-white">
                             {item.rule.title}
                           </span>
                           {isDone && (
-                            <span className="inline-flex items-center gap-0.5 rounded-full bg-[#34C759]/15 px-2 py-0.5 text-[10px] font-semibold text-[#248A3D] dark:text-[#30D158]">
+                            <span className="inline-flex items-center gap-0.5 rounded-full bg-[#4E9671]/15 px-2 py-0.5 text-[10px] font-semibold text-[#2D6A4E] dark:text-[#72C198]">
                               <CheckCircle2 className="h-3 w-3" /> Bifat
                             </span>
                           )}
                           {isDue && (
-                            <span className="rounded-full bg-[#FF9500] px-2 py-0.5 text-[10px] font-bold text-white">
+                            <span className="rounded-full bg-[#C78A42] px-2 py-0.5 text-[10px] font-bold text-white">
                               Acum
                             </span>
                           )}
                           {item.status === 'upcoming' && (
-                            <span className="text-[11px] text-[#86868B] tabular-nums">
+                            <span className="text-[11px] text-[#848F8A] tabular-nums">
                               {formatMinsUntil(item.minutesUntil)}
                             </span>
                           )}
                           {isSnoozed && (
-                            <span className="rounded-full bg-[#5856D6]/15 px-2 py-0.5 text-[10px] font-semibold text-[#5856D6] dark:text-[#9E9CFF]">
+                            <span className="rounded-full bg-[#6F6AA6]/15 px-2 py-0.5 text-[10px] font-semibold text-[#6F6AA6] dark:text-[#A9A4DC]">
                               Amânat
                             </span>
                           )}
                           {item.status === 'dismissed' && (
-                            <span className="text-[10.5px] text-[#86868B]">Închis azi</span>
+                            <span className="text-[10.5px] text-[#848F8A]">Închis azi</span>
                           )}
                         </div>
 
-                        <p className="mt-1.5 text-xs leading-relaxed text-[#6E6E73] dark:text-[#98989D]">
+                        <p className="mt-1.5 text-xs leading-relaxed text-[#606B66] dark:text-[#9BA6A0]">
                           {item.dynamicBody}
                         </p>
 
@@ -364,7 +364,7 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                                 onClose();
                                 onNavigateTarget(item.rule.targetView);
                               }}
-                              className="inline-flex items-center gap-1 rounded-full bg-[#007AFF] px-3 py-1.5 text-[11px] font-semibold text-white transition active:scale-95"
+                              className="inline-flex items-center gap-1 rounded-full bg-[#3B7A69] px-3 py-1.5 text-[11px] font-semibold text-white transition active:scale-95"
                             >
                               {TARGET_LABELS[item.rule.targetView]} <ArrowRight className="h-3 w-3" />
                             </button>
@@ -376,7 +376,7 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                                     snoozeReminder(item.rule.id, 30);
                                     onRefreshEvaluation();
                                   }}
-                                  className="rounded-full bg-black/[0.05] px-3 py-1.5 text-[11px] font-medium text-[#3A3A3C] dark:bg-white/10 dark:text-[#D1D1D6]"
+                                  className="rounded-full bg-black/[0.05] px-3 py-1.5 text-[11px] font-medium text-[#3B4540] dark:bg-white/10 dark:text-[#CFD7D2]"
                                 >
                                   Amână 30m
                                 </button>
@@ -386,7 +386,7 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                                     dismissReminderToday(item.rule.id, todayISO);
                                     onRefreshEvaluation();
                                   }}
-                                  className="rounded-full px-2.5 py-1.5 text-[11px] font-medium text-[#86868B] hover:text-[#1D1D1F] dark:hover:text-white"
+                                  className="rounded-full px-2.5 py-1.5 text-[11px] font-medium text-[#848F8A] hover:text-[#1E2623] dark:hover:text-white"
                                 >
                                   Închide
                                 </button>
@@ -405,7 +405,7 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
           {/* TAB 2: EDITABLE SCHEDULE */}
           {tab === 'rules' && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between gap-2 px-1 text-xs text-[#86868B]">
+              <div className="flex items-center justify-between gap-2 px-1 text-xs text-[#848F8A]">
                 <span>Editează orele, zilele sau adaugă remindere noi.</span>
                 <button
                   type="button"
@@ -415,7 +415,7 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                       rules: createDefaultReminderRules(),
                     })
                   }
-                  className="inline-flex shrink-0 items-center gap-1 rounded-full bg-black/[0.05] px-2.5 py-1 text-[11px] font-semibold text-[#1D1D1F] dark:bg-white/10 dark:text-white"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-full bg-black/[0.05] px-2.5 py-1 text-[11px] font-semibold text-[#1E2623] dark:bg-white/10 dark:text-white"
                 >
                   <RotateCcw className="h-3 w-3" /> Reset
                 </button>
@@ -435,13 +435,13 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                           type="checkbox"
                           checked={rule.enabled}
                           onChange={(e) => updateRule(rule.id, { enabled: e.target.checked })}
-                          className="h-4 w-4 accent-[#007AFF]"
+                          className="h-4 w-4 accent-[#3B7A69]"
                         />
                         <div className="min-w-0">
-                          <div className="truncate text-xs font-bold text-[#1D1D1F] dark:text-white">
+                          <div className="truncate text-xs font-bold text-[#1E2623] dark:text-white">
                             {rule.title}
                           </div>
-                          <div className="text-[10.5px] text-[#86868B]">
+                          <div className="text-[10.5px] text-[#848F8A]">
                             Deschide: {TARGET_LABELS[rule.targetView]}
                           </div>
                         </div>
@@ -452,13 +452,13 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                           type="time"
                           value={rule.time}
                           onChange={(e) => updateRule(rule.id, { time: e.target.value })}
-                          className="rounded-xl border border-[#D1D1D6] bg-[#F5F5F7] px-2.5 py-1 text-xs font-semibold text-[#1D1D1F] tabular-nums dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
+                          className="rounded-xl border border-[#D3CEC2] bg-[#F4F2EC] px-2.5 py-1 text-xs font-semibold text-[#1E2623] tabular-nums dark:border-white/15 dark:bg-[#242C28] dark:text-white"
                         />
                         {rule.isCustom && (
                           <button
                             type="button"
                             onClick={() => deleteRule(rule.id)}
-                            className="rounded-full p-1 text-[#86868B] hover:text-[#FF3B30]"
+                            className="rounded-full p-1 text-[#848F8A] hover:text-[#C2524B]"
                             aria-label="Șterge reminder"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
@@ -478,8 +478,8 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                               onClick={() => toggleRuleDay(rule, wb.d)}
                               className={`h-6 min-w-6 rounded-full px-1 text-[10px] font-semibold transition ${
                                 on
-                                  ? 'bg-[#007AFF] text-white'
-                                  : 'bg-black/[0.05] text-[#6E6E73] dark:bg-white/10 dark:text-[#98989D]'
+                                  ? 'bg-[#3B7A69] text-white'
+                                  : 'bg-black/[0.05] text-[#606B66] dark:bg-white/10 dark:text-[#9BA6A0]'
                               }`}
                             >
                               {wb.label}
@@ -489,12 +489,12 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                       </div>
 
                       {rule.autoSilenceKind !== 'none' && (
-                        <label className="flex cursor-pointer items-center gap-1.5 text-[10.5px] text-[#86868B]">
+                        <label className="flex cursor-pointer items-center gap-1.5 text-[10.5px] text-[#848F8A]">
                           <input
                             type="checkbox"
                             checked={rule.smartSilence}
                             onChange={(e) => updateRule(rule.id, { smartSilence: e.target.checked })}
-                            className="h-3.5 w-3.5 accent-[#34C759]"
+                            className="h-3.5 w-3.5 accent-[#4E9671]"
                           />
                           Auto-oprește dacă e bifat
                         </label>
@@ -506,8 +506,8 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
 
               {/* Add Custom Reminder */}
               <form onSubmit={handleAddRule} className="ios-card space-y-2.5 rounded-2xl p-4">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-[#1D1D1F] dark:text-white">
-                  <Plus className="h-4 w-4 text-[#007AFF]" /> Reminder nou
+                <div className="flex items-center gap-1.5 text-xs font-bold text-[#1E2623] dark:text-white">
+                  <Plus className="h-4 w-4 text-[#3B7A69]" /> Reminder nou
                 </div>
                 <div className="grid grid-cols-[1fr_auto] gap-2">
                   <input
@@ -516,13 +516,13 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                     value={newTitle}
                     onChange={(e) => setNewTitle(e.target.value)}
                     placeholder="ex. Pregătire mese Duminică..."
-                    className="rounded-xl border border-[#D1D1D6] bg-[#F5F5F7] px-3 py-2 text-xs font-medium text-[#1D1D1F] dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
+                    className="rounded-xl border border-[#D3CEC2] bg-[#F4F2EC] px-3 py-2 text-xs font-medium text-[#1E2623] dark:border-white/15 dark:bg-[#242C28] dark:text-white"
                   />
                   <input
                     type="time"
                     value={newTime}
                     onChange={(e) => setNewTime(e.target.value)}
-                    className="rounded-xl border border-[#D1D1D6] bg-[#F5F5F7] px-2.5 py-2 text-xs font-semibold tabular-nums dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
+                    className="rounded-xl border border-[#D3CEC2] bg-[#F4F2EC] px-2.5 py-2 text-xs font-semibold tabular-nums dark:border-white/15 dark:bg-[#242C28] dark:text-white"
                   />
                 </div>
                 <input
@@ -530,13 +530,13 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                   value={newBody}
                   onChange={(e) => setNewBody(e.target.value)}
                   placeholder="Mesaj scurt (opțional)..."
-                  className="w-full rounded-xl border border-[#D1D1D6] bg-[#F5F5F7] px-3 py-2 text-xs dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
+                  className="w-full rounded-xl border border-[#D3CEC2] bg-[#F4F2EC] px-3 py-2 text-xs dark:border-white/15 dark:bg-[#242C28] dark:text-white"
                 />
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <select
                     value={newTarget}
                     onChange={(e) => setNewTarget(e.target.value as ReminderTargetView)}
-                    className="rounded-xl border border-[#D1D1D6] bg-[#F5F5F7] px-2.5 py-1.5 text-xs font-medium dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
+                    className="rounded-xl border border-[#D3CEC2] bg-[#F4F2EC] px-2.5 py-1.5 text-xs font-medium dark:border-white/15 dark:bg-[#242C28] dark:text-white"
                   >
                     {(Object.keys(TARGET_LABELS) as ReminderTargetView[]).map((k) => (
                       <option key={k} value={k}>
@@ -562,8 +562,8 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                           }
                           className={`h-6 min-w-6 rounded-full px-1 text-[10px] font-semibold ${
                             on
-                              ? 'bg-[#007AFF] text-white'
-                              : 'bg-black/[0.05] text-[#6E6E73] dark:bg-white/10 dark:text-[#98989D]'
+                              ? 'bg-[#3B7A69] text-white'
+                              : 'bg-black/[0.05] text-[#606B66] dark:bg-white/10 dark:text-[#9BA6A0]'
                           }`}
                         >
                           {wb.label}
@@ -574,7 +574,7 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                 </div>
                 <button
                   type="submit"
-                  className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#007AFF] py-2.5 text-xs font-semibold text-white transition hover:bg-[#0066D6]"
+                  className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#3B7A69] py-2.5 text-xs font-semibold text-white transition hover:bg-[#2E6455]"
                 >
                   <Plus className="h-3.5 w-3.5" /> Adaugă în program
                 </button>
@@ -586,19 +586,19 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
           {tab === 'phone' && (
             <div className="space-y-4">
               <div className="ios-card divide-y divide-black/[0.06] overflow-hidden rounded-2xl dark:divide-white/10">
-                <label className="flex cursor-pointer items-center justify-between gap-2 px-4 py-3 text-xs font-semibold text-[#1D1D1F] dark:text-white">
+                <label className="flex cursor-pointer items-center justify-between gap-2 px-4 py-3 text-xs font-semibold text-[#1E2623] dark:text-white">
                   <span className="flex items-center gap-2">
-                    <Bell className="h-4 w-4 text-[#007AFF]" /> Remindere active
+                    <Bell className="h-4 w-4 text-[#3B7A69]" /> Remindere active
                   </span>
                   <input
                     type="checkbox"
                     checked={settings.masterEnabled}
                     onChange={(e) => onUpdateSettings({ ...settings, masterEnabled: e.target.checked })}
-                    className="h-4 w-4 accent-[#007AFF]"
+                    className="h-4 w-4 accent-[#3B7A69]"
                   />
                 </label>
 
-                <label className="flex cursor-pointer items-center justify-between gap-2 px-4 py-3 text-xs font-medium text-[#1D1D1F] dark:text-white">
+                <label className="flex cursor-pointer items-center justify-between gap-2 px-4 py-3 text-xs font-medium text-[#1E2623] dark:text-white">
                   <span>Banner discret în aplicație</span>
                   <input
                     type="checkbox"
@@ -606,16 +606,16 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                     onChange={(e) =>
                       onUpdateSettings({ ...settings, inAppBannerEnabled: e.target.checked })
                     }
-                    className="h-4 w-4 accent-[#007AFF]"
+                    className="h-4 w-4 accent-[#3B7A69]"
                   />
                 </label>
 
-                <label className="flex cursor-pointer items-center justify-between gap-2 px-4 py-3 text-xs font-medium text-[#1D1D1F] dark:text-white">
+                <label className="flex cursor-pointer items-center justify-between gap-2 px-4 py-3 text-xs font-medium text-[#1E2623] dark:text-white">
                   <span className="flex items-center gap-2">
                     {settings.soundEnabled ? (
-                      <Volume2 className="h-4 w-4 text-[#34C759]" />
+                      <Volume2 className="h-4 w-4 text-[#4E9671]" />
                     ) : (
-                      <VolumeX className="h-4 w-4 text-[#86868B]" />
+                      <VolumeX className="h-4 w-4 text-[#848F8A]" />
                     )}
                     Sunet discret
                   </span>
@@ -623,14 +623,14 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                     type="checkbox"
                     checked={settings.soundEnabled}
                     onChange={(e) => onUpdateSettings({ ...settings, soundEnabled: e.target.checked })}
-                    className="h-4 w-4 accent-[#007AFF]"
+                    className="h-4 w-4 accent-[#3B7A69]"
                   />
                 </label>
 
                 <div className="px-4 py-3">
-                  <label className="flex cursor-pointer items-center justify-between gap-2 text-xs font-medium text-[#1D1D1F] dark:text-white">
+                  <label className="flex cursor-pointer items-center justify-between gap-2 text-xs font-medium text-[#1E2623] dark:text-white">
                     <span className="flex items-center gap-2">
-                      <Moon className="h-4 w-4 text-[#5856D6]" /> Ore de liniște noaptea
+                      <Moon className="h-4 w-4 text-[#6F6AA6]" /> Ore de liniște noaptea
                     </span>
                     <input
                       type="checkbox"
@@ -638,24 +638,24 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                       onChange={(e) =>
                         onUpdateSettings({ ...settings, quietHoursEnabled: e.target.checked })
                       }
-                      className="h-4 w-4 accent-[#007AFF]"
+                      className="h-4 w-4 accent-[#3B7A69]"
                     />
                   </label>
                   {settings.quietHoursEnabled && (
-                    <div className="mt-2.5 flex items-center gap-2 text-xs text-[#6E6E73]">
+                    <div className="mt-2.5 flex items-center gap-2 text-xs text-[#606B66]">
                       <span>De la</span>
                       <input
                         type="time"
                         value={settings.quietStart}
                         onChange={(e) => onUpdateSettings({ ...settings, quietStart: e.target.value })}
-                        className="rounded-xl border border-[#D1D1D6] bg-[#F5F5F7] px-2.5 py-1 font-semibold text-[#1D1D1F] dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
+                        className="rounded-xl border border-[#D3CEC2] bg-[#F4F2EC] px-2.5 py-1 font-semibold text-[#1E2623] dark:border-white/15 dark:bg-[#242C28] dark:text-white"
                       />
                       <span>până la</span>
                       <input
                         type="time"
                         value={settings.quietEnd}
                         onChange={(e) => onUpdateSettings({ ...settings, quietEnd: e.target.value })}
-                        className="rounded-xl border border-[#D1D1D6] bg-[#F5F5F7] px-2.5 py-1 font-semibold text-[#1D1D1F] dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
+                        className="rounded-xl border border-[#D3CEC2] bg-[#F4F2EC] px-2.5 py-1 font-semibold text-[#1E2623] dark:border-white/15 dark:bg-[#242C28] dark:text-white"
                       />
                     </div>
                   )}
@@ -665,16 +665,16 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
               {/* Native Browser/PWA Permission */}
               <div className="ios-card space-y-2.5 rounded-2xl p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="flex items-center gap-1.5 text-xs font-bold text-[#1D1D1F] dark:text-white">
-                    <Smartphone className="h-4 w-4 text-[#007AFF]" /> Notificări browser & telefon
+                  <span className="flex items-center gap-1.5 text-xs font-bold text-[#1E2623] dark:text-white">
+                    <Smartphone className="h-4 w-4 text-[#3B7A69]" /> Notificări browser & telefon
                   </span>
                   <span
                     className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${
                       perm === 'granted'
-                        ? 'bg-[#EBF5EE] text-[#248A3D] dark:bg-[#30D158]/15 dark:text-[#30D158]'
+                        ? 'bg-[#EBF4EE] text-[#2D6A4E] dark:bg-[#72C198]/15 dark:text-[#72C198]'
                         : perm === 'denied'
-                          ? 'bg-[#FFECEF] text-[#D70015] dark:bg-[#FF453A]/15 dark:text-[#FF6482]'
-                          : 'bg-[#F2F2F7] text-[#6E6E73] dark:bg-[#2C2C2E] dark:text-[#98989D]'
+                          ? 'bg-[#FAECE9] text-[#B84B44] dark:bg-[#E07A73]/15 dark:text-[#FF6482]'
+                          : 'bg-[#EFECE4] text-[#606B66] dark:bg-[#242C28] dark:text-[#9BA6A0]'
                     }`}
                   >
                     {perm === 'granted'
@@ -686,7 +686,7 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                           : 'Neactivate'}
                   </span>
                 </div>
-                <p className="text-xs leading-relaxed text-[#6E6E73] dark:text-[#98989D]">
+                <p className="text-xs leading-relaxed text-[#606B66] dark:text-[#9BA6A0]">
                   Primești notificări native cât aplicația e deschisă sau instalată pe ecranul principal.
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -694,7 +694,7 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                     <button
                       type="button"
                       onClick={handleRequestPerm}
-                      className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#007AFF] px-3.5 py-2 text-xs font-semibold text-white"
+                      className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#3B7A69] px-3.5 py-2 text-xs font-semibold text-white"
                     >
                       <BellRing className="h-3.5 w-3.5" /> Activează
                     </button>
@@ -702,13 +702,13 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
                   <button
                     type="button"
                     onClick={handleTestNotification}
-                    className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-black/[0.06] px-3.5 py-2 text-xs font-semibold text-[#1D1D1F] dark:bg-white/10 dark:text-white"
+                    className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-black/[0.06] px-3.5 py-2 text-xs font-semibold text-[#1E2623] dark:bg-white/10 dark:text-white"
                   >
                     <Check className="h-3.5 w-3.5" /> Trimite test
                   </button>
                 </div>
                 {testNotice && (
-                  <div className="rounded-xl bg-[#EBF5EE] px-3 py-2 text-xs font-medium text-[#1E7E34] dark:bg-[#30D158]/15 dark:text-[#30D158]">
+                  <div className="rounded-xl bg-[#EBF4EE] px-3 py-2 text-xs font-medium text-[#2D6A4E] dark:bg-[#72C198]/15 dark:text-[#72C198]">
                     {testNotice}
                   </div>
                 )}
@@ -716,17 +716,17 @@ export const RemindersModal: React.FC<RemindersModalProps> = ({
 
               {/* Calendar .ics Export */}
               <div className="ios-card space-y-2.5 rounded-2xl p-4">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-[#1D1D1F] dark:text-white">
-                  <CalendarPlus className="h-4 w-4 text-[#FF9500]" /> Calendar telefon (.ics)
+                <div className="flex items-center gap-1.5 text-xs font-bold text-[#1E2623] dark:text-white">
+                  <CalendarPlus className="h-4 w-4 text-[#C78A42]" /> Calendar telefon (.ics)
                 </div>
-                <p className="text-xs leading-relaxed text-[#6E6E73] dark:text-[#98989D]">
+                <p className="text-xs leading-relaxed text-[#606B66] dark:text-[#9BA6A0]">
                   Exportă o singură dată fișierul <code>.ics</code> în Apple Calendar sau Google Calendar
                   pentru ca cele <strong>{enabledCount} remindere</strong> să sune sigur și cu browserul închis.
                 </p>
                 <button
                   type="button"
                   onClick={() => downloadRemindersIcs(settings, todayISO)}
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-[#1D1D1F] py-2.5 text-xs font-semibold text-white transition active:scale-[0.99] dark:bg-white dark:text-[#1C1C1E]"
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-[#1E2623] py-2.5 text-xs font-semibold text-white transition active:scale-[0.99] dark:bg-white dark:text-[#1A2420]"
                 >
                   <CalendarPlus className="h-4 w-4" /> Exportă în Calendar (.ics)
                 </button>

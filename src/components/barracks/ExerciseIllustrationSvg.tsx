@@ -84,12 +84,12 @@ function renderBackgroundProps(props: ExercisePropType[]) {
   return (
     <g>
       {/* Subtle Floor Baseline */}
-      <line x1="22" y1="264" x2="338" y2="264" stroke="#D1D1D6" strokeWidth="1.5" strokeLinecap="round" />
+      <line x1="22" y1="264" x2="338" y2="264" stroke="#D3CEC2" strokeWidth="1.5" strokeLinecap="round" />
 
       {/* Back Wall (full rear architectural plane for front-facing Wall Angels) */}
       {props.includes('wall_back') && (
         <g>
-          <rect x="64" y="18" width="232" height="246" rx="4" fill="#F2F2F7" stroke="#C5B69D" strokeWidth="1.5" />
+          <rect x="64" y="18" width="232" height="246" rx="4" fill="#EFECE4" stroke="#C5B69D" strokeWidth="1.5" />
           <rect x="64" y="246" width="232" height="18" fill="#E3D6BE" stroke="#C5B69D" strokeWidth="1" />
         </g>
       )}
@@ -97,7 +97,7 @@ function renderBackgroundProps(props: ExercisePropType[]) {
       {/* Wall Left */}
       {props.includes('wall_left') && (
         <g>
-          <rect x="24" y="18" width="66" height="246" fill="#F2F2F7" stroke="#BEB099" strokeWidth="1.5" />
+          <rect x="24" y="18" width="66" height="246" fill="#EFECE4" stroke="#BEB099" strokeWidth="1.5" />
           <line x1="90" y1="18" x2="90" y2="264" stroke="#7E6E5A" strokeWidth="2.5" />
           <rect x="24" y="246" width="66" height="18" fill="#E2D5BE" />
         </g>
@@ -106,7 +106,7 @@ function renderBackgroundProps(props: ExercisePropType[]) {
       {/* Wall Right */}
       {props.includes('wall_right') && (
         <g>
-          <rect x="270" y="18" width="66" height="246" fill="#F2F2F7" stroke="#BEB099" strokeWidth="1.5" />
+          <rect x="270" y="18" width="66" height="246" fill="#EFECE4" stroke="#BEB099" strokeWidth="1.5" />
           <line x1="270" y1="18" x2="270" y2="264" stroke="#7E6E5A" strokeWidth="2.5" />
           <rect x="270" y="246" width="66" height="18" fill="#E2D5BE" />
         </g>
@@ -167,8 +167,8 @@ function renderBackgroundProps(props: ExercisePropType[]) {
       {props.includes('bench_flat') && (
         <g>
           <rect x="122" y="186" width="116" height="16" rx="5" fill="#5D554D" stroke="#2C2C2E" strokeWidth="1.8" />
-          <rect x="136" y="202" width="12" height="58" fill="#AEAEB2" stroke="#2C2C2E" strokeWidth="1.6" />
-          <rect x="212" y="202" width="12" height="58" fill="#AEAEB2" stroke="#2C2C2E" strokeWidth="1.6" />
+          <rect x="136" y="202" width="12" height="58" fill="#9BA6A0" stroke="#2C2C2E" strokeWidth="1.6" />
+          <rect x="212" y="202" width="12" height="58" fill="#9BA6A0" stroke="#2C2C2E" strokeWidth="1.6" />
           <rect x="126" y="256" width="32" height="7" rx="2" fill="#4A433C" />
           <rect x="202" y="256" width="32" height="7" rx="2" fill="#4A433C" />
         </g>
@@ -178,8 +178,8 @@ function renderBackgroundProps(props: ExercisePropType[]) {
       {props.includes('bench_flat_left') && (
         <g>
           <rect x="34" y="186" width="106" height="16" rx="5" fill="#5D554D" stroke="#2C2C2E" strokeWidth="1.8" />
-          <rect x="48" y="202" width="11" height="58" fill="#AEAEB2" stroke="#2C2C2E" strokeWidth="1.6" />
-          <rect x="114" y="202" width="11" height="58" fill="#AEAEB2" stroke="#2C2C2E" strokeWidth="1.6" />
+          <rect x="48" y="202" width="11" height="58" fill="#9BA6A0" stroke="#2C2C2E" strokeWidth="1.6" />
+          <rect x="114" y="202" width="11" height="58" fill="#9BA6A0" stroke="#2C2C2E" strokeWidth="1.6" />
           <rect x="40" y="256" width="28" height="7" rx="2" fill="#4A433C" />
           <rect x="106" y="256" width="28" height="7" rx="2" fill="#4A433C" />
         </g>
@@ -189,8 +189,8 @@ function renderBackgroundProps(props: ExercisePropType[]) {
       {props.includes('bench_flat_right') && (
         <g>
           <rect x="202" y="196" width="122" height="16" rx="5" fill="#5D554D" stroke="#2C2C2E" strokeWidth="1.8" />
-          <rect x="218" y="212" width="11" height="48" fill="#AEAEB2" stroke="#2C2C2E" strokeWidth="1.6" />
-          <rect x="296" y="212" width="11" height="48" fill="#AEAEB2" stroke="#2C2C2E" strokeWidth="1.6" />
+          <rect x="218" y="212" width="11" height="48" fill="#9BA6A0" stroke="#2C2C2E" strokeWidth="1.6" />
+          <rect x="296" y="212" width="11" height="48" fill="#9BA6A0" stroke="#2C2C2E" strokeWidth="1.6" />
           <rect x="208" y="256" width="30" height="7" rx="2" fill="#4A433C" />
           <rect x="286" y="256" width="30" height="7" rx="2" fill="#4A433C" />
         </g>
@@ -200,9 +200,9 @@ function renderBackgroundProps(props: ExercisePropType[]) {
       {props.includes('bench_30') && (
         <g>
           <polygon points="116,204 232,126 240,138 124,216" fill="#5D554D" stroke="#2C2C2E" strokeWidth="1.8" />
-          <line x1="196" y1="164" x2="218" y2="258" stroke="#AEAEB2" strokeWidth="9" strokeLinecap="round" />
+          <line x1="196" y1="164" x2="218" y2="258" stroke="#9BA6A0" strokeWidth="9" strokeLinecap="round" />
           <line x1="196" y1="164" x2="218" y2="258" stroke="#2C2C2E" strokeWidth="1.6" />
-          <line x1="138" y1="204" x2="122" y2="258" stroke="#AEAEB2" strokeWidth="9" strokeLinecap="round" />
+          <line x1="138" y1="204" x2="122" y2="258" stroke="#9BA6A0" strokeWidth="9" strokeLinecap="round" />
           <rect x="108" y="256" width="128" height="7" rx="3" fill="#4A433C" />
         </g>
       )}
@@ -214,7 +214,7 @@ function renderBackgroundProps(props: ExercisePropType[]) {
           <polygon points="74,254 274,198 280,214 78,264" fill="#4F4943" stroke="#2D2620" strokeWidth="2" />
           <line x1="84" y1="251" x2="268" y2="201" stroke="#857B70" strokeWidth="2.5" strokeDasharray="8 6" />
           {/* Console Upright Post & Screen */}
-          <path d="M 262 204 L 278 106 L 292 106 L 276 206 Z" fill="#AEAEB2" stroke="#2C2C2E" strokeWidth="1.8" />
+          <path d="M 262 204 L 278 106 L 292 106 L 276 206 Z" fill="#9BA6A0" stroke="#2C2C2E" strokeWidth="1.8" />
           <path d="M 232 132 L 276 116" stroke="#5D554D" strokeWidth="6" strokeLinecap="round" />
           <polygon points="264,90 306,82 308,108 266,112" fill="#3A332D" stroke="#231D18" strokeWidth="1.8" />
           <rect x="272" y="93" width="26" height="10" rx="2" fill="#8CC49E" opacity="0.8" />

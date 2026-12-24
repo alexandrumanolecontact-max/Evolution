@@ -49,18 +49,18 @@ export const ActiveDateBar: React.FC<{ compact?: boolean }> = ({ compact = false
       className={`flex items-center justify-between gap-2 transition-colors ${
         compact
           ? isEditingPastDate
-            ? 'rounded-2xl bg-[#FFF4E5] px-3 py-1.5 text-[#9A5300] dark:bg-[#FF9F0A]/15 dark:text-[#FFB340]'
-            : 'px-0.5 py-0.5 text-[#6E6E73] dark:text-[#98989D]'
+            ? 'rounded-2xl bg-[#FAF1E4] px-3 py-1.5 text-[#8D5C21] dark:bg-[#E3AA64]/15 dark:text-[#E3AA64]'
+            : 'px-0.5 py-0.5 text-[#606B66] dark:text-[#9BA6A0]'
           : isEditingPastDate
-            ? 'rounded-2xl bg-[#FFF4E5] px-3 py-2 text-[#9A5300] dark:bg-[#FF9F0A]/15 dark:text-[#FFB340]'
-            : 'rounded-2xl bg-white px-3 py-2 text-[#1D1D1F] shadow-[0_1px_4px_rgba(0,0,0,0.03)] dark:bg-[#1C1C1E] dark:text-white'
+            ? 'rounded-2xl bg-[#FAF1E4] px-3 py-2 text-[#8D5C21] dark:bg-[#E3AA64]/15 dark:text-[#E3AA64]'
+            : 'rounded-2xl bg-white px-3 py-2 text-[#1E2623] shadow-[0_1px_4px_rgba(0,0,0,0.03)] dark:bg-[#1B211E] dark:text-white'
       }`}
     >
       <div className="flex min-w-0 items-center gap-1">
         <button
           type="button"
           onClick={() => setActiveDate(addDaysISO(activeDate, -1))}
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#6E6E73] transition hover:bg-black/[0.05] active:scale-95 dark:text-[#98989D] dark:hover:bg-white/10"
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#606B66] transition hover:bg-black/[0.05] active:scale-95 dark:text-[#9BA6A0] dark:hover:bg-white/10"
           aria-label="Ziua anterioară"
         >
           <ChevronLeft className="h-4 w-4" />
@@ -94,7 +94,7 @@ export const ActiveDateBar: React.FC<{ compact?: boolean }> = ({ compact = false
           type="button"
           onClick={() => setActiveDate(addDaysISO(activeDate, 1))}
           disabled={activeDate >= todayISO}
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#6E6E73] transition hover:bg-black/[0.05] active:scale-95 disabled:opacity-25 dark:text-[#98989D] dark:hover:bg-white/10"
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#606B66] transition hover:bg-black/[0.05] active:scale-95 disabled:opacity-25 dark:text-[#9BA6A0] dark:hover:bg-white/10"
           aria-label="Ziua următoare"
         >
           <ChevronRight className="h-4 w-4" />
@@ -105,7 +105,7 @@ export const ActiveDateBar: React.FC<{ compact?: boolean }> = ({ compact = false
         <button
           type="button"
           onClick={resetToToday}
-          className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#007AFF] px-3 py-1 text-[11px] font-semibold text-white transition active:scale-95"
+          className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#3B7A69] px-3 py-1 text-[11px] font-semibold text-white transition active:scale-95"
         >
           <RotateCcw className="h-3 w-3" /> Azi
         </button>
@@ -113,7 +113,7 @@ export const ActiveDateBar: React.FC<{ compact?: boolean }> = ({ compact = false
         <button
           type="button"
           onClick={() => setActiveDate(yesterdayISO)}
-          className="shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium text-[#86868B] transition hover:bg-black/[0.04] hover:text-[#1D1D1F] dark:hover:bg-white/10 dark:hover:text-white"
+          className="shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium text-[#848F8A] transition hover:bg-black/[0.04] hover:text-[#1E2623] dark:hover:bg-white/10 dark:hover:text-white"
         >
           Ieri
         </button>

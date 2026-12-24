@@ -30,16 +30,16 @@ export const NarrativeChronicleView: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Apple Journal Header */}
-      <div className="rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-4 shadow-2xs">
+      <div className="rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] p-4 shadow-2xs">
         <div className="flex items-start justify-between gap-2">
           <div>
-            <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#007AFF]">
+            <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#3B7A69]">
               <Feather className="h-3.5 w-3.5" /> Jurnal Automat
             </div>
-            <h3 className="mt-0.5 font-display text-base font-bold text-[#1C1C1E]">
+            <h3 className="mt-0.5 font-display text-base font-bold text-[#1E2623]">
               Povestea Ta · {state.profile.displayName || 'Cronica'}
             </h3>
-            <p className="mt-1 text-xs leading-relaxed text-[#6E6E73]">
+            <p className="mt-1 text-xs leading-relaxed text-[#606B66]">
               Fiecare săptămână și fiecare lună se rezumă automat din activitatea ta reală — ca peste ani să poți
               răsfoi întreaga evoluție.
             </p>
@@ -48,7 +48,7 @@ export const NarrativeChronicleView: React.FC = () => {
 
         {/* Filter + 60-Day Story Preview Toggle */}
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex gap-1 rounded-xl bg-[#E5E5EA] p-1">
+          <div className="flex gap-1 rounded-xl bg-[#E4DFD4] p-1">
             {(
               [
                 { id: 'all', label: 'Toate' },
@@ -61,7 +61,7 @@ export const NarrativeChronicleView: React.FC = () => {
                 type="button"
                 onClick={() => setFilter(opt.id)}
                 className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
-                  filter === opt.id ? 'bg-[#1C1C1E] text-[#FFFFFF]' : 'text-[#6E6E73]'
+                  filter === opt.id ? 'bg-[#1E2925] text-[#FFFFFF]' : 'text-[#606B66]'
                 }`}
               >
                 {opt.label}
@@ -74,8 +74,8 @@ export const NarrativeChronicleView: React.FC = () => {
             onClick={() => setDemoPreview((v) => !v)}
             className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-[11px] font-bold transition ${
               demoPreview
-                ? 'border-[#FF9500] bg-[#FF9500] text-white'
-                : 'border-[#D1D1D6] bg-[#FFFFFF] text-[#3A3A3C] hover:bg-white'
+                ? 'border-[#C78A42] bg-[#C78A42] text-white'
+                : 'border-[#D3CEC2] bg-[#FFFFFF] text-[#3B4540] hover:bg-white'
             }`}
           >
             <Sparkles className="h-3.5 w-3.5" />
@@ -87,11 +87,11 @@ export const NarrativeChronicleView: React.FC = () => {
       {/* Prologue Card when starting out */}
       {visibleChapters.length === 0 ? (
         <article className="rounded-2xl border border-[#D4C3A3] bg-[#FAF5E9] p-5 text-center">
-          <BookMarked className="mx-auto h-7 w-7 text-[#C86D00]" />
-          <div className="mt-2 font-display text-sm font-bold text-[#1C1C1E]">
+          <BookMarked className="mx-auto h-7 w-7 text-[#8D5C21]" />
+          <div className="mt-2 font-display text-sm font-bold text-[#1E2623]">
             Prolog — Poiana Așteaptă Prima Pagină
           </div>
-          <p className="mx-auto mt-1.5 max-w-sm font-serif-editorial text-sm italic leading-relaxed text-[#6E6E73]">
+          <p className="mx-auto mt-1.5 max-w-sm font-serif-editorial text-sm italic leading-relaxed text-[#606B66]">
             Îndată ce bifezi primul obicei, salvezi un antrenament sau notezi o experiență, Jurnalul va
             compune automat primul tău capitol săptămânal și lunar. Apasă <strong>„Exemplu 2 Luni”</strong> mai sus
             ca să vezi cum va arăta jurnalul tău!
@@ -108,8 +108,8 @@ export const NarrativeChronicleView: React.FC = () => {
                 key={ch.id}
                 className={`relative overflow-hidden rounded-2xl border p-4 shadow-2xs ${
                   ch.kind === 'monthly'
-                    ? 'border-[#FF9500] bg-gradient-to-b from-[#FBF4E3] to-[#F3E8CE]'
-                    : 'border-[#E5E5EA] bg-[#FFFFFF]'
+                    ? 'border-[#C78A42] bg-gradient-to-b from-[#FBF4E3] to-[#F3E8CE]'
+                    : 'border-[#E4DFD4] bg-[#FFFFFF]'
                 }`}
               >
                 {/* Chapter Ribbon */}
@@ -118,13 +118,13 @@ export const NarrativeChronicleView: React.FC = () => {
                     <div className="text-[10px] font-bold uppercase tracking-wider text-[#9A6A2C]">
                       {ch.frierenHeader}
                     </div>
-                    <h4 className="mt-0.5 font-display text-sm font-bold text-[#1C1C1E]">{ch.title}</h4>
+                    <h4 className="mt-0.5 font-display text-sm font-bold text-[#1E2623]">{ch.title}</h4>
                   </div>
                   <span
                     className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
                       ch.kind === 'monthly'
-                        ? 'bg-[#1C1C1E] text-[#FFB340]'
-                        : 'bg-[#E5E5EA] text-[#6E6E73]'
+                        ? 'bg-[#1E2925] text-[#E3AA64]'
+                        : 'bg-[#E4DFD4] text-[#606B66]'
                     }`}
                   >
                     {ch.dateRangeLabel}
@@ -134,14 +134,14 @@ export const NarrativeChronicleView: React.FC = () => {
                 {/* Literary Frieren Prose */}
                 <div className="mt-3 space-y-2.5 font-serif-editorial text-[15px] leading-relaxed text-[#332920]">
                   {ch.paragraphs.map((p, idx) => (
-                    <p key={idx} className={idx === 0 ? 'first-letter:float-left first-letter:mr-1.5 first-letter:font-display first-letter:text-2xl first-letter:font-bold first-letter:leading-none first-letter:text-[#FF9500]' : ''}>
+                    <p key={idx} className={idx === 0 ? 'first-letter:float-left first-letter:mr-1.5 first-letter:font-display first-letter:text-2xl first-letter:font-bold first-letter:leading-none first-letter:text-[#C78A42]' : ''}>
                       {p}
                     </p>
                   ))}
                 </div>
 
                 {/* Grounding Real-Stat Chips */}
-                <div className="mt-3.5 flex flex-wrap gap-1.5 border-t border-[#E5D8C0] pt-2.5 text-[10px] font-bold text-[#6E6E73] tabular-nums">
+                <div className="mt-3.5 flex flex-wrap gap-1.5 border-t border-[#E5D8C0] pt-2.5 text-[10px] font-bold text-[#606B66] tabular-nums">
                   {ch.stats.daysActive > 0 && (
                     <span className="rounded-lg bg-[#EFE6D4] px-2 py-1">{ch.stats.daysActive} zile active</span>
                   )}
@@ -182,13 +182,13 @@ export const NarrativeChronicleView: React.FC = () => {
                           value={draftNote}
                           onChange={(e) => setDraftNote(e.target.value)}
                           placeholder="Adaugă un gând personal de păstrat peste ani la finalul acestui capitol..."
-                          className="w-full rounded-xl border border-[#D1D1D6] bg-white px-2.5 py-2 text-xs text-[#1C1C1E]"
+                          className="w-full rounded-xl border border-[#D3CEC2] bg-white px-2.5 py-2 text-xs text-[#1E2623]"
                         />
                         <div className="flex justify-end gap-1.5">
                           <button
                             type="button"
                             onClick={() => setEditingId(null)}
-                            className="rounded-lg bg-[#E5E5EA] px-2.5 py-1 text-[11px] font-bold text-[#6E6E73]"
+                            className="rounded-lg bg-[#E4DFD4] px-2.5 py-1 text-[11px] font-bold text-[#606B66]"
                           >
                             Anulează
                           </button>
@@ -198,15 +198,15 @@ export const NarrativeChronicleView: React.FC = () => {
                               saveChroniclePostscript(ch.id, draftNote);
                               setEditingId(null);
                             }}
-                            className="rounded-lg bg-[#248A3D] px-3 py-1 text-[11px] font-bold text-white"
+                            className="rounded-lg bg-[#2D6A4E] px-3 py-1 text-[11px] font-bold text-white"
                           >
                             Salvează Gândul
                           </button>
                         </div>
                       </div>
                     ) : savedNote ? (
-                      <div className="rounded-xl border border-[#E5E5EA] bg-white/75 p-2.5 text-xs">
-                        <div className="flex items-center justify-between text-[10px] font-bold uppercase text-[#C86D00]">
+                      <div className="rounded-xl border border-[#E4DFD4] bg-white/75 p-2.5 text-xs">
+                        <div className="flex items-center justify-between text-[10px] font-bold uppercase text-[#8D5C21]">
                           <span>Nota Ta Personală</span>
                           <button
                             type="button"
@@ -214,7 +214,7 @@ export const NarrativeChronicleView: React.FC = () => {
                               setEditingId(ch.id);
                               setDraftNote(savedNote);
                             }}
-                            className="underline hover:text-[#1C1C1E]"
+                            className="underline hover:text-[#1E2623]"
                           >
                             Editează
                           </button>
@@ -228,7 +228,7 @@ export const NarrativeChronicleView: React.FC = () => {
                           setEditingId(ch.id);
                           setDraftNote('');
                         }}
-                        className="text-[11px] font-semibold text-[#C86D00] hover:underline"
+                        className="text-[11px] font-semibold text-[#8D5C21] hover:underline"
                       >
                         + Adaugă un gând personal la finalul capitolului
                       </button>

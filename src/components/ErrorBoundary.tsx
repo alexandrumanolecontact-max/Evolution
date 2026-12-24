@@ -31,26 +31,26 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
     return (
       <div className="ios-canvas flex min-h-screen w-full items-center justify-center p-5">
         <div className="ios-card w-full max-w-sm space-y-4 rounded-[28px] p-6 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FF3B30]/12 text-[#FF3B30]">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#C2524B]/12 text-[#C2524B]">
             <ShieldAlert className="h-6 w-6" />
           </div>
           <div className="space-y-1">
-            <h1 className="font-display text-lg font-bold text-[#1D1D1F] dark:text-white">
+            <h1 className="font-display text-lg font-bold text-[#1E2623] dark:text-white">
               A apărut o eroare temporară
             </h1>
-            <p className="text-xs leading-relaxed text-[#6E6E73] dark:text-[#98989D]">
+            <p className="text-xs leading-relaxed text-[#606B66] dark:text-[#9BA6A0]">
               Datele tale sunt 100% în siguranță în baza de date locală. Reîncarcă aplicația pentru a continua.
             </p>
           </div>
           {this.state.message && (
-            <div className="rounded-xl bg-[#F2F2F7] p-2.5 text-left font-mono text-[10px] break-all text-[#D70015] dark:bg-[#2C2C2E] dark:text-[#FF6482]">
+            <div className="rounded-xl bg-[#EFECE4] p-2.5 text-left font-mono text-[10px] break-all text-[#B84B44] dark:bg-[#242C28] dark:text-[#FF6482]">
               {this.state.message}
             </div>
           )}
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#007AFF] px-4 py-3 text-xs font-semibold text-white transition hover:bg-[#0066D6]"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#3B7A69] px-4 py-3 text-xs font-semibold text-white transition hover:bg-[#2E6455]"
           >
             <RefreshCw className="h-4 w-4" /> Reîncarcă Cronica
           </button>

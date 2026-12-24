@@ -30,25 +30,25 @@ const TOOL_META: Record<
     title: 'Recorduri Personale (PR)',
     subtitle: 'Cele mai bune greutăți și 1RM estimat din toate antrenamentele',
     icon: Award,
-    accent: '#FA114F',
+    accent: '#C96E5B',
   },
   photo_studio: {
     title: 'Studio Foto Iași',
     subtitle: 'Pachete editabile & galerie de portofoliu',
     icon: Camera,
-    accent: '#FF9500',
+    accent: '#C78A42',
   },
   watermill: {
     title: 'Analizor Hidratare (28 Zile)',
     subtitle: 'Constanța hidratării tale zilnice (țintă 2.0 L)',
     icon: Droplets,
-    accent: '#32ADE6',
+    accent: '#4C8FA6',
   },
   tennis_court: {
     title: 'Jurnal Revenire Tenis',
     subtitle: 'Progresie în siguranță pentru stabilitatea rotulelor',
     icon: Activity,
-    accent: '#34C759',
+    accent: '#4E9671',
   },
 };
 
@@ -180,15 +180,15 @@ export const QuickToolSheet: React.FC<QuickToolSheetProps> = ({ moduleId, onClos
               <Icon className="h-5 w-5" />
             </span>
             <div className="min-w-0 flex-1">
-              <h2 className="truncate font-display text-base font-bold text-[#1C1C1E] dark:text-white">
+              <h2 className="truncate font-display text-base font-bold text-[#1E2623] dark:text-white">
                 {meta.title}
               </h2>
-              <p className="truncate text-xs text-[#8E8E93]">{meta.subtitle}</p>
+              <p className="truncate text-xs text-[#848F8A]">{meta.subtitle}</p>
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black/[0.06] text-[#6E6E73] transition hover:bg-black/10 dark:bg-white/10 dark:text-[#D1D1D6]"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black/[0.06] text-[#606B66] transition hover:bg-black/10 dark:bg-white/10 dark:text-[#CFD7D2]"
               aria-label="Închide"
             >
               <X className="h-4 w-4" />
@@ -201,30 +201,30 @@ export const QuickToolSheet: React.FC<QuickToolSheetProps> = ({ moduleId, onClos
           {moduleId === 'blacksmith' && (
             <div className="space-y-3">
               {personalRecords.length === 0 ? (
-                <div className="ios-card rounded-2xl p-6 text-center text-xs text-[#6E6E73] dark:text-[#98989D]">
+                <div className="ios-card rounded-2xl p-6 text-center text-xs text-[#606B66] dark:text-[#9BA6A0]">
                   Salvează primul antrenament de forță (Upper A/B sau Lower A/B) în secțiunea{' '}
-                  <strong className="text-[#1C1C1E] dark:text-white">Sală</strong> ca să îți apară
+                  <strong className="text-[#1E2623] dark:text-white">Sală</strong> ca să îți apară
                   automat toate Recordurile Personale și 1RM-ul estimat.
                 </div>
               ) : (
-                <div className="divide-y divide-[#E5E5EA] overflow-hidden rounded-2xl bg-white shadow-xs dark:divide-white/10 dark:bg-[#1C1C1E]">
+                <div className="divide-y divide-[#E4DFD4] overflow-hidden rounded-2xl bg-white shadow-xs dark:divide-white/10 dark:bg-[#1B211E]">
                   {personalRecords.map((pr) => (
                     <div key={pr.name} className="flex items-center justify-between gap-2 px-3.5 py-3">
                       <div className="min-w-0">
-                        <div className="flex items-center gap-1.5 text-xs font-bold text-[#1C1C1E] dark:text-white">
-                          <Dumbbell className="h-3.5 w-3.5 shrink-0 text-[#FA114F]" />
+                        <div className="flex items-center gap-1.5 text-xs font-bold text-[#1E2623] dark:text-white">
+                          <Dumbbell className="h-3.5 w-3.5 shrink-0 text-[#C96E5B]" />
                           <span className="truncate">{pr.name}</span>
                         </div>
-                        <div className="mt-0.5 text-[11px] text-[#8E8E93]">
+                        <div className="mt-0.5 text-[11px] text-[#848F8A]">
                           {pr.bestDate} · Volum serie: {pr.maxSetVol} kg
                         </div>
                       </div>
                       <div className="shrink-0 text-right tabular-nums">
-                        <div className="font-display text-sm font-extrabold text-[#FA114F]">
+                        <div className="font-display text-sm font-extrabold text-[#C96E5B]">
                           {pr.maxKg > 0 ? `${pr.maxKg} kg × ${pr.bestReps}` : `${pr.bestReps} rep`}
                         </div>
                         {pr.bestEst1Rm > 0 && (
-                          <div className="text-[10.5px] font-semibold text-[#8E8E93]">
+                          <div className="text-[10.5px] font-semibold text-[#848F8A]">
                             1RM est. ~{pr.bestEst1Rm} kg
                           </div>
                         )}
@@ -239,7 +239,7 @@ export const QuickToolSheet: React.FC<QuickToolSheetProps> = ({ moduleId, onClos
           {moduleId === 'photo_studio' && (
             <div className="space-y-4">
               <div className="space-y-2.5">
-                <h3 className="px-1 text-xs font-bold uppercase tracking-wider text-[#8E8E93]">
+                <h3 className="px-1 text-xs font-bold uppercase tracking-wider text-[#848F8A]">
                   Cele 3 Pachete Foto Iași (Editabile)
                 </h3>
                 {state.photoPackages.map((pkg) => (
@@ -249,7 +249,7 @@ export const QuickToolSheet: React.FC<QuickToolSheetProps> = ({ moduleId, onClos
                         type="text"
                         value={pkg.name}
                         onChange={(e) => updatePhotoPackage(pkg.id, { name: e.target.value })}
-                        className="flex-1 rounded-xl border border-[#D1D1D6] bg-[#F8F8FA] px-3 py-1.5 text-xs font-bold text-[#1C1C1E] dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
+                        className="flex-1 rounded-xl border border-[#D3CEC2] bg-[#F6F4EE] px-3 py-1.5 text-xs font-bold text-[#1E2623] dark:border-white/15 dark:bg-[#242C28] dark:text-white"
                       />
                       <div className="flex items-center gap-1">
                         <input
@@ -259,24 +259,24 @@ export const QuickToolSheet: React.FC<QuickToolSheetProps> = ({ moduleId, onClos
                           onChange={(e) =>
                             updatePhotoPackage(pkg.id, { priceRon: Number(e.target.value) || 0 })
                           }
-                          className="w-20 rounded-xl border border-[#D1D1D6] bg-[#F8F8FA] px-2.5 py-1.5 text-right text-xs font-bold text-[#248A3D] tabular-nums dark:border-white/15 dark:bg-[#2C2C2E] dark:text-[#30D158]"
+                          className="w-20 rounded-xl border border-[#D3CEC2] bg-[#F6F4EE] px-2.5 py-1.5 text-right text-xs font-bold text-[#2D6A4E] tabular-nums dark:border-white/15 dark:bg-[#242C28] dark:text-[#72C198]"
                         />
-                        <span className="text-[10.5px] font-bold text-[#8E8E93]">RON</span>
+                        <span className="text-[10.5px] font-bold text-[#848F8A]">RON</span>
                       </div>
                     </div>
                     <textarea
                       rows={2}
                       value={pkg.deliverables}
                       onChange={(e) => updatePhotoPackage(pkg.id, { deliverables: e.target.value })}
-                      className="w-full rounded-xl border border-[#E5E5EA] bg-[#F8F8FA] px-3 py-1.5 text-xs text-[#3A3A3C] dark:border-white/15 dark:bg-[#2C2C2E] dark:text-[#D1D1D6]"
+                      className="w-full rounded-xl border border-[#E4DFD4] bg-[#F6F4EE] px-3 py-1.5 text-xs text-[#3B4540] dark:border-white/15 dark:bg-[#242C28] dark:text-[#CFD7D2]"
                     />
                   </div>
                 ))}
               </div>
 
               <form onSubmit={handleAddShot} className="ios-card space-y-2.5 rounded-2xl p-3.5">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-[#1C1C1E] dark:text-white">
-                  <Camera className="h-4 w-4 text-[#FF9500]" /> Galerie Portofoliu (
+                <div className="flex items-center gap-1.5 text-xs font-bold text-[#1E2623] dark:text-white">
+                  <Camera className="h-4 w-4 text-[#C78A42]" /> Galerie Portofoliu (
                   {state.portfolioShots.length}/30)
                 </div>
                 <div className="grid grid-cols-2 gap-2">
@@ -286,12 +286,12 @@ export const QuickToolSheet: React.FC<QuickToolSheetProps> = ({ moduleId, onClos
                     value={shotTitle}
                     onChange={(e) => setShotTitle(e.target.value)}
                     placeholder="Titlu cadru"
-                    className="rounded-xl border border-[#D1D1D6] bg-[#F8F8FA] px-3 py-2 text-xs dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
+                    className="rounded-xl border border-[#D3CEC2] bg-[#F6F4EE] px-3 py-2 text-xs dark:border-white/15 dark:bg-[#242C28] dark:text-white"
                   />
                   <select
                     value={shotCategory}
                     onChange={(e) => setShotCategory(e.target.value)}
-                    className="rounded-xl border border-[#D1D1D6] bg-[#F8F8FA] px-3 py-2 text-xs dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
+                    className="rounded-xl border border-[#D3CEC2] bg-[#F6F4EE] px-3 py-2 text-xs dark:border-white/15 dark:bg-[#242C28] dark:text-white"
                   >
                     <option value="Evenimente">Evenimente</option>
                     <option value="Portret">Portret / Cuplu</option>
@@ -300,15 +300,15 @@ export const QuickToolSheet: React.FC<QuickToolSheetProps> = ({ moduleId, onClos
                   </select>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#F2F2F7] px-3.5 py-2 text-xs font-semibold text-[#1C1C1E] dark:bg-[#2C2C2E] dark:text-white">
-                    <ImagePlus className="h-4 w-4 text-[#FF9500]" />
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#EFECE4] px-3.5 py-2 text-xs font-semibold text-[#1E2623] dark:bg-[#242C28] dark:text-white">
+                    <ImagePlus className="h-4 w-4 text-[#C78A42]" />
                     {shotPhotoPath ? 'Cadru salvat ✓' : 'Alege fotografie'}
                     <input type="file" accept="image/*" className="hidden" onChange={handleUploadShot} />
                   </label>
                   <button
                     type="submit"
                     disabled={!shotPhotoPath || !shotTitle.trim()}
-                    className="rounded-full bg-[#007AFF] px-4 py-2 text-xs font-bold text-white disabled:opacity-45"
+                    className="rounded-full bg-[#3B7A69] px-4 py-2 text-xs font-bold text-white disabled:opacity-45"
                   >
                     Adaugă
                   </button>
@@ -329,15 +329,15 @@ export const QuickToolSheet: React.FC<QuickToolSheetProps> = ({ moduleId, onClos
                       )}
                       <div className="flex items-center justify-between p-2.5">
                         <div className="min-w-0">
-                          <div className="truncate text-xs font-bold text-[#1C1C1E] dark:text-white">
+                          <div className="truncate text-xs font-bold text-[#1E2623] dark:text-white">
                             {s.title}
                           </div>
-                          <div className="text-[10.5px] text-[#8E8E93]">{s.category}</div>
+                          <div className="text-[10.5px] text-[#848F8A]">{s.category}</div>
                         </div>
                         <button
                           type="button"
                           onClick={() => deletePortfolioShot(s.id)}
-                          className="p-1 text-[#8E8E93] hover:text-[#FF3B30]"
+                          className="p-1 text-[#848F8A] hover:text-[#C2524B]"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -353,37 +353,37 @@ export const QuickToolSheet: React.FC<QuickToolSheetProps> = ({ moduleId, onClos
             <div className="space-y-3.5">
               <div className="grid grid-cols-2 gap-3">
                 <div className="ios-card rounded-2xl p-3.5 text-center">
-                  <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#8E8E93]">
+                  <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#848F8A]">
                     Medie 28 Zile
                   </div>
-                  <div className="mt-1 font-display text-2xl font-extrabold text-[#007AFF] tabular-nums dark:text-[#64D2FF]">
+                  <div className="mt-1 font-display text-2xl font-extrabold text-[#3B7A69] tabular-nums dark:text-[#74B9CF]">
                     {avgHydrationL} L/zi
                   </div>
                 </div>
                 <div className="ios-card rounded-2xl p-3.5 text-center">
-                  <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#8E8E93]">
+                  <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#848F8A]">
                     Zile ≥ 2.0 L
                   </div>
-                  <div className="mt-1 font-display text-2xl font-extrabold text-[#34C759] tabular-nums">
+                  <div className="mt-1 font-display text-2xl font-extrabold text-[#4E9671] tabular-nums">
                     {daysAtTarget} / 28
                   </div>
                 </div>
               </div>
 
               <div className="ios-card rounded-2xl p-4">
-                <div className="mb-3 flex items-center gap-1.5 text-xs font-bold text-[#1C1C1E] dark:text-white">
-                  <Droplets className="h-4 w-4 text-[#32ADE6]" /> Heatmap Ultimele 28 Zile
+                <div className="mb-3 flex items-center gap-1.5 text-xs font-bold text-[#1E2623] dark:text-white">
+                  <Droplets className="h-4 w-4 text-[#4C8FA6]" /> Heatmap Ultimele 28 Zile
                 </div>
                 <div className="grid grid-cols-7 gap-1.5">
                   {hydration28Days.map((d) => {
                     const cls =
                       d.ml >= 2000
-                        ? 'bg-[#007AFF] text-white'
+                        ? 'bg-[#3B7A69] text-white'
                         : d.ml >= 1250
-                          ? 'bg-[#32ADE6]/45 text-[#004E75] dark:text-white'
+                          ? 'bg-[#4C8FA6]/45 text-[#004E75] dark:text-white'
                           : d.ml > 0
-                            ? 'bg-[#32ADE6]/20 text-[#007AFF] dark:text-[#64D2FF]'
-                            : 'bg-[#F2F2F7] text-[#8E8E93] dark:bg-[#2C2C2E]';
+                            ? 'bg-[#4C8FA6]/20 text-[#3B7A69] dark:text-[#74B9CF]'
+                            : 'bg-[#EFECE4] text-[#848F8A] dark:bg-[#242C28]';
                     return (
                       <div
                         key={d.date}
@@ -404,19 +404,19 @@ export const QuickToolSheet: React.FC<QuickToolSheetProps> = ({ moduleId, onClos
 
           {moduleId === 'tennis_court' && (
             <div className="space-y-3.5">
-              <div className="rounded-2xl bg-[#34C759]/12 p-3.5 text-xs text-[#1E7E34] dark:text-[#30D158]">
+              <div className="rounded-2xl bg-[#4E9671]/12 p-3.5 text-xs text-[#2D6A4E] dark:text-[#72C198]">
                 <ShieldCheck className="mr-1.5 inline h-4 w-4" />
                 <strong>Revenire controlată la tenis:</strong> 4–6 săptămâni progresiv — începe cu
                 lovituri ușoare de pe loc (30 min), fără sprinturi laterale bruște!
               </div>
 
               <form onSubmit={handleLogTennis} className="ios-card space-y-3 rounded-2xl p-4">
-                <div className="text-xs font-bold text-[#1C1C1E] dark:text-white">
+                <div className="text-xs font-bold text-[#1E2623] dark:text-white">
                   Înregistrează Sesiune de Tenis
                 </div>
                 <div className="grid grid-cols-2 gap-2.5">
                   <label className="block">
-                    <span className="text-[11px] font-semibold text-[#6E6E73] dark:text-[#98989D]">
+                    <span className="text-[11px] font-semibold text-[#606B66] dark:text-[#9BA6A0]">
                       Durată (min)
                     </span>
                     <input
@@ -425,17 +425,17 @@ export const QuickToolSheet: React.FC<QuickToolSheetProps> = ({ moduleId, onClos
                       max={180}
                       value={tennisDuration}
                       onChange={(e) => setTennisDuration(Number(e.target.value) || 30)}
-                      className="mt-1 w-full rounded-xl border border-[#D1D1D6] bg-[#F8F8FA] px-3 py-2 text-xs font-bold tabular-nums dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
+                      className="mt-1 w-full rounded-xl border border-[#D3CEC2] bg-[#F6F4EE] px-3 py-2 text-xs font-bold tabular-nums dark:border-white/15 dark:bg-[#242C28] dark:text-white"
                     />
                   </label>
                   <label className="block">
-                    <span className="text-[11px] font-semibold text-[#6E6E73] dark:text-[#98989D]">
+                    <span className="text-[11px] font-semibold text-[#606B66] dark:text-[#9BA6A0]">
                       Intensitate
                     </span>
                     <select
                       value={tennisIntensity}
                       onChange={(e) => setTennisIntensity(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-[#D1D1D6] bg-[#F8F8FA] px-2.5 py-2 text-xs font-semibold dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
+                      className="mt-1 w-full rounded-xl border border-[#D3CEC2] bg-[#F6F4EE] px-2.5 py-2 text-xs font-semibold dark:border-white/15 dark:bg-[#242C28] dark:text-white"
                     >
                       <option value="Lovituri ușoare de pe loc">Lovituri ușoare (30m)</option>
                       <option value="Raliuri controlate">Raliuri controlate</option>
@@ -443,12 +443,12 @@ export const QuickToolSheet: React.FC<QuickToolSheetProps> = ({ moduleId, onClos
                     </select>
                   </label>
                 </div>
-                <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-[#1C1C1E] dark:text-white">
+                <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-[#1E2623] dark:text-white">
                   <input
                     type="checkbox"
                     checked={tennisKneeOk}
                     onChange={(e) => setTennisKneeOk(e.target.checked)}
-                    className="h-4 w-4 accent-[#34C759]"
+                    className="h-4 w-4 accent-[#4E9671]"
                   />
                   Rotulele s-au simțit 100% stabile și fără durere
                 </label>
@@ -457,11 +457,11 @@ export const QuickToolSheet: React.FC<QuickToolSheetProps> = ({ moduleId, onClos
                   value={tennisNote}
                   onChange={(e) => setTennisNote(e.target.value)}
                   placeholder="Notiță teren / partener / senzații..."
-                  className="w-full rounded-xl border border-[#D1D1D6] bg-[#F8F8FA] px-3 py-2 text-xs dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
+                  className="w-full rounded-xl border border-[#D3CEC2] bg-[#F6F4EE] px-3 py-2 text-xs dark:border-white/15 dark:bg-[#242C28] dark:text-white"
                 />
                 <button
                   type="submit"
-                  className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#34C759] py-2.5 text-xs font-bold text-white transition hover:bg-[#28B84D] active:scale-95"
+                  className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#4E9671] py-2.5 text-xs font-bold text-white transition hover:bg-[#3E805E] active:scale-95"
                 >
                   <Check className="h-4 w-4" /> Salvează Sesiunea (+75 XP)
                 </button>
@@ -471,12 +471,12 @@ export const QuickToolSheet: React.FC<QuickToolSheetProps> = ({ moduleId, onClos
                 <div className="space-y-2">
                   {tennisWorkouts.map((w) => (
                     <div key={w.id} className="ios-card rounded-2xl p-3 text-xs">
-                      <div className="flex items-center justify-between font-bold text-[#1C1C1E] dark:text-white">
+                      <div className="flex items-center justify-between font-bold text-[#1E2623] dark:text-white">
                         <span>{w.title}</span>
-                        <span className="text-[#34C759] tabular-nums">{w.durationMin} min</span>
+                        <span className="text-[#4E9671] tabular-nums">{w.durationMin} min</span>
                       </div>
-                      <div className="text-[11px] text-[#8E8E93]">{w.date}</div>
-                      {w.notes && <p className="mt-1 text-[#6E6E73] dark:text-[#98989D]">{w.notes}</p>}
+                      <div className="text-[11px] text-[#848F8A]">{w.date}</div>
+                      {w.notes && <p className="mt-1 text-[#606B66] dark:text-[#9BA6A0]">{w.notes}</p>}
                     </div>
                   ))}
                 </div>

@@ -43,8 +43,8 @@ export const ActivityRingsSvg: React.FC<ActivityRingsSvgProps> = ({
       pct: Math.min(100, Math.max(0, movePct)),
       closed: movePct >= 100,
       gradId: `ring-move-${uid}`,
-      c1: '#FA114F',
-      c2: '#FF4F7B',
+      c1: '#C96E5B',
+      c2: '#DE8877',
       track: 'rgba(250, 17, 79, 0.16)',
     },
     {
@@ -53,7 +53,7 @@ export const ActivityRingsSvg: React.FC<ActivityRingsSvgProps> = ({
       pct: Math.min(100, Math.max(0, nutritionPct)),
       closed: nutritionPct >= 100,
       gradId: `ring-nutri-${uid}`,
-      c1: '#28CD41',
+      c1: '#4E9671',
       c2: '#8CEB34',
       track: 'rgba(48, 209, 88, 0.17)',
     },
@@ -63,8 +63,8 @@ export const ActivityRingsSvg: React.FC<ActivityRingsSvgProps> = ({
       pct: Math.min(100, Math.max(0, mindPct)),
       closed: mindPct >= 100,
       gradId: `ring-mind-${uid}`,
-      c1: '#007AFF',
-      c2: '#32ADE6',
+      c1: '#3B7A69',
+      c2: '#4C8FA6',
       track: 'rgba(0, 122, 255, 0.17)',
     },
   ];
@@ -128,11 +128,11 @@ export const ActivityRingsSvg: React.FC<ActivityRingsSvgProps> = ({
 
       {showCenter && centerLabel !== undefined && (
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-          <span className="font-display text-xl font-extrabold leading-none tracking-tight text-[#1C1C1E] tabular-nums dark:text-white">
+          <span className="font-display text-xl font-extrabold leading-none tracking-tight text-[#1E2623] tabular-nums dark:text-white">
             {centerLabel}
           </span>
           {centerSublabel && (
-            <span className="mt-0.5 text-[9.5px] font-semibold uppercase tracking-wider text-[#8E8E93]">
+            <span className="mt-0.5 text-[9.5px] font-semibold uppercase tracking-wider text-[#848F8A]">
               {centerSublabel}
             </span>
           )}

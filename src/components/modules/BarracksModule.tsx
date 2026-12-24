@@ -402,7 +402,7 @@ export const BarracksModule: React.FC<{
   return (
     <div className="space-y-4">
       {allPhysicalDoneToday && (
-        <div className="flex items-center justify-center gap-1.5 rounded-2xl bg-[#EBF5EE] px-3.5 py-2.5 text-xs font-semibold text-[#1E7E34]">
+        <div className="flex items-center justify-center gap-1.5 rounded-2xl bg-[#EBF4EE] px-3.5 py-2.5 text-xs font-semibold text-[#2D6A4E]">
           <Check className="h-4 w-4 stroke-[2.5]" />
           <span>Ai terminat tot ce ți-ai propus azi pe partea fizică.</span>
         </div>
@@ -423,13 +423,13 @@ export const BarracksModule: React.FC<{
             onClick={() => setTab(t.id as typeof tab)}
             className={`relative rounded-xl px-1 py-2 text-[11px] font-semibold transition ${
               tab === t.id
-                ? 'bg-white text-[#1D1D1F] shadow-2xs dark:bg-[#3A3A3C] dark:text-white'
-                : 'text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#98989D]'
+                ? 'bg-white text-[#1E2623] shadow-2xs dark:bg-[#2F3934] dark:text-white'
+                : 'text-[#606B66] hover:text-[#1E2623] dark:text-[#9BA6A0]'
             }`}
           >
             <span>{t.label}</span>
             {t.done && (
-              <span className="ml-0.5 inline-block text-[10px] font-bold text-[#34C759]">✓</span>
+              <span className="ml-0.5 inline-block text-[10px] font-bold text-[#4E9671]">✓</span>
             )}
           </button>
         ))}
@@ -483,10 +483,10 @@ export const BarracksModule: React.FC<{
             <button
               type="button"
               onClick={onOpenTennisTool}
-              className="flex w-full items-center justify-between rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] px-4 py-3 text-left text-xs"
+              className="flex w-full items-center justify-between rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] px-4 py-3 text-left text-xs"
             >
-              <span className="font-semibold text-[#1C1C1E]">Jurnal Sesiuni de Tenis</span>
-              <span className="font-semibold text-[#007AFF]">Adaugă / Vezi →</span>
+              <span className="font-semibold text-[#1E2623]">Jurnal Sesiuni de Tenis</span>
+              <span className="font-semibold text-[#3B7A69]">Adaugă / Vezi →</span>
             </button>
           )}
           <TennisKneeView onOpenVisualGuide={openVisualGuide} />
@@ -503,8 +503,8 @@ export const BarracksModule: React.FC<{
                 onClick={() => setPrSubTab('pr')}
                 className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
                   prSubTab === 'pr'
-                    ? 'bg-[#007AFF] text-white'
-                    : 'border border-[#E5E5EA] bg-[#FFFFFF] text-[#6E6E73]'
+                    ? 'bg-[#3B7A69] text-white'
+                    : 'border border-[#E4DFD4] bg-[#FFFFFF] text-[#606B66]'
                 }`}
               >
                 Progres & PR
@@ -514,8 +514,8 @@ export const BarracksModule: React.FC<{
                 onClick={() => setPrSubTab('history')}
                 className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
                   prSubTab === 'history'
-                    ? 'bg-[#007AFF] text-white'
-                    : 'border border-[#E5E5EA] bg-[#FFFFFF] text-[#6E6E73]'
+                    ? 'bg-[#3B7A69] text-white'
+                    : 'border border-[#E4DFD4] bg-[#FFFFFF] text-[#606B66]'
                 }`}
               >
                 Istoric ({state.workouts.length})
@@ -525,7 +525,7 @@ export const BarracksModule: React.FC<{
               <button
                 type="button"
                 onClick={onOpenPrTool}
-                className="text-xs font-semibold text-[#007AFF]"
+                className="text-xs font-semibold text-[#3B7A69]"
               >
                 Tabel PR & 1RM →
               </button>
@@ -535,20 +535,20 @@ export const BarracksModule: React.FC<{
           {prSubTab === 'pr' && (
             <>
               {/* Return to Tennis & Physical Summary */}
-          <div className="rounded-2xl border border-[#E5E5EA] bg-[#F2F2F7] p-3">
+          <div className="rounded-2xl border border-[#E4DFD4] bg-[#EFECE4] p-3">
             <div className="flex items-center justify-between text-xs">
-              <span className="flex items-center gap-1.5 font-bold text-[#1C1C1E]">
-                <ShieldCheck className="h-4 w-4 text-[#248A3D]" /> Revenire la Tenis (Rotule)
+              <span className="flex items-center gap-1.5 font-bold text-[#1E2623]">
+                <ShieldCheck className="h-4 w-4 text-[#2D6A4E]" /> Revenire la Tenis (Rotule)
               </span>
-              <span className="font-bold text-[#248A3D] tabular-nums">{city.stats.tennisReadinessPercent}%</span>
+              <span className="font-bold text-[#2D6A4E] tabular-nums">{city.stats.tennisReadinessPercent}%</span>
             </div>
-            <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[#D1D1D6]">
+            <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[#D3CEC2]">
               <div
                 style={{ width: `${Math.max(4, city.stats.tennisReadinessPercent)}%` }}
-                className="h-full rounded-full bg-gradient-to-r from-[#FA114F] via-[#C68E3F] to-[#248A3D]"
+                className="h-full rounded-full bg-gradient-to-r from-[#C96E5B] via-[#C68E3F] to-[#2D6A4E]"
               />
             </div>
-            <div className="mt-1.5 flex items-center justify-between text-[11px] text-[#6E6E73] tabular-nums">
+            <div className="mt-1.5 flex items-center justify-between text-[11px] text-[#606B66] tabular-nums">
               <span><strong>{(city.stats.totalTonnageKg / 1000).toFixed(1)}t</strong> ridicate</span>
               <span><strong>{programState.completedSessionNumbers.length}/260</strong> sesiuni</span>
               <span><strong>{city.stats.totalKmWalked} km</strong> D6000</span>
@@ -556,17 +556,17 @@ export const BarracksModule: React.FC<{
           </div>
 
           {/* 4-Branch Skill Tree */}
-          <div className="rounded-2xl border border-[#D1D1D6] bg-[#FFFFFF] p-3.5">
+          <div className="rounded-2xl border border-[#D3CEC2] bg-[#FFFFFF] p-3.5">
             <div className="mb-2.5 flex items-center justify-between">
-              <h4 className="flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-[#1C1C1E]">
-                <GitBranch className="h-4 w-4 text-[#FA114F]" /> Progres pe Grupe
+              <h4 className="flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-[#1E2623]">
+                <GitBranch className="h-4 w-4 text-[#C96E5B]" /> Progres pe Grupe
               </h4>
               {analytics.pullToPushRatio !== null && (
                 <span
                   className={`rounded-full px-2 py-0.5 text-[10px] font-bold tabular-nums ${
                     analytics.pullToPushRatio >= 1.1
-                      ? 'bg-[#EBF5EE] text-[#1E7E34]'
-                      : 'bg-[#FFF4E5] text-[#B25000]'
+                      ? 'bg-[#EBF4EE] text-[#2D6A4E]'
+                      : 'bg-[#FAF1E4] text-[#8D5C21]'
                   }`}
                 >
                   Tras/Împins: {analytics.pullToPushRatio}×
@@ -575,9 +575,9 @@ export const BarracksModule: React.FC<{
             </div>
             <div className="grid grid-cols-2 gap-2">
               {analytics.skillBranches.map((br) => (
-                <div key={br.id} className="rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] p-2.5">
+                <div key={br.id} className="rounded-xl border border-[#E4DFD4] bg-[#EFECE4] p-2.5">
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-xs font-bold text-[#1C1C1E]">{br.name}</span>
+                    <span className="text-xs font-bold text-[#1E2623]">{br.name}</span>
                     <span
                       style={{ backgroundColor: br.accent }}
                       className="rounded-full px-1.5 py-0.5 text-[10px] font-bold text-white tabular-nums"
@@ -585,26 +585,26 @@ export const BarracksModule: React.FC<{
                       Lv {br.level}
                     </span>
                   </div>
-                  <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#E5E5EA]">
+                  <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#E4DFD4]">
                     <div
                       style={{ width: `${Math.max(4, br.progressPercent)}%`, backgroundColor: br.accent }}
                       className="h-full rounded-full"
                     />
                   </div>
-                  <div className="mt-1 text-[9px] font-semibold text-[#6E6E73] tabular-nums">{br.xpLabel}</div>
+                  <div className="mt-1 text-[9px] font-semibold text-[#606B66] tabular-nums">{br.xpLabel}</div>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Exercise Progression & Est. 1RM Chart */}
-          <div className="rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3.5">
+          <div className="rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] p-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="text-xs font-bold text-[#1C1C1E]">Progresie & 1RM Estimat</div>
+              <div className="text-xs font-bold text-[#1E2623]">Progresie & 1RM Estimat</div>
               <select
                 value={selectedExChartId}
                 onChange={(e) => setSelectedExChartId(e.target.value)}
-                className="max-w-full rounded-xl border border-[#D1D1D6] bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#1C1C1E]"
+                className="max-w-full rounded-xl border border-[#D3CEC2] bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#1E2623]"
               >
                 {analytics.allTrackedExercises.map((ex) => (
                   <option key={ex.id} value={ex.id}>
@@ -618,7 +618,7 @@ export const BarracksModule: React.FC<{
               const exPr = analytics.exercisePrs.find((p) => p.exerciseId === selectedExChartId);
               if (!exPr || exPr.history.length === 0) {
                 return (
-                  <div className="mt-3 rounded-xl border border-dashed border-[#D1D1D6] bg-[#F2F2F7] p-3 text-center text-xs text-[#6E6E73]">
+                  <div className="mt-3 rounded-xl border border-dashed border-[#D3CEC2] bg-[#EFECE4] p-3 text-center text-xs text-[#606B66]">
                     Salvează sesiuni pentru acest exercițiu ca să vezi curba de progresie și 1RM estimat.
                   </div>
                 );
@@ -626,36 +626,36 @@ export const BarracksModule: React.FC<{
               return (
                 <div className="mt-3 space-y-2.5">
                   <div className="grid grid-cols-3 gap-1.5 text-center text-[11px]">
-                    <div className="rounded-xl bg-[#F2F2F7] p-2">
-                      <div className="text-[9px] uppercase text-[#6E6E73]">PR Discuri</div>
-                      <div className="font-bold text-[#FA114F] tabular-nums">
+                    <div className="rounded-xl bg-[#EFECE4] p-2">
+                      <div className="text-[9px] uppercase text-[#606B66]">PR Discuri</div>
+                      <div className="font-bold text-[#C96E5B] tabular-nums">
                         {exPr.maxWeightKg}kg × {exPr.bestReps}
                       </div>
                     </div>
-                    <div className="rounded-xl bg-[#F2F2F7] p-2">
-                      <div className="text-[9px] uppercase text-[#6E6E73]">1RM Est.</div>
-                      <div className="font-bold text-[#248A3D] tabular-nums">{exPr.bestEst1Rm} kg</div>
+                    <div className="rounded-xl bg-[#EFECE4] p-2">
+                      <div className="text-[9px] uppercase text-[#606B66]">1RM Est.</div>
+                      <div className="font-bold text-[#2D6A4E] tabular-nums">{exPr.bestEst1Rm} kg</div>
                     </div>
-                    <div className="rounded-xl bg-[#F2F2F7] p-2">
-                      <div className="text-[9px] uppercase text-[#6E6E73]">Sesiuni</div>
-                      <div className="font-bold text-[#1C1C1E] tabular-nums">{exPr.sessionsCount}</div>
+                    <div className="rounded-xl bg-[#EFECE4] p-2">
+                      <div className="text-[9px] uppercase text-[#606B66]">Sesiuni</div>
+                      <div className="font-bold text-[#1E2623] tabular-nums">{exPr.sessionsCount}</div>
                     </div>
                   </div>
                   <div className="h-40 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={exPr.history}>
-                        <XAxis dataKey="date" tick={{ fontSize: 10, fill: '#6E6E73' }} />
-                        <YAxis tick={{ fontSize: 10, fill: '#6E6E73' }} width={32} />
+                        <XAxis dataKey="date" tick={{ fontSize: 10, fill: '#606B66' }} />
+                        <YAxis tick={{ fontSize: 10, fill: '#606B66' }} width={32} />
                         <Tooltip
                           contentStyle={{
                             backgroundColor: '#FFFFFF',
-                            border: '1px solid #D1D1D6',
+                            border: '1px solid #D3CEC2',
                             borderRadius: 12,
                             fontSize: 11,
                           }}
                         />
-                        <Line type="monotone" dataKey="maxWeightKg" name="Discuri (kg)" stroke="#FA114F" strokeWidth={2.5} dot={{ r: 3 }} />
-                        <Line type="monotone" dataKey="est1Rm" name="1RM est." stroke="#248A3D" strokeWidth={2} strokeDasharray="4 3" dot={{ r: 2.5 }} />
+                        <Line type="monotone" dataKey="maxWeightKg" name="Discuri (kg)" stroke="#C96E5B" strokeWidth={2.5} dot={{ r: 3 }} />
+                        <Line type="monotone" dataKey="est1Rm" name="1RM est." stroke="#2D6A4E" strokeWidth={2} strokeDasharray="4 3" dot={{ r: 2.5 }} />
                       </LineChart>
                     </ResponsiveContainer>
                   </div>
@@ -665,21 +665,21 @@ export const BarracksModule: React.FC<{
           </div>
 
           {/* Muscle Group Volume Distribution */}
-          <div className="rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3.5">
-            <h4 className="mb-2 text-xs font-bold text-[#1C1C1E]">Volum pe Grupe Musculare</h4>
+          <div className="rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] p-3.5">
+            <h4 className="mb-2 text-xs font-bold text-[#1E2623]">Volum pe Grupe Musculare</h4>
             <div className="space-y-1.5">
               {analytics.muscleDistribution.map((m) => (
                 <div key={m.group}>
                   <div className="flex items-center justify-between text-[11px]">
-                    <span className="font-semibold text-[#3A3A3C]">{m.group}</span>
-                    <span className="font-bold text-[#6E6E73] tabular-nums">
+                    <span className="font-semibold text-[#3B4540]">{m.group}</span>
+                    <span className="font-bold text-[#606B66] tabular-nums">
                       {m.volumeKg.toLocaleString('ro-RO')} kg ({m.percent}%)
                     </span>
                   </div>
-                  <div className="mt-0.5 h-1.5 overflow-hidden rounded-full bg-[#E5E5EA]">
+                  <div className="mt-0.5 h-1.5 overflow-hidden rounded-full bg-[#E4DFD4]">
                     <div
                       style={{ width: `${Math.max(2, m.percent)}%` }}
-                      className="h-full rounded-full bg-gradient-to-r from-[#FA114F] to-[#FF9500]"
+                      className="h-full rounded-full bg-gradient-to-r from-[#C96E5B] to-[#C78A42]"
                     />
                   </div>
                 </div>
@@ -690,21 +690,21 @@ export const BarracksModule: React.FC<{
           {/* PR Badges List */}
           {analytics.exercisePrs.length > 0 && (
             <div className="space-y-1.5">
-              <h4 className="flex items-center gap-1.5 px-1 font-display text-xs font-bold uppercase text-[#6E6E73]">
-                <Trophy className="h-3.5 w-3.5 text-[#FF9500]" /> Recorduri Personale (PR)
+              <h4 className="flex items-center gap-1.5 px-1 font-display text-xs font-bold uppercase text-[#606B66]">
+                <Trophy className="h-3.5 w-3.5 text-[#C78A42]" /> Recorduri Personale (PR)
               </h4>
               {analytics.exercisePrs.map((pr) => (
                 <button
                   key={pr.exerciseId}
                   type="button"
                   onClick={() => setSelectedExChartId(pr.exerciseId)}
-                  className="flex w-full items-center justify-between rounded-xl border border-[#E5E5EA] bg-[#FFFFFF] px-3 py-2 text-left text-xs hover:border-[#FF9500]"
+                  className="flex w-full items-center justify-between rounded-xl border border-[#E4DFD4] bg-[#FFFFFF] px-3 py-2 text-left text-xs hover:border-[#C78A42]"
                 >
                   <div className="min-w-0 pr-2">
-                    <div className="truncate font-bold text-[#1C1C1E]">{pr.name}</div>
-                    <div className="text-[10px] text-[#6E6E73]">{pr.group} · {pr.bestDate}</div>
+                    <div className="truncate font-bold text-[#1E2623]">{pr.name}</div>
+                    <div className="text-[10px] text-[#606B66]">{pr.group} · {pr.bestDate}</div>
                   </div>
-                  <span className="shrink-0 rounded-full bg-[#FFF4E5] px-2 py-0.5 text-[10.5px] font-extrabold text-[#7D5118] tabular-nums">
+                  <span className="shrink-0 rounded-full bg-[#FAF1E4] px-2 py-0.5 text-[10.5px] font-extrabold text-[#7D5118] tabular-nums">
                     {pr.maxWeightKg}kg × {pr.bestReps}
                   </span>
                 </button>
@@ -717,10 +717,10 @@ export const BarracksModule: React.FC<{
           {prSubTab === 'history' && (
             <div className="space-y-3">
               {/* Quick Queue Jump & Rest Days Count */}
-              <div className="flex items-center justify-between gap-2 rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] px-3 py-2 text-[11px] tabular-nums">
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-[#E4DFD4] bg-[#EFECE4] px-3 py-2 text-[11px] tabular-nums">
                 <span>
-                  <strong className="text-[#1C1C1E]">{state.workouts.length}</strong> sesiuni ·{' '}
-                  <strong className="text-[#248A3D]">{programState.restDaysLogged.length}</strong> zile pauză
+                  <strong className="text-[#1E2623]">{state.workouts.length}</strong> sesiuni ·{' '}
+                  <strong className="text-[#2D6A4E]">{programState.restDaysLogged.length}</strong> zile pauză
                 </span>
                 <button
                   type="button"
@@ -728,7 +728,7 @@ export const BarracksModule: React.FC<{
                     const nextNum = Math.min(TOTAL_SESSIONS_2027, programState.currentSessionNumber + 1);
                     updateWorkoutProgramState({ currentSessionNumber: nextNum });
                   }}
-                  className="rounded-lg bg-[#FFFFFF] px-2 py-1 text-[10px] font-bold text-[#6E6E73] hover:bg-[#E5E5EA]"
+                  className="rounded-lg bg-[#FFFFFF] px-2 py-1 text-[10px] font-bold text-[#606B66] hover:bg-[#E4DFD4]"
                   title="Sari la următoarea sesiune din coadă"
                 >
                   Sari la #{Math.min(TOTAL_SESSIONS_2027, programState.currentSessionNumber + 1)} →
@@ -736,24 +736,24 @@ export const BarracksModule: React.FC<{
               </div>
 
               {volumeChartData.length >= 2 && (
-                <div className="rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3">
-                  <div className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-[#1C1C1E]">
-                    <TrendingUp className="h-3.5 w-3.5 text-[#FA114F]" /> Evoluție Volum Ridicat (kg)
+                <div className="rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] p-3">
+                  <div className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-[#1E2623]">
+                    <TrendingUp className="h-3.5 w-3.5 text-[#C96E5B]" /> Evoluție Volum Ridicat (kg)
                   </div>
                   <div className="h-36 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <AreaChart data={volumeChartData}>
-                        <XAxis dataKey="date" tick={{ fontSize: 10, fill: '#6E6E73' }} />
-                        <YAxis tick={{ fontSize: 10, fill: '#6E6E73' }} width={36} />
+                        <XAxis dataKey="date" tick={{ fontSize: 10, fill: '#606B66' }} />
+                        <YAxis tick={{ fontSize: 10, fill: '#606B66' }} width={36} />
                         <Tooltip
                           contentStyle={{
                             backgroundColor: '#FFFFFF',
-                            border: '1px solid #D1D1D6',
+                            border: '1px solid #D3CEC2',
                             borderRadius: 12,
                             fontSize: 11,
                           }}
                         />
-                        <Area type="monotone" dataKey="vol" name="Volum (kg)" stroke="#FA114F" fill="#FA114F" fillOpacity={0.2} strokeWidth={2} />
+                        <Area type="monotone" dataKey="vol" name="Volum (kg)" stroke="#C96E5B" fill="#C96E5B" fillOpacity={0.2} strokeWidth={2} />
                       </AreaChart>
                     </ResponsiveContainer>
                   </div>
@@ -761,8 +761,8 @@ export const BarracksModule: React.FC<{
               )}
 
               {state.workouts.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-[#D1D1D6] bg-[#FFFFFF] p-5 text-center text-xs text-[#6E6E73]">
-                  <Activity className="mx-auto mb-1.5 h-6 w-6 text-[#FA114F]/60" />
+                <div className="rounded-2xl border border-dashed border-[#D3CEC2] bg-[#FFFFFF] p-5 text-center text-xs text-[#606B66]">
+                  <Activity className="mx-auto mb-1.5 h-6 w-6 text-[#C96E5B]/60" />
                   Nicio sesiune salvată încă. Începe cu <strong>Sesiunea #1 / 260</strong> din primul tab!
                 </div>
               ) : (
@@ -770,23 +770,23 @@ export const BarracksModule: React.FC<{
                   {state.workouts.map((w) => (
                     <div
                       key={w.id}
-                      className="flex items-start justify-between gap-2 rounded-xl border border-[#E5E5EA] bg-[#FFFFFF] p-3 text-xs"
+                      className="flex items-start justify-between gap-2 rounded-xl border border-[#E4DFD4] bg-[#FFFFFF] p-3 text-xs"
                     >
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-1.5">
                           {w.sessionNumber && (
-                            <span className="rounded bg-[#1C1C1E] px-1.5 py-0.5 text-[9.5px] font-extrabold text-[#FFB340] tabular-nums">
+                            <span className="rounded bg-[#1E2925] px-1.5 py-0.5 text-[9.5px] font-extrabold text-[#E3AA64] tabular-nums">
                               #{w.sessionNumber}
                             </span>
                           )}
-                          <strong className="text-[#1C1C1E]">{w.title}</strong>
+                          <strong className="text-[#1E2623]">{w.title}</strong>
                           {w.isDeload && (
-                            <span className="rounded bg-[#F2EEFF] px-1.5 py-0.5 text-[9px] font-bold text-[#5856D6]">
+                            <span className="rounded bg-[#EFEEF7] px-1.5 py-0.5 text-[9px] font-bold text-[#6F6AA6]">
                               Deload
                             </span>
                           )}
                         </div>
-                        <div className="mt-0.5 text-[11px] text-[#6E6E73] tabular-nums">
+                        <div className="mt-0.5 text-[11px] text-[#606B66] tabular-nums">
                           {w.date} · {w.durationMin}m
                           {w.totalVolumeKg > 0 ? ` · ${w.totalVolumeKg.toLocaleString('ro-RO')} kg` : ''}
                           {w.treadmillKm ? ` · D6000 ${w.treadmillKm} km` : ''}
@@ -797,19 +797,19 @@ export const BarracksModule: React.FC<{
                             {w.prBrokenNames.map((pr, idx) => (
                               <span
                                 key={idx}
-                                className="inline-flex items-center gap-0.5 rounded-full bg-[#FFF4E5] px-2 py-0.5 text-[9.5px] font-extrabold text-[#7D5118]"
+                                className="inline-flex items-center gap-0.5 rounded-full bg-[#FAF1E4] px-2 py-0.5 text-[9.5px] font-extrabold text-[#7D5118]"
                               >
                                 <Sparkles className="h-2.5 w-2.5" /> PR: {pr}
                               </span>
                             ))}
                           </div>
                         )}
-                        {w.notes && <p className="mt-1 italic text-[#6E6E73]">„{w.notes}”</p>}
+                        {w.notes && <p className="mt-1 italic text-[#606B66]">„{w.notes}”</p>}
                       </div>
                       <button
                         type="button"
                         onClick={() => deleteWorkout(w.id)}
-                        className="rounded-lg p-1.5 text-[#8E8E93] hover:bg-[#FFECEF] hover:text-[#D70015]"
+                        className="rounded-lg p-1.5 text-[#848F8A] hover:bg-[#FAECE9] hover:text-[#B84B44]"
                         aria-label="Șterge sesiunea"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
@@ -827,7 +827,7 @@ export const BarracksModule: React.FC<{
       {tab === 'session' && todayMainWorkout && !forceExtraSessionToday && (
         <div className="space-y-3">
           {/* DONE-FOR-TODAY CELEBRATION CARD (NO TOMORROW CHECKBOXES SHOWN!) */}
-          <div className="space-y-3 rounded-2xl border-2 border-[#248A3D] bg-gradient-to-br from-[#1F3A29] to-[#172B1F] p-4 text-[#FFFFFF] shadow-md">
+          <div className="space-y-3 rounded-2xl border-2 border-[#2D6A4E] bg-gradient-to-br from-[#1F3A29] to-[#172B1F] p-4 text-[#FFFFFF] shadow-md">
             <div className="flex items-center gap-3">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#54B074] text-[#102417] shadow">
                 <Check className="h-6 w-6 stroke-[3]" />
@@ -848,7 +848,7 @@ export const BarracksModule: React.FC<{
                   {todayMainWorkout.sessionNumber ? `#${todayMainWorkout.sessionNumber} · ` : ''}
                   {todayMainWorkout.title}
                 </strong>
-                <span className="shrink-0 rounded-full bg-[#248A3D] px-2 py-0.5 text-[10px] font-bold text-[#DDF3E4] tabular-nums">
+                <span className="shrink-0 rounded-full bg-[#2D6A4E] px-2 py-0.5 text-[10px] font-bold text-[#DDF3E4] tabular-nums">
                   {todayMainWorkout.durationMin} min
                 </span>
               </div>
@@ -870,7 +870,7 @@ export const BarracksModule: React.FC<{
                   {todayMainWorkout.prBrokenNames.map((pr, idx) => (
                     <span
                       key={idx}
-                      className="inline-flex items-center gap-1 rounded-full bg-[#FFB340] px-2.5 py-0.5 text-[10px] font-extrabold text-[#1E1409]"
+                      className="inline-flex items-center gap-1 rounded-full bg-[#E3AA64] px-2.5 py-0.5 text-[10px] font-extrabold text-[#1E1409]"
                     >
                       <Trophy className="h-3 w-3" /> PR Nou: {pr}
                     </span>
@@ -899,7 +899,7 @@ export const BarracksModule: React.FC<{
                   setPrSubTab('pr');
                   setTab('skills');
                 }}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#007AFF] px-3 py-2 text-xs font-extrabold text-[#1E150D] transition hover:bg-[#FF9500]"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#3B7A69] px-3 py-2 text-xs font-extrabold text-[#1E150D] transition hover:bg-[#C78A42]"
               >
                 <Trophy className="h-3.5 w-3.5" /> Vezi PR-uri & Grafice
               </button>
@@ -918,16 +918,16 @@ export const BarracksModule: React.FC<{
       {/* TAB 2 — REST DAY ASSUMED TODAY (CALM RECOVERY CARD) */}
       {tab === 'session' && !todayMainWorkout && recoveryStatus.isRestLoggedToday && !forceExtraSessionToday && (
         <div className="space-y-3">
-          <div className="space-y-3 rounded-2xl border-2 border-[#D1D1D6] bg-[#FAF3E2] p-4 text-[#3A2B18]">
+          <div className="space-y-3 rounded-2xl border-2 border-[#D3CEC2] bg-[#FAF3E2] p-4 text-[#3A2B18]">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#007AFF] text-white shadow-xs">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#3B7A69] text-white shadow-xs">
                 <Coffee className="h-5 w-5" />
               </div>
               <div>
                 <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#9A681D]">
                   ☕ Zi de Pauză · Refacere
                 </div>
-                <h3 className="font-display text-base font-bold text-[#1C1C1E]">
+                <h3 className="font-display text-base font-bold text-[#1E2623]">
                   Azi te odihnești — ai terminat pe partea de sală!
                 </h3>
               </div>
@@ -938,7 +938,7 @@ export const BarracksModule: React.FC<{
             <button
               type="button"
               onClick={() => toggleRestDay(todayISO)}
-              className="w-full rounded-xl border border-[#D1D1D6] bg-white py-2 text-xs font-bold text-[#4E3B22] hover:bg-[#F2F2F7]"
+              className="w-full rounded-xl border border-[#D3CEC2] bg-white py-2 text-xs font-bold text-[#4E3B22] hover:bg-[#EFECE4]"
             >
               M-am răzgândit · Deschide #{nextQueuedPlan.sessionNumber} azi
             </button>
@@ -953,13 +953,13 @@ export const BarracksModule: React.FC<{
             <button
               type="button"
               onClick={() => setForceExtraSessionToday(false)}
-              className="w-full rounded-xl border border-[#248A3D]/40 bg-[#EBF5EE] py-1.5 text-[11px] font-bold text-[#1F4A2F]"
+              className="w-full rounded-xl border border-[#2D6A4E]/40 bg-[#EBF4EE] py-1.5 text-[11px] font-bold text-[#1F4A2F]"
             >
               ← Înapoi la rezumatul zilei de azi (terminat ✓)
             </button>
           )}
           {/* SESSION HERO CARD */}
-          <div className="rounded-2xl border border-[#D1D1D6]/75 bg-gradient-to-br from-[#1C1C1E] to-[#211912] p-3.5 text-[#FFFFFF] shadow-sm">
+          <div className="rounded-2xl border border-[#D3CEC2]/75 bg-gradient-to-br from-[#1E2623] to-[#211912] p-3.5 text-[#FFFFFF] shadow-sm">
             {/* Top Meta Row + Prev/Next */}
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">
@@ -1011,7 +1011,7 @@ export const BarracksModule: React.FC<{
               </div>
             )}
             {sessionPlan.isAnnualEvaluation && (
-              <div className="mt-2 rounded-xl border border-[#FF9500]/50 bg-[#7A541A]/60 px-2.5 py-1.5 text-[10.5px] font-semibold text-[#FFF2CF]">
+              <div className="mt-2 rounded-xl border border-[#C78A42]/50 bg-[#7A541A]/60 px-2.5 py-1.5 text-[10.5px] font-semibold text-[#FFF2CF]">
                 <Award className="mr-1 inline h-3.5 w-3.5" /> Săptămâna de Evaluare Anuală 2027 (PR-uri + Mobilitate + Bandă)
               </div>
             )}
@@ -1030,9 +1030,9 @@ export const BarracksModule: React.FC<{
                       onClick={() => setActiveSessionNum(sNum)}
                       className={`flex flex-1 items-center justify-center gap-0.5 rounded-lg py-1 text-[10.5px] font-extrabold transition ${
                         isSel
-                          ? 'bg-[#007AFF] text-white'
+                          ? 'bg-[#3B7A69] text-white'
                           : isDone
-                            ? 'bg-[#248A3D]/70 text-[#DDF2E4]'
+                            ? 'bg-[#2D6A4E]/70 text-[#DDF2E4]'
                             : 'bg-white/10 text-[#E5D7C2] hover:bg-white/20'
                       }`}
                       title={`Sesiunea #${sNum} · ${SESSION_TYPE_META[letter].shortTitle}`}
@@ -1047,7 +1047,7 @@ export const BarracksModule: React.FC<{
                 <button
                   type="button"
                   onClick={() => setActiveSessionNum(programState.currentSessionNumber)}
-                  className="shrink-0 rounded-lg bg-white/15 px-2 py-1 text-[10px] font-bold text-[#FFB340]"
+                  className="shrink-0 rounded-lg bg-white/15 px-2 py-1 text-[10px] font-bold text-[#E3AA64]"
                 >
                   → #{programState.currentSessionNumber}
                 </button>
@@ -1059,10 +1059,10 @@ export const BarracksModule: React.FC<{
               <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/15">
                 <div
                   style={{ width: `${Math.max(2, annualPct)}%` }}
-                  className="h-full rounded-full bg-[#FF9500] transition-all"
+                  className="h-full rounded-full bg-[#C78A42] transition-all"
                 />
               </div>
-              <span className="text-[9.5px] font-bold text-[#D1D1D6] tabular-nums">
+              <span className="text-[9.5px] font-bold text-[#D3CEC2] tabular-nums">
                 {programState.completedSessionNumbers.length}/260 ({annualPct}%)
               </span>
             </div>
@@ -1073,7 +1073,7 @@ export const BarracksModule: React.FC<{
                 <div className="flex items-center justify-between gap-2 rounded-xl bg-black/35 px-3 py-2">
                   <div className="flex items-center gap-2">
                     <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#7AD198]" />
-                    <span className="font-display text-base font-bold text-[#FFB340] tabular-nums">
+                    <span className="font-display text-base font-bold text-[#E3AA64] tabular-nums">
                       {Math.floor(liveElapsedSec / 60)}:{String(liveElapsedSec % 60).padStart(2, '0')}
                     </span>
                     <span className="text-[10.5px] text-[#CEBEA6] tabular-nums">
@@ -1093,7 +1093,7 @@ export const BarracksModule: React.FC<{
                   <button
                     type="button"
                     onClick={startLiveWorkout}
-                    className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#007AFF] py-2 text-xs font-extrabold text-[#1E150D] shadow transition hover:bg-[#E4B86A] active:scale-[0.99]"
+                    className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#3B7A69] py-2 text-xs font-extrabold text-[#1E150D] shadow transition hover:bg-[#E4B86A] active:scale-[0.99]"
                   >
                     <Play className="h-3.5 w-3.5 fill-current" />
                     Pornește Sesiunea #{sessionPlan.sessionNumber}
@@ -1103,7 +1103,7 @@ export const BarracksModule: React.FC<{
                     onClick={() => toggleRestDay(todayISO)}
                     className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-2 text-[11px] font-bold transition ${
                       recoveryStatus.isRestLoggedToday
-                        ? 'border-[#30D158] bg-[#248A3D] text-white'
+                        ? 'border-[#72C198] bg-[#2D6A4E] text-white'
                         : 'border-white/20 bg-white/10 text-[#FFFFFF] hover:bg-white/20'
                     }`}
                     title="Marchează ziua de azi ca Zi de Pauză Asumată (Refacere)"
@@ -1120,10 +1120,10 @@ export const BarracksModule: React.FC<{
           <div
             className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-[11px] font-semibold ${
               recoveryStatus.tone === 'rest_suggested'
-                ? 'border-[#FF9500]/60 bg-[#FAF0D7] text-[#6B4712]'
+                ? 'border-[#C78A42]/60 bg-[#FAF0D7] text-[#6B4712]'
                 : recoveryStatus.tone === 'recovered'
-                  ? 'border-[#248A3D]/35 bg-[#E6F0E7] text-[#234730]'
-                  : 'border-[#E5E5EA] bg-[#F2F2F7] text-[#3A3A3C]'
+                  ? 'border-[#2D6A4E]/35 bg-[#E6F0E7] text-[#234730]'
+                  : 'border-[#E4DFD4] bg-[#EFECE4] text-[#3B4540]'
             }`}
           >
             <span className="leading-snug">{recoveryStatus.message}</span>
@@ -1136,9 +1136,9 @@ export const BarracksModule: React.FC<{
 
           {/* ACTIVE STEP COUNTDOWN TIMER BANNER (Warmup / Stretch holds) */}
           {stepTimerSec > 0 && (
-            <div className="flex items-center justify-between gap-2 rounded-xl border border-[#007AFF]/40 bg-[#EDF5FF] px-3 py-2 text-xs text-[#1D4254]">
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-[#3B7A69]/40 bg-[#EAF2EF] px-3 py-2 text-xs text-[#1D4254]">
               <div className="flex min-w-0 items-center gap-2">
-                <Timer className="h-4 w-4 shrink-0 animate-pulse text-[#007AFF]" />
+                <Timer className="h-4 w-4 shrink-0 animate-pulse text-[#3B7A69]" />
                 <span className="truncate font-bold">{stepTimerLabel}</span>
               </div>
               <div className="flex shrink-0 items-center gap-2">
@@ -1151,7 +1151,7 @@ export const BarracksModule: React.FC<{
                     setStepTimerSec(0);
                     setStepTimerLabel(null);
                   }}
-                  className="rounded-lg bg-white px-2 py-0.5 text-[10px] font-bold text-[#007AFF]"
+                  className="rounded-lg bg-white px-2 py-0.5 text-[10px] font-bold text-[#3B7A69]"
                 >
                   Stop
                 </button>
@@ -1163,14 +1163,14 @@ export const BarracksModule: React.FC<{
           {(sessionPlan.sessionType === 'B' ||
             sessionPlan.sessionType === 'C' ||
             sessionPlan.sessionType === 'E') && (
-            <div className="rounded-2xl border border-[#248A3D]/40 bg-[#EAF2EB] p-3">
+            <div className="rounded-2xl border border-[#2D6A4E]/40 bg-[#EAF2EB] p-3">
               <button
                 type="button"
                 onClick={() => setKneeMiniOpen((v) => !v)}
                 className="flex w-full items-center justify-between gap-2 text-left text-xs font-bold text-[#1E472D]"
               >
                 <span className="flex items-center gap-1.5">
-                  <ShieldCheck className="h-4 w-4 text-[#248A3D]" />
+                  <ShieldCheck className="h-4 w-4 text-[#2D6A4E]" />
                   🛡️ Protecție Rotulă — Faza {tennisKneeState.currentPhase} (10–12m)
                 </span>
                 <span className="flex shrink-0 items-center gap-1 text-[10.5px] tabular-nums">
@@ -1180,9 +1180,9 @@ export const BarracksModule: React.FC<{
               </button>
 
               {kneeMiniOpen && (
-                <div className="mt-2.5 space-y-1.5 border-t border-[#248A3D]/20 pt-2.5">
+                <div className="mt-2.5 space-y-1.5 border-t border-[#2D6A4E]/20 pt-2.5">
                   {kneeDoneToday && (
-                    <div className="rounded-xl bg-[#EBF5EE] px-2.5 py-1.5 text-[11px] font-bold text-[#1D472B]">
+                    <div className="rounded-xl bg-[#EBF4EE] px-2.5 py-1.5 text-[11px] font-bold text-[#1D472B]">
                       ✓ Blocul de Protecție Rotulă este salvat pe azi!
                     </div>
                   )}
@@ -1192,7 +1192,7 @@ export const BarracksModule: React.FC<{
                       <div
                         key={d.id}
                         className={`flex w-full items-center gap-2 rounded-xl border px-2 py-1.5 text-[11px] transition ${
-                          checked ? 'border-[#248A3D]/40 bg-[#D7E9DA]' : 'border-[#C6DAC9] bg-white'
+                          checked ? 'border-[#2D6A4E]/40 bg-[#D7E9DA]' : 'border-[#C6DAC9] bg-white'
                         }`}
                       >
                         <ExerciseGuideThumbButton
@@ -1208,12 +1208,12 @@ export const BarracksModule: React.FC<{
                         >
                           <div
                             className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
-                              checked ? 'border-[#248A3D] bg-[#248A3D] text-white' : 'border-[#9EB8A3]'
+                              checked ? 'border-[#2D6A4E] bg-[#2D6A4E] text-white' : 'border-[#9EB8A3]'
                             }`}
                           >
                             {checked && <Check className="h-2.5 w-2.5 stroke-[3]" />}
                           </div>
-                          <span className={`min-w-0 flex-1 font-bold ${checked ? 'text-[#224A30] line-through' : 'text-[#1C1C1E]'}`}>
+                          <span className={`min-w-0 flex-1 font-bold ${checked ? 'text-[#224A30] line-through' : 'text-[#1E2623]'}`}>
                             {d.order}. {d.name}
                           </span>
                           <span className="shrink-0 text-[10px] font-semibold text-[#4E6354] tabular-nums">
@@ -1229,7 +1229,7 @@ export const BarracksModule: React.FC<{
                       type="button"
                       onClick={() => setKneeMiniStable(true)}
                       className={`flex-1 rounded-lg py-1.5 font-bold ${
-                        kneeMiniStable ? 'bg-[#248A3D] text-white' : 'bg-white text-[#3A3A3C]'
+                        kneeMiniStable ? 'bg-[#2D6A4E] text-white' : 'bg-white text-[#3B4540]'
                       }`}
                     >
                       100% stabil ✓
@@ -1238,7 +1238,7 @@ export const BarracksModule: React.FC<{
                       type="button"
                       onClick={() => setKneeMiniStable(false)}
                       className={`flex-1 rounded-lg py-1.5 font-bold ${
-                        !kneeMiniStable ? 'bg-[#FA114F] text-white' : 'bg-white text-[#3A3A3C]'
+                        !kneeMiniStable ? 'bg-[#C96E5B] text-white' : 'bg-white text-[#3B4540]'
                       }`}
                     >
                       Ușor disconfort
@@ -1266,8 +1266,8 @@ export const BarracksModule: React.FC<{
                       }}
                       className={`inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-[11px] font-extrabold ${
                         kneeDoneToday
-                          ? 'border border-[#248A3D]/40 bg-[#EBF5EE] text-[#1D472B]'
-                          : 'bg-[#1C1C1E] text-[#FFB340]'
+                          ? 'border border-[#2D6A4E]/40 bg-[#EBF4EE] text-[#1D472B]'
+                          : 'bg-[#1E2925] text-[#E3AA64]'
                       }`}
                     >
                       <Check className="h-3.5 w-3.5 stroke-[3]" />
@@ -1286,8 +1286,8 @@ export const BarracksModule: React.FC<{
               onClick={() => setOpenStage('warmup')}
               className={`flex flex-col items-center rounded-xl border py-2 text-center transition ${
                 openStage === 'warmup'
-                  ? 'border-[#C66331] bg-[#1C1C1E] text-[#FFB340]'
-                  : 'border-[#E5E5EA] bg-[#FFFFFF] text-[#3A3A3C]'
+                  ? 'border-[#C66331] bg-[#1E2925] text-[#E3AA64]'
+                  : 'border-[#E4DFD4] bg-[#FFFFFF] text-[#3B4540]'
               }`}
             >
               <span className="flex items-center gap-1 text-[11px] font-bold">
@@ -1302,12 +1302,12 @@ export const BarracksModule: React.FC<{
               onClick={() => setOpenStage('main')}
               className={`flex flex-col items-center rounded-xl border py-2 text-center transition ${
                 openStage === 'main'
-                  ? 'border-[#FA114F] bg-[#1C1C1E] text-[#FFB340]'
-                  : 'border-[#E5E5EA] bg-[#FFFFFF] text-[#3A3A3C]'
+                  ? 'border-[#C96E5B] bg-[#1E2925] text-[#E3AA64]'
+                  : 'border-[#E4DFD4] bg-[#FFFFFF] text-[#3B4540]'
               }`}
             >
               <span className="flex items-center gap-1 text-[11px] font-bold">
-                <Dumbbell className="h-3 w-3 text-[#FF9500]" /> 2. Principal
+                <Dumbbell className="h-3 w-3 text-[#C78A42]" /> 2. Principal
               </span>
               <span className="text-[9.5px] opacity-80 tabular-nums">
                 {doneSetsCount}/{totalSetsCount} serii
@@ -1318,12 +1318,12 @@ export const BarracksModule: React.FC<{
               onClick={() => setOpenStage('cooldown')}
               className={`flex flex-col items-center rounded-xl border py-2 text-center transition ${
                 openStage === 'cooldown'
-                  ? 'border-[#248A3D] bg-[#1C1C1E] text-[#FFB340]'
-                  : 'border-[#E5E5EA] bg-[#FFFFFF] text-[#3A3A3C]'
+                  ? 'border-[#2D6A4E] bg-[#1E2925] text-[#E3AA64]'
+                  : 'border-[#E4DFD4] bg-[#FFFFFF] text-[#3B4540]'
               }`}
             >
               <span className="flex items-center gap-1 text-[11px] font-bold">
-                <Wind className="h-3 w-3 text-[#30D158]" /> 3. Elasticitate
+                <Wind className="h-3 w-3 text-[#72C198]" /> 3. Elasticitate
               </span>
               <span className="text-[9.5px] opacity-80 tabular-nums">
                 {cooldownDoneCount}/{sessionPlan.cooldownSteps.length} · {sessionPlan.cooldownMin}m
@@ -1333,10 +1333,10 @@ export const BarracksModule: React.FC<{
 
           {/* STAGE 1: WARMUP (with big bottom CTA after checking off all warmup steps!) */}
           {openStage === 'warmup' && (
-            <div className="space-y-2.5 rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3">
+            <div className="space-y-2.5 rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] p-3">
               <div className="flex items-center justify-between gap-2">
-                <h4 className="font-display text-xs font-bold text-[#1C1C1E]">{sessionPlan.warmupTitle}</h4>
-                <span className="text-[10px] font-bold text-[#6E6E73] tabular-nums">
+                <h4 className="font-display text-xs font-bold text-[#1E2623]">{sessionPlan.warmupTitle}</h4>
+                <span className="text-[10px] font-bold text-[#606B66] tabular-nums">
                   {warmupDoneCount}/{sessionPlan.warmupSteps.length}
                 </span>
               </div>
@@ -1347,7 +1347,7 @@ export const BarracksModule: React.FC<{
                     <div
                       key={step.id}
                       className={`flex items-center justify-between gap-2 rounded-xl border px-2 py-1.5 text-xs ${
-                        checked ? 'border-[#248A3D]/40 bg-[#EBF5EE]' : 'border-[#E2D6C0] bg-white'
+                        checked ? 'border-[#2D6A4E]/40 bg-[#EBF4EE]' : 'border-[#E2D6C0] bg-white'
                       }`}
                     >
                       <ExerciseGuideThumbButton
@@ -1363,13 +1363,13 @@ export const BarracksModule: React.FC<{
                       >
                         <div
                           className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
-                            checked ? 'border-[#248A3D] bg-[#248A3D] text-white' : 'border-[#C7C7CC]'
+                            checked ? 'border-[#2D6A4E] bg-[#2D6A4E] text-white' : 'border-[#C6C0B4]'
                           }`}
                         >
                           {checked && <Check className="h-2.5 w-2.5 stroke-[3]" />}
                         </div>
                         <div className="min-w-0">
-                          <div className={`font-semibold leading-snug ${checked ? 'text-[#1E7E34] line-through' : 'text-[#1C1C1E]'}`}>
+                          <div className={`font-semibold leading-snug ${checked ? 'text-[#2D6A4E] line-through' : 'text-[#1E2623]'}`}>
                             {step.label}
                           </div>
                           {step.kneelingMatTip && (
@@ -1380,12 +1380,12 @@ export const BarracksModule: React.FC<{
                         </div>
                       </button>
                       <div className="flex shrink-0 items-center gap-1">
-                        <span className="text-[10px] font-bold text-[#6E6E73] tabular-nums">{step.durationOrReps}</span>
+                        <span className="text-[10px] font-bold text-[#606B66] tabular-nums">{step.durationOrReps}</span>
                         {step.timerSec && (
                           <button
                             type="button"
                             onClick={() => startStepTimer(step)}
-                            className="rounded-lg bg-[#F2F2F7] p-1 text-[#007AFF] hover:bg-[#E5E5EA]"
+                            className="rounded-lg bg-[#EFECE4] p-1 text-[#3B7A69] hover:bg-[#E4DFD4]"
                             title="Pornește timer"
                           >
                             <Timer className="h-3.5 w-3.5" />
@@ -1400,7 +1400,7 @@ export const BarracksModule: React.FC<{
               <button
                 type="button"
                 onClick={() => switchStage('main')}
-                className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#1C1C1E] py-2.5 text-xs font-extrabold text-[#FFB340] shadow transition hover:bg-[#3B3027] active:scale-[0.99]"
+                className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#1E2925] py-2.5 text-xs font-extrabold text-[#E3AA64] shadow transition hover:bg-[#3B3027] active:scale-[0.99]"
               >
                 Treci la 2. Principal ({sessionPlan.exercises.length} exerciții) →
               </button>
@@ -1411,11 +1411,11 @@ export const BarracksModule: React.FC<{
           {openStage === 'main' && (
             <div className="space-y-2.5">
               {/* Compact Rest Timer Bar */}
-              <div className="flex items-center justify-between gap-2 rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] px-3 py-2 text-xs">
-                <div className="flex items-center gap-1.5 font-bold text-[#1C1C1E] tabular-nums">
-                  <Timer className="h-3.5 w-3.5 text-[#FA114F]" />
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-[#E4DFD4] bg-[#EFECE4] px-3 py-2 text-xs">
+                <div className="flex items-center gap-1.5 font-bold text-[#1E2623] tabular-nums">
+                  <Timer className="h-3.5 w-3.5 text-[#C96E5B]" />
                   {restSecondsLeft > 0 ? (
-                    <span className="text-[#FA114F]">
+                    <span className="text-[#C96E5B]">
                       Pauză: {Math.floor(restSecondsLeft / 60)}:{String(restSecondsLeft % 60).padStart(2, '0')}
                     </span>
                   ) : (
@@ -1428,7 +1428,7 @@ export const BarracksModule: React.FC<{
                       key={sec}
                       type="button"
                       onClick={() => setRestSecondsLeft(sec)}
-                      className="rounded-lg bg-[#FFFFFF] px-2 py-1 text-[10px] font-bold text-[#3A3A3C] hover:bg-[#E5E5EA] tabular-nums"
+                      className="rounded-lg bg-[#FFFFFF] px-2 py-1 text-[10px] font-bold text-[#3B4540] hover:bg-[#E4DFD4] tabular-nums"
                     >
                       {sec}s
                     </button>
@@ -1437,7 +1437,7 @@ export const BarracksModule: React.FC<{
                     <button
                       type="button"
                       onClick={() => setRestSecondsLeft(0)}
-                      className="rounded-lg bg-[#1C1C1E] p-1 text-white"
+                      className="rounded-lg bg-[#1E2925] p-1 text-white"
                       aria-label="Resetează pauza"
                     >
                       <RotateCcw className="h-3 w-3" />
@@ -1448,7 +1448,7 @@ export const BarracksModule: React.FC<{
 
               {/* Fitronic D6000 Card (strictly Nivel 1–20 — NO percentages!) */}
               {sessionPlan.hasTreadmill && (
-                <div className="space-y-2 rounded-2xl border border-[#B8CDD6] bg-[#EDF5FF] p-3">
+                <div className="space-y-2 rounded-2xl border border-[#B8CDD6] bg-[#EAF2EF] p-3">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <ExerciseGuideThumbButton
@@ -1459,7 +1459,7 @@ export const BarracksModule: React.FC<{
                       />
                       <span className="text-xs font-extrabold text-[#1E4456]">Bandă Fitronic D6000</span>
                     </div>
-                    <span className="rounded-full bg-[#007AFF] px-2 py-0.5 text-[10px] font-bold text-white tabular-nums">
+                    <span className="rounded-full bg-[#3B7A69] px-2 py-0.5 text-[10px] font-bold text-white tabular-nums">
                       Nivel {fitronicLevel} / 20
                     </span>
                   </div>
@@ -1470,7 +1470,7 @@ export const BarracksModule: React.FC<{
                   )}
                   <div className="grid grid-cols-2 gap-2">
                     <label className="block">
-                      <span className="text-[10px] font-bold text-[#0066CC]">Înclinație (Nivel 1–20)</span>
+                      <span className="text-[10px] font-bold text-[#2E6455]">Înclinație (Nivel 1–20)</span>
                       <input
                         type="number"
                         min={1}
@@ -1482,7 +1482,7 @@ export const BarracksModule: React.FC<{
                       />
                     </label>
                     <label className="block">
-                      <span className="text-[10px] font-bold text-[#0066CC]">Distanță (km)</span>
+                      <span className="text-[10px] font-bold text-[#2E6455]">Distanță (km)</span>
                       <input
                         type="number"
                         min={0}
@@ -1509,7 +1509,7 @@ export const BarracksModule: React.FC<{
                   return (
                     <div
                       key={`${spec.id}-${exIdx}`}
-                      className="space-y-2 rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3"
+                      className="space-y-2 rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] p-3"
                     >
                       {/* Exercise Header with 1-Tap Visual Illustration Thumb */}
                       <div className="flex items-start justify-between gap-2">
@@ -1520,20 +1520,20 @@ export const BarracksModule: React.FC<{
                           size="md"
                         />
                         <div className="min-w-0 flex-1">
-                          <div className="text-xs font-bold leading-snug text-[#1C1C1E]">
+                          <div className="text-xs font-bold leading-snug text-[#1E2623]">
                             {exIdx + 1}. {spec.name}
                           </div>
                           <div className="mt-1 flex flex-wrap items-center gap-1 text-[9.5px] font-bold">
-                            <span className="rounded bg-[#F2F2F7] px-1.5 py-0.5 text-[#6E6E73]">
+                            <span className="rounded bg-[#EFECE4] px-1.5 py-0.5 text-[#606B66]">
                               {spec.benchAngle}
                             </span>
-                            <span className="rounded bg-[#F2F2F7] px-1.5 py-0.5 text-[#6E6E73] tabular-nums">
+                            <span className="rounded bg-[#EFECE4] px-1.5 py-0.5 text-[#606B66] tabular-nums">
                               {spec.sets}×{spec.repsLabel}
                             </span>
-                            <span className="rounded bg-[#F2F2F7] px-1.5 py-0.5 text-[#6E6E73] tabular-nums">
+                            <span className="rounded bg-[#EFECE4] px-1.5 py-0.5 text-[#606B66] tabular-nums">
                               Tempo {spec.tempo}
                             </span>
-                            <span className="rounded bg-[#F2F2F7] px-1.5 py-0.5 text-[#6E6E73]">
+                            <span className="rounded bg-[#EFECE4] px-1.5 py-0.5 text-[#606B66]">
                               {spec.rir}
                             </span>
                             {spec.fitronicLevel && (
@@ -1546,7 +1546,7 @@ export const BarracksModule: React.FC<{
                         <button
                           type="button"
                           onClick={() => setExpandedCueId(isCueOpen ? null : `${spec.id}-${exIdx}`)}
-                          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F2F2F7] text-[#6E6E73] hover:bg-[#E5E5EA]"
+                          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#EFECE4] text-[#606B66] hover:bg-[#E4DFD4]"
                           aria-label="Indicații tehnice"
                           title="Indicații tehnice"
                         >
@@ -1556,7 +1556,7 @@ export const BarracksModule: React.FC<{
 
                       {/* Smart Plate Calculator Badge (Exact Home Inventory!) */}
                       {spec.equipment !== 'bodyweight' && spec.equipment !== 'treadmill' && (
-                        <div className="rounded-xl bg-[#F2F2F7] px-2.5 py-1.5 text-[10.5px] font-bold text-[#3A3A3C] tabular-nums">
+                        <div className="rounded-xl bg-[#EFECE4] px-2.5 py-1.5 text-[10.5px] font-bold text-[#3B4540] tabular-nums">
                           {livePlatePlan.badgeText}
                           {livePlatePlan.tip && (
                             <div className="mt-0.5 text-[10px] font-medium text-[#7A5622]">{livePlatePlan.tip}</div>
@@ -1569,12 +1569,12 @@ export const BarracksModule: React.FC<{
                         <div
                           className={`rounded-lg px-2.5 py-1 text-[10.5px] font-bold ${
                             pres.progressionStatus === 'progress_up'
-                              ? 'bg-[#EBF5EE] text-[#225233]'
+                              ? 'bg-[#EBF4EE] text-[#225233]'
                               : pres.progressionStatus === 'ceiling_tempo'
-                                ? 'bg-[#F8E9C8] text-[#B25000]'
+                                ? 'bg-[#F8E9C8] text-[#8D5C21]'
                                 : pres.progressionStatus === 'knee_hold'
-                                  ? 'bg-[#FCE4DF] text-[#D70015]'
-                                  : 'bg-[#F2EEFF] text-[#5856D6]'
+                                  ? 'bg-[#FCE4DF] text-[#B84B44]'
+                                  : 'bg-[#EFEEF7] text-[#6F6AA6]'
                           }`}
                         >
                           {pres.progressionBadge}
@@ -1583,13 +1583,13 @@ export const BarracksModule: React.FC<{
 
                       {/* Expandable Technical Cue & Kneeling Mat Tip */}
                       {isCueOpen && (
-                        <div className="rounded-xl bg-white/80 px-2.5 py-2 text-[11px] leading-relaxed text-[#3A3A3C]">
+                        <div className="rounded-xl bg-white/80 px-2.5 py-2 text-[11px] leading-relaxed text-[#3B4540]">
                           <p>{spec.cue}</p>
                           {pres.lastSummary && (
-                            <p className="mt-1 font-semibold text-[#248A3D]">{pres.lastSummary}</p>
+                            <p className="mt-1 font-semibold text-[#2D6A4E]">{pres.lastSummary}</p>
                           )}
                           {spec.kneelingMatTip && (
-                            <p className="mt-1 font-semibold text-[#C86D00]">
+                            <p className="mt-1 font-semibold text-[#8D5C21]">
                               Tip saltea: Îndoaie salteaua sub genunchi pentru confort.
                             </p>
                           )}
@@ -1606,9 +1606,9 @@ export const BarracksModule: React.FC<{
                                 spec.equipment === 'bodyweight' || spec.equipment === 'fixed-2kg'
                                   ? 'grid-cols-[28px_1fr_32px]'
                                   : 'grid-cols-[28px_1fr_1fr_32px]'
-                              } ${s.done ? 'bg-[#EBF5EE]' : 'bg-white'}`}
+                              } ${s.done ? 'bg-[#EBF4EE]' : 'bg-white'}`}
                             >
-                              <span className="text-[10.5px] font-extrabold text-[#6E6E73] tabular-nums">
+                              <span className="text-[10.5px] font-extrabold text-[#606B66] tabular-nums">
                                 S{s.setNumber}
                               </span>
 
@@ -1623,9 +1623,9 @@ export const BarracksModule: React.FC<{
                                     onChange={(e) =>
                                       updateSetField(exIdx, sIdx, 'weightKg', Math.max(0, Number(e.target.value) || 0))
                                     }
-                                    className="w-full rounded-lg border border-[#D1D1D6] bg-[#FFFFFF] px-2 py-1 text-center text-xs font-bold text-[#1C1C1E] tabular-nums"
+                                    className="w-full rounded-lg border border-[#D3CEC2] bg-[#FFFFFF] px-2 py-1 text-center text-xs font-bold text-[#1E2623] tabular-nums"
                                   />
-                                  <span className="shrink-0 text-[9.5px] font-bold text-[#6E6E73]">kg</span>
+                                  <span className="shrink-0 text-[9.5px] font-bold text-[#606B66]">kg</span>
                                 </label>
                               )}
 
@@ -1638,9 +1638,9 @@ export const BarracksModule: React.FC<{
                                   onChange={(e) =>
                                     updateSetField(exIdx, sIdx, 'reps', Math.max(1, Number(e.target.value) || 1))
                                   }
-                                  className="w-full rounded-lg border border-[#D1D1D6] bg-[#FFFFFF] px-2 py-1 text-center text-xs font-bold text-[#1C1C1E] tabular-nums"
+                                  className="w-full rounded-lg border border-[#D3CEC2] bg-[#FFFFFF] px-2 py-1 text-center text-xs font-bold text-[#1E2623] tabular-nums"
                                 />
-                                <span className="shrink-0 text-[9.5px] font-bold text-[#6E6E73]">rep</span>
+                                <span className="shrink-0 text-[9.5px] font-bold text-[#606B66]">rep</span>
                               </label>
 
                               <button
@@ -1648,8 +1648,8 @@ export const BarracksModule: React.FC<{
                                 onClick={() => updateSetField(exIdx, sIdx, 'done', !s.done)}
                                 className={`flex h-7 w-7 items-center justify-center rounded-lg border transition ${
                                   s.done
-                                    ? 'border-[#248A3D] bg-[#248A3D] text-white'
-                                    : 'border-[#C8B99D] bg-[#FFFFFF] text-transparent hover:border-[#248A3D]'
+                                    ? 'border-[#2D6A4E] bg-[#2D6A4E] text-white'
+                                    : 'border-[#C8B99D] bg-[#FFFFFF] text-transparent hover:border-[#2D6A4E]'
                                 }`}
                                 aria-label={`Bifează seria ${s.setNumber}`}
                               >
@@ -1665,14 +1665,14 @@ export const BarracksModule: React.FC<{
               </div>
 
               {/* Knee Safety Toggle + Duration + Save Session */}
-              <div className="space-y-2.5 rounded-2xl border border-[#D1D1D6] bg-[#F2F2F7] p-3">
+              <div className="space-y-2.5 rounded-2xl border border-[#D3CEC2] bg-[#EFECE4] p-3">
                 <button
                   type="button"
                   onClick={() => setKneePainFree((v) => !v)}
                   className={`flex w-full items-center justify-between rounded-xl border px-3 py-2 text-xs font-bold transition ${
                     kneePainFree
-                      ? 'border-[#248A3D]/40 bg-[#EBF5EE] text-[#224A30]'
-                      : 'border-[#FA114F] bg-[#FBE7E1] text-[#D70015]'
+                      ? 'border-[#2D6A4E]/40 bg-[#EBF4EE] text-[#224A30]'
+                      : 'border-[#C96E5B] bg-[#FBE7E1] text-[#B84B44]'
                   }`}
                 >
                   <span className="flex items-center gap-1.5">
@@ -1685,24 +1685,24 @@ export const BarracksModule: React.FC<{
 
                 <div className="grid grid-cols-[96px_1fr] gap-2">
                   <label className="block">
-                    <span className="text-[10px] font-bold text-[#6E6E73]">Durată (min)</span>
+                    <span className="text-[10px] font-bold text-[#606B66]">Durată (min)</span>
                     <input
                       type="number"
                       min={5}
                       max={180}
                       value={durationMin}
                       onChange={(e) => setDurationMin(Math.max(5, Number(e.target.value) || 45))}
-                      className="mt-0.5 w-full rounded-xl border border-[#D1D1D6] bg-white px-2.5 py-1.5 text-xs font-bold text-[#1C1C1E] tabular-nums"
+                      className="mt-0.5 w-full rounded-xl border border-[#D3CEC2] bg-white px-2.5 py-1.5 text-xs font-bold text-[#1E2623] tabular-nums"
                     />
                   </label>
                   <label className="block">
-                    <span className="text-[10px] font-bold text-[#6E6E73]">Notiță scurtă (opțional)</span>
+                    <span className="text-[10px] font-bold text-[#606B66]">Notiță scurtă (opțional)</span>
                     <input
                       type="text"
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Ex: tehnică super curată, energie bună..."
-                      className="mt-0.5 w-full rounded-xl border border-[#D1D1D6] bg-white px-2.5 py-1.5 text-xs text-[#1C1C1E]"
+                      className="mt-0.5 w-full rounded-xl border border-[#D3CEC2] bg-white px-2.5 py-1.5 text-xs text-[#1E2623]"
                     />
                   </label>
                 </div>
@@ -1711,14 +1711,14 @@ export const BarracksModule: React.FC<{
                   <button
                     type="button"
                     onClick={() => switchStage('cooldown')}
-                    className="rounded-xl border border-[#248A3D]/40 bg-[#FFFFFF] px-3 py-2.5 text-xs font-bold text-[#248A3D]"
+                    className="rounded-xl border border-[#2D6A4E]/40 bg-[#FFFFFF] px-3 py-2.5 text-xs font-bold text-[#2D6A4E]"
                   >
                     3. Elasticitate →
                   </button>
                   <button
                     type="button"
                     onClick={handleSaveSession}
-                    className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#248A3D] py-2.5 text-xs font-extrabold text-white shadow transition hover:bg-[#294B35] active:scale-[0.99]"
+                    className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#2D6A4E] py-2.5 text-xs font-extrabold text-white shadow transition hover:bg-[#294B35] active:scale-[0.99]"
                   >
                     <Check className="h-4 w-4 stroke-[3]" />
                     Salvează Sesiunea #{sessionPlan.sessionNumber}
@@ -1730,10 +1730,10 @@ export const BarracksModule: React.FC<{
 
           {/* STAGE 3: ELASTICITY & COOLDOWN */}
           {openStage === 'cooldown' && (
-            <div className="space-y-2 rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3">
+            <div className="space-y-2 rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] p-3">
               <div className="flex items-center justify-between gap-2">
-                <h4 className="font-display text-xs font-bold text-[#1C1C1E]">{sessionPlan.cooldownTitle}</h4>
-                <span className="text-[10px] font-bold text-[#248A3D] tabular-nums">
+                <h4 className="font-display text-xs font-bold text-[#1E2623]">{sessionPlan.cooldownTitle}</h4>
+                <span className="text-[10px] font-bold text-[#2D6A4E] tabular-nums">
                   {cooldownDoneCount}/{sessionPlan.cooldownSteps.length}
                 </span>
               </div>
@@ -1744,7 +1744,7 @@ export const BarracksModule: React.FC<{
                     <div
                       key={step.id}
                       className={`flex items-center justify-between gap-2 rounded-xl border px-2 py-1.5 text-xs ${
-                        checked ? 'border-[#248A3D]/40 bg-[#EBF5EE]' : 'border-[#E2D6C0] bg-white'
+                        checked ? 'border-[#2D6A4E]/40 bg-[#EBF4EE]' : 'border-[#E2D6C0] bg-white'
                       }`}
                     >
                       <ExerciseGuideThumbButton
@@ -1760,13 +1760,13 @@ export const BarracksModule: React.FC<{
                       >
                         <div
                           className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
-                            checked ? 'border-[#248A3D] bg-[#248A3D] text-white' : 'border-[#C7C7CC]'
+                            checked ? 'border-[#2D6A4E] bg-[#2D6A4E] text-white' : 'border-[#C6C0B4]'
                           }`}
                         >
                           {checked && <Check className="h-2.5 w-2.5 stroke-[3]" />}
                         </div>
                         <div className="min-w-0">
-                          <div className={`font-semibold leading-snug ${checked ? 'text-[#1E7E34] line-through' : 'text-[#1C1C1E]'}`}>
+                          <div className={`font-semibold leading-snug ${checked ? 'text-[#2D6A4E] line-through' : 'text-[#1E2623]'}`}>
                             {step.label}
                           </div>
                           {step.kneelingMatTip && (
@@ -1777,12 +1777,12 @@ export const BarracksModule: React.FC<{
                         </div>
                       </button>
                       <div className="flex shrink-0 items-center gap-1">
-                        <span className="text-[10px] font-bold text-[#6E6E73] tabular-nums">{step.durationOrReps}</span>
+                        <span className="text-[10px] font-bold text-[#606B66] tabular-nums">{step.durationOrReps}</span>
                         {step.timerSec && (
                           <button
                             type="button"
                             onClick={() => startStepTimer(step)}
-                            className="rounded-lg bg-[#F2F2F7] p-1 text-[#248A3D] hover:bg-[#E5E5EA]"
+                            className="rounded-lg bg-[#EFECE4] p-1 text-[#2D6A4E] hover:bg-[#E4DFD4]"
                             title="Pornește timer"
                           >
                             <Timer className="h-3.5 w-3.5" />
@@ -1797,7 +1797,7 @@ export const BarracksModule: React.FC<{
               <button
                 type="button"
                 onClick={handleSaveSession}
-                className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#248A3D] py-2.5 text-xs font-extrabold text-white shadow transition hover:bg-[#294B35]"
+                className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#2D6A4E] py-2.5 text-xs font-extrabold text-white shadow transition hover:bg-[#294B35]"
               >
                 <Check className="h-4 w-4 stroke-[3]" />
                 Finalizează & Salvează Sesiunea #{sessionPlan.sessionNumber}

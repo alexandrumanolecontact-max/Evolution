@@ -149,10 +149,10 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
       {/* Header row with live 1-person macros + 1p / 2p toggle on one clean line */}
       <div className="flex items-center justify-between gap-2 px-1">
         <div className="flex min-w-0 items-baseline gap-2">
-          <h2 className="shrink-0 text-xs font-semibold uppercase tracking-wider text-[#86868B]">
+          <h2 className="shrink-0 text-xs font-semibold uppercase tracking-wider text-[#848F8A]">
             Mâncare · {mealsDoneCount}/4
           </h2>
-          <span className="truncate text-[11px] font-medium text-[#86868B] tabular-nums">
+          <span className="truncate text-[11px] font-medium text-[#848F8A] tabular-nums">
             {eatenMacros.kcal} kcal · {eatenMacros.proteina}g P
           </span>
         </div>
@@ -165,8 +165,8 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
               onClick={() => setPrefs((prev) => ({ ...prev, globalServings: cnt }))}
               className={`rounded-full px-2 py-0.5 transition ${
                 prefs.globalServings === cnt
-                  ? 'bg-white text-[#1D1D1F] shadow-2xs dark:bg-[#3A3A3C] dark:text-white'
-                  : 'text-[#86868B]'
+                  ? 'bg-white text-[#1E2623] shadow-2xs dark:bg-[#2F3934] dark:text-white'
+                  : 'text-[#848F8A]'
               }`}
             >
               {cnt} pers
@@ -180,25 +180,25 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
         <div className="p-4">
           <div className="flex items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-[#32ADE6]/14 text-[#007AFF] dark:text-[#64D2FF]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-[#4C8FA6]/14 text-[#3B7A69] dark:text-[#74B9CF]">
                 <Droplets className="h-4.5 w-4.5" />
               </span>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[14px] font-semibold text-[#1D1D1F] dark:text-white">
+                  <span className="text-[14px] font-semibold text-[#1E2623] dark:text-white">
                     Apă
                   </span>
                   {waterMl >= 2000 ? (
-                    <span className="rounded-full bg-[#34C759]/15 px-1.5 py-0.5 text-[10px] font-semibold text-[#248A3D] dark:text-[#30D158]">
+                    <span className="rounded-full bg-[#4E9671]/15 px-1.5 py-0.5 text-[10px] font-semibold text-[#2D6A4E] dark:text-[#72C198]">
                       2 L ✓
                     </span>
                   ) : waterMl >= 500 ? (
-                    <span className="rounded-full bg-[#32ADE6]/15 px-1.5 py-0.5 text-[10px] font-semibold text-[#007AFF] dark:text-[#64D2FF]">
+                    <span className="rounded-full bg-[#4C8FA6]/15 px-1.5 py-0.5 text-[10px] font-semibold text-[#3B7A69] dark:text-[#74B9CF]">
                       Dimineață ✓
                     </span>
                   ) : null}
                 </div>
-                <div className="text-xs text-[#86868B] tabular-nums">
+                <div className="text-xs text-[#848F8A] tabular-nums">
                   {(waterMl / 1000).toFixed(2)} / 2.00 L
                 </div>
               </div>
@@ -210,7 +210,7 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
                   type="button"
                   onClick={() => addWater(-250, activeDate)}
                   aria-label="Scade 250 ml"
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-black/[0.05] text-[#6E6E73] transition active:scale-95 dark:bg-white/10 dark:text-[#D1D1D6]"
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-black/[0.05] text-[#606B66] transition active:scale-95 dark:bg-white/10 dark:text-[#CFD7D2]"
                 >
                   <Minus className="h-3.5 w-3.5" />
                 </button>
@@ -218,14 +218,14 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
               <button
                 type="button"
                 onClick={() => addWater(250, activeDate)}
-                className="inline-flex items-center gap-0.5 rounded-full bg-black/[0.05] px-3 py-1.5 text-xs font-semibold text-[#1D1D1F] transition hover:bg-black/10 active:scale-95 dark:bg-white/10 dark:text-white"
+                className="inline-flex items-center gap-0.5 rounded-full bg-black/[0.05] px-3 py-1.5 text-xs font-semibold text-[#1E2623] transition hover:bg-black/10 active:scale-95 dark:bg-white/10 dark:text-white"
               >
                 <Plus className="h-3 w-3" /> 250
               </button>
               <button
                 type="button"
                 onClick={() => addWater(500, activeDate)}
-                className="inline-flex items-center gap-0.5 rounded-full bg-[#007AFF] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#0066D6] active:scale-95"
+                className="inline-flex items-center gap-0.5 rounded-full bg-[#4C8FA6] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#3F7B90] active:scale-95"
               >
                 <Plus className="h-3 w-3" /> 500
               </button>
@@ -234,7 +234,7 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
 
           <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.05] dark:bg-white/10">
             <div
-              className="h-full rounded-full bg-[#32ADE6] transition-all duration-500"
+              className="h-full rounded-full bg-[#4C8FA6] transition-all duration-500"
               style={{ width: `${waterPct}%` }}
             />
           </div>
@@ -255,8 +255,8 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
                   aria-label={`Bifează ${slot.slotLabel}`}
                   className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition active:scale-90 ${
                     done
-                      ? 'border-[#34C759] bg-[#34C759] text-white'
-                      : 'border-[#D1D1D6] dark:border-[#636366]'
+                      ? 'border-[#4E9671] bg-[#4E9671] text-white'
+                      : 'border-[#D3CEC2] dark:border-[#58655E]'
                   }`}
                 >
                   {done && <Check className="h-3.5 w-3.5 stroke-[3]" />}
@@ -275,13 +275,13 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
                     <div
                       className={`truncate text-[14px] font-medium ${
                         done
-                          ? 'text-[#86868B] line-through'
-                          : 'text-[#1D1D1F] dark:text-white'
+                          ? 'text-[#848F8A] line-through'
+                          : 'text-[#1E2623] dark:text-white'
                       }`}
                     >
                       {slot.meal.titlu}
                     </div>
-                    <div className="truncate text-[11px] text-[#86868B]">
+                    <div className="truncate text-[11px] text-[#848F8A]">
                       {slot.slotLabel}
                       {slot.lotCycle ? ` · Lot ${slot.lotCycle}${slot.isLotCooked ? ' ✓' : ''}` : ''}
                       {' · '}
@@ -289,9 +289,9 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
                     </div>
                   </div>
                   {isOpen ? (
-                    <ChevronUp className="h-4 w-4 shrink-0 text-[#86868B]" />
+                    <ChevronUp className="h-4 w-4 shrink-0 text-[#848F8A]" />
                   ) : (
-                    <ChevronDown className="h-4 w-4 shrink-0 text-[#86868B]" />
+                    <ChevronDown className="h-4 w-4 shrink-0 text-[#848F8A]" />
                   )}
                 </button>
               </div>
@@ -299,14 +299,14 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
               {isOpen && (
                 <div className="border-t border-black/[0.05] bg-black/[0.015] px-4 py-3.5 dark:border-white/10 dark:bg-white/[0.02]">
                   {slot.lotPortionLabel && (
-                    <div className="mb-2 text-[11px] font-medium text-[#007AFF] dark:text-[#64D2FF]">
+                    <div className="mb-2 text-[11px] font-medium text-[#3B7A69] dark:text-[#74B9CF]">
                       {slot.lotPortionLabel} {slot.isLotCooked ? '· gătit ✓' : '· de pregătit'}
                     </div>
                   )}
 
                   {/* Scaled ingredients list */}
-                  <div className="rounded-2xl bg-white/85 p-3 dark:bg-[#1C1C1E]">
-                    <div className="mb-1.5 flex items-center justify-between text-[10.5px] font-semibold uppercase tracking-wider text-[#86868B]">
+                  <div className="rounded-2xl bg-white/85 p-3 dark:bg-[#1B211E]">
+                    <div className="mb-1.5 flex items-center justify-between text-[10.5px] font-semibold uppercase tracking-wider text-[#848F8A]">
                       <span>Ingrediente ({slot.servings} pers.)</span>
                       <span>~{slot.meal.timpMinute} min</span>
                     </div>
@@ -316,13 +316,13 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
                           key={`${ing.normalizedName}-${idx}`}
                           className="flex items-center justify-between gap-2"
                         >
-                          <span className="truncate text-[#1D1D1F] dark:text-[#E5E5EA]">
+                          <span className="truncate text-[#1E2623] dark:text-[#E6E3DA]">
                             {ing.displayName}
                             {ing.lockedToSinglePerson && slot.servings === 2 && (
-                              <span className="ml-1 text-[10px] text-[#86868B]">(1 pers.)</span>
+                              <span className="ml-1 text-[10px] text-[#848F8A]">(1 pers.)</span>
                             )}
                           </span>
-                          <span className="shrink-0 font-medium text-[#86868B] tabular-nums">
+                          <span className="shrink-0 font-medium text-[#848F8A] tabular-nums">
                             {formatQuantity(ing.scaledQuantity, ing.unitate)}
                           </span>
                         </div>
@@ -330,13 +330,13 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
                     </div>
 
                     {slot.meal.condimente.length > 0 && (
-                      <div className="mt-2 border-t border-black/[0.05] pt-2 text-[11px] text-[#86868B] dark:border-white/10">
+                      <div className="mt-2 border-t border-black/[0.05] pt-2 text-[11px] text-[#848F8A] dark:border-white/10">
                         Condimente: {slot.meal.condimente.join(', ')}
                       </div>
                     )}
 
                     {/* All 6 macros (1 pers) */}
-                    <div className="mt-2 flex flex-wrap gap-x-2.5 gap-y-1 border-t border-black/[0.05] pt-2 text-[10.5px] text-[#86868B] tabular-nums dark:border-white/10">
+                    <div className="mt-2 flex flex-wrap gap-x-2.5 gap-y-1 border-t border-black/[0.05] pt-2 text-[10.5px] text-[#848F8A] tabular-nums dark:border-white/10">
                       <span>{m.kcal} kcal</span>
                       <span>P {m.proteina}g</span>
                       <span>C {m.carbohidrati}g</span>
@@ -352,8 +352,8 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
                       onClick={() => handleToggleMeal(slot)}
                       className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full py-2 text-xs font-semibold transition active:scale-95 ${
                         done
-                          ? 'bg-[#34C759]/15 text-[#248A3D] dark:text-[#30D158]'
-                          : 'bg-[#007AFF] text-white hover:bg-[#0066D6]'
+                          ? 'bg-[#4E9671]/15 text-[#2D6A4E] dark:text-[#72C198]'
+                          : 'bg-[#3B7A69] text-white hover:bg-[#2E6455]'
                       }`}
                     >
                       <Check className="h-3.5 w-3.5 stroke-[2.5]" />
@@ -362,7 +362,7 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
                     <button
                       type="button"
                       onClick={() => handleCopyMealPrompt(slot)}
-                      className="inline-flex items-center gap-1 rounded-full bg-black/[0.05] px-3 py-2 text-xs font-semibold text-[#1D1D1F] transition hover:bg-black/10 active:scale-95 dark:bg-white/10 dark:text-white"
+                      className="inline-flex items-center gap-1 rounded-full bg-black/[0.05] px-3 py-2 text-xs font-semibold text-[#1E2623] transition hover:bg-black/10 active:scale-95 dark:bg-white/10 dark:text-white"
                     >
                       <Copy className="h-3.5 w-3.5" />
                       {copiedMealKey === slot.completionKey ? 'Copiat ✓' : 'Rețetă Gemini'}
@@ -383,8 +383,8 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
               onClick={() => toggleSupplement('proteina')}
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition active:scale-95 ${
                 suppState.proteina
-                  ? 'bg-[#34C759]/15 text-[#248A3D] dark:text-[#30D158]'
-                  : 'bg-black/[0.05] text-[#1D1D1F] dark:bg-white/10 dark:text-white'
+                  ? 'bg-[#4E9671]/15 text-[#2D6A4E] dark:text-[#72C198]'
+                  : 'bg-black/[0.05] text-[#1E2623] dark:bg-white/10 dark:text-white'
               }`}
             >
               {suppState.proteina && <Check className="h-3 w-3 stroke-[3]" />}
@@ -397,8 +397,8 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
               onClick={() => toggleSupplement('creatina')}
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition active:scale-95 ${
                 suppState.creatina
-                  ? 'bg-[#34C759]/15 text-[#248A3D] dark:text-[#30D158]'
-                  : 'bg-black/[0.05] text-[#1D1D1F] dark:bg-white/10 dark:text-white'
+                  ? 'bg-[#4E9671]/15 text-[#2D6A4E] dark:text-[#72C198]'
+                  : 'bg-black/[0.05] text-[#1E2623] dark:bg-white/10 dark:text-white'
               }`}
             >
               {suppState.creatina && <Check className="h-3 w-3 stroke-[3]" />}
@@ -411,8 +411,8 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
               onClick={() => toggleHabit('no_junk', activeDate)}
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition active:scale-95 ${
                 activeLog.habits.no_junk
-                  ? 'bg-[#007AFF]/15 text-[#007AFF] dark:text-[#64D2FF]'
-                  : 'bg-black/[0.05] text-[#1D1D1F] dark:bg-white/10 dark:text-white'
+                  ? 'bg-[#3B7A69]/15 text-[#3B7A69] dark:text-[#74B9CF]'
+                  : 'bg-black/[0.05] text-[#1E2623] dark:bg-white/10 dark:text-white'
               }`}
             >
               {activeLog.habits.no_junk && <Check className="h-3 w-3 stroke-[3]" />}
@@ -425,8 +425,8 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
               onClick={() => toggleHabit('menu_respected', activeDate)}
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition active:scale-95 ${
                 activeLog.habits.menu_respected
-                  ? 'bg-[#007AFF]/15 text-[#007AFF] dark:text-[#64D2FF]'
-                  : 'bg-black/[0.05] text-[#1D1D1F] dark:bg-white/10 dark:text-white'
+                  ? 'bg-[#3B7A69]/15 text-[#3B7A69] dark:text-[#74B9CF]'
+                  : 'bg-black/[0.05] text-[#1E2623] dark:bg-white/10 dark:text-white'
               }`}
             >
               {activeLog.habits.menu_respected && <Check className="h-3 w-3 stroke-[3]" />}
@@ -440,8 +440,8 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
                 onClick={toggleBoost}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition active:scale-95 ${
                   boostChecked
-                    ? 'bg-[#FF9500]/20 text-[#C86D00] dark:text-[#FFB340]'
-                    : 'bg-black/[0.05] text-[#1D1D1F] dark:bg-white/10 dark:text-white'
+                    ? 'bg-[#C78A42]/20 text-[#8D5C21] dark:text-[#E3AA64]'
+                    : 'bg-black/[0.05] text-[#1E2623] dark:bg-white/10 dark:text-white'
                 }`}
               >
                 {boostChecked && <Check className="h-3 w-3 stroke-[3]" />}
@@ -455,10 +455,10 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
             <button
               type="button"
               onClick={() => setShowGreger((v) => !v)}
-              className="flex w-full items-center justify-between text-xs text-[#86868B] hover:text-[#1D1D1F] dark:hover:text-white"
+              className="flex w-full items-center justify-between text-xs text-[#848F8A] hover:text-[#1E2623] dark:hover:text-white"
             >
               <span className="inline-flex items-center gap-1.5 font-medium">
-                <Leaf className="h-3.5 w-3.5 text-[#34C759]" />
+                <Leaf className="h-3.5 w-3.5 text-[#4E9671]" />
                 Dr. Greger · {gregerDoneCount}/{DAILY_GREGER_CHECKLIST.length}
               </span>
               {showGreger ? (
@@ -482,8 +482,8 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
                       onClick={() => toggleGregerItem(item.id, activeDate)}
                       className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium transition active:scale-95 ${
                         checked
-                          ? 'bg-[#34C759]/15 text-[#248A3D] dark:text-[#30D158]'
-                          : 'bg-black/[0.04] text-[#6E6E73] dark:bg-white/10 dark:text-[#AEAEB2]'
+                          ? 'bg-[#4E9671]/15 text-[#2D6A4E] dark:text-[#72C198]'
+                          : 'bg-black/[0.04] text-[#606B66] dark:bg-white/10 dark:text-[#9BA6A0]'
                       }`}
                     >
                       {checked && <Check className="h-3 w-3 stroke-[3]" />}

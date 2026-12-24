@@ -117,8 +117,8 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
     <div className="space-y-3">
       {/* CLEAR DONE-FOR-TODAY BANNER (persists across reloads!) */}
       {doneToday && todayEntry && (
-        <div className="flex items-center gap-2.5 rounded-2xl border-2 border-[#248A3D]/55 bg-[#EBF5EE] p-3 text-xs text-[#1B4229]">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#248A3D] text-white shadow-xs">
+        <div className="flex items-center gap-2.5 rounded-2xl border-2 border-[#2D6A4E]/55 bg-[#EBF4EE] p-3 text-xs text-[#1B4229]">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#2D6A4E] text-white shadow-xs">
             <Check className="h-4 w-4 stroke-[3]" />
           </div>
           <div>
@@ -136,8 +136,8 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
       <div
         className={`rounded-2xl border-2 p-3.5 shadow-sm ${
           greenLight.isGreenLight
-            ? 'border-[#248A3D] bg-gradient-to-br from-[#1F3A29] to-[#172B1E] text-[#FFFFFF]'
-            : 'border-[#D1D1D6]/75 bg-gradient-to-br from-[#1C1C1E] to-[#201812] text-[#FFFFFF]'
+            ? 'border-[#2D6A4E] bg-gradient-to-br from-[#1F3A29] to-[#172B1E] text-[#FFFFFF]'
+            : 'border-[#D3CEC2]/75 bg-gradient-to-br from-[#1E2623] to-[#201812] text-[#FFFFFF]'
         }`}
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -148,7 +148,7 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
             className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold ${
               greenLight.isGreenLight
                 ? 'bg-[#63B882] text-[#122619]'
-                : 'bg-[#007AFF] text-[#1E150D]'
+                : 'bg-[#3B7A69] text-[#1E150D]'
             }`}
           >
             {greenLight.isGreenLight ? <Trophy className="h-3 w-3" /> : <ShieldCheck className="h-3 w-3" />}
@@ -192,7 +192,7 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
       </div>
 
       {/* 4-PHASE SELECTOR WITH SAFETY GATE ON PHASE 3+ */}
-      <div className="space-y-2 rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3">
+      <div className="space-y-2 rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] p-3">
         <div className="grid grid-cols-4 gap-1">
           {TENNIS_KNEE_PHASES.map((p) => {
             const locked = Boolean(p.requiresStabilityGate && !impactGateUnlocked);
@@ -205,8 +205,8 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
                 onClick={() => handleSelectPhase(p.phase)}
                 className={`rounded-xl border px-1 py-1.5 text-center transition ${
                   isViewing
-                    ? 'border-[#1C1C1E] bg-[#1C1C1E] text-[#FFB340]'
-                    : 'border-[#E2D6C0] bg-[#F2F2F7] text-[#3A3A3C] hover:bg-[#E5E5EA]'
+                    ? 'border-[#1E2623] bg-[#1E2925] text-[#E3AA64]'
+                    : 'border-[#E2D6C0] bg-[#EFECE4] text-[#3B4540] hover:bg-[#E4DFD4]'
                 }`}
               >
                 <div className="flex items-center justify-center gap-0.5 text-[10px] font-extrabold">
@@ -220,15 +220,15 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
           })}
         </div>
 
-        <div className="text-[11px] text-[#6E6E73]">
-          <strong className="text-[#1C1C1E]">
+        <div className="text-[11px] text-[#606B66]">
+          <strong className="text-[#1E2623]">
             {phaseCfg.title} ({phaseCfg.weeksLabel}):
           </strong>{' '}
           {phaseCfg.summary}
         </div>
 
         {gateNotice && (
-          <div className="flex items-start gap-1.5 rounded-xl border border-[#FF9500]/50 bg-[#FFF4E5] px-2.5 py-2 text-[10.5px] font-semibold text-[#6F4812]">
+          <div className="flex items-start gap-1.5 rounded-xl border border-[#C78A42]/50 bg-[#FAF1E4] px-2.5 py-2 text-[10.5px] font-semibold text-[#6F4812]">
             <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
             <span>{gateNotice}</span>
           </div>
@@ -237,9 +237,9 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
 
       {/* ACTIVE HOLD TIMER (if started on Wall Sit / Balance / Shadow Tennis) */}
       {timerSec > 0 && (
-        <div className="flex items-center justify-between gap-2 rounded-xl border border-[#248A3D]/40 bg-[#EBF5EE] px-3 py-2 text-xs text-[#1E462D]">
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-[#2D6A4E]/40 bg-[#EBF4EE] px-3 py-2 text-xs text-[#1E462D]">
           <div className="flex min-w-0 items-center gap-2">
-            <Timer className="h-4 w-4 shrink-0 animate-pulse text-[#248A3D]" />
+            <Timer className="h-4 w-4 shrink-0 animate-pulse text-[#2D6A4E]" />
             <span className="truncate font-bold">{timerLabel}</span>
           </div>
           <div className="flex shrink-0 items-center gap-2">
@@ -252,7 +252,7 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
                 setTimerSec(0);
                 setTimerLabel(null);
               }}
-              className="rounded-lg bg-white px-2 py-0.5 text-[10px] font-bold text-[#248A3D]"
+              className="rounded-lg bg-white px-2 py-0.5 text-[10px] font-bold text-[#2D6A4E]"
             >
               Stop
             </button>
@@ -269,7 +269,7 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
             <div
               key={drill.id}
               className={`rounded-xl border transition ${
-                done ? 'border-[#248A3D]/40 bg-[#EBF5EE]' : 'border-[#E5E5EA] bg-[#FFFFFF]'
+                done ? 'border-[#2D6A4E]/40 bg-[#EBF4EE]' : 'border-[#E4DFD4] bg-[#FFFFFF]'
               }`}
             >
               <div className="flex items-center gap-2 px-2.5 py-2">
@@ -288,7 +288,7 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
                 >
                   <div
                     className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
-                      done ? 'border-[#248A3D] bg-[#248A3D] text-white' : 'border-[#C7C7CC] bg-white'
+                      done ? 'border-[#2D6A4E] bg-[#2D6A4E] text-white' : 'border-[#C6C0B4] bg-white'
                     }`}
                   >
                     {done && <Check className="h-3 w-3 stroke-[3]" />}
@@ -296,12 +296,12 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
                   <div className="min-w-0 flex-1">
                     <div
                       className={`text-xs font-bold leading-snug ${
-                        done ? 'text-[#264631] line-through opacity-80' : 'text-[#1C1C1E]'
+                        done ? 'text-[#264631] line-through opacity-80' : 'text-[#1E2623]'
                       }`}
                     >
                       {drill.order}. {drill.name}
                     </div>
-                    <div className="text-[10.5px] font-semibold text-[#6E6E73] tabular-nums">{drill.prescription}</div>
+                    <div className="text-[10.5px] font-semibold text-[#606B66] tabular-nums">{drill.prescription}</div>
                   </div>
                 </button>
 
@@ -314,7 +314,7 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
                         setTimerSec(drill.timerSec || 30);
                         playGentleChime('step');
                       }}
-                      className="rounded-lg bg-[#F2F2F7] p-1.5 text-[#248A3D] hover:bg-[#E5E5EA]"
+                      className="rounded-lg bg-[#EFECE4] p-1.5 text-[#2D6A4E] hover:bg-[#E4DFD4]"
                       title={`Cronometru ${drill.timerSec}s`}
                     >
                       <Timer className="h-3.5 w-3.5" />
@@ -323,7 +323,7 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
                   <button
                     type="button"
                     onClick={() => setExpandedCueId(isOpen ? null : drill.id)}
-                    className="rounded-lg bg-[#F2F2F7] p-1.5 text-[#6E6E73] hover:bg-[#E5E5EA]"
+                    className="rounded-lg bg-[#EFECE4] p-1.5 text-[#606B66] hover:bg-[#E4DFD4]"
                     aria-label="Detalii exercițiu"
                   >
                     <Info className="h-3.5 w-3.5" />
@@ -331,7 +331,7 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
                 </div>
               </div>
               {isOpen && (
-                <div className="border-t border-[#E5E5EA] bg-white/75 px-3 py-2 text-[11px] leading-relaxed text-[#3A3A3C]">
+                <div className="border-t border-[#E4DFD4] bg-white/75 px-3 py-2 text-[11px] leading-relaxed text-[#3B4540]">
                   {drill.cue}
                 </div>
               )}
@@ -340,8 +340,8 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
         })}
 
         {/* Knee Sensation Selector & Save Drill Session */}
-        <div className="space-y-2 rounded-2xl border border-[#D1D1D6] bg-[#F2F2F7] p-3">
-          <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#6E6E73]">
+        <div className="space-y-2 rounded-2xl border border-[#D3CEC2] bg-[#EFECE4] p-3">
+          <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#606B66]">
             Senzație genunchi la finalul blocului
           </div>
           <div className="grid grid-cols-2 gap-1.5 text-[11px]">
@@ -350,8 +350,8 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
               onClick={() => setSensationStable(true)}
               className={`rounded-xl border px-2 py-2 font-bold transition ${
                 sensationStable
-                  ? 'border-[#248A3D] bg-[#248A3D] text-white'
-                  : 'border-[#D1D1D6] bg-[#FFFFFF] text-[#3A3A3C]'
+                  ? 'border-[#2D6A4E] bg-[#2D6A4E] text-white'
+                  : 'border-[#D3CEC2] bg-[#FFFFFF] text-[#3B4540]'
               }`}
             >
               100% stabil ✓
@@ -361,8 +361,8 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
               onClick={() => setSensationStable(false)}
               className={`rounded-xl border px-2 py-2 font-bold transition ${
                 !sensationStable
-                  ? 'border-[#FA114F] bg-[#FA114F] text-white'
-                  : 'border-[#D1D1D6] bg-[#FFFFFF] text-[#3A3A3C]'
+                  ? 'border-[#C96E5B] bg-[#C96E5B] text-white'
+                  : 'border-[#D3CEC2] bg-[#FFFFFF] text-[#3B4540]'
               }`}
             >
               Ușor disconfort
@@ -373,8 +373,8 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
             onClick={handleSaveDrillSession}
             className={`flex w-full items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-extrabold shadow transition ${
               doneToday
-                ? 'border border-[#248A3D]/45 bg-[#EBF5EE] text-[#1F4A2F] hover:bg-[#D2E8D6]'
-                : 'bg-[#1C1C1E] text-[#FFB340] hover:bg-[#3A3A3C]'
+                ? 'border border-[#2D6A4E]/45 bg-[#EBF4EE] text-[#1F4A2F] hover:bg-[#D2E8D6]'
+                : 'bg-[#1E2925] text-[#E3AA64] hover:bg-[#3B4540]'
             }`}
           >
             <Check className="h-4 w-4 stroke-[3]" />
@@ -386,12 +386,12 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
       </div>
 
       {/* PHASE 4 ON-COURT PROGRESSIVE RAMP-UP CHECKLIST */}
-      <div className="space-y-1.5 rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3">
-        <div className="flex items-center justify-between text-xs font-bold text-[#1C1C1E]">
+      <div className="space-y-1.5 rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] p-3">
+        <div className="flex items-center justify-between text-xs font-bold text-[#1E2623]">
           <span className="flex items-center gap-1.5">
-            <Award className="h-4 w-4 text-[#FF9500]" /> Ramp-Up Progresiv pe Teren (Faza 4)
+            <Award className="h-4 w-4 text-[#C78A42]" /> Ramp-Up Progresiv pe Teren (Faza 4)
           </span>
-          <span className="text-[10px] text-[#6E6E73] tabular-nums">
+          <span className="text-[10px] text-[#606B66] tabular-nums">
             {Object.values(tk.onCourtStage).filter(Boolean).length}/3
           </span>
         </div>
@@ -408,24 +408,24 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
                   })
                 }
                 className={`flex w-full items-start gap-2 rounded-xl border px-2.5 py-2 text-left text-xs transition ${
-                  checked ? 'border-[#248A3D]/40 bg-[#EBF5EE]' : 'border-[#E2D6C0] bg-white'
+                  checked ? 'border-[#2D6A4E]/40 bg-[#EBF4EE]' : 'border-[#E2D6C0] bg-white'
                 }`}
               >
                 <div
                   className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
-                    checked ? 'border-[#248A3D] bg-[#248A3D] text-white' : 'border-[#C7C7CC]'
+                    checked ? 'border-[#2D6A4E] bg-[#2D6A4E] text-white' : 'border-[#C6C0B4]'
                   }`}
                 >
                   {checked && <Check className="h-2.5 w-2.5 stroke-[3]" />}
                 </div>
                 <div className="min-w-0">
-                  <div className="font-bold text-[#1C1C1E]">
-                    <span className="mr-1 rounded bg-[#F2F2F7] px-1.5 py-0.5 text-[9.5px] text-[#6E6E73]">
+                  <div className="font-bold text-[#1E2623]">
+                    <span className="mr-1 rounded bg-[#EFECE4] px-1.5 py-0.5 text-[9.5px] text-[#606B66]">
                       {stage.weeks}
                     </span>
                     {stage.title}
                   </div>
-                  <p className="mt-0.5 text-[10.5px] text-[#6E6E73]">{stage.detail}</p>
+                  <p className="mt-0.5 text-[10.5px] text-[#606B66]">{stage.detail}</p>
                 </div>
               </button>
             );
@@ -434,14 +434,14 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
       </div>
 
       {/* 5 OBJECTIVE "LUMINĂ VERDE" RETURN-TO-TENNIS READINESS TESTS */}
-      <div className="space-y-2 rounded-2xl border-2 border-[#D1D1D6] bg-[#F2F2F7] p-3">
+      <div className="space-y-2 rounded-2xl border-2 border-[#D3CEC2] bg-[#EFECE4] p-3">
         <div className="flex items-center justify-between gap-2">
-          <h4 className="flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-[#1C1C1E]">
-            <CheckCircle2 className="h-4 w-4 text-[#248A3D]" /> Cele 5 Teste „Lumină Verde”
+          <h4 className="flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-[#1E2623]">
+            <CheckCircle2 className="h-4 w-4 text-[#2D6A4E]" /> Cele 5 Teste „Lumină Verde”
           </h4>
           <span
             className={`rounded-full px-2 py-0.5 text-[10.5px] font-extrabold tabular-nums ${
-              greenLight.isGreenLight ? 'bg-[#248A3D] text-white' : 'bg-[#FFFFFF] text-[#6E6E73]'
+              greenLight.isGreenLight ? 'bg-[#2D6A4E] text-white' : 'bg-[#FFFFFF] text-[#606B66]'
             }`}
           >
             {greenLight.passedCount} / 5
@@ -460,8 +460,8 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
                 key={crit.id}
                 className={`flex w-full items-start gap-2 rounded-xl border px-2 py-2 text-xs transition ${
                   passed
-                    ? 'border-[#248A3D]/45 bg-[#EBF5EE]'
-                    : 'border-[#E5E5EA] bg-[#FFFFFF] hover:border-[#B69868]'
+                    ? 'border-[#2D6A4E]/45 bg-[#EBF4EE]'
+                    : 'border-[#E4DFD4] bg-[#FFFFFF] hover:border-[#B69868]'
                 }`}
               >
                 {onOpenVisualGuide && !isAuto && (
@@ -480,23 +480,23 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
                 >
                   <div
                     className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
-                      passed ? 'border-[#248A3D] bg-[#248A3D] text-white' : 'border-[#C7C7CC] bg-white'
+                      passed ? 'border-[#2D6A4E] bg-[#2D6A4E] text-white' : 'border-[#C6C0B4] bg-white'
                     }`}
                   >
                     {passed && <Check className="h-3 w-3 stroke-[3]" />}
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-1">
-                      <span className={`font-bold leading-snug ${passed ? 'text-[#1F4A2F]' : 'text-[#1C1C1E]'}`}>
+                      <span className={`font-bold leading-snug ${passed ? 'text-[#1F4A2F]' : 'text-[#1E2623]'}`}>
                         {crit.order}. {crit.title}
                       </span>
                       {isAuto && (
-                        <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[10px] font-extrabold text-[#248A3D] tabular-nums">
+                        <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[10px] font-extrabold text-[#2D6A4E] tabular-nums">
                           {greenLight.lowerPainFreeCount}/25
                         </span>
                       )}
                     </div>
-                    <p className="mt-0.5 text-[10.5px] text-[#6E6E73]">{crit.detail}</p>
+                    <p className="mt-0.5 text-[10.5px] text-[#606B66]">{crit.detail}</p>
                   </div>
                 </button>
               </div>

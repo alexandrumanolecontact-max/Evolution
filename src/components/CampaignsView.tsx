@@ -46,10 +46,10 @@ export const CampaignsView: React.FC = () => {
       {/* Main 90–120 Day Personal Objectives */}
       <div className="space-y-3">
         <div className="px-1">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-[#86868B]">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-[#848F8A]">
             Obiective Majore (90–120 Zile)
           </h3>
-          <p className="mt-0.5 text-xs text-[#6E6E73] dark:text-[#98989D]">
+          <p className="mt-0.5 text-xs text-[#606B66] dark:text-[#9BA6A0]">
             Calculate automat din activitatea ta reală.
           </p>
         </div>
@@ -58,27 +58,27 @@ export const CampaignsView: React.FC = () => {
           <div
             key={camp.id}
             className={`ios-card rounded-[24px] p-4 transition ${
-              camp.completed ? 'ring-1.5 ring-[#34C759]' : ''
+              camp.completed ? 'ring-1.5 ring-[#4E9671]' : ''
             }`}
           >
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <span className="rounded-full bg-[#F2F2F7] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#6E6E73] dark:bg-[#2C2C2E] dark:text-[#98989D]">
+                  <span className="rounded-full bg-[#EFECE4] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#606B66] dark:bg-[#242C28] dark:text-[#9BA6A0]">
                     {camp.horizonLabel}
                   </span>
                   {camp.completed && (
-                    <span className="inline-flex items-center gap-0.5 rounded-full bg-[#34C759]/15 px-2 py-0.5 text-[10px] font-bold text-[#248A3D] dark:text-[#30D158]">
+                    <span className="inline-flex items-center gap-0.5 rounded-full bg-[#4E9671]/15 px-2 py-0.5 text-[10px] font-bold text-[#2D6A4E] dark:text-[#72C198]">
                       <Trophy className="h-3 w-3" /> Finalizat
                     </span>
                   )}
                 </div>
-                <h4 className="mt-1.5 font-display text-[15px] font-bold text-[#1D1D1F] dark:text-white">
+                <h4 className="mt-1.5 font-display text-[15px] font-bold text-[#1E2623] dark:text-white">
                   {camp.title}
                 </h4>
-                <p className="text-xs text-[#6E6E73] dark:text-[#98989D]">{camp.subtitle}</p>
+                <p className="text-xs text-[#606B66] dark:text-[#9BA6A0]">{camp.subtitle}</p>
               </div>
-              <span className="shrink-0 font-display text-lg font-bold text-[#007AFF] tabular-nums dark:text-[#409CFF]">
+              <span className="shrink-0 font-display text-lg font-bold text-[#3B7A69] tabular-nums dark:text-[#68B59E]">
                 {camp.overallPercent}%
               </span>
             </div>
@@ -87,7 +87,7 @@ export const CampaignsView: React.FC = () => {
               <div
                 style={{ width: `${Math.max(3, camp.overallPercent)}%` }}
                 className={`h-full rounded-full transition-all duration-500 ${
-                  camp.completed ? 'bg-[#34C759]' : 'bg-gradient-to-r from-[#007AFF] to-[#34C759]'
+                  camp.completed ? 'bg-[#4E9671]' : 'bg-gradient-to-r from-[#3B7A69] to-[#4E9671]'
                 }`}
               />
             </div>
@@ -96,29 +96,29 @@ export const CampaignsView: React.FC = () => {
               {camp.steps.map((s, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center justify-between gap-2 rounded-xl bg-[#F5F5F7] px-3 py-2 text-xs dark:bg-[#2C2C2E]"
+                  className="flex items-center justify-between gap-2 rounded-xl bg-[#F4F2EC] px-3 py-2 text-xs dark:bg-[#242C28]"
                 >
                   <span
                     className={`font-medium ${
                       s.done
-                        ? 'text-[#248A3D] line-through dark:text-[#30D158]'
-                        : 'text-[#1D1D1F] dark:text-white'
+                        ? 'text-[#2D6A4E] line-through dark:text-[#72C198]'
+                        : 'text-[#1E2623] dark:text-white'
                     }`}
                   >
                     {s.done ? '✓ ' : '· '}
                     {s.label}
                   </span>
-                  <span className="shrink-0 text-[11px] font-semibold text-[#6E6E73] tabular-nums dark:text-[#98989D]">
+                  <span className="shrink-0 text-[11px] font-semibold text-[#606B66] tabular-nums dark:text-[#9BA6A0]">
                     {s.currentText}
                   </span>
                 </div>
               ))}
             </div>
 
-            <div className="mt-3 flex items-center gap-1.5 text-[11px] text-[#6E6E73] dark:text-[#98989D]">
-              <Award className="h-3.5 w-3.5 shrink-0 text-[#FF9500]" />
+            <div className="mt-3 flex items-center gap-1.5 text-[11px] text-[#606B66] dark:text-[#9BA6A0]">
+              <Award className="h-3.5 w-3.5 shrink-0 text-[#C78A42]" />
               <span>
-                <strong className="text-[#1D1D1F] dark:text-white">{camp.rewardMonumentName}</strong> —{' '}
+                <strong className="text-[#1E2623] dark:text-white">{camp.rewardMonumentName}</strong> —{' '}
                 {camp.rewardNote}
               </span>
             </div>
@@ -129,13 +129,13 @@ export const CampaignsView: React.FC = () => {
       {/* Custom Objectives Section */}
       <div className="space-y-3">
         <div className="flex items-center justify-between px-1">
-          <h4 className="text-xs font-semibold uppercase tracking-wider text-[#86868B]">
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-[#848F8A]">
             Obiective Personalizate ({state.customCampaigns.length})
           </h4>
           <button
             type="button"
             onClick={() => setShowCreate((v) => !v)}
-            className="inline-flex items-center gap-1 rounded-full bg-[#007AFF] px-3 py-1.5 text-xs font-semibold text-white transition active:scale-95"
+            className="inline-flex items-center gap-1 rounded-full bg-[#3B7A69] px-3 py-1.5 text-xs font-semibold text-white transition active:scale-95"
           >
             <Plus className="h-3.5 w-3.5" /> Adaugă
           </button>
@@ -149,13 +149,13 @@ export const CampaignsView: React.FC = () => {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="ex. 5 Cărți în 90 Zile / 30 Zile consecvente"
-              className="w-full rounded-xl border border-[#D1D1D6] bg-[#F5F5F7] px-3 py-2 text-xs font-medium dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
+              className="w-full rounded-xl border border-[#D3CEC2] bg-[#F4F2EC] px-3 py-2 text-xs font-medium dark:border-white/15 dark:bg-[#242C28] dark:text-white"
             />
             <div className="grid grid-cols-2 gap-2">
               <select
                 value={horizonDays}
                 onChange={(e) => setHorizonDays(Number(e.target.value))}
-                className="rounded-xl border border-[#D1D1D6] bg-[#F5F5F7] px-2.5 py-2 text-xs font-medium dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
+                className="rounded-xl border border-[#D3CEC2] bg-[#F4F2EC] px-2.5 py-2 text-xs font-medium dark:border-white/15 dark:bg-[#242C28] dark:text-white"
               >
                 <option value={30}>30 zile</option>
                 <option value={60}>60 zile</option>
@@ -164,7 +164,7 @@ export const CampaignsView: React.FC = () => {
               <select
                 value={domain}
                 onChange={(e) => setDomain(e.target.value as CustomCampaign['domain'])}
-                className="rounded-xl border border-[#D1D1D6] bg-[#F5F5F7] px-2.5 py-2 text-xs font-medium dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
+                className="rounded-xl border border-[#D3CEC2] bg-[#F4F2EC] px-2.5 py-2 text-xs font-medium dark:border-white/15 dark:bg-[#242C28] dark:text-white"
               >
                 <option value="guild">Lucru & Focus</option>
                 <option value="barracks">Sală & Sport</option>
@@ -179,11 +179,11 @@ export const CampaignsView: React.FC = () => {
               value={stepsText}
               onChange={(e) => setStepsText(e.target.value)}
               placeholder="Pașii obiectivului (câte unul pe linie)..."
-              className="w-full rounded-xl border border-[#D1D1D6] bg-[#F5F5F7] px-3 py-2 text-xs dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
+              className="w-full rounded-xl border border-[#D3CEC2] bg-[#F4F2EC] px-3 py-2 text-xs dark:border-white/15 dark:bg-[#242C28] dark:text-white"
             />
             <button
               type="submit"
-              className="w-full rounded-full bg-[#34C759] py-2.5 text-xs font-semibold text-white"
+              className="w-full rounded-full bg-[#4E9671] py-2.5 text-xs font-semibold text-white"
             >
               Salvează Obiectivul
             </button>
@@ -197,16 +197,16 @@ export const CampaignsView: React.FC = () => {
             <div key={c.id} className="ios-card rounded-[22px] p-4">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-1.5">
-                  <Sparkles className="h-3.5 w-3.5 text-[#007AFF]" />
-                  <span className="text-sm font-bold text-[#1D1D1F] dark:text-white">{c.title}</span>
-                  <span className="text-xs text-[#86868B] tabular-nums">
+                  <Sparkles className="h-3.5 w-3.5 text-[#3B7A69]" />
+                  <span className="text-sm font-bold text-[#1E2623] dark:text-white">{c.title}</span>
+                  <span className="text-xs text-[#848F8A] tabular-nums">
                     ({c.horizonDays}z · {pct}%)
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={() => deleteCustomCampaign(c.id)}
-                  className="p-1 text-[#86868B] hover:text-[#FF3B30]"
+                  className="p-1 text-[#848F8A] hover:text-[#C2524B]"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
@@ -222,8 +222,8 @@ export const CampaignsView: React.FC = () => {
                     <span
                       className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border ${
                         m.done
-                          ? 'border-[#34C759] bg-[#34C759] text-white'
-                          : 'border-[#C7C7CC] dark:border-[#636366]'
+                          ? 'border-[#4E9671] bg-[#4E9671] text-white'
+                          : 'border-[#C6C0B4] dark:border-[#58655E]'
                       }`}
                     >
                       {m.done && <Check className="h-3 w-3 stroke-[3]" />}
@@ -231,8 +231,8 @@ export const CampaignsView: React.FC = () => {
                     <span
                       className={
                         m.done
-                          ? 'text-[#86868B] line-through'
-                          : 'text-[#1D1D1F] dark:text-white'
+                          ? 'text-[#848F8A] line-through'
+                          : 'text-[#1E2623] dark:text-white'
                       }
                     >
                       {m.label}

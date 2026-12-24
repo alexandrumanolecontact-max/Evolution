@@ -50,7 +50,7 @@ export const EXPERIENCE_CATEGORIES: {
     label: 'Restaurant / Cafenea',
     short: 'Localuri',
     placeholder: 'ex. Toujours Iași / Cafea de specialitate Copou',
-    color: '#FF9500',
+    color: '#C78A42',
     bg: '#F6E8D3',
     icon: UtensilsCrossed,
   },
@@ -68,7 +68,7 @@ export const EXPERIENCE_CATEGORIES: {
     label: 'Ieșire / Concert',
     short: 'Ieșiri',
     placeholder: 'ex. Concert Filarmonică / Seară de boardgames',
-    color: '#248A3D',
+    color: '#2D6A4E',
     bg: '#DFECE3',
     icon: Music,
   },
@@ -164,39 +164,39 @@ export const TavernaView: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Intro & Summary Counters */}
-      <div className="rounded-[24px] border border-[#E5E5EA] bg-[#FFFFFF] p-4 shadow-2xs">
-        <div className="font-display text-sm font-bold text-[#1C1C1E]">
+      <div className="rounded-[24px] border border-[#E4DFD4] bg-[#FFFFFF] p-4 shadow-2xs">
+        <div className="font-display text-sm font-bold text-[#1E2623]">
           Cultură & Timp Liber
         </div>
-        <p className="mt-0.5 text-xs leading-relaxed text-[#6E6E73]">
+        <p className="mt-0.5 text-xs leading-relaxed text-[#606B66]">
           Viața nu e doar disciplină — păstrează aici filmele, serialele, localurile, jocurile și vacanțele care îți
           fac anii frumoși. Intră automat în <strong>Calendar</strong>, <strong>Jurnal</strong> și{' '}
           <strong>Life Wrapped</strong>.
         </p>
 
         <div className="mt-3 grid grid-cols-4 gap-1.5 text-center">
-          <div className="rounded-xl bg-[#F2F2F7] p-2">
-            <div className="font-display text-base font-bold text-[#FA114F] tabular-nums">{stats.filmsSeries}</div>
-            <div className="text-[9px] font-bold uppercase text-[#6E6E73]">Filme/Ser.</div>
+          <div className="rounded-xl bg-[#EFECE4] p-2">
+            <div className="font-display text-base font-bold text-[#C96E5B] tabular-nums">{stats.filmsSeries}</div>
+            <div className="text-[9px] font-bold uppercase text-[#606B66]">Filme/Ser.</div>
           </div>
-          <div className="rounded-xl bg-[#F2F2F7] p-2">
-            <div className="font-display text-base font-bold text-[#FF9500] tabular-nums">{stats.dining}</div>
-            <div className="text-[9px] font-bold uppercase text-[#6E6E73]">Localuri</div>
+          <div className="rounded-xl bg-[#EFECE4] p-2">
+            <div className="font-display text-base font-bold text-[#C78A42] tabular-nums">{stats.dining}</div>
+            <div className="text-[9px] font-bold uppercase text-[#606B66]">Localuri</div>
           </div>
           <div className="rounded-xl bg-[#FFFFFF]/90 p-2">
             <div className="font-display text-base font-bold text-[#5A4678] tabular-nums">{stats.games}</div>
-            <div className="text-[9px] font-bold uppercase text-[#6E6E73]">Jocuri</div>
+            <div className="text-[9px] font-bold uppercase text-[#606B66]">Jocuri</div>
           </div>
           <div className="rounded-xl bg-[#FFFFFF]/90 p-2">
             <div className="font-display text-base font-bold text-[#2F657A] tabular-nums">{stats.tripsOutings}</div>
-            <div className="text-[9px] font-bold uppercase text-[#6E6E73]">Vacanțe</div>
+            <div className="text-[9px] font-bold uppercase text-[#606B66]">Vacanțe</div>
           </div>
         </div>
       </div>
 
       {/* Add Experience Form */}
-      <form onSubmit={handleSubmit} className="space-y-2.5 rounded-2xl border border-[#E5E5EA] bg-[#F2F2F7] p-3.5">
-        <div className="text-xs font-bold text-[#1C1C1E]">Înregistrează o Experiență Nouă</div>
+      <form onSubmit={handleSubmit} className="space-y-2.5 rounded-2xl border border-[#E4DFD4] bg-[#EFECE4] p-3.5">
+        <div className="text-xs font-bold text-[#1E2623]">Înregistrează o Experiență Nouă</div>
 
         {/* Category Pills */}
         <div className="grid grid-cols-3 gap-1.5">
@@ -210,8 +210,8 @@ export const TavernaView: React.FC = () => {
                 onClick={() => setCategory(c.id)}
                 className={`flex items-center justify-center gap-1.5 rounded-xl border px-2 py-2 text-[11px] font-bold transition ${
                   active
-                    ? 'border-[#1C1C1E] bg-[#1C1C1E] text-[#FFFFFF] shadow-xs'
-                    : 'border-[#D1D1D6] bg-[#FFFFFF] text-[#3A3A3C] hover:bg-white'
+                    ? 'border-[#1E2623] bg-[#1E2925] text-[#FFFFFF] shadow-xs'
+                    : 'border-[#D3CEC2] bg-[#FFFFFF] text-[#3B4540] hover:bg-white'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -227,13 +227,13 @@ export const TavernaView: React.FC = () => {
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder={activeMeta.placeholder}
-          className="w-full rounded-xl border border-[#D1D1D6] bg-white px-3 py-2 text-xs font-semibold text-[#1C1C1E]"
+          className="w-full rounded-xl border border-[#D3CEC2] bg-white px-3 py-2 text-xs font-semibold text-[#1E2623]"
         />
 
         {/* Rating + Date */}
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-1 rounded-xl border border-[#D1D1D6] bg-white px-2.5 py-1.5">
-            <span className="mr-1 text-[10px] font-bold uppercase text-[#6E6E73]">Notă:</span>
+          <div className="flex items-center gap-1 rounded-xl border border-[#D3CEC2] bg-white px-2.5 py-1.5">
+            <span className="mr-1 text-[10px] font-bold uppercase text-[#606B66]">Notă:</span>
             {[1, 2, 3, 4, 5].map((n) => (
               <button
                 key={n}
@@ -255,7 +255,7 @@ export const TavernaView: React.FC = () => {
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="rounded-xl border border-[#D1D1D6] bg-white px-2.5 py-1.5 text-xs font-bold text-[#1C1C1E] tabular-nums"
+            className="rounded-xl border border-[#D3CEC2] bg-white px-2.5 py-1.5 text-xs font-bold text-[#1E2623] tabular-nums"
           />
         </div>
 
@@ -265,14 +265,14 @@ export const TavernaView: React.FC = () => {
             value={withWhom}
             onChange={(e) => setWithWhom(e.target.value)}
             placeholder="Cu cine (ex. Cu iubita)"
-            className="rounded-xl border border-[#D1D1D6] bg-white px-2.5 py-1.5 text-xs text-[#1C1C1E]"
+            className="rounded-xl border border-[#D3CEC2] bg-white px-2.5 py-1.5 text-xs text-[#1E2623]"
           />
           <input
             type="text"
             value={location}
             onChange={(e) => setLocation(e.target.value)}
             placeholder="Unde (ex. Iași / Acasă)"
-            className="rounded-xl border border-[#D1D1D6] bg-white px-2.5 py-1.5 text-xs text-[#1C1C1E]"
+            className="rounded-xl border border-[#D3CEC2] bg-white px-2.5 py-1.5 text-xs text-[#1E2623]"
           />
         </div>
 
@@ -281,18 +281,18 @@ export const TavernaView: React.FC = () => {
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           placeholder="Impresii, replică memorabilă, ce ai comandat sau de ce vrei să-ți amintești..."
-          className="w-full rounded-xl border border-[#D1D1D6] bg-white px-3 py-2 text-xs text-[#1C1C1E]"
+          className="w-full rounded-xl border border-[#D3CEC2] bg-white px-3 py-2 text-xs text-[#1E2623]"
         />
 
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#D1D1D6] bg-[#FFFFFF] px-3 py-1.5 text-xs font-semibold text-[#3A3A3C] hover:bg-white">
-            <ImagePlus className="h-4 w-4 text-[#C86D00]" />
+          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#D3CEC2] bg-[#FFFFFF] px-3 py-1.5 text-xs font-semibold text-[#3B4540] hover:bg-white">
+            <ImagePlus className="h-4 w-4 text-[#8D5C21]" />
             {photoPath ? 'Poză salvată (Blob) ✓' : 'Poză amintire'}
             <input type="file" accept="image/*" className="hidden" onChange={handlePhotoUpload} />
           </label>
           <button
             type="submit"
-            className="rounded-xl bg-[#FF9500] px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#75491B]"
+            className="rounded-xl bg-[#C78A42] px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#75491B]"
           >
             Salvează în Cultură
           </button>
@@ -310,13 +310,13 @@ export const TavernaView: React.FC = () => {
       {/* Search & Category Filter */}
       <div className="space-y-2">
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-[#8E8E93]" />
+          <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-[#848F8A]" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Caută un film, restaurant, joc, oraș sau persoană..."
-            className="w-full rounded-xl border border-[#D1D1D6] bg-[#FFFFFF] py-2 pl-8 pr-3 text-xs text-[#1C1C1E]"
+            className="w-full rounded-xl border border-[#D3CEC2] bg-[#FFFFFF] py-2 pl-8 pr-3 text-xs text-[#1E2623]"
           />
         </div>
         <div className="flex gap-1 overflow-x-auto pb-0.5">
@@ -324,7 +324,7 @@ export const TavernaView: React.FC = () => {
             type="button"
             onClick={() => setFilterCat('all')}
             className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-bold transition ${
-              filterCat === 'all' ? 'bg-[#1C1C1E] text-[#FFFFFF]' : 'bg-[#E5E5EA] text-[#6E6E73]'
+              filterCat === 'all' ? 'bg-[#1E2925] text-[#FFFFFF]' : 'bg-[#E4DFD4] text-[#606B66]'
             }`}
           >
             Toate ({experiences.length})
@@ -337,7 +337,7 @@ export const TavernaView: React.FC = () => {
                 type="button"
                 onClick={() => setFilterCat(c.id)}
                 className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-bold transition ${
-                  filterCat === c.id ? 'bg-[#1C1C1E] text-[#FFFFFF]' : 'bg-[#E5E5EA] text-[#6E6E73]'
+                  filterCat === c.id ? 'bg-[#1E2925] text-[#FFFFFF]' : 'bg-[#E4DFD4] text-[#606B66]'
                 }`}
               >
                 {c.short} ({count})
@@ -349,7 +349,7 @@ export const TavernaView: React.FC = () => {
 
       {/* Cultural Experiences Feed */}
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#D1D1D6] bg-[#FFFFFF] p-6 text-center text-xs text-[#6E6E73]">
+        <div className="rounded-2xl border border-dashed border-[#D3CEC2] bg-[#FFFFFF] p-6 text-center text-xs text-[#606B66]">
           {experiences.length === 0 ? (
             <>
               Cultură e încă liniștită. Adaugă ultimul film văzut, un restaurant fain din Iași sau un joc care ți-a
@@ -367,7 +367,7 @@ export const TavernaView: React.FC = () => {
             return (
               <article
                 key={exp.id}
-                className="overflow-hidden rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] shadow-2xs"
+                className="overflow-hidden rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] shadow-2xs"
               >
                 {(exp.photoPath || exp.photoDataUrl) && (
                   <CronicaPhoto
@@ -387,24 +387,24 @@ export const TavernaView: React.FC = () => {
                         >
                           <Icon className="h-3 w-3" /> {meta.label}
                         </span>
-                        <span className="text-[10px] font-bold text-[#8E8E93] tabular-nums">{exp.date}</span>
+                        <span className="text-[10px] font-bold text-[#848F8A] tabular-nums">{exp.date}</span>
                         <span className="inline-flex items-center gap-0.5">
                           {Array.from({ length: 5 }, (_, i) => (
                             <Star
                               key={i}
                               className={`h-3 w-3 ${
-                                i < exp.rating ? 'fill-[#D89A36] text-[#D89A36]' : 'text-[#D1D1D6]'
+                                i < exp.rating ? 'fill-[#D89A36] text-[#D89A36]' : 'text-[#D3CEC2]'
                               }`}
                             />
                           ))}
                         </span>
                       </div>
-                      <h5 className="mt-1 font-display text-sm font-bold text-[#1C1C1E]">{exp.title}</h5>
+                      <h5 className="mt-1 font-display text-sm font-bold text-[#1E2623]">{exp.title}</h5>
                     </div>
                     <button
                       type="button"
                       onClick={() => deleteExperience(exp.id)}
-                      className="rounded p-1 text-[#A49482] hover:text-[#FF3B30]"
+                      className="rounded p-1 text-[#A49482] hover:text-[#C2524B]"
                       aria-label="Șterge experiență"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -412,22 +412,22 @@ export const TavernaView: React.FC = () => {
                   </div>
 
                   {(exp.withWhom || exp.location) && (
-                    <div className="mt-1.5 flex flex-wrap items-center gap-3 text-[11px] font-semibold text-[#6E6E73]">
+                    <div className="mt-1.5 flex flex-wrap items-center gap-3 text-[11px] font-semibold text-[#606B66]">
                       {exp.withWhom && (
                         <span className="inline-flex items-center gap-1">
-                          <Users className="h-3 w-3 text-[#C86D00]" /> {exp.withWhom}
+                          <Users className="h-3 w-3 text-[#8D5C21]" /> {exp.withWhom}
                         </span>
                       )}
                       {exp.location && (
                         <span className="inline-flex items-center gap-1">
-                          <MapPin className="h-3 w-3 text-[#248A3D]" /> {exp.location}
+                          <MapPin className="h-3 w-3 text-[#2D6A4E]" /> {exp.location}
                         </span>
                       )}
                     </div>
                   )}
 
                   {exp.notes && (
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#3A3A3C]">{exp.notes}</p>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#3B4540]">{exp.notes}</p>
                   )}
                 </div>
               </article>

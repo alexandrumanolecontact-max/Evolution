@@ -170,8 +170,8 @@ export const LifeWrappedDeck: React.FC = () => {
   const slides = [
     {
       id: 'cover',
-      bg: 'from-[#0A0A0C] via-[#1C1C1E] to-[#112236]',
-      accent: '#64D2FF',
+      bg: 'from-[#0A0A0C] via-[#1E2623] to-[#112236]',
+      accent: '#74B9CF',
       tag: 'CRONICA WRAPPED',
       icon: Castle,
       title: state.profile.displayName || 'Cronica',
@@ -186,7 +186,7 @@ export const LifeWrappedDeck: React.FC = () => {
     },
     {
       id: 'strength',
-      bg: 'from-[#2A0E16] via-[#3D1220] to-[#1C1C1E]',
+      bg: 'from-[#2A0E16] via-[#3D1220] to-[#1E2623]',
       accent: '#FF6482',
       tag: 'ANTRENAMENT & CORP',
       icon: Dumbbell,
@@ -206,7 +206,7 @@ export const LifeWrappedDeck: React.FC = () => {
     {
       id: 'health',
       bg: 'from-[#0D2618] via-[#123824] to-[#10242E]',
-      accent: '#30D158',
+      accent: '#72C198',
       tag: 'NUTRIȚIE & SOMN',
       icon: Droplets,
       title: 'Hidratare, LDL & Refacere',
@@ -239,8 +239,8 @@ export const LifeWrappedDeck: React.FC = () => {
     },
     {
       id: 'guild',
-      bg: 'from-[#2C1D0B] via-[#3E2810] to-[#1C1C1E]',
-      accent: '#FFB340',
+      bg: 'from-[#2C1D0B] via-[#3E2810] to-[#1E2623]',
+      accent: '#E3AA64',
       tag: 'LUCRU & FOCUS',
       icon: Clock,
       title: 'Ore de Lucru',
@@ -336,7 +336,7 @@ export const LifeWrappedDeck: React.FC = () => {
             setPeriodKey(e.target.value);
             setSlideIdx(0);
           }}
-          className="flex-1 rounded-xl border border-[#D1D1D6] bg-[#FFFFFF] px-3 py-2 text-xs font-bold text-[#1C1C1E]"
+          className="flex-1 rounded-xl border border-[#D3CEC2] bg-[#FFFFFF] px-3 py-2 text-xs font-bold text-[#1E2623]"
         >
           {periodOptions.map((o) => (
             <option key={o.value} value={o.value}>
@@ -349,9 +349,9 @@ export const LifeWrappedDeck: React.FC = () => {
           type="button"
           disabled={exporting}
           onClick={handleExportPng}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#1C1C1E] px-3.5 py-2 text-xs font-bold text-[#FFFFFF] shadow transition hover:bg-[#2C2C2E] active:scale-95 disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#1E2925] px-3.5 py-2 text-xs font-bold text-[#FFFFFF] shadow transition hover:bg-[#2C2C2E] active:scale-95 disabled:opacity-60"
         >
-          <Download className="h-3.5 w-3.5 text-[#FF9500]" />
+          <Download className="h-3.5 w-3.5 text-[#C78A42]" />
           {exporting ? 'Se generează...' : 'Exportă PNG'}
         </button>
       </div>
@@ -359,7 +359,7 @@ export const LifeWrappedDeck: React.FC = () => {
       {/* Interactive Story Slide Card (Export Target for html-to-image!) */}
       <div
         ref={cardRef}
-        className={`relative overflow-hidden rounded-3xl border-2 border-[#D1D1D6]/60 bg-gradient-to-br ${current.bg} p-5 text-[#FFFFFF] shadow-xl`}
+        className={`relative overflow-hidden rounded-3xl border-2 border-[#D3CEC2]/60 bg-gradient-to-br ${current.bg} p-5 text-[#FFFFFF] shadow-xl`}
       >
         {/* Top Story Progress Bars */}
         <div className="mb-4 flex gap-1">
@@ -373,7 +373,7 @@ export const LifeWrappedDeck: React.FC = () => {
             >
               <div
                 className={`h-full rounded-full transition-all duration-300 ${
-                  idx <= slideIdx ? 'w-full bg-[#FFB340]' : 'w-0'
+                  idx <= slideIdx ? 'w-full bg-[#E3AA64]' : 'w-0'
                 }`}
               />
             </button>
@@ -442,7 +442,7 @@ export const LifeWrappedDeck: React.FC = () => {
           type="button"
           disabled={slideIdx === 0}
           onClick={() => setSlideIdx((i) => Math.max(0, i - 1))}
-          className="inline-flex items-center gap-1 rounded-xl border border-[#D1D1D6] bg-[#FFFFFF] px-3.5 py-2 text-xs font-bold text-[#1C1C1E] disabled:opacity-40"
+          className="inline-flex items-center gap-1 rounded-xl border border-[#D3CEC2] bg-[#FFFFFF] px-3.5 py-2 text-xs font-bold text-[#1E2623] disabled:opacity-40"
         >
           <ChevronLeft className="h-4 w-4" /> Înapoi
         </button>
@@ -454,7 +454,7 @@ export const LifeWrappedDeck: React.FC = () => {
               type="button"
               onClick={() => setSlideIdx(idx)}
               className={`h-2 rounded-full transition-all ${
-                idx === slideIdx ? 'w-5 bg-[#1C1C1E]' : 'w-2 bg-[#C8B99E]'
+                idx === slideIdx ? 'w-5 bg-[#1E2925]' : 'w-2 bg-[#C8B99E]'
               }`}
               aria-label={`Slide ${idx + 1}`}
             />
@@ -465,7 +465,7 @@ export const LifeWrappedDeck: React.FC = () => {
           type="button"
           disabled={slideIdx === slides.length - 1}
           onClick={() => setSlideIdx((i) => Math.min(slides.length - 1, i + 1))}
-          className="inline-flex items-center gap-1 rounded-xl bg-[#007AFF] px-3.5 py-2 text-xs font-bold text-white disabled:opacity-40"
+          className="inline-flex items-center gap-1 rounded-xl bg-[#3B7A69] px-3.5 py-2 text-xs font-bold text-white disabled:opacity-40"
         >
           Următorul <ChevronRight className="h-4 w-4" />
         </button>

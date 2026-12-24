@@ -265,12 +265,12 @@ export function computePlayerLevel(state: CronicaState, todayISO: string): Playe
     : Math.min(99, Math.round((xpIntoCurrentLevel / xpNeededForNextLevel) * 100));
 
   const breakdown: PlayerXpBreakdownItem[] = [
-    { id: 'habits', label: 'Obiceiuri Zilnice', xp: Math.round(habitsXp), accent: '#007AFF' },
-    { id: 'fitness', label: 'Sală, Spate & Rotulă', xp: Math.round(fitnessXp), accent: '#FA114F' },
-    { id: 'nutrition', label: 'Apă & Nutriție', xp: Math.round(nutritionWaterXp), accent: '#30D158' },
-    { id: 'career', label: 'Deep Work & Carieră', xp: Math.round(careerXp), accent: '#FF9500' },
-    { id: 'reading', label: 'Lectură & Cărți', xp: Math.round(readingXp), accent: '#00C7BE' },
-    { id: 'chronicle', label: 'Somn, Analize & Jurnal', xp: Math.round(sleepChronicleXp), accent: '#5856D6' },
+    { id: 'habits', label: 'Obiceiuri Zilnice', xp: Math.round(habitsXp), accent: '#3B7A69' },
+    { id: 'fitness', label: 'Sală, Spate & Rotulă', xp: Math.round(fitnessXp), accent: '#C96E5B' },
+    { id: 'nutrition', label: 'Apă & Nutriție', xp: Math.round(nutritionWaterXp), accent: '#72C198' },
+    { id: 'career', label: 'Deep Work & Carieră', xp: Math.round(careerXp), accent: '#C78A42' },
+    { id: 'reading', label: 'Lectură & Cărți', xp: Math.round(readingXp), accent: '#4A968C' },
+    { id: 'chronicle', label: 'Somn, Analize & Jurnal', xp: Math.round(sleepChronicleXp), accent: '#6F6AA6' },
   ];
 
   return {

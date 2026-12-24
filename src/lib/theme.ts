@@ -27,7 +27,7 @@ export function applyThemeToDom(mode: IosThemeMode): boolean {
     document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', isDark ? '#000000' : '#F2F2F7');
+      meta.setAttribute('content', isDark ? '#121614' : '#F4F2EC');
     }
   }
   return isDark;

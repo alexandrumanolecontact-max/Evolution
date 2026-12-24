@@ -681,7 +681,7 @@ export function computePeriodAnalytics(
       fullName: 'Forță & Corp',
       score: strScore,
       detail: `${city.stats.totalWorkouts} sesiuni · ${(city.stats.totalTonnageKg / 1000).toFixed(1)}t`,
-      color: '#FA114F',
+      color: '#C96E5B',
     },
     {
       key: 'INT',
@@ -689,7 +689,7 @@ export function computePeriodAnalytics(
       fullName: 'Citit & Învățare',
       score: intScore,
       detail: `${city.stats.totalPagesRead} pag · ${city.stats.totalBooksFinished} cărți`,
-      color: '#007AFF',
+      color: '#3B7A69',
     },
     {
       key: 'VIT',
@@ -697,7 +697,7 @@ export function computePeriodAnalytics(
       fullName: 'Nutriție, Apă & LDL',
       score: vitScore,
       detail: `${city.stats.totalWaterLiters} L · ${city.stats.cleanDietDays}z curate`,
-      color: '#34C759',
+      color: '#4E9671',
     },
     {
       key: 'WIL',
@@ -705,7 +705,7 @@ export function computePeriodAnalytics(
       fullName: 'Somn, Detox & Streak',
       score: wilScore,
       detail: `Streak ${city.bestStreak}z · ${Math.round(cur.habitsPct)}% ader.`,
-      color: '#5856D6',
+      color: '#6F6AA6',
     },
     {
       key: 'GLD',
@@ -713,7 +713,7 @@ export function computePeriodAnalytics(
       fullName: 'Deep Work, Foto & QA',
       score: gldScore,
       detail: `${city.stats.totalDeepWorkHours}h focus · ${city.stats.totalIncomeRon.toLocaleString('ro-RO')} RON`,
-      color: '#FF9500',
+      color: '#C78A42',
     },
     {
       key: 'CHA',
@@ -721,7 +721,7 @@ export function computePeriodAnalytics(
       fullName: 'Stare, Cultură & Moral',
       score: chaScore,
       detail: `${(state.experiences || []).length} experiențe · ${state.memories.length} amintiri`,
-      color: '#00C7BE',
+      color: '#4A968C',
     },
   ];
 

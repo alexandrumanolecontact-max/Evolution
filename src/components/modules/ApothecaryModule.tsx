@@ -265,7 +265,7 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
             <button
               type="button"
               onClick={clearServingsOverrides}
-              className="rounded-full bg-[#FFF4E5] px-2.5 py-1 text-[10.5px] font-semibold text-[#C86D00]"
+              className="rounded-full bg-[#FAF1E4] px-2.5 py-1 text-[10.5px] font-semibold text-[#8D5C21]"
               title="Resetează excepțiile pe mese"
             >
               Reset ({customOverridesCount})
@@ -282,8 +282,8 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
                 onClick={() => setGlobalServings(n)}
                 className={`rounded-full px-2.5 py-1 transition ${
                   prefs.globalServings === n
-                    ? 'bg-white text-[#1D1D1F] shadow-2xs dark:bg-[#3A3A3C] dark:text-white'
-                    : 'text-[#6E6E73] dark:text-[#98989D]'
+                    ? 'bg-white text-[#1E2623] shadow-2xs dark:bg-[#2F3934] dark:text-white'
+                    : 'text-[#606B66] dark:text-[#9BA6A0]'
                 }`}
               >
                 {n} pers
@@ -294,7 +294,7 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
             <button
               type="button"
               onClick={onOpenHydrationHeatmap}
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-black/[0.045] text-[#007AFF] transition hover:bg-black/[0.08] dark:bg-white/10 dark:text-[#64D2FF]"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-black/[0.045] text-[#3B7A69] transition hover:bg-black/[0.08] dark:bg-white/10 dark:text-[#74B9CF]"
               title="Heatmap Hidratare 28 Zile"
               aria-label="Heatmap Hidratare 28 Zile"
             >
@@ -324,8 +324,8 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
             }}
             className={`rounded-xl px-1 py-2 text-[11px] font-semibold transition ${
               tab === t.id
-                ? 'bg-white text-[#1D1D1F] shadow-2xs dark:bg-[#3A3A3C] dark:text-white'
-                : 'text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#98989D]'
+                ? 'bg-white text-[#1E2623] shadow-2xs dark:bg-[#2F3934] dark:text-white'
+                : 'text-[#606B66] hover:text-[#1E2623] dark:text-[#9BA6A0]'
             }`}
           >
             {t.label}

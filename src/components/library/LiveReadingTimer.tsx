@@ -163,7 +163,7 @@ export const LiveReadingTimer: React.FC<LiveReadingTimerProps> = ({
   // --- STATE 1: IDLE (Pick book & hit Start!) ---
   if (!timer) {
     return (
-      <div className="rounded-2xl border-2 border-[#007AFF]/45 bg-gradient-to-br from-[#1F2D38] via-[#263846] to-[#1C242D] p-4 text-[#FFFFFF] shadow-md">
+      <div className="rounded-2xl border-2 border-[#3B7A69]/45 bg-gradient-to-br from-[#1F2D38] via-[#263846] to-[#1C242D] p-4 text-[#FFFFFF] shadow-md">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#9ECAE6]">
             <Timer className="h-3.5 w-3.5" /> Cronometru Live de Lectură
@@ -202,7 +202,7 @@ export const LiveReadingTimer: React.FC<LiveReadingTimerProps> = ({
         <button
           type="button"
           onClick={handleStart}
-          className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-[#007AFF] py-2.5 text-xs font-semibold text-white shadow transition hover:bg-[#0066D6] active:scale-[0.99]"
+          className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-[#3B7A69] py-2.5 text-xs font-semibold text-white shadow transition hover:bg-[#2E6455] active:scale-[0.99]"
         >
           <Play className="h-4 w-4 fill-current" /> Începe Sesiunea de Citit
         </button>
@@ -215,28 +215,28 @@ export const LiveReadingTimer: React.FC<LiveReadingTimerProps> = ({
     return (
       <form
         onSubmit={handleConfirmSave}
-        className="space-y-3 rounded-[24px] border border-[#007AFF]/40 bg-[#FFFFFF] p-4 shadow-sm"
+        className="space-y-3 rounded-[24px] border border-[#3B7A69]/40 bg-[#FFFFFF] p-4 shadow-sm"
       >
         <div className="flex items-center justify-between gap-2">
           <div>
-            <div className="text-[10px] font-bold uppercase tracking-wider text-[#007AFF]">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-[#3B7A69]">
               Sesiune încheiată · {activeBook.title}
             </div>
-            <h4 className="font-display text-sm font-bold text-[#1C1C1E]">La ce pagină ai ajuns?</h4>
+            <h4 className="font-display text-sm font-bold text-[#1E2623]">La ce pagină ai ajuns?</h4>
           </div>
-          <span className="rounded-full bg-[#007AFF]/12 px-3 py-1 font-display text-sm font-bold text-[#007AFF] tabular-nums">
+          <span className="rounded-full bg-[#3B7A69]/12 px-3 py-1 font-display text-sm font-bold text-[#3B7A69] tabular-nums">
             {durationMin} min
           </span>
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="rounded-xl bg-[#F2F2F7] px-3 py-2 text-center">
-            <div className="text-[9px] font-bold uppercase text-[#6E6E73]">Start</div>
-            <div className="font-display text-sm font-bold text-[#6E6E73] tabular-nums">p. {activeBook.currentPage}</div>
+          <div className="rounded-xl bg-[#EFECE4] px-3 py-2 text-center">
+            <div className="text-[9px] font-bold uppercase text-[#606B66]">Start</div>
+            <div className="font-display text-sm font-bold text-[#606B66] tabular-nums">p. {activeBook.currentPage}</div>
           </div>
-          <span className="font-bold text-[#8E8E93]">→</span>
+          <span className="font-bold text-[#848F8A]">→</span>
           <label className="flex-1">
-            <span className="text-[10px] font-bold uppercase text-[#6E6E73]">Pagina curentă</span>
+            <span className="text-[10px] font-bold uppercase text-[#606B66]">Pagina curentă</span>
             <input
               type="number"
               min={activeBook.currentPage + 1}
@@ -250,27 +250,27 @@ export const LiveReadingTimer: React.FC<LiveReadingTimerProps> = ({
                   )
                 )
               }
-              className="mt-0.5 w-full rounded-xl border border-[#D1D1D6] bg-white px-3 py-1.5 font-display text-base font-bold text-[#1C1C1E] tabular-nums"
+              className="mt-0.5 w-full rounded-xl border border-[#D3CEC2] bg-white px-3 py-1.5 font-display text-base font-bold text-[#1E2623] tabular-nums"
             />
           </label>
         </div>
 
         {/* Instant +pages quick pills */}
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[10px] font-semibold text-[#6E6E73]">Rapid:</span>
+          <span className="text-[10px] font-semibold text-[#606B66]">Rapid:</span>
           {[5, 10, 15, 20, 30].map((delta) => (
             <button
               key={delta}
               type="button"
               onClick={() => setEndPage(Math.min(activeBook.totalPages, activeBook.currentPage + delta))}
-              className="rounded-lg bg-[#F2F2F7] px-2.5 py-1 text-[11px] font-bold text-[#3A3A3C] hover:bg-[#E5E5EA] tabular-nums"
+              className="rounded-lg bg-[#EFECE4] px-2.5 py-1 text-[11px] font-bold text-[#3B4540] hover:bg-[#E4DFD4] tabular-nums"
             >
               +{delta} pag.
             </button>
           ))}
         </div>
 
-        <div className="rounded-xl bg-[#EBF5EE] px-3 py-2 text-[11px] font-semibold text-[#1E7E34] tabular-nums">
+        <div className="rounded-xl bg-[#EBF4EE] px-3 py-2 text-[11px] font-semibold text-[#2D6A4E] tabular-nums">
           Total citit: <strong>+{pagesRead} pagini</strong> în <strong>{durationMin} min</strong> (~{pagesPerHour}{' '}
           pag/oră) · Recompensă: <strong>+{Math.round(pagesRead * 1.5)} XP</strong>
         </div>
@@ -280,20 +280,20 @@ export const LiveReadingTimer: React.FC<LiveReadingTimerProps> = ({
           value={note}
           onChange={(e) => setNote(e.target.value)}
           placeholder="Un gând sau o idee din ce ai citit (opțional)..."
-          className="w-full rounded-xl border border-[#D1D1D6] bg-white px-3 py-2 text-xs text-[#1C1C1E]"
+          className="w-full rounded-xl border border-[#D3CEC2] bg-white px-3 py-2 text-xs text-[#1E2623]"
         />
 
         <div className="flex gap-2">
           <button
             type="button"
             onClick={() => setFinishing(false)}
-            className="rounded-xl bg-[#E5E5EA] px-3 py-2.5 text-xs font-bold text-[#6E6E73]"
+            className="rounded-xl bg-[#E4DFD4] px-3 py-2.5 text-xs font-bold text-[#606B66]"
           >
             Înapoi
           </button>
           <button
             type="submit"
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#248A3D] py-2.5 text-xs font-bold text-white shadow hover:bg-[#1E7E34]"
+            className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#2D6A4E] py-2.5 text-xs font-bold text-white shadow hover:bg-[#2D6A4E]"
           >
             <Check className="h-4 w-4" /> Salvează Sesiunea (+{pagesRead} pag.)
           </button>
@@ -309,7 +309,7 @@ export const LiveReadingTimer: React.FC<LiveReadingTimerProps> = ({
         <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#9ECAE6]">
           <span
             className={`h-2 w-2 rounded-full ${
-              timer.isPaused ? 'bg-[#FF9500]' : 'animate-pulse bg-[#7AD198]'
+              timer.isPaused ? 'bg-[#C78A42]' : 'animate-pulse bg-[#7AD198]'
             }`}
           />
           {timer.isPaused ? 'Lectură în pauză' : 'Citești acum...'}
@@ -322,7 +322,7 @@ export const LiveReadingTimer: React.FC<LiveReadingTimerProps> = ({
       <div className="mt-1 truncate font-display text-sm font-bold text-[#FFF8EA]">{activeBook.title}</div>
 
       <div className="my-3 text-center">
-        <div className="font-display text-4xl font-bold tracking-wider text-[#FFB340] tabular-nums">
+        <div className="font-display text-4xl font-bold tracking-wider text-[#E3AA64] tabular-nums">
           {minsDisplay}:{secsDisplay}
         </div>
         <div className="mt-1 text-[11px] text-[#BDD0DE]">
@@ -336,7 +336,7 @@ export const LiveReadingTimer: React.FC<LiveReadingTimerProps> = ({
         <div
           style={{ width: `${Math.max(4, goalPct)}%` }}
           className={`h-full rounded-full transition-all duration-500 ${
-            elapsedSec >= 15 * 60 ? 'bg-[#7AD198]' : 'bg-[#007AFF]'
+            elapsedSec >= 15 * 60 ? 'bg-[#7AD198]' : 'bg-[#3B7A69]'
           }`}
         />
       </div>
@@ -353,7 +353,7 @@ export const LiveReadingTimer: React.FC<LiveReadingTimerProps> = ({
         <button
           type="button"
           onClick={handleBeginFinish}
-          className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#248A3D] py-2.5 text-xs font-bold text-white hover:bg-[#1E7E34]"
+          className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#2D6A4E] py-2.5 text-xs font-bold text-white hover:bg-[#2D6A4E]"
         >
           <Square className="h-3.5 w-3.5 fill-current" /> Termină & Salvează
         </button>

@@ -168,10 +168,10 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
   return (
     <section className="space-y-2">
       <div className="flex items-center justify-between px-1">
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-[#86868B]">
+        <h2 className="text-xs font-semibold uppercase tracking-wider text-[#848F8A]">
           Programul zilei
         </h2>
-        <span className="text-[11px] font-medium text-[#86868B]">
+        <span className="text-[11px] font-medium text-[#848F8A]">
           {isShoppingOrCookDay ? 'Cumpărături & gătit' : 'Fără cumpărături azi'}
         </span>
       </div>
@@ -188,17 +188,17 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
               <span
                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl ${
                   allPrepDone
-                    ? 'bg-[#34C759]/15 text-[#248A3D] dark:text-[#30D158]'
+                    ? 'bg-[#4E9671]/15 text-[#2D6A4E] dark:text-[#72C198]'
                     : isShoppingOrCookDay
-                      ? 'bg-[#FF9500]/15 text-[#C86D00] dark:text-[#FFB340]'
-                      : 'bg-black/[0.05] text-[#86868B] dark:bg-white/10'
+                      ? 'bg-[#C78A42]/15 text-[#8D5C21] dark:text-[#E3AA64]'
+                      : 'bg-black/[0.05] text-[#848F8A] dark:bg-white/10'
                 }`}
               >
                 <ShoppingBasket className="h-4.5 w-4.5" />
               </span>
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="truncate text-[14px] font-semibold text-[#1D1D1F] dark:text-white">
+                  <span className="truncate text-[14px] font-semibold text-[#1E2623] dark:text-white">
                     {isShoppingOrCookDay
                       ? allPrepDone
                         ? `Cumpărături & Lot ${targetCycle} gata ✓`
@@ -206,7 +206,7 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
                       : 'Fără cumpărături azi'}
                   </span>
                 </div>
-                <div className="truncate text-xs text-[#86868B] tabular-nums">
+                <div className="truncate text-xs text-[#848F8A] tabular-nums">
                   {isShoppingOrCookDay
                     ? `${freshStats.checked}/${freshStats.total} produse · ${isLotCooked ? 'Lot gătit ✓' : `De gătit: ${batchPlan?.meal.titlu}`}`
                     : `Următorul ciclu: ${nextShopDayLabel} · ${freshStats.checked}/${freshStats.total} bifate`}
@@ -216,14 +216,14 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
 
             <div className="flex shrink-0 items-center gap-2">
               {isShoppingOrCookDay && !allPrepDone && (
-                <span className="rounded-full bg-[#FF9500]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#C86D00] dark:text-[#FFB340]">
+                <span className="rounded-full bg-[#C78A42]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#8D5C21] dark:text-[#E3AA64]">
                   Azi
                 </span>
               )}
               {expanded ? (
-                <ChevronUp className="h-4 w-4 text-[#86868B]" />
+                <ChevronUp className="h-4 w-4 text-[#848F8A]" />
               ) : (
-                <ChevronDown className="h-4 w-4 text-[#86868B]" />
+                <ChevronDown className="h-4 w-4 text-[#848F8A]" />
               )}
             </div>
           </button>
@@ -238,8 +238,8 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
                     onClick={() => setInnerTab('shop')}
                     className={`inline-flex items-center gap-1 rounded-full px-3 py-1 transition ${
                       innerTab === 'shop'
-                        ? 'bg-white text-[#1D1D1F] shadow-2xs dark:bg-[#3A3A3C] dark:text-white'
-                        : 'text-[#86868B]'
+                        ? 'bg-white text-[#1E2623] shadow-2xs dark:bg-[#2F3934] dark:text-white'
+                        : 'text-[#848F8A]'
                     }`}
                   >
                     <ShoppingBasket className="h-3 w-3" />
@@ -250,8 +250,8 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
                     onClick={() => setInnerTab('cook')}
                     className={`inline-flex items-center gap-1 rounded-full px-3 py-1 transition ${
                       innerTab === 'cook'
-                        ? 'bg-white text-[#1D1D1F] shadow-2xs dark:bg-[#3A3A3C] dark:text-white'
-                        : 'text-[#86868B]'
+                        ? 'bg-white text-[#1E2623] shadow-2xs dark:bg-[#2F3934] dark:text-white'
+                        : 'text-[#848F8A]'
                     }`}
                   >
                     <ChefHat className="h-3 w-3" />
@@ -262,7 +262,7 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
                 <button
                   type="button"
                   onClick={() => onOpenTab('nutrition')}
-                  className="text-[11px] font-medium text-[#007AFF] dark:text-[#409CFF]"
+                  className="text-[11px] font-medium text-[#3B7A69] dark:text-[#68B59E]"
                 >
                   Lista completă →
                 </button>
@@ -270,16 +270,16 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
 
               {innerTab === 'shop' ? (
                 <div className="mt-3 space-y-3">
-                  <div className="text-[11px] text-[#86868B]">
+                  <div className="text-[11px] text-[#848F8A]">
                     {shoppingPlan.coversLabel} · {shoppingPlan.lotServings} pers. · se sincronizează automat cu Nutriție.
                   </div>
 
                   {shoppingPlan.freshAisles.map((grp) => (
                     <div key={grp.aisle} className="space-y-1">
-                      <div className="text-[10.5px] font-semibold uppercase tracking-wider text-[#86868B]">
+                      <div className="text-[10.5px] font-semibold uppercase tracking-wider text-[#848F8A]">
                         {grp.aisle}
                       </div>
-                      <div className="divide-y divide-black/[0.04] rounded-2xl bg-white/80 px-3 dark:divide-white/5 dark:bg-[#1C1C1E]">
+                      <div className="divide-y divide-black/[0.04] rounded-2xl bg-white/80 px-3 dark:divide-white/5 dark:bg-[#1B211E]">
                         {grp.items.map((item) => {
                           const k = makeShoppingCheckKey(
                             targetWeekNum,
@@ -298,8 +298,8 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
                               <span
                                 className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border transition ${
                                   checked
-                                    ? 'border-[#34C759] bg-[#34C759] text-white'
-                                    : 'border-[#D1D1D6] dark:border-[#636366]'
+                                    ? 'border-[#4E9671] bg-[#4E9671] text-white'
+                                    : 'border-[#D3CEC2] dark:border-[#58655E]'
                                 }`}
                               >
                                 {checked && <Check className="h-3 w-3 stroke-[3]" />}
@@ -307,13 +307,13 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
                               <span
                                 className={`min-w-0 flex-1 truncate ${
                                   checked
-                                    ? 'text-[#86868B] line-through'
-                                    : 'text-[#1D1D1F] dark:text-white'
+                                    ? 'text-[#848F8A] line-through'
+                                    : 'text-[#1E2623] dark:text-white'
                                 }`}
                               >
                                 {item.name}
                               </span>
-                              <span className="shrink-0 font-medium text-[#86868B] tabular-nums">
+                              <span className="shrink-0 font-medium text-[#848F8A] tabular-nums">
                                 {formatQuantity(item.quantity, item.unit)}
                               </span>
                             </button>
@@ -325,10 +325,10 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
 
                   {manualCycleItems.length > 0 && (
                     <div className="space-y-1">
-                      <div className="text-[10.5px] font-semibold uppercase tracking-wider text-[#86868B]">
+                      <div className="text-[10.5px] font-semibold uppercase tracking-wider text-[#848F8A]">
                         Adăugate manual
                       </div>
-                      <div className="divide-y divide-black/[0.04] rounded-2xl bg-white/80 px-3 dark:divide-white/5 dark:bg-[#1C1C1E]">
+                      <div className="divide-y divide-black/[0.04] rounded-2xl bg-white/80 px-3 dark:divide-white/5 dark:bg-[#1B211E]">
                         {manualCycleItems.map((m) => (
                           <button
                             key={m.id}
@@ -339,8 +339,8 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
                             <span
                               className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border transition ${
                                 m.checked
-                                  ? 'border-[#34C759] bg-[#34C759] text-white'
-                                  : 'border-[#D1D1D6] dark:border-[#636366]'
+                                  ? 'border-[#4E9671] bg-[#4E9671] text-white'
+                                  : 'border-[#D3CEC2] dark:border-[#58655E]'
                               }`}
                             >
                               {m.checked && <Check className="h-3 w-3 stroke-[3]" />}
@@ -348,8 +348,8 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
                             <span
                               className={`flex-1 truncate ${
                                 m.checked
-                                  ? 'text-[#86868B] line-through'
-                                  : 'text-[#1D1D1F] dark:text-white'
+                                  ? 'text-[#848F8A] line-through'
+                                  : 'text-[#1E2623] dark:text-white'
                               }`}
                             >
                               {m.name}
@@ -363,16 +363,16 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
               ) : (
                 batchPlan && (
                   <div className="mt-3 space-y-3">
-                    <div className="rounded-2xl bg-white/85 p-3.5 dark:bg-[#1C1C1E]">
+                    <div className="rounded-2xl bg-white/85 p-3.5 dark:bg-[#1B211E]">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <div className="text-[11px] font-semibold text-[#007AFF] dark:text-[#64D2FF]">
+                          <div className="text-[11px] font-semibold text-[#3B7A69] dark:text-[#74B9CF]">
                             {batchPlan.lotLabel} · {batchPlan.totalPortions} porții ({batchPlan.servings} pers.)
                           </div>
-                          <div className="mt-0.5 text-sm font-bold text-[#1D1D1F] dark:text-white">
+                          <div className="mt-0.5 text-sm font-bold text-[#1E2623] dark:text-white">
                             {batchPlan.meal.titlu}
                           </div>
-                          <div className="mt-0.5 text-[11px] text-[#86868B]">
+                          <div className="mt-0.5 text-[11px] text-[#848F8A]">
                             Acoperă: {batchPlan.daysLabel} · ~{batchPlan.meal.timpMinute} min
                           </div>
                         </div>
@@ -384,10 +384,10 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
                             key={`${ing.normalizedName}-${idx}`}
                             className="flex items-center justify-between gap-2"
                           >
-                            <span className="truncate text-[#1D1D1F] dark:text-[#E5E5EA]">
+                            <span className="truncate text-[#1E2623] dark:text-[#E6E3DA]">
                               {ing.displayName}
                             </span>
-                            <span className="shrink-0 font-medium text-[#86868B] tabular-nums">
+                            <span className="shrink-0 font-medium text-[#848F8A] tabular-nums">
                               {formatQuantity(ing.scaledQuantity, ing.unitate)}
                             </span>
                           </div>
@@ -400,8 +400,8 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
                           onClick={toggleLotCooked}
                           className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition active:scale-95 ${
                             isLotCooked
-                              ? 'bg-[#34C759]/15 text-[#248A3D] dark:text-[#30D158]'
-                              : 'bg-[#007AFF] text-white hover:bg-[#0066D6]'
+                              ? 'bg-[#4E9671]/15 text-[#2D6A4E] dark:text-[#72C198]'
+                              : 'bg-[#3B7A69] text-white hover:bg-[#2E6455]'
                           }`}
                         >
                           <Check className="h-3.5 w-3.5 stroke-[2.5]" />
@@ -410,7 +410,7 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
                         <button
                           type="button"
                           onClick={handleCopyBatchPrompt}
-                          className="inline-flex items-center gap-1 rounded-full bg-black/[0.05] px-3 py-2 text-xs font-semibold text-[#1D1D1F] transition hover:bg-black/10 active:scale-95 dark:bg-white/10 dark:text-white"
+                          className="inline-flex items-center gap-1 rounded-full bg-black/[0.05] px-3 py-2 text-xs font-semibold text-[#1E2623] transition hover:bg-black/10 active:scale-95 dark:bg-white/10 dark:text-white"
                         >
                           <Copy className="h-3.5 w-3.5" />
                           {copiedBatch ? 'Copiat ✓' : 'Gemini'}
@@ -433,14 +433,14 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
               className="flex items-center justify-between gap-3 px-4 py-3"
             >
               <div className="flex min-w-0 items-center gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-[#5856D6]/12 text-[#5856D6] dark:text-[#7D7AFF]">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-[#6F6AA6]/12 text-[#6F6AA6] dark:text-[#A9A4DC]">
                   <GraduationCap className="h-4.5 w-4.5" />
                 </span>
                 <div className="min-w-0">
-                  <div className="truncate text-[14px] font-semibold text-[#1D1D1F] dark:text-white">
+                  <div className="truncate text-[14px] font-semibold text-[#1E2623] dark:text-white">
                     {course.name}
                   </div>
-                  <div className="text-xs text-[#86868B] tabular-nums">
+                  <div className="text-xs text-[#848F8A] tabular-nums">
                     {course.timeSlot} · {course.type} · {course.completedSessions} prezențe
                   </div>
                 </div>
@@ -455,8 +455,8 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
                 }}
                 className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition active:scale-95 ${
                   ticked
-                    ? 'bg-[#34C759]/15 text-[#248A3D] dark:text-[#30D158]'
-                    : 'bg-black/[0.05] text-[#1D1D1F] hover:bg-black/10 dark:bg-white/10 dark:text-white'
+                    ? 'bg-[#4E9671]/15 text-[#2D6A4E] dark:text-[#72C198]'
+                    : 'bg-black/[0.05] text-[#1E2623] hover:bg-black/10 dark:bg-white/10 dark:text-white'
                 }`}
               >
                 {ticked ? 'Prezent ✓' : '+ Prezent'}

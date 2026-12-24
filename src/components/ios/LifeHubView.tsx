@@ -30,10 +30,10 @@ const SUB_TABS: {
   icon: React.ComponentType<{ className?: string }>;
   accent: string;
 }[] = [
-  { id: 'career', label: 'Focus', icon: Briefcase, accent: '#FF9500' },
-  { id: 'sleep', label: 'Somn', icon: Moon, accent: '#5856D6' },
-  { id: 'library', label: 'Lectură', icon: BookOpen, accent: '#00C7BE' },
-  { id: 'campaigns', label: 'Campanii', icon: Target, accent: '#007AFF' },
+  { id: 'career', label: 'Focus', icon: Briefcase, accent: '#C78A42' },
+  { id: 'sleep', label: 'Somn', icon: Moon, accent: '#6F6AA6' },
+  { id: 'library', label: 'Lectură', icon: BookOpen, accent: '#4A968C' },
+  { id: 'campaigns', label: 'Campanii', icon: Target, accent: '#3B7A69' },
 ];
 
 export const LifeHubView: React.FC<LifeHubViewProps> = ({ initialSubTab }) => {
@@ -80,8 +80,8 @@ export const LifeHubView: React.FC<LifeHubViewProps> = ({ initialSubTab }) => {
               onClick={() => setSubTab(t.id)}
               className={`flex items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-[11.5px] font-semibold transition sm:gap-1.5 sm:px-2 sm:text-xs ${
                 active
-                  ? 'bg-white text-[#1D1D1F] shadow-2xs dark:bg-[#3A3A3C] dark:text-white'
-                  : 'text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#98989D] dark:hover:text-white'
+                  ? 'bg-white text-[#1E2623] shadow-2xs dark:bg-[#2F3934] dark:text-white'
+                  : 'text-[#606B66] hover:text-[#1E2623] dark:text-[#9BA6A0] dark:hover:text-white'
               }`}
             >
               <Icon className="hidden h-3.5 w-3.5 shrink-0 sm:inline" />
@@ -108,14 +108,14 @@ export const LifeHubView: React.FC<LifeHubViewProps> = ({ initialSubTab }) => {
             <section className="ios-card rounded-[24px] p-4">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <h3 className="flex items-center gap-1.5 font-display text-sm font-bold text-[#1C1C1E] dark:text-white">
-                    <Calendar className="h-4 w-4 text-[#007AFF]" /> Provocarea de 30 Zile
+                  <h3 className="flex items-center gap-1.5 font-display text-sm font-bold text-[#1E2623] dark:text-white">
+                    <Calendar className="h-4 w-4 text-[#3B7A69]" /> Provocarea de 30 Zile
                   </h3>
-                  <p className="text-[11px] text-[#8E8E93]">
+                  <p className="text-[11px] text-[#848F8A]">
                     Start: {state.profile.challengeStartDate} · {challengePassed}/30 zile validate
                   </p>
                 </div>
-                <span className="rounded-full bg-[#34C759]/15 px-2.5 py-1 text-xs font-bold text-[#248A3D] tabular-nums dark:text-[#30D158]">
+                <span className="rounded-full bg-[#4E9671]/15 px-2.5 py-1 text-xs font-bold text-[#2D6A4E] tabular-nums dark:text-[#72C198]">
                   {Math.round((challengePassed / 30) * 100)}%
                 </span>
               </div>
@@ -130,10 +130,10 @@ export const LifeHubView: React.FC<LifeHubViewProps> = ({ initialSubTab }) => {
                     title={`${d.date}: ${d.count}/11 obiceiuri`}
                     className={`flex flex-col items-center justify-center rounded-xl py-2 text-[11px] font-bold transition tabular-nums disabled:opacity-40 ${
                       d.success
-                        ? 'bg-[#34C759] text-white'
+                        ? 'bg-[#4E9671] text-white'
                         : d.isToday
-                          ? 'bg-[#007AFF]/15 text-[#007AFF] ring-1.5 ring-[#007AFF]'
-                          : 'bg-[#F2F2F7] text-[#3A3A3C] dark:bg-[#2C2C2E] dark:text-[#D1D1D6]'
+                          ? 'bg-[#3B7A69]/15 text-[#3B7A69] ring-1.5 ring-[#3B7A69]'
+                          : 'bg-[#EFECE4] text-[#3B4540] dark:bg-[#242C28] dark:text-[#CFD7D2]'
                     }`}
                   >
                     <span>Z{d.dayNum}</span>
@@ -147,26 +147,26 @@ export const LifeHubView: React.FC<LifeHubViewProps> = ({ initialSubTab }) => {
 
             {/* 3. Modular Day Architecture (Biblia 2027) */}
             <section className="ios-card rounded-[24px] p-4">
-              <h3 className="flex items-center gap-1.5 font-display text-sm font-bold text-[#1C1C1E] dark:text-white">
-                <Clock className="h-4 w-4 text-[#5856D6]" /> Arhitectura Modulară a Zilei (Biblia 2027)
+              <h3 className="flex items-center gap-1.5 font-display text-sm font-bold text-[#1E2623] dark:text-white">
+                <Clock className="h-4 w-4 text-[#6F6AA6]" /> Arhitectura Modulară a Zilei (Biblia 2027)
               </h3>
-              <p className="mt-0.5 text-[11px] text-[#8E8E93]">
+              <p className="mt-0.5 text-[11px] text-[#848F8A]">
                 Structura flexibilă a zilei între facultate, deep work, sală și somn.
               </p>
               <div className="mt-3 space-y-2">
                 {MODULAR_DAY_ARCHITECTURE.map((block) => (
                   <div
                     key={block.id}
-                    className="flex items-start gap-3 rounded-2xl bg-[#F8F8FA] p-3 dark:bg-[#2C2C2E]"
+                    className="flex items-start gap-3 rounded-2xl bg-[#F6F4EE] p-3 dark:bg-[#242C28]"
                   >
-                    <span className="shrink-0 rounded-lg bg-[#007AFF]/12 px-2 py-1 text-[10.5px] font-bold text-[#007AFF] tabular-nums dark:text-[#64D2FF]">
+                    <span className="shrink-0 rounded-lg bg-[#3B7A69]/12 px-2 py-1 text-[10.5px] font-bold text-[#3B7A69] tabular-nums dark:text-[#74B9CF]">
                       {block.timeRange}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <div className="text-xs font-bold text-[#1C1C1E] dark:text-white">
+                      <div className="text-xs font-bold text-[#1E2623] dark:text-white">
                         {block.name}
                       </div>
-                      <p className="mt-0.5 text-[11px] text-[#6E6E73] dark:text-[#98989D]">
+                      <p className="mt-0.5 text-[11px] text-[#606B66] dark:text-[#9BA6A0]">
                         {block.details}
                       </p>
                     </div>

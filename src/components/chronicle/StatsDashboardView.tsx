@@ -51,14 +51,14 @@ const DeltaBadge: React.FC<{ kpi: PeriodKpi; lowerIsBetter?: boolean }> = ({
   lowerIsBetter = false,
 }) => {
   if (kpi.deltaPct === null || kpi.deltaAbs === 0) {
-    return <span className="text-[10px] font-semibold text-[#8E8E93]">— stabil</span>;
+    return <span className="text-[10px] font-semibold text-[#848F8A]">— stabil</span>;
   }
   const positive = kpi.deltaAbs > 0;
   const good = lowerIsBetter ? !positive : positive;
   return (
     <span
       className={`inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9.5px] font-bold tabular-nums ${
-        good ? 'bg-[#EBF5EE] text-[#1E7E34]' : 'bg-[#FFECEF] text-[#D70015]'
+        good ? 'bg-[#EBF4EE] text-[#2D6A4E]' : 'bg-[#FAECE9] text-[#B84B44]'
       }`}
     >
       {positive ? <TrendingUp className="h-2.5 w-2.5" /> : <TrendingDown className="h-2.5 w-2.5" />}
@@ -69,8 +69,8 @@ const DeltaBadge: React.FC<{ kpi: PeriodKpi; lowerIsBetter?: boolean }> = ({
 };
 
 const TOOLTIP_STYLE = {
-  backgroundColor: '#1C1C1E',
-  border: '1px solid #D1D1D6',
+  backgroundColor: '#1E2623',
+  border: '1px solid #D3CEC2',
   borderRadius: '10px',
   color: '#FFFFFF',
   fontSize: '11px',
@@ -85,11 +85,11 @@ type VolumeMetricKey =
   | 'screenMinAvg';
 
 const VOLUME_METRICS: { key: VolumeMetricKey; label: string; unit: string; color: string }[] = [
-  { key: 'tonnageKg', label: 'Tonaj', unit: 'kg', color: '#FA114F' },
-  { key: 'pages', label: 'Pagini', unit: 'pag', color: '#007AFF' },
-  { key: 'deepWorkHours', label: 'Lucru', unit: 'h', color: '#FF9500' },
-  { key: 'waterL', label: 'Apă', unit: 'L', color: '#32ADE6' },
-  { key: 'stepsAvg', label: 'Pași', unit: 'pași', color: '#248A3D' },
+  { key: 'tonnageKg', label: 'Tonaj', unit: 'kg', color: '#C96E5B' },
+  { key: 'pages', label: 'Pagini', unit: 'pag', color: '#3B7A69' },
+  { key: 'deepWorkHours', label: 'Lucru', unit: 'h', color: '#C78A42' },
+  { key: 'waterL', label: 'Apă', unit: 'L', color: '#4C8FA6' },
+  { key: 'stepsAvg', label: 'Pași', unit: 'pași', color: '#2D6A4E' },
   { key: 'screenMinAvg', label: 'Telefon', unit: 'min', color: '#8A4E62' },
 ];
 
@@ -103,13 +103,13 @@ type HealthLineKey =
   | 'sleepHours';
 
 const HEALTH_LINES: { key: HealthLineKey; label: string; color: string }[] = [
-  { key: 'energyScore', label: 'Energie', color: '#FF9500' },
-  { key: 'moodScore', label: 'Moral', color: '#248A3D' },
+  { key: 'energyScore', label: 'Energie', color: '#C78A42' },
+  { key: 'moodScore', label: 'Moral', color: '#2D6A4E' },
   { key: 'stressScore', label: 'Stres', color: '#A63A2B' },
-  { key: 'backPainScore', label: 'Durere Spate', color: '#FF9500' },
-  { key: 'kneeComfortScore', label: 'Genunchi', color: '#007AFF' },
+  { key: 'backPainScore', label: 'Durere Spate', color: '#C78A42' },
+  { key: 'kneeComfortScore', label: 'Genunchi', color: '#3B7A69' },
   { key: 'digestionScore', label: 'Digestie', color: '#6E8F43' },
-  { key: 'sleepHours', label: 'Somn (h)', color: '#5856D6' },
+  { key: 'sleepHours', label: 'Somn (h)', color: '#6F6AA6' },
 ];
 
 export const StatsDashboardView: React.FC = () => {
@@ -181,18 +181,18 @@ export const StatsDashboardView: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Period Selector + Real/Demo Mode Bar */}
-      <div className="space-y-2 rounded-2xl border border-[#E5E5EA] bg-[#F2F2F7] p-3">
+      <div className="space-y-2 rounded-2xl border border-[#E4DFD4] bg-[#EFECE4] p-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-[#1C1C1E]">
-            <BarChart3 className="h-4 w-4 text-[#FF9500]" />
+          <div className="flex items-center gap-1.5 text-xs font-bold text-[#1E2623]">
+            <BarChart3 className="h-4 w-4 text-[#C78A42]" />
             <span>Statistici & Evoluție</span>
           </div>
-          <div className="flex items-center gap-1 rounded-xl bg-[#E5E5EA] p-0.5 text-[10px] font-bold">
+          <div className="flex items-center gap-1 rounded-xl bg-[#E4DFD4] p-0.5 text-[10px] font-bold">
             <button
               type="button"
               onClick={() => setUseDemo(false)}
               className={`rounded-lg px-2 py-1 transition ${
-                !useDemo ? 'bg-[#1C1C1E] text-[#FFFFFF]' : 'text-[#6E6E73]'
+                !useDemo ? 'bg-[#1E2925] text-[#FFFFFF]' : 'text-[#606B66]'
               }`}
             >
               Date Reale
@@ -201,7 +201,7 @@ export const StatsDashboardView: React.FC = () => {
               type="button"
               onClick={() => setUseDemo(true)}
               className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 transition ${
-                useDemo ? 'bg-[#FF9500] text-white' : 'text-[#6E6E73]'
+                useDemo ? 'bg-[#C78A42] text-white' : 'text-[#606B66]'
               }`}
             >
               <Sparkles className="h-3 w-3" /> Demo 60z
@@ -209,7 +209,7 @@ export const StatsDashboardView: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-4 gap-1 rounded-xl bg-[#E5E5EA] p-1">
+        <div className="grid grid-cols-4 gap-1 rounded-xl bg-[#E4DFD4] p-1">
           {(
             [
               { id: '7d', label: 'Săpt. (7z)' },
@@ -223,7 +223,7 @@ export const StatsDashboardView: React.FC = () => {
               type="button"
               onClick={() => setPeriod(p.id)}
               className={`rounded-lg px-2 py-1.5 text-[11px] font-bold transition ${
-                period === p.id ? 'bg-[#007AFF] text-white shadow-xs' : 'text-[#6E6E73] hover:bg-[#D1D1D6]'
+                period === p.id ? 'bg-[#3B7A69] text-white shadow-xs' : 'text-[#606B66] hover:bg-[#D3CEC2]'
               }`}
             >
               {p.label}
@@ -231,7 +231,7 @@ export const StatsDashboardView: React.FC = () => {
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-1 text-[10.5px] text-[#6E6E73]">
+        <div className="flex flex-wrap items-center justify-between gap-1 text-[10.5px] text-[#606B66]">
           <span>{periodLabel}</span>
           <span className="font-bold tabular-nums">
             {report.startDate} → {report.endDate}
@@ -239,14 +239,14 @@ export const StatsDashboardView: React.FC = () => {
         </div>
 
         {!useDemo && realDaysCount < 3 && (
-          <div className="flex items-center justify-between gap-2 rounded-xl border border-[#FF9500]/30 bg-[#FFF4E5] px-3 py-2 text-[11px] text-[#B25000]">
+          <div className="flex items-center justify-between gap-2 rounded-xl border border-[#C78A42]/30 bg-[#FAF1E4] px-3 py-2 text-[11px] text-[#8D5C21]">
             <span>
               Ești la început ({realDaysCount} {realDaysCount === 1 ? 'zi' : 'zile'} înregistrate). Pe măsură ce bifezi zilnic, toate graficele se umplu automat!
             </span>
             <button
               type="button"
               onClick={() => setUseDemo(true)}
-              className="shrink-0 rounded-lg bg-[#FF9500] px-2.5 py-1 text-[10px] font-bold text-white hover:bg-[#C86D00]"
+              className="shrink-0 rounded-lg bg-[#C78A42] px-2.5 py-1 text-[10px] font-bold text-white hover:bg-[#8D5C21]"
             >
               Vezi Demo 60z
             </button>
@@ -255,25 +255,25 @@ export const StatsDashboardView: React.FC = () => {
       </div>
 
       {/* 1. PERSONAL PERFORMANCE CARD + 6-AXIS RADAR CHART */}
-      <div className="rounded-[24px] border border-white/10 bg-gradient-to-br from-[#1C1C1E] via-[#242429] to-[#16161A] p-4 text-[#FFFFFF] shadow-md">
+      <div className="rounded-[24px] border border-white/10 bg-gradient-to-br from-[#1E2623] via-[#242429] to-[#16161A] p-4 text-[#FFFFFF] shadow-md">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
-            <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#64D2FF]">
+            <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#74B9CF]">
               <Shield className="h-3.5 w-3.5" /> Scor Personal · 6 Piloni
             </div>
             <h3 className="mt-0.5 font-display text-base font-bold text-[#FFFFFF]">
               {activeState.profile.displayName} — {report.characterRank}
             </h3>
-            <div className="mt-0.5 text-[11px] text-[#AEAEB2]">
+            <div className="mt-0.5 text-[11px] text-[#9BA6A0]">
               Streak {activeCity.currentStreak}z ·{' '}
               {report.kpis.totalXpPeriod.current.toLocaleString('ro-RO')} XP în perioadă
             </div>
           </div>
           <div className="rounded-xl border border-white/15 bg-white/8 px-3 py-1.5 text-right tabular-nums">
-            <div className="text-[9px] font-bold uppercase tracking-wider text-[#AEAEB2]">Indice Total</div>
-            <div className="font-display text-lg font-extrabold text-[#64D2FF]">
+            <div className="text-[9px] font-bold uppercase tracking-wider text-[#9BA6A0]">Indice Total</div>
+            <div className="font-display text-lg font-extrabold text-[#74B9CF]">
               {report.powerScore}
-              <span className="text-xs font-normal text-[#AEAEB2]">/600</span>
+              <span className="text-xs font-normal text-[#9BA6A0]">/600</span>
             </div>
           </div>
         </div>
@@ -304,7 +304,7 @@ export const StatsDashboardView: React.FC = () => {
               <div key={attr.key} className="space-y-0.5">
                 <div className="flex items-center justify-between text-[11px]">
                   <span className="font-bold text-[#FFF2D9]">
-                    <span className="mr-1 rounded bg-white/10 px-1 py-0.5 text-[9px] text-[#FF9500]">
+                    <span className="mr-1 rounded bg-white/10 px-1 py-0.5 text-[9px] text-[#C78A42]">
                       {attr.key}
                     </span>
                     {attr.label}
@@ -326,124 +326,124 @@ export const StatsDashboardView: React.FC = () => {
 
       {/* 2. 8 PERIOD-OVER-PERIOD KPI SCORECARDS (WEEK / MONTH DELTAS) */}
       <div className="grid grid-cols-2 gap-2">
-        <div className="rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3">
+        <div className="rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] p-3">
           <div className="flex items-center justify-between">
-            <span className="flex items-center gap-1 text-[10px] font-bold uppercase text-[#6E6E73]">
-              <Flame className="h-3.5 w-3.5 text-[#FF9500]" /> Disciplină
+            <span className="flex items-center gap-1 text-[10px] font-bold uppercase text-[#606B66]">
+              <Flame className="h-3.5 w-3.5 text-[#C78A42]" /> Disciplină
             </span>
             <DeltaBadge kpi={report.kpis.habitsPct} />
           </div>
-          <div className="mt-1 font-display text-lg font-bold text-[#1C1C1E] tabular-nums">
+          <div className="mt-1 font-display text-lg font-bold text-[#1E2623] tabular-nums">
             {report.kpis.habitsPct.current}%
           </div>
-          <div className="text-[10px] text-[#6E6E73] tabular-nums">
+          <div className="text-[10px] text-[#606B66] tabular-nums">
             {report.kpis.successfulDays.current} zile câștigate (ant. {report.kpis.successfulDays.previous})
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3">
+        <div className="rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] p-3">
           <div className="flex items-center justify-between">
-            <span className="flex items-center gap-1 text-[10px] font-bold uppercase text-[#6E6E73]">
-              <Dumbbell className="h-3.5 w-3.5 text-[#FA114F]" /> Sală & Tonaj
+            <span className="flex items-center gap-1 text-[10px] font-bold uppercase text-[#606B66]">
+              <Dumbbell className="h-3.5 w-3.5 text-[#C96E5B]" /> Sală & Tonaj
             </span>
             <DeltaBadge kpi={report.kpis.tonnageKg} />
           </div>
-          <div className="mt-1 font-display text-lg font-bold text-[#1C1C1E] tabular-nums">
+          <div className="mt-1 font-display text-lg font-bold text-[#1E2623] tabular-nums">
             {report.kpis.tonnageKg.current >= 1000
               ? `${(report.kpis.tonnageKg.current / 1000).toFixed(1)} t`
               : `${report.kpis.tonnageKg.current} kg`}
           </div>
-          <div className="text-[10px] text-[#6E6E73] tabular-nums">
+          <div className="text-[10px] text-[#606B66] tabular-nums">
             {report.kpis.workoutsCount.current} antrenamente (ant. {report.kpis.workoutsCount.previous})
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3">
+        <div className="rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] p-3">
           <div className="flex items-center justify-between">
-            <span className="flex items-center gap-1 text-[10px] font-bold uppercase text-[#6E6E73]">
-              <BookOpen className="h-3.5 w-3.5 text-[#007AFF]" /> Lectură
+            <span className="flex items-center gap-1 text-[10px] font-bold uppercase text-[#606B66]">
+              <BookOpen className="h-3.5 w-3.5 text-[#3B7A69]" /> Lectură
             </span>
             <DeltaBadge kpi={report.kpis.pagesRead} />
           </div>
-          <div className="mt-1 font-display text-lg font-bold text-[#1C1C1E] tabular-nums">
+          <div className="mt-1 font-display text-lg font-bold text-[#1E2623] tabular-nums">
             {report.kpis.pagesRead.current} pag
           </div>
-          <div className="text-[10px] text-[#6E6E73] tabular-nums">
+          <div className="text-[10px] text-[#606B66] tabular-nums">
             {report.kpis.readingSpeedPph > 0
               ? `Viteză ~${report.kpis.readingSpeedPph} pag/oră`
               : `Ant.: ${report.kpis.pagesRead.previous} pag`}
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3">
+        <div className="rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] p-3">
           <div className="flex items-center justify-between">
-            <span className="flex items-center gap-1 text-[10px] font-bold uppercase text-[#6E6E73]">
-              <Clock className="h-3.5 w-3.5 text-[#FF9500]" /> Ore Lucru
+            <span className="flex items-center gap-1 text-[10px] font-bold uppercase text-[#606B66]">
+              <Clock className="h-3.5 w-3.5 text-[#C78A42]" /> Ore Lucru
             </span>
             <DeltaBadge kpi={report.kpis.deepWorkHours} />
           </div>
-          <div className="mt-1 font-display text-lg font-bold text-[#1C1C1E] tabular-nums">
+          <div className="mt-1 font-display text-lg font-bold text-[#1E2623] tabular-nums">
             {report.kpis.deepWorkHours.current} h
           </div>
-          <div className="text-[10px] text-[#6E6E73] tabular-nums">
+          <div className="text-[10px] text-[#606B66] tabular-nums">
             Ant.: {report.kpis.deepWorkHours.previous} h focus real
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3">
+        <div className="rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] p-3">
           <div className="flex items-center justify-between">
-            <span className="flex items-center gap-1 text-[10px] font-bold uppercase text-[#6E6E73]">
-              <Droplets className="h-3.5 w-3.5 text-[#32ADE6]" /> Hidratare
+            <span className="flex items-center gap-1 text-[10px] font-bold uppercase text-[#606B66]">
+              <Droplets className="h-3.5 w-3.5 text-[#4C8FA6]" /> Hidratare
             </span>
             <DeltaBadge kpi={report.kpis.waterTotalL} />
           </div>
-          <div className="mt-1 font-display text-lg font-bold text-[#1C1C1E] tabular-nums">
+          <div className="mt-1 font-display text-lg font-bold text-[#1E2623] tabular-nums">
             {report.kpis.waterTotalL.current} L
           </div>
-          <div className="text-[10px] text-[#6E6E73] tabular-nums">
+          <div className="text-[10px] text-[#606B66] tabular-nums">
             Medie {report.kpis.waterAvgL.current} L/zi
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3">
+        <div className="rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] p-3">
           <div className="flex items-center justify-between">
-            <span className="flex items-center gap-1 text-[10px] font-bold uppercase text-[#6E6E73]">
-              <Moon className="h-3.5 w-3.5 text-[#5856D6]" /> Somn Mediu
+            <span className="flex items-center gap-1 text-[10px] font-bold uppercase text-[#606B66]">
+              <Moon className="h-3.5 w-3.5 text-[#6F6AA6]" /> Somn Mediu
             </span>
             <DeltaBadge kpi={report.kpis.avgSleepHours} />
           </div>
-          <div className="mt-1 font-display text-lg font-bold text-[#1C1C1E] tabular-nums">
+          <div className="mt-1 font-display text-lg font-bold text-[#1E2623] tabular-nums">
             {report.kpis.avgSleepHours.current > 0 ? `${report.kpis.avgSleepHours.current} h` : '—'}
           </div>
-          <div className="text-[10px] text-[#6E6E73] tabular-nums">Țintă: 8.0 h / noapte</div>
+          <div className="text-[10px] text-[#606B66] tabular-nums">Țintă: 8.0 h / noapte</div>
         </div>
 
-        <div className="rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3">
+        <div className="rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] p-3">
           <div className="flex items-center justify-between">
-            <span className="flex items-center gap-1 text-[10px] font-bold uppercase text-[#6E6E73]">
-              <Database className="h-3.5 w-3.5 text-[#248A3D]" /> Telemetrie
+            <span className="flex items-center gap-1 text-[10px] font-bold uppercase text-[#606B66]">
+              <Database className="h-3.5 w-3.5 text-[#2D6A4E]" /> Telemetrie
             </span>
             <DeltaBadge kpi={report.kpis.totalXpPeriod} />
           </div>
-          <div className="mt-1 font-display text-lg font-bold text-[#1C1C1E] tabular-nums">
+          <div className="mt-1 font-display text-lg font-bold text-[#1E2623] tabular-nums">
             {report.kpis.totalEventsCount.current} acțiuni
           </div>
-          <div className="text-[10px] text-[#6E6E73] tabular-nums">
+          <div className="text-[10px] text-[#606B66] tabular-nums">
             +{report.kpis.totalXpPeriod.current.toLocaleString('ro-RO')} XP acumulat
           </div>
         </div>
       </div>
 
       {/* 3. CHART 1: DAILY DISCIPLINE & XP CURVE */}
-      <div className="rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3.5">
+      <div className="rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] p-3.5">
         <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-          <div className="text-xs font-bold text-[#1C1C1E]">Evoluție Zilnică (Disciplină & XP)</div>
-          <div className="flex gap-1 rounded-lg bg-[#EBEBF0] p-0.5 text-[10px] font-bold">
+          <div className="text-xs font-bold text-[#1E2623]">Evoluție Zilnică (Disciplină & XP)</div>
+          <div className="flex gap-1 rounded-lg bg-[#E4DFD4] p-0.5 text-[10px] font-bold">
             <button
               type="button"
               onClick={() => setDisciplineChartMode('habitsPct')}
               className={`rounded-md px-2 py-0.5 ${
-                disciplineChartMode === 'habitsPct' ? 'bg-[#248A3D] text-white' : 'text-[#6E6E73]'
+                disciplineChartMode === 'habitsPct' ? 'bg-[#2D6A4E] text-white' : 'text-[#606B66]'
               }`}
             >
               Obiceiuri %
@@ -452,7 +452,7 @@ export const StatsDashboardView: React.FC = () => {
               type="button"
               onClick={() => setDisciplineChartMode('xpEarned')}
               className={`rounded-md px-2 py-0.5 ${
-                disciplineChartMode === 'xpEarned' ? 'bg-[#FF9500] text-white' : 'text-[#6E6E73]'
+                disciplineChartMode === 'xpEarned' ? 'bg-[#C78A42] text-white' : 'text-[#606B66]'
               }`}
             >
               XP Zilnic
@@ -466,21 +466,21 @@ export const StatsDashboardView: React.FC = () => {
                 <linearGradient id="statsDiscFill" x1="0" y1="0" x2="0" y2="1">
                   <stop
                     offset="5%"
-                    stopColor={disciplineChartMode === 'habitsPct' ? '#248A3D' : '#FF9500'}
+                    stopColor={disciplineChartMode === 'habitsPct' ? '#2D6A4E' : '#C78A42'}
                     stopOpacity={0.42}
                   />
                   <stop
                     offset="95%"
-                    stopColor={disciplineChartMode === 'habitsPct' ? '#248A3D' : '#FF9500'}
+                    stopColor={disciplineChartMode === 'habitsPct' ? '#2D6A4E' : '#C78A42'}
                     stopOpacity={0.02}
                   />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#E5E5EA" />
-              <XAxis dataKey="shortLabel" tick={{ fontSize: 10, fill: '#6E6E73' }} minTickGap={16} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E4DFD4" />
+              <XAxis dataKey="shortLabel" tick={{ fontSize: 10, fill: '#606B66' }} minTickGap={16} />
               <YAxis
                 domain={disciplineChartMode === 'habitsPct' ? [0, 100] : [0, 'auto']}
-                tick={{ fontSize: 10, fill: '#6E6E73' }}
+                tick={{ fontSize: 10, fill: '#606B66' }}
                 width={32}
               />
               <Tooltip contentStyle={TOOLTIP_STYLE} />
@@ -488,7 +488,7 @@ export const StatsDashboardView: React.FC = () => {
                 type="monotone"
                 dataKey={disciplineChartMode}
                 name={disciplineChartMode === 'habitsPct' ? 'Obiceiuri (%)' : 'XP Câștigat'}
-                stroke={disciplineChartMode === 'habitsPct' ? '#248A3D' : '#FF9500'}
+                stroke={disciplineChartMode === 'habitsPct' ? '#2D6A4E' : '#C78A42'}
                 strokeWidth={2.2}
                 fill="url(#statsDiscFill)"
               />
@@ -498,17 +498,17 @@ export const StatsDashboardView: React.FC = () => {
       </div>
 
       {/* 3B. NUTRITION & MACROS ANALYTICS (AUTO-FILLED FROM TICKED MEALS!) */}
-      <div className="space-y-2.5 rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3.5">
+      <div className="space-y-2.5 rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] p-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-[#1C1C1E]">
-            <Utensils className="h-4 w-4 text-[#248A3D]" /> Nutriție & Macro-uri (Medie / zi · 1 pers.)
+          <div className="flex items-center gap-1.5 text-xs font-bold text-[#1E2623]">
+            <Utensils className="h-4 w-4 text-[#2D6A4E]" /> Nutriție & Macro-uri (Medie / zi · 1 pers.)
           </div>
-          <div className="flex gap-1 rounded-lg bg-[#EBEBF0] p-0.5 text-[10px] font-bold">
+          <div className="flex gap-1 rounded-lg bg-[#E4DFD4] p-0.5 text-[10px] font-bold">
             <button
               type="button"
               onClick={() => setNutritionChartMode('kcal')}
               className={`rounded-md px-2 py-0.5 ${
-                nutritionChartMode === 'kcal' ? 'bg-[#FF9500] text-white' : 'text-[#6E6E73]'
+                nutritionChartMode === 'kcal' ? 'bg-[#C78A42] text-white' : 'text-[#606B66]'
               }`}
             >
               Calorii (kcal)
@@ -517,7 +517,7 @@ export const StatsDashboardView: React.FC = () => {
               type="button"
               onClick={() => setNutritionChartMode('macros')}
               className={`rounded-md px-2 py-0.5 ${
-                nutritionChartMode === 'macros' ? 'bg-[#248A3D] text-white' : 'text-[#6E6E73]'
+                nutritionChartMode === 'macros' ? 'bg-[#2D6A4E] text-white' : 'text-[#606B66]'
               }`}
             >
               Macro-uri (g)
@@ -527,44 +527,44 @@ export const StatsDashboardView: React.FC = () => {
 
         {/* 6 Nutrition Macro Averages with Period-over-Period Deltas */}
         <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-6">
-          <div className="rounded-xl bg-[#F2F2F7] p-2 text-center">
-            <div className="text-[9.5px] font-bold text-[#6E6E73]">Calorii</div>
-            <div className="font-display text-sm font-bold text-[#1C1C1E] tabular-nums">
+          <div className="rounded-xl bg-[#EFECE4] p-2 text-center">
+            <div className="text-[9.5px] font-bold text-[#606B66]">Calorii</div>
+            <div className="font-display text-sm font-bold text-[#1E2623] tabular-nums">
               {report.kpis.avgCaloriesKcal.current > 0
                 ? `${report.kpis.avgCaloriesKcal.current}`
                 : '—'}
             </div>
             <DeltaBadge kpi={report.kpis.avgCaloriesKcal} />
           </div>
-          <div className="rounded-xl bg-[#EBF5EE] p-2 text-center">
+          <div className="rounded-xl bg-[#EBF4EE] p-2 text-center">
             <div className="text-[9.5px] font-bold text-[#2E543B]">Proteină</div>
             <div className="font-display text-sm font-bold text-[#244A31] tabular-nums">
               {report.kpis.avgProteinG.current > 0 ? `${report.kpis.avgProteinG.current}g` : '—'}
             </div>
             <DeltaBadge kpi={report.kpis.avgProteinG} />
           </div>
-          <div className="rounded-xl bg-[#F2F2F7] p-2 text-center">
-            <div className="text-[9.5px] font-bold text-[#6E6E73]">Carbs</div>
-            <div className="font-display text-sm font-bold text-[#1C1C1E] tabular-nums">
+          <div className="rounded-xl bg-[#EFECE4] p-2 text-center">
+            <div className="text-[9.5px] font-bold text-[#606B66]">Carbs</div>
+            <div className="font-display text-sm font-bold text-[#1E2623] tabular-nums">
               {report.kpis.avgCarbsG.current > 0 ? `${report.kpis.avgCarbsG.current}g` : '—'}
             </div>
             <DeltaBadge kpi={report.kpis.avgCarbsG} />
           </div>
-          <div className="rounded-xl bg-[#F2F2F7] p-2 text-center">
-            <div className="text-[9.5px] font-bold text-[#6E6E73]">Grăsimi</div>
-            <div className="font-display text-sm font-bold text-[#1C1C1E] tabular-nums">
+          <div className="rounded-xl bg-[#EFECE4] p-2 text-center">
+            <div className="text-[9.5px] font-bold text-[#606B66]">Grăsimi</div>
+            <div className="font-display text-sm font-bold text-[#1E2623] tabular-nums">
               {report.kpis.avgFatG.current > 0 ? `${report.kpis.avgFatG.current}g` : '—'}
             </div>
             <DeltaBadge kpi={report.kpis.avgFatG} />
           </div>
-          <div className="rounded-xl bg-[#FFECEF] p-2 text-center">
-            <div className="text-[9.5px] font-bold text-[#D70040]">Saturate (↓)</div>
-            <div className="font-display text-sm font-bold text-[#D70040] tabular-nums">
+          <div className="rounded-xl bg-[#FAECE9] p-2 text-center">
+            <div className="text-[9.5px] font-bold text-[#B55C4B]">Saturate (↓)</div>
+            <div className="font-display text-sm font-bold text-[#B55C4B] tabular-nums">
               {report.kpis.avgSatFatG.current > 0 ? `${report.kpis.avgSatFatG.current}g` : '—'}
             </div>
             <DeltaBadge kpi={report.kpis.avgSatFatG} lowerIsBetter />
           </div>
-          <div className="rounded-xl bg-[#EBF5EE] p-2 text-center">
+          <div className="rounded-xl bg-[#EBF4EE] p-2 text-center">
             <div className="text-[9.5px] font-bold text-[#2E543B]">Fibre (↑)</div>
             <div className="font-display text-sm font-bold text-[#244A31] tabular-nums">
               {report.kpis.avgFiberG.current > 0 ? `${report.kpis.avgFiberG.current}g` : '—'}
@@ -580,19 +580,19 @@ export const StatsDashboardView: React.FC = () => {
                 <AreaChart data={report.dailySeries}>
                   <defs>
                     <linearGradient id="statsKcalFill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#FF9500" stopOpacity={0.42} />
-                      <stop offset="95%" stopColor="#FF9500" stopOpacity={0.03} />
+                      <stop offset="5%" stopColor="#C78A42" stopOpacity={0.42} />
+                      <stop offset="95%" stopColor="#C78A42" stopOpacity={0.03} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E5EA" />
-                  <XAxis dataKey="shortLabel" tick={{ fontSize: 10, fill: '#6E6E73' }} minTickGap={16} />
-                  <YAxis domain={[0, 'auto']} tick={{ fontSize: 10, fill: '#6E6E73' }} width={38} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E4DFD4" />
+                  <XAxis dataKey="shortLabel" tick={{ fontSize: 10, fill: '#606B66' }} minTickGap={16} />
+                  <YAxis domain={[0, 'auto']} tick={{ fontSize: 10, fill: '#606B66' }} width={38} />
                   <Tooltip contentStyle={TOOLTIP_STYLE} />
                   <Area
                     type="monotone"
                     dataKey="caloriesEst"
                     name="Calorii (kcal)"
-                    stroke="#FF9500"
+                    stroke="#C78A42"
                     strokeWidth={2.2}
                     fill="url(#statsKcalFill)"
                     connectNulls
@@ -600,13 +600,13 @@ export const StatsDashboardView: React.FC = () => {
                 </AreaChart>
               ) : (
                 <LineChart data={report.dailySeries}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E5EA" />
-                  <XAxis dataKey="shortLabel" tick={{ fontSize: 10, fill: '#6E6E73' }} minTickGap={16} />
-                  <YAxis domain={[0, 'auto']} tick={{ fontSize: 10, fill: '#6E6E73' }} width={34} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E4DFD4" />
+                  <XAxis dataKey="shortLabel" tick={{ fontSize: 10, fill: '#606B66' }} minTickGap={16} />
+                  <YAxis domain={[0, 'auto']} tick={{ fontSize: 10, fill: '#606B66' }} width={34} />
                   <Tooltip contentStyle={TOOLTIP_STYLE} />
-                  <Line type="monotone" dataKey="proteinGrams" name="Proteină (g)" stroke="#248A3D" strokeWidth={2.2} dot={report.dailySeries.length <= 14} connectNulls />
-                  <Line type="monotone" dataKey="carbsGrams" name="Carbs (g)" stroke="#FF9500" strokeWidth={2} dot={report.dailySeries.length <= 14} connectNulls />
-                  <Line type="monotone" dataKey="fatGrams" name="Grăsimi (g)" stroke="#007AFF" strokeWidth={1.8} dot={report.dailySeries.length <= 14} connectNulls />
+                  <Line type="monotone" dataKey="proteinGrams" name="Proteină (g)" stroke="#2D6A4E" strokeWidth={2.2} dot={report.dailySeries.length <= 14} connectNulls />
+                  <Line type="monotone" dataKey="carbsGrams" name="Carbs (g)" stroke="#C78A42" strokeWidth={2} dot={report.dailySeries.length <= 14} connectNulls />
+                  <Line type="monotone" dataKey="fatGrams" name="Grăsimi (g)" stroke="#3B7A69" strokeWidth={1.8} dot={report.dailySeries.length <= 14} connectNulls />
                   <Line type="monotone" dataKey="saturatedFatGrams" name="Saturate (g)" stroke="#B23A22" strokeWidth={2} dot={report.dailySeries.length <= 14} connectNulls />
                   <Line type="monotone" dataKey="fiberGrams" name="Fibre (g)" stroke="#5E8C43" strokeWidth={1.8} dot={report.dailySeries.length <= 14} connectNulls />
                 </LineChart>
@@ -614,7 +614,7 @@ export const StatsDashboardView: React.FC = () => {
             </ResponsiveContainer>
           </div>
         ) : (
-          <div className="rounded-xl border border-dashed border-[#D1D1D6] bg-[#F2F2F7] p-4 text-center text-xs text-[#6E6E73]">
+          <div className="rounded-xl border border-dashed border-[#D3CEC2] bg-[#EFECE4] p-4 text-center text-xs text-[#606B66]">
             Bifează mesele zilnice în <strong>Meniu (Nutriție)</strong> — fiecare masă
             înregistrează automat caloriile, proteina, carbohidrații, grăsimile, saturatele și
             fibrele pentru graficele de aici!
@@ -623,41 +623,41 @@ export const StatsDashboardView: React.FC = () => {
       </div>
 
       {/* 4. CHART 2: HEALTH, BACK PAIN, KNEE, DIGESTION, STRESS & SCREEN TIME */}
-      <div className="space-y-2.5 rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3.5">
+      <div className="space-y-2.5 rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] p-3.5">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-[#1C1C1E]">
-            <HeartPulse className="h-4 w-4 text-[#FA114F]" /> Sănătate, Spate, Genunchi & Stare Mentală
+          <div className="flex items-center gap-1.5 text-xs font-bold text-[#1E2623]">
+            <HeartPulse className="h-4 w-4 text-[#C96E5B]" /> Sănătate, Spate, Genunchi & Stare Mentală
           </div>
         </div>
 
         {/* 4 Key Quantified-Self Wellness Averages */}
         <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
-          <div className="rounded-xl bg-[#F2F2F7] p-2 text-center">
-            <div className="text-[9.5px] font-bold text-[#6E6E73]">Durere Spate (↓)</div>
-            <div className="font-display text-sm font-bold text-[#1C1C1E] tabular-nums">
+          <div className="rounded-xl bg-[#EFECE4] p-2 text-center">
+            <div className="text-[9.5px] font-bold text-[#606B66]">Durere Spate (↓)</div>
+            <div className="font-display text-sm font-bold text-[#1E2623] tabular-nums">
               {report.kpis.avgBackPain.current > 0 || hasHealthData
                 ? `${report.kpis.avgBackPain.current}/10`
                 : '—'}
             </div>
             <DeltaBadge kpi={report.kpis.avgBackPain} lowerIsBetter />
           </div>
-          <div className="rounded-xl bg-[#F2F2F7] p-2 text-center">
-            <div className="text-[9.5px] font-bold text-[#6E6E73]">Genunchi (↑)</div>
-            <div className="font-display text-sm font-bold text-[#1C1C1E] tabular-nums">
+          <div className="rounded-xl bg-[#EFECE4] p-2 text-center">
+            <div className="text-[9.5px] font-bold text-[#606B66]">Genunchi (↑)</div>
+            <div className="font-display text-sm font-bold text-[#1E2623] tabular-nums">
               {report.kpis.avgKneeComfort.current > 0 ? `${report.kpis.avgKneeComfort.current}/10` : '—'}
             </div>
             <DeltaBadge kpi={report.kpis.avgKneeComfort} />
           </div>
-          <div className="rounded-xl bg-[#F2F2F7] p-2 text-center">
-            <div className="text-[9.5px] font-bold text-[#6E6E73]">Digestie (↑)</div>
-            <div className="font-display text-sm font-bold text-[#1C1C1E] tabular-nums">
+          <div className="rounded-xl bg-[#EFECE4] p-2 text-center">
+            <div className="text-[9.5px] font-bold text-[#606B66]">Digestie (↑)</div>
+            <div className="font-display text-sm font-bold text-[#1E2623] tabular-nums">
               {report.kpis.avgDigestion.current > 0 ? `${report.kpis.avgDigestion.current}/10` : '—'}
             </div>
             <DeltaBadge kpi={report.kpis.avgDigestion} />
           </div>
-          <div className="rounded-xl bg-[#F2F2F7] p-2 text-center">
-            <div className="text-[9.5px] font-bold text-[#6E6E73]">Telefon/zi (↓)</div>
-            <div className="font-display text-sm font-bold text-[#1C1C1E] tabular-nums">
+          <div className="rounded-xl bg-[#EFECE4] p-2 text-center">
+            <div className="text-[9.5px] font-bold text-[#606B66]">Telefon/zi (↓)</div>
+            <div className="font-display text-sm font-bold text-[#1E2623] tabular-nums">
               {report.kpis.avgScreenMin.current > 0 ? `${report.kpis.avgScreenMin.current}m` : '—'}
             </div>
             <DeltaBadge kpi={report.kpis.avgScreenMin} lowerIsBetter />
@@ -675,7 +675,7 @@ export const StatsDashboardView: React.FC = () => {
                 onClick={() => toggleHealthLine(hl.key)}
                 style={on ? { backgroundColor: hl.color, color: '#fff' } : undefined}
                 className={`rounded-full px-2 py-0.5 text-[10px] font-bold transition ${
-                  on ? 'shadow-xs' : 'bg-[#E9DFC9] text-[#6E6E73] hover:bg-[#D1D1D6]'
+                  on ? 'shadow-xs' : 'bg-[#E9DFC9] text-[#606B66] hover:bg-[#D3CEC2]'
                 }`}
               >
                 {hl.label}
@@ -688,9 +688,9 @@ export const StatsDashboardView: React.FC = () => {
           <div className="h-48 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={report.dailySeries}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E5E5EA" />
-                <XAxis dataKey="shortLabel" tick={{ fontSize: 10, fill: '#6E6E73' }} minTickGap={16} />
-                <YAxis domain={[0, 10]} tick={{ fontSize: 10, fill: '#6E6E73' }} width={26} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E4DFD4" />
+                <XAxis dataKey="shortLabel" tick={{ fontSize: 10, fill: '#606B66' }} minTickGap={16} />
+                <YAxis domain={[0, 10]} tick={{ fontSize: 10, fill: '#606B66' }} width={26} />
                 <Tooltip contentStyle={TOOLTIP_STYLE} />
                 {HEALTH_LINES.filter((hl) => activeHealthLines.includes(hl.key)).map((hl) => (
                   <Line
@@ -708,19 +708,19 @@ export const StatsDashboardView: React.FC = () => {
             </ResponsiveContainer>
           </div>
         ) : (
-          <div className="rounded-xl border border-dashed border-[#D1D1D6] bg-[#F2F2F7] p-4 text-center text-xs text-[#6E6E73]">
+          <div className="rounded-xl border border-dashed border-[#D3CEC2] bg-[#EFECE4] p-4 text-center text-xs text-[#606B66]">
             Completează <strong>Cum te simți azi?</strong> (15 secunde) din tab-ul <strong>Azi</strong> ca să vezi aici graficele de energie, stres, durere spate, genunchi și digestie!
           </div>
         )}
       </div>
 
       {/* 5. CHART 3: GROUPED WEEKLY / MONTHLY VOLUME BARS */}
-      <div className="space-y-2.5 rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3.5">
+      <div className="space-y-2.5 rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] p-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="text-xs font-bold text-[#1C1C1E]">
+          <div className="text-xs font-bold text-[#1E2623]">
             Volum & Producție ({period === '7d' ? 'Zilnic' : period === '365d' ? 'Lunar' : 'Săptămânal'})
           </div>
-          <span className="text-[10px] font-semibold text-[#6E6E73]">
+          <span className="text-[10px] font-semibold text-[#606B66]">
             {activeVolMeta.label} ({activeVolMeta.unit})
           </span>
         </div>
@@ -733,7 +733,7 @@ export const StatsDashboardView: React.FC = () => {
               onClick={() => setVolumeMetric(m.key)}
               style={volumeMetric === m.key ? { backgroundColor: m.color, color: '#fff' } : undefined}
               className={`rounded-lg px-2 py-1 text-[10px] font-bold transition ${
-                volumeMetric === m.key ? 'shadow-xs' : 'bg-[#EBEBF0] text-[#6E6E73] hover:bg-[#D1D1D6]'
+                volumeMetric === m.key ? 'shadow-xs' : 'bg-[#E4DFD4] text-[#606B66] hover:bg-[#D3CEC2]'
               }`}
             >
               {m.label}
@@ -744,9 +744,9 @@ export const StatsDashboardView: React.FC = () => {
         <div className="h-44 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={report.volumeBuckets}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#E5E5EA" />
-              <XAxis dataKey="label" tick={{ fontSize: 9.5, fill: '#6E6E73' }} interval="preserveStartEnd" />
-              <YAxis tick={{ fontSize: 10, fill: '#6E6E73' }} width={36} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E4DFD4" />
+              <XAxis dataKey="label" tick={{ fontSize: 9.5, fill: '#606B66' }} interval="preserveStartEnd" />
+              <YAxis tick={{ fontSize: 10, fill: '#606B66' }} width={36} />
               <Tooltip contentStyle={TOOLTIP_STYLE} />
               <Bar
                 dataKey={activeVolMeta.key}
@@ -760,10 +760,10 @@ export const StatsDashboardView: React.FC = () => {
       </div>
 
       {/* 6. CHART 4: BODY RECOMPOSITION, MUSCLES & CLINICAL BIOMARKERS */}
-      <div className="space-y-2.5 rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3.5">
+      <div className="space-y-2.5 rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] p-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="text-xs font-bold text-[#1C1C1E]">Corp, Mușchi & Analize LDL</div>
-          <div className="flex gap-1 rounded-lg bg-[#EBEBF0] p-0.5 text-[10px] font-bold">
+          <div className="text-xs font-bold text-[#1E2623]">Corp, Mușchi & Analize LDL</div>
+          <div className="flex gap-1 rounded-lg bg-[#E4DFD4] p-0.5 text-[10px] font-bold">
             {(
               [
                 { id: 'weight', label: 'Kg & Talie' },
@@ -776,7 +776,7 @@ export const StatsDashboardView: React.FC = () => {
                 type="button"
                 onClick={() => setBodyChartMode(m.id)}
                 className={`rounded-md px-2 py-0.5 ${
-                  bodyChartMode === m.id ? 'bg-[#1C1C1E] text-[#FFF4DC]' : 'text-[#6E6E73]'
+                  bodyChartMode === m.id ? 'bg-[#1E2925] text-[#FFF4DC]' : 'text-[#606B66]'
                 }`}
               >
                 {m.label}
@@ -789,42 +789,42 @@ export const StatsDashboardView: React.FC = () => {
           <div className="h-44 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={report.bodySeries}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E5E5EA" />
-                <XAxis dataKey="shortDate" tick={{ fontSize: 10, fill: '#6E6E73' }} />
-                <YAxis domain={['auto', 'auto']} tick={{ fontSize: 10, fill: '#6E6E73' }} width={34} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E4DFD4" />
+                <XAxis dataKey="shortDate" tick={{ fontSize: 10, fill: '#606B66' }} />
+                <YAxis domain={['auto', 'auto']} tick={{ fontSize: 10, fill: '#606B66' }} width={34} />
                 <Tooltip contentStyle={TOOLTIP_STYLE} />
                 {bodyChartMode === 'weight' && (
-                  <Line type="monotone" dataKey="weightKg" name="Greutate (kg)" stroke="#248A3D" strokeWidth={2.4} dot={{ r: 3.5 }} connectNulls />
+                  <Line type="monotone" dataKey="weightKg" name="Greutate (kg)" stroke="#2D6A4E" strokeWidth={2.4} dot={{ r: 3.5 }} connectNulls />
                 )}
                 {bodyChartMode === 'weight' && (
-                  <Line type="monotone" dataKey="waistCm" name="Talie (cm)" stroke="#FF9500" strokeWidth={2} dot={{ r: 3 }} connectNulls />
+                  <Line type="monotone" dataKey="waistCm" name="Talie (cm)" stroke="#C78A42" strokeWidth={2} dot={{ r: 3 }} connectNulls />
                 )}
                 {bodyChartMode === 'weight' && (
-                  <Line type="monotone" dataKey="bodyFatPct" name="Grăsime (%)" stroke="#FA114F" strokeWidth={1.8} dot={{ r: 3 }} connectNulls />
+                  <Line type="monotone" dataKey="bodyFatPct" name="Grăsime (%)" stroke="#C96E5B" strokeWidth={1.8} dot={{ r: 3 }} connectNulls />
                 )}
                 {bodyChartMode === 'muscles' && (
-                  <Line type="monotone" dataKey="chestCm" name="Piept (cm)" stroke="#007AFF" strokeWidth={2.2} dot={{ r: 3.5 }} connectNulls />
+                  <Line type="monotone" dataKey="chestCm" name="Piept (cm)" stroke="#3B7A69" strokeWidth={2.2} dot={{ r: 3.5 }} connectNulls />
                 )}
                 {bodyChartMode === 'muscles' && (
-                  <Line type="monotone" dataKey="armCm" name="Braț (cm)" stroke="#FA114F" strokeWidth={2.2} dot={{ r: 3.5 }} connectNulls />
+                  <Line type="monotone" dataKey="armCm" name="Braț (cm)" stroke="#C96E5B" strokeWidth={2.2} dot={{ r: 3.5 }} connectNulls />
                 )}
                 {bodyChartMode === 'muscles' && (
-                  <Line type="monotone" dataKey="thighCm" name="Coapsă (cm)" stroke="#248A3D" strokeWidth={2} dot={{ r: 3 }} connectNulls />
+                  <Line type="monotone" dataKey="thighCm" name="Coapsă (cm)" stroke="#2D6A4E" strokeWidth={2} dot={{ r: 3 }} connectNulls />
                 )}
                 {bodyChartMode === 'labs' && (
                   <Line type="monotone" dataKey="ldlCholesterol" name="LDL (mg/dL)" stroke="#A63A2B" strokeWidth={2.4} dot={{ r: 4 }} connectNulls />
                 )}
                 {bodyChartMode === 'labs' && (
-                  <Line type="monotone" dataKey="restingHr" name="Puls repaus (bpm)" stroke="#007AFF" strokeWidth={2} dot={{ r: 3.5 }} connectNulls />
+                  <Line type="monotone" dataKey="restingHr" name="Puls repaus (bpm)" stroke="#3B7A69" strokeWidth={2} dot={{ r: 3.5 }} connectNulls />
                 )}
                 {bodyChartMode === 'labs' && (
-                  <Line type="monotone" dataKey="glucoseMgDl" name="Glicemie" stroke="#FF9500" strokeWidth={1.8} dot={{ r: 3 }} connectNulls />
+                  <Line type="monotone" dataKey="glucoseMgDl" name="Glicemie" stroke="#C78A42" strokeWidth={1.8} dot={{ r: 3 }} connectNulls />
                 )}
               </LineChart>
             </ResponsiveContainer>
           </div>
         ) : (
-          <div className="rounded-xl border border-dashed border-[#D1D1D6] bg-[#F2F2F7] p-4 text-center text-xs text-[#6E6E73]">
+          <div className="rounded-xl border border-dashed border-[#D3CEC2] bg-[#EFECE4] p-4 text-center text-xs text-[#606B66]">
             Adaugă cel puțin 2 măsurători în tab-ul <strong>Corp</strong> (la 14 zile) ca să apară curbele de slăbire, masă musculară și scădere LDL.
           </div>
         )}
@@ -832,8 +832,8 @@ export const StatsDashboardView: React.FC = () => {
 
       {/* 7. CHART 5: DAY-OF-WEEK RHYTHM & 24-HOUR CIRCADIAN ACTIVITY */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3.5">
-          <div className="mb-1 flex items-center justify-between text-xs font-bold text-[#1C1C1E]">
+        <div className="rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] p-3.5">
+          <div className="mb-1 flex items-center justify-between text-xs font-bold text-[#1E2623]">
             <span>Ritm Luni → Duminică</span>
             {report.bestWeekday && (
               <span className="rounded-full bg-[#E5EFE4] px-2 py-0.5 text-[10px] text-[#2D5E3C]">
@@ -844,17 +844,17 @@ export const StatsDashboardView: React.FC = () => {
           <div className="h-36 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={report.weekdayRhythm}>
-                <XAxis dataKey="label" tick={{ fontSize: 10, fill: '#6E6E73' }} />
-                <YAxis domain={[0, 100]} tick={{ fontSize: 9.5, fill: '#6E6E73' }} width={26} />
+                <XAxis dataKey="label" tick={{ fontSize: 10, fill: '#606B66' }} />
+                <YAxis domain={[0, 100]} tick={{ fontSize: 9.5, fill: '#606B66' }} width={26} />
                 <Tooltip contentStyle={TOOLTIP_STYLE} />
-                <Bar dataKey="avgHabitsPct" name="Obiceiuri (%)" fill="#007AFF" radius={[5, 5, 0, 0]} />
+                <Bar dataKey="avgHabitsPct" name="Obiceiuri (%)" fill="#3B7A69" radius={[5, 5, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3.5">
-          <div className="mb-1 flex items-center justify-between text-xs font-bold text-[#1C1C1E]">
+        <div className="rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] p-3.5">
+          <div className="mb-1 flex items-center justify-between text-xs font-bold text-[#1E2623]">
             <span>Harta Orelor Active (24h)</span>
             {report.peakHour !== null && (
               <span className="rounded-full bg-[#F5E7C6] px-2 py-0.5 text-[10px] text-[#875B1E]">
@@ -865,10 +865,10 @@ export const StatsDashboardView: React.FC = () => {
           <div className="h-36 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={report.hourlyActivity}>
-                <XAxis dataKey="label" tick={{ fontSize: 9, fill: '#6E6E73' }} interval={3} />
-                <YAxis tick={{ fontSize: 9.5, fill: '#6E6E73' }} width={24} allowDecimals={false} />
+                <XAxis dataKey="label" tick={{ fontSize: 9, fill: '#606B66' }} interval={3} />
+                <YAxis tick={{ fontSize: 9.5, fill: '#606B66' }} width={24} allowDecimals={false} />
                 <Tooltip contentStyle={TOOLTIP_STYLE} />
-                <Bar dataKey="events" name="Acțiuni înregistrate" fill="#FF9500" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="events" name="Acțiuni înregistrate" fill="#C78A42" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -876,16 +876,16 @@ export const StatsDashboardView: React.FC = () => {
       </div>
 
       {/* 8. 12-WEEK (84-DAY) GITHUB-STYLE CONSISTENCY HEATMAP */}
-      <div className="rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3.5">
-        <div className="mb-2 flex items-center justify-between text-xs font-bold text-[#1C1C1E]">
+      <div className="rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] p-3.5">
+        <div className="mb-2 flex items-center justify-between text-xs font-bold text-[#1E2623]">
           <span>Matricea de Consistență (Ultimele 12 Săptămâni)</span>
-          <div className="flex items-center gap-1 text-[9px] font-semibold text-[#6E6E73]">
+          <div className="flex items-center gap-1 text-[9px] font-semibold text-[#606B66]">
             <span>0</span>
-            <span className="h-2.5 w-2.5 rounded-xs bg-[#E5E5EA]" />
-            <span className="h-2.5 w-2.5 rounded-xs bg-[#EBF5EE]" />
+            <span className="h-2.5 w-2.5 rounded-xs bg-[#E4DFD4]" />
+            <span className="h-2.5 w-2.5 rounded-xs bg-[#EBF4EE]" />
             <span className="h-2.5 w-2.5 rounded-xs bg-[#7BB07E]" />
-            <span className="h-2.5 w-2.5 rounded-xs bg-[#248A3D]" />
-            <span className="h-2.5 w-2.5 rounded-xs bg-[#FF9500]" />
+            <span className="h-2.5 w-2.5 rounded-xs bg-[#2D6A4E]" />
+            <span className="h-2.5 w-2.5 rounded-xs bg-[#C78A42]" />
             <span>11</span>
           </div>
         </div>
@@ -893,14 +893,14 @@ export const StatsDashboardView: React.FC = () => {
           {report.heatmapDays.map((cell) => {
             const bg =
               cell.level === 0
-                ? 'bg-[#E5E5EA]'
+                ? 'bg-[#E4DFD4]'
                 : cell.level === 1
-                  ? 'bg-[#EBF5EE]'
+                  ? 'bg-[#EBF4EE]'
                   : cell.level === 2
                     ? 'bg-[#7BB07E]'
                     : cell.level === 3
-                      ? 'bg-[#248A3D]'
-                      : 'bg-[#FF9500]';
+                      ? 'bg-[#2D6A4E]'
+                      : 'bg-[#C78A42]';
             return (
               <div
                 key={cell.date}
@@ -913,12 +913,12 @@ export const StatsDashboardView: React.FC = () => {
 
         {/* Top Day Tags if recorded */}
         {report.topDayTags.length > 0 && (
-          <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[#E5E5EA] pt-2.5">
-            <span className="text-[10px] font-bold text-[#6E6E73]">Tag-uri frecvente:</span>
+          <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[#E4DFD4] pt-2.5">
+            <span className="text-[10px] font-bold text-[#606B66]">Tag-uri frecvente:</span>
             {report.topDayTags.map((t) => (
               <span
                 key={t.tag}
-                className="rounded-full bg-[#F2F2F7] px-2 py-0.5 text-[10px] font-bold text-[#3A3A3C] tabular-nums"
+                className="rounded-full bg-[#EFECE4] px-2 py-0.5 text-[10px] font-bold text-[#3B4540] tabular-nums"
               >
                 #{t.tag} · {t.count}
               </span>
@@ -928,14 +928,14 @@ export const StatsDashboardView: React.FC = () => {
       </div>
 
       {/* 9. FUTURE-PROOF RAW TELEMETRY LOG & CSV EXPORTS */}
-      <div className="space-y-2.5 rounded-2xl border border-[#E5E5EA] bg-[#F2F2F7] p-3.5">
+      <div className="space-y-2.5 rounded-2xl border border-[#E4DFD4] bg-[#EFECE4] p-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-[#1C1C1E]">
-            <Activity className="h-4 w-4 text-[#248A3D]" />
+          <div className="flex items-center gap-1.5 text-xs font-bold text-[#1E2623]">
+            <Activity className="h-4 w-4 text-[#2D6A4E]" />
             <span>Flux Telemetrie Bază de Date ({(activeState.activityEvents || []).length} evenimente)</span>
           </div>
         </div>
-        <p className="text-[11px] leading-relaxed text-[#6E6E73]">
+        <p className="text-[11px] leading-relaxed text-[#606B66]">
           Fiecare acțiune (obicei, apă, sală, lectură, Deep Work, upgrade, măsurătoare) se salvează automat cu timestamp, oră, zi și metadate în tabelul <code>activity_events</code> — gata pentru analize și update-uri viitoare!
         </p>
 
@@ -948,9 +948,9 @@ export const StatsDashboardView: React.FC = () => {
                 buildDailyStatsCsv(state)
               )
             }
-            className="flex items-center justify-center gap-1.5 rounded-xl bg-[#1C1C1E] px-3 py-2 text-xs font-bold text-[#FFFFFF] transition hover:bg-[#3A3A3C]"
+            className="flex items-center justify-center gap-1.5 rounded-xl bg-[#1E2925] px-3 py-2 text-xs font-bold text-[#FFFFFF] transition hover:bg-[#3B4540]"
           >
-            <Download className="h-3.5 w-3.5 text-[#FF9500]" /> Export CSV Zilnic (Excel)
+            <Download className="h-3.5 w-3.5 text-[#C78A42]" /> Export CSV Zilnic (Excel)
           </button>
           <button
             type="button"
@@ -960,9 +960,9 @@ export const StatsDashboardView: React.FC = () => {
                 buildActivityEventsCsv(state.activityEvents || [])
               )
             }
-            className="flex items-center justify-center gap-1.5 rounded-xl border border-[#D1D1D6] bg-[#FFFFFF] px-3 py-2 text-xs font-bold text-[#1C1C1E] transition hover:bg-white"
+            className="flex items-center justify-center gap-1.5 rounded-xl border border-[#D3CEC2] bg-[#FFFFFF] px-3 py-2 text-xs font-bold text-[#1E2623] transition hover:bg-white"
           >
-            <Download className="h-3.5 w-3.5 text-[#248A3D]" /> Export CSV Evenimente Raw
+            <Download className="h-3.5 w-3.5 text-[#2D6A4E]" /> Export CSV Evenimente Raw
           </button>
         </div>
 
@@ -973,14 +973,14 @@ export const StatsDashboardView: React.FC = () => {
                 key={ev.id}
                 className="flex items-center justify-between gap-2 rounded-lg bg-[#FFFFFF] px-2.5 py-1.5 text-[10.5px]"
               >
-                <div className="min-w-0 truncate font-semibold text-[#1C1C1E]">
-                  <span className="mr-1.5 font-mono text-[9.5px] text-[#8E8E93]">
+                <div className="min-w-0 truncate font-semibold text-[#1E2623]">
+                  <span className="mr-1.5 font-mono text-[9.5px] text-[#848F8A]">
                     {ev.date.slice(5)} {String(ev.hourOfDay).padStart(2, '0')}h
                   </span>
                   {ev.label}
                 </div>
                 {ev.xpDelta > 0 && (
-                  <span className="shrink-0 font-bold text-[#248A3D] tabular-nums">+{ev.xpDelta} XP</span>
+                  <span className="shrink-0 font-bold text-[#2D6A4E] tabular-nums">+{ev.xpDelta} XP</span>
                 )}
               </div>
             ))}

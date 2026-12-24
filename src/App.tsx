@@ -195,10 +195,10 @@ const IosWorkspace: React.FC = () => {
   if (!loaded) {
     return (
       <div className="ios-canvas flex h-dvh w-screen flex-col items-center justify-center">
-        <div className="flex h-12 w-12 animate-pulse items-center justify-center rounded-2xl bg-[#1D1D1F] dark:bg-[#2C2C2E]">
+        <div className="flex h-12 w-12 animate-pulse items-center justify-center rounded-2xl bg-[#1E2623] dark:bg-[#242C28]">
           <Activity className="h-6 w-6 text-white" />
         </div>
-        <div className="mt-3 font-display text-base font-semibold text-[#1D1D1F] dark:text-white">
+        <div className="mt-3 font-display text-base font-semibold text-[#1E2623] dark:text-white">
           Cronica
         </div>
       </div>
@@ -219,10 +219,10 @@ const IosWorkspace: React.FC = () => {
           <div className="flex items-center justify-center gap-2.5 px-1 pt-0.5 sm:justify-start sm:px-2 sm:pt-1 landscape:justify-center lg:landscape:justify-start">
             <img src="/favicon.svg" alt="Cronica" className="h-8 w-8 shrink-0 rounded-xl" />
             <div className="min-w-0 sm:block landscape:hidden lg:landscape:block">
-              <div className="truncate font-display text-base font-bold text-[#1D1D1F] dark:text-white">
+              <div className="truncate font-display text-base font-bold text-[#1E2623] dark:text-white">
                 Cronica
               </div>
-              <div className="truncate text-[11px] text-[#86868B]">
+              <div className="truncate text-[11px] text-[#848F8A]">
                 {state.profile.displayName || 'Alex'}
               </div>
             </div>
@@ -239,8 +239,8 @@ const IosWorkspace: React.FC = () => {
                   onClick={() => handleOpenTab(tab.id)}
                   className={`flex w-full items-center gap-3 rounded-2xl px-2.5 py-2 text-left text-sm font-medium transition sm:justify-start sm:px-3 sm:py-2.5 landscape:justify-center landscape:py-1.5 lg:landscape:justify-start lg:landscape:py-2.5 ${
                     active
-                      ? 'bg-[#007AFF]/12 font-semibold text-[#007AFF] dark:bg-[#0A84FF]/20 dark:text-[#409CFF]'
-                      : 'text-[#6E6E73] hover:bg-black/[0.04] hover:text-[#1D1D1F] dark:text-[#98989D] dark:hover:bg-white/[0.06] dark:hover:text-white'
+                      ? 'bg-[#3B7A69]/12 font-semibold text-[#3B7A69] dark:bg-[#68B59E]/20 dark:text-[#68B59E]'
+                      : 'text-[#606B66] hover:bg-black/[0.04] hover:text-[#1E2623] dark:text-[#9BA6A0] dark:hover:bg-white/[0.06] dark:hover:text-white'
                   }`}
                   title={tab.label}
                 >
@@ -258,7 +258,7 @@ const IosWorkspace: React.FC = () => {
           <button
             type="button"
             onClick={toggleLightDark}
-            className="flex h-8 w-8 items-center justify-center rounded-xl text-[#6E6E73] transition hover:bg-black/[0.05] dark:text-[#98989D] dark:hover:bg-white/10"
+            className="flex h-8 w-8 items-center justify-center rounded-xl text-[#606B66] transition hover:bg-black/[0.05] dark:text-[#9BA6A0] dark:hover:bg-white/10"
             title={isDark ? 'Mod luminos' : 'Mod întunecat'}
             aria-label="Schimbă tema Light/Dark"
           >
@@ -267,23 +267,23 @@ const IosWorkspace: React.FC = () => {
           <button
             type="button"
             onClick={() => setRemindersOpen(true)}
-            className="relative flex h-8 w-8 items-center justify-center rounded-xl text-[#6E6E73] transition hover:bg-black/[0.05] dark:text-[#98989D] dark:hover:bg-white/10"
+            className="relative flex h-8 w-8 items-center justify-center rounded-xl text-[#606B66] transition hover:bg-black/[0.05] dark:text-[#9BA6A0] dark:hover:bg-white/10"
             title="Remindere"
             aria-label="Remindere"
           >
             {reminderEval.dueItems.length > 0 ? (
-              <BellRing className="h-4 w-4 text-[#FF9500]" />
+              <BellRing className="h-4 w-4 text-[#C78A42]" />
             ) : (
               <Bell className="h-4 w-4" />
             )}
             {reminderEval.dueItems.length > 0 && (
-              <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#FF3B30]" />
+              <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#C2524B]" />
             )}
           </button>
           <button
             type="button"
             onClick={() => setSettingsOpen(true)}
-            className="flex h-8 w-8 items-center justify-center rounded-xl text-[#6E6E73] transition hover:bg-black/[0.05] dark:text-[#98989D] dark:hover:bg-white/10"
+            className="flex h-8 w-8 items-center justify-center rounded-xl text-[#606B66] transition hover:bg-black/[0.05] dark:text-[#9BA6A0] dark:hover:bg-white/10"
             title="Setări"
             aria-label="Setări"
           >
@@ -298,8 +298,8 @@ const IosWorkspace: React.FC = () => {
         <header className="ios-glass-bar safe-top safe-right z-30 shrink-0 border-b px-4 pb-3 pt-2.5 sm:px-6">
           <div className="mx-auto flex w-full max-w-2xl items-end justify-between gap-3">
             <div className="min-w-0">
-              <div className="text-[11px] font-medium text-[#86868B]">{headerSubtitle}</div>
-              <h1 className="truncate font-display text-[26px] font-bold leading-tight tracking-tight text-[#1D1D1F] dark:text-white">
+              <div className="text-[11px] font-medium text-[#848F8A]">{headerSubtitle}</div>
+              <h1 className="truncate font-display text-[26px] font-bold leading-tight tracking-tight text-[#1E2623] dark:text-white">
                 {activeTabMeta.pageTitle}
               </h1>
             </div>
@@ -309,23 +309,23 @@ const IosWorkspace: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setRemindersOpen(true)}
-                className="relative flex h-9 w-9 items-center justify-center rounded-full bg-black/[0.045] text-[#3A3A3C] transition hover:bg-black/[0.08] active:scale-95 dark:bg-white/[0.08] dark:text-[#F5F5F7]"
+                className="relative flex h-9 w-9 items-center justify-center rounded-full bg-black/[0.045] text-[#3B4540] transition hover:bg-black/[0.08] active:scale-95 dark:bg-white/[0.08] dark:text-[#F4F2EC]"
                 aria-label="Remindere"
               >
                 {reminderEval.dueItems.length > 0 ? (
-                  <BellRing className="h-[18px] w-[18px] text-[#FF9500]" />
+                  <BellRing className="h-[18px] w-[18px] text-[#C78A42]" />
                 ) : (
                   <Bell className="h-[18px] w-[18px]" />
                 )}
                 {reminderEval.dueItems.length > 0 && (
-                  <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-[#FF3B30]" />
+                  <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-[#C2524B]" />
                 )}
               </button>
 
               <button
                 type="button"
                 onClick={() => setSettingsOpen(true)}
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-black/[0.045] text-[#3A3A3C] transition hover:bg-black/[0.08] active:scale-95 dark:bg-white/[0.08] dark:text-[#F5F5F7]"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-black/[0.045] text-[#3B4540] transition hover:bg-black/[0.08] active:scale-95 dark:bg-white/[0.08] dark:text-[#F4F2EC]"
                 aria-label="Setări"
               >
                 <Settings className="h-[18px] w-[18px]" />
@@ -373,47 +373,47 @@ const IosWorkspace: React.FC = () => {
                     onClick={() => setLevelModalOpen(true)}
                     className="flex min-w-0 flex-1 items-center gap-3 text-left"
                   >
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#007AFF] text-sm font-bold text-white tabular-nums">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#3B7A69] text-sm font-bold text-white tabular-nums">
                       Lv {playerLevel.level}
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
-                        <span className="truncate text-sm font-bold text-[#1D1D1F] dark:text-white">
+                        <span className="truncate text-sm font-bold text-[#1E2623] dark:text-white">
                           {playerLevel.rankTitle}
                         </span>
-                        <span className="text-xs text-[#86868B] tabular-nums">
+                        <span className="text-xs text-[#848F8A] tabular-nums">
                           · {playerLevel.progressPercent}%
                         </span>
                       </div>
                       <div className="mt-1.5 h-1.5 w-full max-w-[200px] overflow-hidden rounded-full bg-black/[0.06] dark:bg-white/10">
                         <div
-                          className="h-full rounded-full bg-[#007AFF]"
+                          className="h-full rounded-full bg-[#3B7A69]"
                           style={{ width: `${Math.max(4, playerLevel.progressPercent)}%` }}
                         />
                       </div>
                     </div>
-                    <ChevronRight className="h-4 w-4 shrink-0 text-[#C7C7CC]" />
+                    <ChevronRight className="h-4 w-4 shrink-0 text-[#C6C0B4]" />
                   </button>
                 </div>
 
                 <div className="mt-3.5 grid grid-cols-3 gap-2 border-t border-black/[0.06] pt-3 text-center text-xs tabular-nums dark:border-white/10">
                   <div>
-                    <div className="inline-flex items-center gap-1 font-bold text-[#1D1D1F] dark:text-white">
-                      <Flame className="h-3.5 w-3.5 text-[#FF9500]" /> {city.currentStreak}z
+                    <div className="inline-flex items-center gap-1 font-bold text-[#1E2623] dark:text-white">
+                      <Flame className="h-3.5 w-3.5 text-[#C78A42]" /> {city.currentStreak}z
                     </div>
-                    <div className="text-[10.5px] text-[#86868B]">Streak activ</div>
+                    <div className="text-[10.5px] text-[#848F8A]">Streak activ</div>
                   </div>
                   <div>
-                    <div className="inline-flex items-center gap-1 font-bold text-[#1D1D1F] dark:text-white">
-                      <Scale className="h-3.5 w-3.5 text-[#34C759]" /> {city.stats.latestWeightKg} kg
+                    <div className="inline-flex items-center gap-1 font-bold text-[#1E2623] dark:text-white">
+                      <Scale className="h-3.5 w-3.5 text-[#4E9671]" /> {city.stats.latestWeightKg} kg
                     </div>
-                    <div className="text-[10.5px] text-[#86868B]">Țintă {state.profile.targetWeightKg} kg</div>
+                    <div className="text-[10.5px] text-[#848F8A]">Țintă {state.profile.targetWeightKg} kg</div>
                   </div>
                   <div>
-                    <div className="inline-flex items-center gap-1 font-bold text-[#1D1D1F] dark:text-white">
-                      <Star className="h-3.5 w-3.5 text-[#007AFF]" /> {playerLevel.totalXp.toLocaleString('ro-RO')}
+                    <div className="inline-flex items-center gap-1 font-bold text-[#1E2623] dark:text-white">
+                      <Star className="h-3.5 w-3.5 text-[#3B7A69]" /> {playerLevel.totalXp.toLocaleString('ro-RO')}
                     </div>
-                    <div className="text-[10.5px] text-[#86868B]">XP total</div>
+                    <div className="text-[10.5px] text-[#848F8A]">XP total</div>
                   </div>
                 </div>
               </section>
@@ -423,23 +423,23 @@ const IosWorkspace: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setQuickTool('blacksmith')}
-                  className="ios-card inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-[#1D1D1F] dark:text-white"
+                  className="ios-card inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-[#1E2623] dark:text-white"
                 >
-                  <Award className="h-3.5 w-3.5 text-[#FA114F]" /> Recorduri (PR)
+                  <Award className="h-3.5 w-3.5 text-[#C96E5B]" /> Recorduri (PR)
                 </button>
                 <button
                   type="button"
                   onClick={() => setQuickTool('watermill')}
-                  className="ios-card inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-[#1D1D1F] dark:text-white"
+                  className="ios-card inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-[#1E2623] dark:text-white"
                 >
-                  <Droplets className="h-3.5 w-3.5 text-[#32ADE6]" /> Apă 28 zile
+                  <Droplets className="h-3.5 w-3.5 text-[#4C8FA6]" /> Apă 28 zile
                 </button>
                 <button
                   type="button"
                   onClick={() => setQuickTool('tennis_court')}
-                  className="ios-card inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-[#1D1D1F] dark:text-white"
+                  className="ios-card inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-[#1E2623] dark:text-white"
                 >
-                  <Activity className="h-3.5 w-3.5 text-[#34C759]" /> Tenis
+                  <Activity className="h-3.5 w-3.5 text-[#4E9671]" /> Tenis
                 </button>
               </div>
 
@@ -477,8 +477,8 @@ const IosWorkspace: React.FC = () => {
                   onClick={() => handleOpenTab(tab.id)}
                   className={`flex flex-1 flex-col items-center justify-center rounded-[20px] py-1.5 transition active:scale-95 ${
                     active
-                      ? 'bg-[#007AFF]/11 text-[#007AFF] dark:bg-[#0A84FF]/22 dark:text-[#409CFF]'
-                      : 'text-[#86868B]'
+                      ? 'bg-[#3B7A69]/11 text-[#3B7A69] dark:bg-[#68B59E]/22 dark:text-[#68B59E]'
+                      : 'text-[#848F8A]'
                   }`}
                 >
                   <Icon className="h-[19px] w-[19px]" />
@@ -500,11 +500,11 @@ const IosWorkspace: React.FC = () => {
               dismissLevelUpBanner();
               setLevelModalOpen(true);
             }}
-            className="animate-ios-pop pointer-events-auto flex cursor-pointer items-center gap-3 rounded-[22px] border border-white/15 bg-[#1C1C1E]/95 px-4 py-3 text-white shadow-2xl backdrop-blur-xl"
+            className="animate-ios-pop pointer-events-auto flex cursor-pointer items-center gap-3 rounded-[22px] border border-white/15 bg-[#1E2925]/95 px-4 py-3 text-white shadow-2xl backdrop-blur-xl"
           >
-            <Sparkles className="h-5 w-5 shrink-0 text-[#64D2FF]" />
+            <Sparkles className="h-5 w-5 shrink-0 text-[#74B9CF]" />
             <div className="min-w-0">
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-[#64D2FF]">
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-[#74B9CF]">
                 Nivel Nou
               </div>
               <div className="text-sm font-bold">

@@ -204,11 +204,11 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
   return (
     <section className="space-y-2">
       <div className="flex items-center justify-between px-1">
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-[#86868B]">
+        <h2 className="text-xs font-semibold uppercase tracking-wider text-[#848F8A]">
           Lucru, Somn & Rutină
         </h2>
         {timerSecLeft > 0 && (
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#FF9500]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#C86D00] tabular-nums dark:text-[#FFB340]">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#C78A42]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#8D5C21] tabular-nums dark:text-[#E3AA64]">
             <Timer className="h-3 w-3" />
             {Math.floor(timerSecLeft / 60)}:{String(timerSecLeft % 60).padStart(2, '0')}
           </span>
@@ -226,10 +226,10 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                 aria-label="Bifează 3 ore de lucru"
                 className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition active:scale-90 ${
                   workDone
-                    ? 'border-[#007AFF] bg-[#007AFF] text-white'
+                    ? 'border-[#3B7A69] bg-[#3B7A69] text-white'
                     : isPlanB
-                      ? 'border-[#FF9500]'
-                      : 'border-[#D1D1D6] dark:border-[#636366]'
+                      ? 'border-[#C78A42]'
+                      : 'border-[#D3CEC2] dark:border-[#58655E]'
                 }`}
               >
                 {workDone && <Check className="h-3.5 w-3.5 stroke-[3]" />}
@@ -244,13 +244,13 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                   <div
                     className={`truncate text-[14px] font-semibold ${
                       workDone
-                        ? 'text-[#86868B] line-through'
-                        : 'text-[#1D1D1F] dark:text-white'
+                        ? 'text-[#848F8A] line-through'
+                        : 'text-[#1E2623] dark:text-white'
                     }`}
                   >
                     {isPlanB ? 'Lucru · minim 45 min' : 'Lucru · 3 ore'}
                   </div>
-                  <div className="truncate text-xs text-[#86868B] tabular-nums">
+                  <div className="truncate text-xs text-[#848F8A] tabular-nums">
                     {dateWorkMinutes > 0
                       ? `${formatDurationHm(dateWorkMinutes)} / ${isPlanB ? '45 min' : '3h'}${workRemainingMin > 0 ? ` · mai rămân ${formatDurationHm(workRemainingMin)}` : ' · țintă atinsă ✓'}`
                       : isPlanB
@@ -259,9 +259,9 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                   </div>
                 </div>
                 {openRow === 'focus' ? (
-                  <ChevronUp className="h-4 w-4 shrink-0 text-[#86868B]" />
+                  <ChevronUp className="h-4 w-4 shrink-0 text-[#848F8A]" />
                 ) : (
-                  <ChevronDown className="h-4 w-4 shrink-0 text-[#86868B]" />
+                  <ChevronDown className="h-4 w-4 shrink-0 text-[#848F8A]" />
                 )}
               </button>
             </div>
@@ -269,7 +269,7 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
             {dateWorkMinutes > 0 && (
               <div className="mt-2.5 ml-9 h-1.5 overflow-hidden rounded-full bg-black/[0.05] dark:bg-white/10">
                 <div
-                  className="h-full rounded-full bg-[#FF9500] transition-all duration-500"
+                  className="h-full rounded-full bg-[#C78A42] transition-all duration-500"
                   style={{ width: `${workPct}%` }}
                 />
               </div>
@@ -278,9 +278,9 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
 
           {openRow === 'focus' && (
             <div className="space-y-3 border-t border-black/[0.05] bg-black/[0.015] px-4 py-3.5 dark:border-white/10 dark:bg-white/[0.02]">
-              <div className="flex items-center justify-between text-[11px] text-[#86868B] tabular-nums">
+              <div className="flex items-center justify-between text-[11px] text-[#848F8A] tabular-nums">
                 <span>Progres azi: {formatDurationHm(dateWorkMinutes)} / {isPlanB ? '45 min' : '3 ore'}</span>
-                <span className="font-semibold text-[#FF9500]">{workPct}%</span>
+                <span className="font-semibold text-[#C78A42]">{workPct}%</span>
               </div>
 
               <div className="flex items-center gap-1.5">
@@ -295,8 +295,8 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                     }}
                     className={`flex-1 rounded-xl py-1.5 text-xs font-semibold tabular-nums transition ${
                       workMin === m
-                        ? 'bg-[#007AFF] text-white'
-                        : 'bg-white/85 text-[#1D1D1F] dark:bg-[#1C1C1E] dark:text-[#E5E5EA]'
+                        ? 'bg-[#3B7A69] text-white'
+                        : 'bg-white/85 text-[#1E2623] dark:bg-[#1B211E] dark:text-[#E6E3DA]'
                     }`}
                   >
                     {m === 180 ? '3h' : `${m}m`}
@@ -309,7 +309,7 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                 value={workNote}
                 onChange={(e) => setWorkNote(e.target.value)}
                 placeholder="Notiță opțională..."
-                className="w-full rounded-2xl border border-black/[0.08] bg-white px-3.5 py-2 text-xs text-[#1D1D1F] outline-none focus:border-[#007AFF] dark:border-white/10 dark:bg-[#1C1C1E] dark:text-white"
+                className="w-full rounded-2xl border border-black/[0.08] bg-white px-3.5 py-2 text-xs text-[#1E2623] outline-none focus:border-[#3B7A69] dark:border-white/10 dark:bg-[#1B211E] dark:text-white"
               />
 
               <div className="flex items-center gap-2">
@@ -324,7 +324,7 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                       playGentleChime('step');
                     }
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-black/[0.06] px-3.5 py-2 text-xs font-semibold text-[#1D1D1F] transition active:scale-95 dark:bg-white/10 dark:text-white"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-black/[0.06] px-3.5 py-2 text-xs font-semibold text-[#1E2623] transition active:scale-95 dark:bg-white/10 dark:text-white"
                 >
                   {timerRunning ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
                   {timerRunning
@@ -335,7 +335,7 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                 <button
                   type="button"
                   onClick={() => handleLogWork()}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#007AFF] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#0066D6] active:scale-[0.98]"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#3B7A69] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#2E6455] active:scale-[0.98]"
                 >
                   <Check className="h-3.5 w-3.5 stroke-[2.5]" />
                   Adaugă {workMin === 180 ? '3 ore' : `${workMin} min`} ✓
@@ -354,10 +354,10 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
               aria-label="Bifează lectura de azi"
               className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition active:scale-90 ${
                 activeLog.habits.reading_15min
-                  ? 'border-[#007AFF] bg-[#007AFF] text-white'
+                  ? 'border-[#3B7A69] bg-[#3B7A69] text-white'
                   : isPlanB
-                    ? 'border-[#FF9500]'
-                    : 'border-[#D1D1D6] dark:border-[#636366]'
+                    ? 'border-[#C78A42]'
+                    : 'border-[#D3CEC2] dark:border-[#58655E]'
               }`}
             >
               {activeLog.habits.reading_15min && <Check className="h-3.5 w-3.5 stroke-[3]" />}
@@ -372,22 +372,22 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                 <div
                   className={`truncate text-[14px] font-semibold ${
                     activeLog.habits.reading_15min
-                      ? 'text-[#86868B] line-through'
-                      : 'text-[#1D1D1F] dark:text-white'
+                      ? 'text-[#848F8A] line-through'
+                      : 'text-[#1E2623] dark:text-white'
                   }`}
                 >
                   Lectură
                 </div>
-                <div className="truncate text-xs text-[#86868B] tabular-nums">
+                <div className="truncate text-xs text-[#848F8A] tabular-nums">
                   {currentBook
                     ? `${currentBook.title} · p. ${currentBook.currentPage}/${currentBook.totalPages}${datePagesRead > 0 ? ` (+${datePagesRead} azi)` : ''}`
                     : '15–20 min înainte de somn'}
                 </div>
               </div>
               {openRow === 'reading' ? (
-                <ChevronUp className="h-4 w-4 shrink-0 text-[#86868B]" />
+                <ChevronUp className="h-4 w-4 shrink-0 text-[#848F8A]" />
               ) : (
-                <ChevronDown className="h-4 w-4 shrink-0 text-[#86868B]" />
+                <ChevronDown className="h-4 w-4 shrink-0 text-[#848F8A]" />
               )}
             </button>
           </div>
@@ -398,7 +398,7 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                 <select
                   value={currentBook.id}
                   onChange={(e) => setSelectedBookId(e.target.value)}
-                  className="w-full rounded-2xl border border-black/[0.08] bg-white px-3 py-2 text-xs font-medium text-[#1D1D1F] outline-none dark:border-white/10 dark:bg-[#1C1C1E] dark:text-white"
+                  className="w-full rounded-2xl border border-black/[0.08] bg-white px-3 py-2 text-xs font-medium text-[#1E2623] outline-none dark:border-white/10 dark:bg-[#1B211E] dark:text-white"
                 >
                   {activeBooks.map((b) => (
                     <option key={b.id} value={b.id}>
@@ -415,7 +415,7 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                     key={p}
                     type="button"
                     onClick={() => handleLogReading(p)}
-                    className="flex-1 rounded-xl bg-white/90 py-2 text-xs font-semibold text-[#1D1D1F] shadow-2xs transition hover:bg-[#007AFF] hover:text-white active:scale-95 tabular-nums dark:bg-[#1C1C1E] dark:text-white"
+                    className="flex-1 rounded-xl bg-white/90 py-2 text-xs font-semibold text-[#1E2623] shadow-2xs transition hover:bg-[#3B7A69] hover:text-white active:scale-95 tabular-nums dark:bg-[#1B211E] dark:text-white"
                   >
                     +{p} pag
                   </button>
@@ -424,32 +424,32 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
 
               {/* Custom pages & minutes */}
               <div className="flex items-center gap-2">
-                <label className="flex flex-1 items-center justify-between rounded-xl bg-white/85 px-3 py-1.5 text-xs dark:bg-[#1C1C1E]">
-                  <span className="text-[#86868B]">Pagini</span>
+                <label className="flex flex-1 items-center justify-between rounded-xl bg-white/85 px-3 py-1.5 text-xs dark:bg-[#1B211E]">
+                  <span className="text-[#848F8A]">Pagini</span>
                   <input
                     type="number"
                     min={1}
                     max={300}
                     value={pagesInput}
                     onChange={(e) => setPagesInput(Math.max(1, Number(e.target.value) || 1))}
-                    className="w-12 bg-transparent text-right font-bold text-[#1D1D1F] outline-none tabular-nums dark:text-white"
+                    className="w-12 bg-transparent text-right font-bold text-[#1E2623] outline-none tabular-nums dark:text-white"
                   />
                 </label>
-                <label className="flex flex-1 items-center justify-between rounded-xl bg-white/85 px-3 py-1.5 text-xs dark:bg-[#1C1C1E]">
-                  <span className="text-[#86868B]">Min</span>
+                <label className="flex flex-1 items-center justify-between rounded-xl bg-white/85 px-3 py-1.5 text-xs dark:bg-[#1B211E]">
+                  <span className="text-[#848F8A]">Min</span>
                   <input
                     type="number"
                     min={1}
                     max={240}
                     value={readMinInput}
                     onChange={(e) => setReadMinInput(Math.max(1, Number(e.target.value) || 1))}
-                    className="w-12 bg-transparent text-right font-bold text-[#1D1D1F] outline-none tabular-nums dark:text-white"
+                    className="w-12 bg-transparent text-right font-bold text-[#1E2623] outline-none tabular-nums dark:text-white"
                   />
                 </label>
                 <button
                   type="button"
                   onClick={() => handleLogReading()}
-                  className="inline-flex items-center gap-1 rounded-full bg-[#007AFF] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#0066D6] active:scale-95"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#3B7A69] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#2E6455] active:scale-95"
                 >
                   <BookOpen className="h-3.5 w-3.5" />
                   Salvează
@@ -468,8 +468,8 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
               aria-label="Deschide jurnal somn"
               className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition ${
                 sleepLogged
-                  ? 'border-[#5856D6] bg-[#5856D6] text-white'
-                  : 'border-[#D1D1D6] text-[#86868B] dark:border-[#636366]'
+                  ? 'border-[#6F6AA6] bg-[#6F6AA6] text-white'
+                  : 'border-[#D3CEC2] text-[#848F8A] dark:border-[#58655E]'
               }`}
             >
               {sleepLogged ? <Check className="h-3.5 w-3.5 stroke-[3]" /> : <Moon className="h-3 w-3" />}
@@ -481,19 +481,19 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
               className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left"
             >
               <div className="min-w-0">
-                <div className="truncate text-[14px] font-semibold text-[#1D1D1F] dark:text-white">
+                <div className="truncate text-[14px] font-semibold text-[#1E2623] dark:text-white">
                   Somn & Energie
                 </div>
-                <div className="truncate text-xs text-[#86868B] tabular-nums">
+                <div className="truncate text-xs text-[#848F8A] tabular-nums">
                   {sleepLogged
                     ? `${activeLog.sleepHours}h (${activeLog.sleepBedtime || defaultBedtime}–${activeLog.sleepWaketime || targetWake})${activeLog.energyScore ? ` · Energie ${activeLog.energyScore}/10` : ''}`
                     : `Neînregistrat · țintă 8h → ${targetWake}`}
                 </div>
               </div>
               {openRow === 'sleep' ? (
-                <ChevronUp className="h-4 w-4 shrink-0 text-[#86868B]" />
+                <ChevronUp className="h-4 w-4 shrink-0 text-[#848F8A]" />
               ) : (
-                <ChevronDown className="h-4 w-4 shrink-0 text-[#86868B]" />
+                <ChevronDown className="h-4 w-4 shrink-0 text-[#848F8A]" />
               )}
             </button>
           </div>
@@ -501,28 +501,28 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
           {openRow === 'sleep' && (
             <div className="space-y-3 border-t border-black/[0.05] bg-black/[0.015] px-4 py-3.5 dark:border-white/10 dark:bg-white/[0.02]">
               <div className="grid grid-cols-2 gap-2.5">
-                <label className="block rounded-2xl bg-white/85 px-3 py-2 dark:bg-[#1C1C1E]">
-                  <span className="block text-[10.5px] font-medium text-[#86868B]">Culcare</span>
+                <label className="block rounded-2xl bg-white/85 px-3 py-2 dark:bg-[#1B211E]">
+                  <span className="block text-[10.5px] font-medium text-[#848F8A]">Culcare</span>
                   <input
                     type="time"
                     value={bedtime}
                     onChange={(e) => setBedtime(e.target.value)}
-                    className="mt-0.5 w-full bg-transparent text-sm font-bold text-[#1D1D1F] outline-none tabular-nums dark:text-white"
+                    className="mt-0.5 w-full bg-transparent text-sm font-bold text-[#1E2623] outline-none tabular-nums dark:text-white"
                   />
                 </label>
-                <label className="block rounded-2xl bg-white/85 px-3 py-2 dark:bg-[#1C1C1E]">
-                  <span className="block text-[10.5px] font-medium text-[#86868B]">Trezire</span>
+                <label className="block rounded-2xl bg-white/85 px-3 py-2 dark:bg-[#1B211E]">
+                  <span className="block text-[10.5px] font-medium text-[#848F8A]">Trezire</span>
                   <input
                     type="time"
                     value={waketime}
                     onChange={(e) => setWaketime(e.target.value)}
-                    className="mt-0.5 w-full bg-transparent text-sm font-bold text-[#1D1D1F] outline-none tabular-nums dark:text-white"
+                    className="mt-0.5 w-full bg-transparent text-sm font-bold text-[#1E2623] outline-none tabular-nums dark:text-white"
                   />
                 </label>
               </div>
 
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs text-[#86868B]">Calitate somn</span>
+                <span className="text-xs text-[#848F8A]">Calitate somn</span>
                 <div className="flex items-center gap-1">
                   {[1, 2, 3, 4, 5].map((q) => (
                     <button
@@ -531,8 +531,8 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                       onClick={() => setSleepQuality(q)}
                       className={`h-7 w-7 rounded-full text-xs font-bold tabular-nums transition ${
                         sleepQuality === q
-                          ? 'bg-[#5856D6] text-white'
-                          : 'bg-white/85 text-[#6E6E73] dark:bg-[#1C1C1E] dark:text-[#AEAEB2]'
+                          ? 'bg-[#6F6AA6] text-white'
+                          : 'bg-white/85 text-[#606B66] dark:bg-[#1B211E] dark:text-[#9BA6A0]'
                       }`}
                     >
                       {q}
@@ -543,8 +543,8 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
 
               <div>
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-[#86868B]">Energie azi</span>
-                  <span className="font-bold text-[#1D1D1F] tabular-nums dark:text-white">
+                  <span className="text-[#848F8A]">Energie azi</span>
+                  <span className="font-bold text-[#1E2623] tabular-nums dark:text-white">
                     {energyScore}/10
                   </span>
                 </div>
@@ -554,14 +554,14 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                   max={10}
                   value={energyScore}
                   onChange={(e) => setEnergyScore(Number(e.target.value))}
-                  className="mt-1.5 w-full accent-[#5856D6]"
+                  className="mt-1.5 w-full accent-[#6F6AA6]"
                 />
               </div>
 
               <button
                 type="button"
                 onClick={handleSaveSleep}
-                className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#5856D6] py-2.5 text-xs font-semibold text-white transition hover:bg-[#4947C2] active:scale-[0.98]"
+                className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#6F6AA6] py-2.5 text-xs font-semibold text-white transition hover:bg-[#5C5791] active:scale-[0.98]"
               >
                 <Check className="h-3.5 w-3.5 stroke-[2.5]" />
                 Salvează somnul ({previewSleepHours}h) ✓
@@ -583,10 +583,10 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
               <span
                 className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition ${
                   checked
-                    ? 'border-[#007AFF] bg-[#007AFF] text-white'
+                    ? 'border-[#3B7A69] bg-[#3B7A69] text-white'
                     : isPlanB
-                      ? 'border-[#FF9500]'
-                      : 'border-[#D1D1D6] dark:border-[#636366]'
+                      ? 'border-[#C78A42]'
+                      : 'border-[#D3CEC2] dark:border-[#58655E]'
                 }`}
               >
                 {checked && <Check className="h-3.5 w-3.5 stroke-[3]" />}
@@ -595,14 +595,14 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                 <div
                   className={`text-[14px] font-medium ${
                     checked
-                      ? 'text-[#86868B] line-through'
-                      : 'text-[#1D1D1F] dark:text-white'
+                      ? 'text-[#848F8A] line-through'
+                      : 'text-[#1E2623] dark:text-white'
                   }`}
                 >
                   {h.shortTitle}
                 </div>
                 {isPlanB && (
-                  <div className="mt-0.5 text-[11px] text-[#86868B]">{h.planB}</div>
+                  <div className="mt-0.5 text-[11px] text-[#848F8A]">{h.planB}</div>
                 )}
               </div>
             </button>
