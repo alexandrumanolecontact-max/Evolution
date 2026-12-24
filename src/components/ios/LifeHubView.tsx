@@ -107,8 +107,8 @@ export const LifeHubView: React.FC<LifeHubViewProps> = ({ initialSubTab }) => {
               onClick={() => setSubTab(t.id)}
               className={`flex items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-[11.5px] font-semibold transition-all duration-200 active:scale-[0.97] sm:gap-1.5 sm:px-2 sm:text-xs ${
                 active
-                  ? `bg-white shadow-sm dark:bg-[#2A3631] ${t.activeText}`
-                  : 'text-[#606B66] hover:text-[#1E2623] dark:text-[#9BA6A0] dark:hover:text-white'
+                  ? `bg-[#FAF7F0] shadow-sm dark:bg-[#1F3A44] dark:ring-1 dark:ring-white/10 ${t.activeText}`
+                  : 'text-[#606B66] hover:text-[#1E2623] dark:text-[#A2BAB4] dark:hover:text-white'
               }`}
             >
               <Icon className={`h-3.5 w-3.5 shrink-0 ${active ? t.iconColor : 'opacity-70'}`} />
@@ -163,7 +163,7 @@ export const LifeHubView: React.FC<LifeHubViewProps> = ({ initialSubTab }) => {
                             ? 'bg-[#2E856E]/15 text-[#1D6B57] ring-1.5 ring-[#2E856E] dark:text-[#7CD7BB]'
                             : d.isFuture
                               ? 'bg-[#2F95B8]/8 text-[#4D7888] dark:bg-[#5CC3E3]/10 dark:text-[#8FB8C6]'
-                              : 'bg-[#EFECE4]/90 text-[#3B4540] dark:bg-[#242C28] dark:text-[#CFD7D2]'
+                              : 'bg-[#ECE7DB]/90 text-[#3B4540] dark:bg-[#172C36] dark:text-[#D5E6E1]'
                     }`}
                   >
                     <span>Z{d.dayNum}</span>
@@ -187,7 +187,7 @@ export const LifeHubView: React.FC<LifeHubViewProps> = ({ initialSubTab }) => {
                 {MODULAR_DAY_ARCHITECTURE.map((block) => (
                   <div
                     key={block.id}
-                    className="flex items-start gap-3 rounded-2xl bg-[#F6F4EE] p-3 dark:bg-[#242C28]"
+                    className="flex items-start gap-3 rounded-2xl bg-[#EFEBE0] p-3 dark:bg-[#172B35]/90"
                   >
                     <span className="shrink-0 rounded-lg bg-[#3B7A69]/12 px-2 py-1 text-[10.5px] font-bold text-[#3B7A69] tabular-nums dark:text-[#74B9CF]">
                       {block.timeRange}

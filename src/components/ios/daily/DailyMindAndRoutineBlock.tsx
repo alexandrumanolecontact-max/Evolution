@@ -220,7 +220,7 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
         )}
       </div>
 
-      <div className="ios-card divide-y divide-black/[0.06] overflow-hidden rounded-[26px] dark:divide-white/10">
+      <div className="ios-card divide-y divide-black/[0.06] overflow-hidden rounded-[26px] bg-gradient-to-br from-[#F2EFFA]/92 via-[#F7F4EC]/90 to-[#FBF5E8]/90 dark:divide-white/10 dark:border-[#A59BF5]/22 dark:from-[#211E3B]/90 dark:via-[#172432]/88 dark:to-[#14292C]/88">
         {/* Subtle Gold -> Emerald -> Lavender Top Accent Line */}
         <div className="h-1 w-full bg-gradient-to-r from-[#E09132] via-[#2E856E] to-[#7269C4]" />
 
@@ -314,7 +314,7 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                     className={`flex-1 rounded-xl py-1.5 text-xs font-bold tabular-nums transition ${
                       workMin === m
                         ? 'bg-gradient-to-r from-[#E09132] to-[#E9A645] text-white shadow-xs'
-                        : 'bg-white/90 text-[#18221F] dark:bg-[#18201D] dark:text-[#E6E3DA]'
+                        : 'bg-[#FAF7F0]/90 text-[#18221F] dark:bg-[#12222B]/90 dark:text-[#E6EFEA]'
                     }`}
                   >
                     {m === 180 ? '3h' : `${m}m`}
@@ -327,7 +327,7 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                 value={workNote}
                 onChange={(e) => setWorkNote(e.target.value)}
                 placeholder="Notiță opțională..."
-                className="w-full rounded-2xl border border-black/[0.08] bg-white px-3.5 py-2 text-xs text-[#18221F] outline-none focus:border-[#E09132] dark:border-white/10 dark:bg-[#18201D] dark:text-white"
+                className="w-full rounded-2xl border border-black/[0.08] bg-[#FAF7F0] px-3.5 py-2 text-xs text-[#18221F] outline-none focus:border-[#E09132] dark:border-white/12 dark:bg-[#12222B] dark:text-white"
               />
 
               <div className="flex items-center gap-2">
@@ -429,7 +429,7 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                   <select
                     value={currentBook.id}
                     onChange={(e) => setSelectedBookId(e.target.value)}
-                    className="w-full rounded-2xl border border-black/[0.08] bg-white px-3 py-2 text-xs font-medium text-[#18221F] outline-none dark:border-white/10 dark:bg-[#18201D] dark:text-white"
+                    className="w-full rounded-2xl border border-black/[0.08] bg-[#FAF7F0] px-3 py-2 text-xs font-medium text-[#18221F] outline-none dark:border-white/12 dark:bg-[#12222B] dark:text-white"
                   >
                     {activeBooks.map((b) => (
                       <option key={b.id} value={b.id}>
@@ -452,7 +452,7 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                       key={p}
                       type="button"
                       onClick={() => handleLogReading(p)}
-                      className="flex-1 rounded-xl bg-white/90 py-2 text-xs font-bold text-[#18221F] shadow-2xs transition hover:bg-[#2E856E] hover:text-white active:scale-95 tabular-nums dark:bg-[#18201D] dark:text-white"
+                      className="flex-1 rounded-xl bg-[#FAF7F0]/90 py-2 text-xs font-bold text-[#18221F] shadow-2xs transition hover:bg-[#2E856E] hover:text-white active:scale-95 tabular-nums dark:bg-[#12222B]/90 dark:text-white"
                     >
                       +{p} pag
                     </button>
@@ -460,8 +460,8 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <label className="flex flex-1 items-center justify-between rounded-xl bg-white/90 px-3 py-1.5 text-xs dark:bg-[#18201D]">
-                    <span className="text-[#7D8984]">Pagini</span>
+                  <label className="flex flex-1 items-center justify-between rounded-xl bg-[#FAF7F0]/90 px-3 py-1.5 text-xs dark:bg-[#12222B]/90">
+                    <span className="text-[#7D8984] dark:text-[#9CB8B1]">Pagini</span>
                     <input
                       type="number"
                       min={1}
@@ -471,7 +471,7 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                       className="w-12 bg-transparent text-right font-bold text-[#18221F] outline-none tabular-nums dark:text-white"
                     />
                   </label>
-                  <label className="flex flex-1 items-center justify-between rounded-xl bg-white/90 px-3 py-1.5 text-xs dark:bg-[#18201D]">
+                  <label className="flex flex-1 items-center justify-between rounded-xl bg-[#FAF7F0]/90 px-3 py-1.5 text-xs dark:bg-[#12222B]/90">
                     <span className="text-[#7D8984]">Min</span>
                     <input
                       type="number"
@@ -548,8 +548,8 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
           <SmoothCollapse open={!isFuture && openRow === 'sleep'}>
             <div className="space-y-3 border-t border-black/[0.05] bg-black/[0.015] px-4 py-3.5 dark:border-white/10 dark:bg-white/[0.02]">
               <div className="grid grid-cols-2 gap-2.5">
-                <label className="block rounded-2xl bg-white/90 px-3 py-2 dark:bg-[#18201D]">
-                  <span className="block text-[10.5px] font-medium text-[#7D8984]">Culcare</span>
+                <label className="block rounded-2xl bg-[#FAF7F0]/90 px-3 py-2 dark:bg-[#12222B]/90">
+                  <span className="block text-[10.5px] font-medium text-[#7D8984] dark:text-[#9CB8B1]">Culcare</span>
                   <input
                     type="time"
                     value={bedtime}
@@ -557,8 +557,8 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                     className="mt-0.5 w-full bg-transparent text-sm font-bold text-[#18221F] outline-none tabular-nums dark:text-white"
                   />
                 </label>
-                <label className="block rounded-2xl bg-white/90 px-3 py-2 dark:bg-[#18201D]">
-                  <span className="block text-[10.5px] font-medium text-[#7D8984]">Trezire</span>
+                <label className="block rounded-2xl bg-[#FAF7F0]/90 px-3 py-2 dark:bg-[#12222B]/90">
+                  <span className="block text-[10.5px] font-medium text-[#7D8984] dark:text-[#9CB8B1]">Trezire</span>
                   <input
                     type="time"
                     value={waketime}
@@ -579,7 +579,7 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                       className={`h-7 w-7 rounded-full text-xs font-bold tabular-nums transition ${
                         sleepQuality === q
                           ? 'bg-gradient-to-br from-[#7269C4] to-[#9D95E8] text-white shadow-xs'
-                          : 'bg-white/90 text-[#56635E] dark:bg-[#18201D] dark:text-[#9AA7A1]'
+                          : 'bg-[#FAF7F0]/90 text-[#56635E] dark:bg-[#12222B]/90 dark:text-[#A2BAB4]'
                       }`}
                     >
                       {q}

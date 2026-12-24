@@ -2,22 +2,22 @@ import { useCallback, useEffect, useState } from 'react';
 
 export type IosThemeMode = 'light' | 'dark' | 'system';
 
-const THEME_STORAGE_KEY = 'cronica_ios_theme_v1';
+const THEME_STORAGE_KEY = 'cronica_theme_v2';
 
 function getSystemDark(): boolean {
-  if (typeof window === 'undefined' || !window.matchMedia) return false;
+  if (typeof window === 'undefined' || !window.matchMedia) return true;
   return window.matchMedia('(prefers-color-scheme: dark)').matches;
 }
 
 export function loadStoredThemeMode(): IosThemeMode {
-  if (typeof window === 'undefined') return 'light';
+  if (typeof window === 'undefined') return 'dark';
   try {
     const raw = window.localStorage.getItem(THEME_STORAGE_KEY);
     if (raw === 'light' || raw === 'dark' || raw === 'system') return raw;
   } catch {
     // ignore
   }
-  return 'light';
+  return 'dark';
 }
 
 export function applyThemeToDom(mode: IosThemeMode): boolean {
@@ -27,7 +27,7 @@ export function applyThemeToDom(mode: IosThemeMode): boolean {
     document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', isDark ? '#121614' : '#F4F2EC');
+      meta.setAttribute('content', isDark ? '#0B161B' : '#E8E4DA');
     }
   }
   return isDark;

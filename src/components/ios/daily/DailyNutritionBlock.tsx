@@ -153,8 +153,8 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
               onClick={() => updateNutritionBatchPrefs({ servingsMultiplier: cnt })}
               className={`rounded-full px-2.5 py-0.5 transition ${
                 multiplier === cnt
-                  ? 'bg-white text-[#18221F] shadow-2xs dark:bg-[#2B3833] dark:text-white'
-                  : 'text-[#7D8984]'
+                  ? 'bg-[#FCF9F2] text-[#18221F] shadow-2xs dark:bg-[#223F49] dark:text-white'
+                  : 'text-[#7D8984] dark:text-[#9CB8B1]'
               }`}
             >
               {cnt}×
@@ -163,7 +163,7 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
         </div>
       </div>
 
-      <div className="ios-card divide-y divide-black/[0.06] overflow-hidden rounded-[26px] dark:divide-white/10">
+      <div className="ios-card divide-y divide-black/[0.06] overflow-hidden rounded-[26px] bg-gradient-to-br from-[#ECF7F1]/92 via-[#F6F4EC]/90 to-[#EBF5F8]/90 dark:divide-white/10 dark:border-[#5EE09A]/22 dark:from-[#112E2A]/90 dark:via-[#132531]/88 dark:to-[#162333]/88">
         {/* TOP ROW: ANIMATED LIQUID WATER WAVE CARD */}
         <WaterWaveCard
           waterMl={waterMl}
@@ -173,7 +173,7 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
 
         {/* LIVE COLORFUL 3-MACRO MINI BAR RIBBON (WHEN ANY MEAL IS LOGGED) */}
         {dailyTotals.kcal > 0 && (
-          <div className="grid grid-cols-3 gap-2.5 bg-[#F8FAF8] px-4 py-2.5 dark:bg-[#1B2521]">
+          <div className="grid grid-cols-3 gap-2.5 bg-[#E7F4ED]/85 px-4 py-2.5 dark:bg-[#102A2B]/85">
             <div>
               <div className="flex justify-between text-[10px] font-bold tabular-nums">
                 <span className="text-[#7D8984]">Kcal</span>
@@ -307,7 +307,7 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
                 <div className="border-t border-black/[0.05] bg-black/[0.015] px-4 py-3.5 dark:border-white/10 dark:bg-white/[0.02]">
                   {customReplacement ? (
                     <div className="space-y-2.5">
-                      <div className="rounded-2xl bg-white/90 p-3 text-xs dark:bg-[#18201D]">
+                      <div className="rounded-2xl bg-[#FAF7F0]/90 p-3 text-xs dark:bg-[#12222B]/90">
                         <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#B06C19] dark:text-[#F2B05C]">
                           Masă introdusă manual (în loc de {meal.slotLabel})
                         </div>
@@ -348,7 +348,7 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
                     </div>
                   ) : (
                     <>
-                      <div className="rounded-2xl bg-white/90 p-3 dark:bg-[#18201D]">
+                      <div className="rounded-2xl bg-[#FAF7F0]/90 p-3 dark:bg-[#12222B]/90">
                         <div className="mb-1.5 flex items-center justify-between text-[10.5px] font-bold uppercase tracking-wider text-[#7D8984]">
                           <span>Ingrediente ({multiplier}×)</span>
                           <span>{meal.portionsLabel}</span>
@@ -440,7 +440,7 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
         {extraMeals.map(([entryKey, item]) => (
           <div
             key={entryKey}
-            className="flex items-center justify-between gap-3 bg-gradient-to-r from-[#FFF8EC] to-[#FFFFFF] px-4 py-3 dark:from-[#292216] dark:to-[#18201D]"
+            className="flex items-center justify-between gap-3 bg-gradient-to-r from-[#FBF1DF] to-[#F7F3EA] px-4 py-3 dark:from-[#2F2418]/90 dark:to-[#18252E]/90"
           >
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5">

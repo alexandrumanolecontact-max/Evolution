@@ -110,7 +110,7 @@ export const ExerciseGuideThumbButton: React.FC<{
         e.stopPropagation();
         onOpen(guide, exerciseName);
       }}
-      className={`group relative shrink-0 overflow-hidden border border-[#2E856E]/20 bg-[#EFF6F4] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#2E856E]/55 hover:shadow-sm active:scale-95 dark:border-white/12 dark:bg-[#192622] ${dim}`}
+      className={`group relative shrink-0 overflow-hidden border border-[#2E856E]/25 bg-[#E7F3EF] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#52D1AA]/60 hover:shadow-sm active:scale-95 dark:border-[#52D1AA]/25 dark:bg-[#17303A] ${dim}`}
       title={`Vezi animația: ${exerciseName || guide.title}`}
       aria-label={`Vezi cum se execută ${exerciseName || guide.title}`}
     >

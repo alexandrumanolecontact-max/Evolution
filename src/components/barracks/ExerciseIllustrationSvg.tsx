@@ -121,27 +121,27 @@ function renderBackgroundProps(props: ExercisePropType[], uid: string, beltPhase
       {/* Back Wall (for front-facing Wall Angels) */}
       {props.includes('wall_back') && (
         <g>
-          <rect x="64" y="18" width="232" height="246" rx="6" fill="#EBF2F0" stroke="#C0D2CC" strokeWidth="1.5" />
-          <line x1="180" y1="22" x2="180" y2="262" stroke="#CFE0DA" strokeWidth="1" strokeDasharray="4 4" />
-          <rect x="64" y="246" width="232" height="18" fill="#DCE7E3" stroke="#C0D2CC" strokeWidth="1" />
+          <rect x="64" y="18" width="232" height="246" rx="6" style={{ fill: 'var(--studio-wall, #E4F0EC)', stroke: 'var(--studio-wall-stroke, #B0C6BE)' }} strokeWidth="1.5" />
+          <line x1="180" y1="22" x2="180" y2="262" style={{ stroke: 'var(--studio-wall-stroke, #B0C6BE)' }} strokeWidth="1" strokeDasharray="4 4" opacity="0.65" />
+          <rect x="64" y="246" width="232" height="18" style={{ fill: 'var(--studio-wall-base, #D3E4DF)', stroke: 'var(--studio-wall-stroke, #B0C6BE)' }} strokeWidth="1" />
         </g>
       )}
 
       {/* Wall Left */}
       {props.includes('wall_left') && (
         <g>
-          <rect x="24" y="18" width="66" height="246" rx="4" fill="#E8F0EE" stroke="#B7C9C3" strokeWidth="1.5" />
-          <line x1="90" y1="18" x2="90" y2="264" stroke="#536B64" strokeWidth="2.8" strokeLinecap="round" />
-          <rect x="24" y="246" width="66" height="18" fill="#D5E2DE" />
+          <rect x="24" y="18" width="66" height="246" rx="4" style={{ fill: 'var(--studio-wall, #E4F0EC)', stroke: 'var(--studio-wall-stroke, #B0C6BE)' }} strokeWidth="1.5" />
+          <line x1="90" y1="18" x2="90" y2="264" stroke="#5EA398" strokeWidth="2.8" strokeLinecap="round" />
+          <rect x="24" y="246" width="66" height="18" style={{ fill: 'var(--studio-wall-base, #D3E4DF)' }} />
         </g>
       )}
 
       {/* Wall Right */}
       {props.includes('wall_right') && (
         <g>
-          <rect x="270" y="18" width="66" height="246" rx="4" fill="#E8F0EE" stroke="#B7C9C3" strokeWidth="1.5" />
-          <line x1="270" y1="18" x2="270" y2="264" stroke="#536B64" strokeWidth="2.8" strokeLinecap="round" />
-          <rect x="270" y="246" width="66" height="18" fill="#D5E2DE" />
+          <rect x="270" y="18" width="66" height="246" rx="4" style={{ fill: 'var(--studio-wall, #E4F0EC)', stroke: 'var(--studio-wall-stroke, #B0C6BE)' }} strokeWidth="1.5" />
+          <line x1="270" y1="18" x2="270" y2="264" stroke="#5EA398" strokeWidth="2.8" strokeLinecap="round" />
+          <rect x="270" y="246" width="66" height="18" style={{ fill: 'var(--studio-wall-base, #D3E4DF)' }} />
         </g>
       )}
 
@@ -819,17 +819,17 @@ export const ExerciseIllustrationSvg: React.FC<ExerciseIllustrationSvgProps> = (
       aria-label={`Animație exercițiu ${sceneId}`}
     >
       <defs>
-        {/* Clean Modern Athletic Studio Backdrop */}
+        {/* Theme-Adaptive Athletic Studio Backdrop (Soft Sage in Light, Deep Lagoon in Dark) */}
         <radialGradient id={`bg-${uid}`} cx="50%" cy="38%" r="68%">
-          <stop offset="0%" stopColor="#FAFDFC" />
-          <stop offset="68%" stopColor="#EFF6F4" />
-          <stop offset="100%" stopColor="#E1ECE9" />
+          <stop offset="0%" style={{ stopColor: 'var(--studio-bg-1, #F3F9F7)' }} />
+          <stop offset="68%" style={{ stopColor: 'var(--studio-bg-2, #E4F1ED)' }} />
+          <stop offset="100%" style={{ stopColor: 'var(--studio-bg-3, #D4E7E1)' }} />
         </radialGradient>
 
         {/* Subtle Studio Ceiling Spotlight */}
         <radialGradient id={`spot-${uid}`} cx="50%" cy="0%" r="62%">
-          <stop offset="0%" stopColor="#61CF93" stopOpacity="0.14" />
-          <stop offset="60%" stopColor="#2F95B8" stopOpacity="0.05" />
+          <stop offset="0%" stopColor="#5EE09A" stopOpacity="0.2" />
+          <stop offset="60%" stopColor="#59CCF0" stopOpacity="0.09" />
           <stop offset="100%" stopColor="#2F95B8" stopOpacity="0" />
         </radialGradient>
 

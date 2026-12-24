@@ -323,7 +323,7 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
         </div>
       )}
 
-      <div className="ios-card divide-y divide-black/[0.06] overflow-hidden rounded-[26px] dark:divide-white/10">
+      <div className="ios-card divide-y divide-black/[0.06] overflow-hidden rounded-[26px] bg-gradient-to-br from-[#FBF1EC]/92 via-[#F7F4EC]/90 to-[#F9F2E8]/90 dark:divide-white/10 dark:border-[#F58C73]/22 dark:from-[#2C1C23]/90 dark:via-[#18252F]/88 dark:to-[#13232B]/88">
         {/* Vibrant Terracotta-Coral Top Accent Line */}
         <div className="h-1 w-full bg-gradient-to-r from-[#E06D53] via-[#F29C7E] to-[#E09132]" />
 
@@ -376,7 +376,7 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
 
           <SmoothCollapse open={openRow === 'back'}>
             <div className="border-t border-black/[0.05] bg-black/[0.015] px-4 py-3.5 dark:border-white/10 dark:bg-white/[0.02]">
-              <div className="divide-y divide-black/[0.05] rounded-2xl bg-white/90 px-3 dark:divide-white/5 dark:bg-[#18201D]">
+              <div className="divide-y divide-black/[0.05] rounded-2xl bg-[#FAF7F0]/90 px-3 dark:divide-white/5 dark:bg-[#12222B]/90">
                 {postureExercises.map((ex) => {
                   const done = Boolean(backChecked[ex.id]);
                   const presc =
@@ -537,7 +537,7 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
                 </div>
               ) : (
                 <div className="space-y-3">
-                  <div className="divide-y divide-black/[0.05] rounded-2xl bg-white/90 px-3 dark:divide-white/5 dark:bg-[#18201D]">
+                  <div className="divide-y divide-black/[0.05] rounded-2xl bg-[#FAF7F0]/90 px-3 dark:divide-white/5 dark:bg-[#12222B]/90">
                     {prescriptions.map((p) => {
                       const done = Boolean(workoutExChecked[p.spec.id]);
                       const currentPlatesKg =
@@ -658,7 +658,7 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
                   </div>
 
                   {sessionPlan.hasTreadmill && (
-                    <div className="rounded-2xl bg-white/90 p-3 text-xs dark:bg-[#18201D]">
+                    <div className="rounded-2xl bg-[#FAF7F0]/90 p-3 text-xs dark:bg-[#12222B]/90">
                       <div className="font-bold text-[#18221F] dark:text-white">
                         Bandă Fitronic D6000
                       </div>
@@ -813,7 +813,7 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
 
           <SmoothCollapse open={openRow === 'knee'}>
             <div className="border-t border-black/[0.05] bg-black/[0.015] px-4 py-3.5 dark:border-white/10 dark:bg-white/[0.02]">
-              <div className="divide-y divide-black/[0.05] rounded-2xl bg-white/90 px-3 dark:divide-white/5 dark:bg-[#18201D]">
+              <div className="divide-y divide-black/[0.05] rounded-2xl bg-[#FAF7F0]/90 px-3 dark:divide-white/5 dark:bg-[#12222B]/90">
                 {tennisConfig.drills.map((drill) => {
                   const done = Boolean(kneeChecked[drill.id]);
                   return (

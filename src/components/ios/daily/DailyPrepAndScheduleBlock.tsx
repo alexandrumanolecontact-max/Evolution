@@ -85,8 +85,8 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
       <div
         className={`ios-card divide-y divide-black/[0.06] overflow-hidden rounded-[26px] dark:divide-white/10 ${
           isShoppingOrCookDay
-            ? 'bg-gradient-to-br from-[#FFF9F0] via-[#FFFFFF] to-[#FFFFFF] dark:from-[#262016] dark:via-[#18201D] dark:to-[#18201D]'
-            : ''
+            ? 'bg-gradient-to-br from-[#FBF2E2] via-[#F9F4E8] to-[#ECF7F1] dark:border-[#F7B259]/30 dark:from-[#342417]/92 dark:via-[#22222E]/90 dark:to-[#132C29]/90'
+            : 'bg-gradient-to-br from-[#F9F5EB]/92 via-[#F7F4EC]/90 to-[#F1EEF8]/90 dark:border-[#F7B259]/18 dark:from-[#232030]/88 dark:via-[#152631]/88 dark:to-[#13262A]/88'
         }`}
       >
         {/* Subtle Warm Top Accent Strip on Shopping/Cook Days */}
@@ -166,8 +166,8 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
                     onClick={() => setInnerTab('shop')}
                     className={`inline-flex items-center gap-1 rounded-full px-3 py-1 transition ${
                       innerTab === 'shop'
-                        ? 'bg-white text-[#18221F] shadow-2xs dark:bg-[#2B3833] dark:text-white'
-                        : 'text-[#7D8984]'
+                        ? 'bg-[#FCF9F2] text-[#18221F] shadow-2xs dark:bg-[#223F49] dark:text-white'
+                        : 'text-[#7D8984] dark:text-[#9CB8B1]'
                     }`}
                   >
                     <ShoppingBasket className="h-3 w-3" />
@@ -178,8 +178,8 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
                     onClick={() => setInnerTab('cook')}
                     className={`inline-flex items-center gap-1 rounded-full px-3 py-1 transition ${
                       innerTab === 'cook'
-                        ? 'bg-white text-[#18221F] shadow-2xs dark:bg-[#2B3833] dark:text-white'
-                        : 'text-[#7D8984]'
+                        ? 'bg-[#FCF9F2] text-[#18221F] shadow-2xs dark:bg-[#223F49] dark:text-white'
+                        : 'text-[#7D8984] dark:text-[#9CB8B1]'
                     }`}
                   >
                     <ChefHat className="h-3 w-3" />
@@ -210,7 +210,7 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
                         <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#7D8984]">
                           {cat}
                         </div>
-                        <div className="divide-y divide-black/[0.04] rounded-2xl bg-white/90 px-3 dark:divide-white/5 dark:bg-[#18201D]">
+                        <div className="divide-y divide-black/[0.04] rounded-2xl bg-[#FAF7F0]/90 px-3 dark:divide-white/5 dark:bg-[#12222B]/90">
                           {items.map((item) => {
                             const checked = checkedShopIds.includes(item.id);
                             return (
@@ -256,7 +256,7 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
                 <div className="mt-3 space-y-2.5">
                   <div className="text-[11px] text-[#7D8984]">{batch.summary}</div>
 
-                  <div className="divide-y divide-black/[0.04] rounded-2xl bg-white/90 px-3 dark:divide-white/5 dark:bg-[#18201D]">
+                  <div className="divide-y divide-black/[0.04] rounded-2xl bg-[#FAF7F0]/90 px-3 dark:divide-white/5 dark:bg-[#12222B]/90">
                     {batch.parallelSteps.map((step) => {
                       const done = cookedStepIds.includes(step.id);
                       return (

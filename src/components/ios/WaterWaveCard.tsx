@@ -21,7 +21,7 @@ export const WaterWaveCard: React.FC<WaterWaveCardProps> = ({
   const waveHeightPct = readOnly ? 32 : waterMl <= 0 ? 12 : Math.min(92, Math.max(22, pct * 0.88));
 
   return (
-    <div className="relative overflow-hidden bg-gradient-to-br from-[#F0F9FC] via-[#F7FCFE] to-[#FFFFFF] p-4 dark:from-[#13262E] dark:via-[#162329] dark:to-[#18201D]">
+    <div className="relative overflow-hidden bg-gradient-to-br from-[#DCF1F9] via-[#E8F6FB] to-[#E4F6F0] p-4 dark:from-[#0E2E3E] dark:via-[#102938] dark:to-[#112A30]">
       {/* Animated Rising Liquid Ocean Layer */}
       <div
         aria-hidden="true"
@@ -32,7 +32,7 @@ export const WaterWaveCard: React.FC<WaterWaveCardProps> = ({
         <svg
           viewBox="0 0 1200 120"
           preserveAspectRatio="none"
-          className="animate-wave-reverse absolute -top-3.5 left-0 h-5 w-[200%] text-[#2F95B8]/12 dark:text-[#5CC3E3]/14"
+          className="animate-wave-reverse absolute -top-3.5 left-0 h-5 w-[200%] text-[#2495BC]/18 dark:text-[#45C8EE]/20"
         >
           <path
             d="M0,48 C150,96 300,0 450,48 C600,96 750,0 900,48 C1050,96 1150,24 1200,48 L1200,120 L0,120 Z"
@@ -43,14 +43,14 @@ export const WaterWaveCard: React.FC<WaterWaveCardProps> = ({
         <svg
           viewBox="0 0 1200 120"
           preserveAspectRatio="none"
-          className="animate-wave-slow absolute -top-2.5 left-0 h-4 w-[200%] text-[#2F95B8]/18 dark:text-[#5CC3E3]/20"
+          className="animate-wave-slow absolute -top-2.5 left-0 h-4 w-[200%] text-[#2495BC]/24 dark:text-[#45C8EE]/28"
         >
           <path
             d="M0,40 C200,90 400,0 600,40 C800,80 1000,0 1200,40 L1200,120 L0,120 Z"
             fill="currentColor"
           />
         </svg>
-        <div className="h-full w-full bg-gradient-to-b from-[#2F95B8]/16 to-[#2F95B8]/24 dark:from-[#5CC3E3]/18 dark:to-[#5CC3E3]/26" />
+        <div className="h-full w-full bg-gradient-to-b from-[#2495BC]/20 to-[#1F83A8]/30 dark:from-[#45C8EE]/24 dark:to-[#2B9EC7]/34" />
       </div>
 
       {/* Foreground Controls */}
@@ -98,7 +98,7 @@ export const WaterWaveCard: React.FC<WaterWaveCardProps> = ({
                 type="button"
                 onClick={() => onAddWater(-250)}
                 aria-label="Scade 250 ml"
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/85 text-[#56635E] shadow-2xs backdrop-blur-xs transition hover:bg-white active:scale-90 dark:bg-[#212B27]/90 dark:text-[#CFD7D2]"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FAF8F2]/88 text-[#56635E] shadow-2xs backdrop-blur-xs transition hover:bg-[#FAF8F2] active:scale-90 dark:bg-[#173442]/92 dark:text-[#D5E6E1] dark:ring-1 dark:ring-[#59CCF0]/20"
               >
                 <Minus className="h-3.5 w-3.5" />
               </button>
@@ -106,7 +106,7 @@ export const WaterWaveCard: React.FC<WaterWaveCardProps> = ({
             <button
               type="button"
               onClick={() => onAddWater(250)}
-              className="inline-flex items-center gap-0.5 rounded-full bg-white/90 px-3 py-1.5 text-xs font-bold text-[#18221F] shadow-2xs backdrop-blur-xs transition hover:bg-white active:scale-90 dark:bg-[#212B27]/90 dark:text-white"
+              className="inline-flex items-center gap-0.5 rounded-full bg-[#FAF8F2]/90 px-3 py-1.5 text-xs font-bold text-[#18221F] shadow-2xs backdrop-blur-xs transition hover:bg-[#FAF8F2] active:scale-90 dark:bg-[#173442]/92 dark:text-white dark:ring-1 dark:ring-[#59CCF0]/20"
             >
               <Plus className="h-3 w-3" /> 250
             </button>

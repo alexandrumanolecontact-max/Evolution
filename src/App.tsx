@@ -66,11 +66,11 @@ const TABS: {
     pageTitle: 'Azi',
     icon: NavTodayIcon,
     activePillClass:
-      'bg-[#2E856E]/13 text-[#1D6B57] dark:bg-[#5CC5A5]/20 dark:text-[#7CD7BB]',
+      'bg-[#2E856E]/15 text-[#1D6B57] dark:bg-[#52D1AA]/22 dark:text-[#86ECD0] dark:ring-1 dark:ring-[#52D1AA]/30',
     activeSidebarClass:
-      'bg-[#2E856E]/12 font-semibold text-[#1D6B57] shadow-2xs dark:bg-[#5CC5A5]/20 dark:text-[#7CD7BB]',
-    dotClass: 'bg-[#2E856E] dark:bg-[#5CC5A5]',
-    iconAccent: 'text-[#2E856E] dark:text-[#5CC5A5]',
+      'bg-[#2E856E]/14 font-semibold text-[#1D6B57] shadow-2xs dark:bg-gradient-to-r dark:from-[#52D1AA]/24 dark:to-[#59CCF0]/14 dark:text-[#86ECD0] dark:ring-1 dark:ring-[#52D1AA]/28',
+    dotClass: 'bg-[#2E856E] dark:bg-[#52D1AA]',
+    iconAccent: 'text-[#2E856E] dark:text-[#52D1AA]',
   },
   {
     id: 'nutrition',
@@ -78,11 +78,11 @@ const TABS: {
     pageTitle: 'Nutriție',
     icon: NavNutritionIcon,
     activePillClass:
-      'bg-[#38A169]/13 text-[#227549] dark:bg-[#68CC96]/20 dark:text-[#82DDA9]',
+      'bg-[#38A169]/15 text-[#227549] dark:bg-[#5EE09A]/22 dark:text-[#8CEEB8] dark:ring-1 dark:ring-[#5EE09A]/30',
     activeSidebarClass:
-      'bg-[#38A169]/12 font-semibold text-[#227549] shadow-2xs dark:bg-[#68CC96]/20 dark:text-[#82DDA9]',
-    dotClass: 'bg-[#38A169] dark:bg-[#68CC96]',
-    iconAccent: 'text-[#38A169] dark:text-[#68CC96]',
+      'bg-[#38A169]/14 font-semibold text-[#227549] shadow-2xs dark:bg-gradient-to-r dark:from-[#5EE09A]/24 dark:to-[#52D1AA]/12 dark:text-[#8CEEB8] dark:ring-1 dark:ring-[#5EE09A]/28',
+    dotClass: 'bg-[#38A169] dark:bg-[#5EE09A]',
+    iconAccent: 'text-[#38A169] dark:text-[#5EE09A]',
   },
   {
     id: 'fitness',
@@ -90,11 +90,11 @@ const TABS: {
     pageTitle: 'Sală',
     icon: NavFitnessIcon,
     activePillClass:
-      'bg-[#E06D53]/13 text-[#B84A32] dark:bg-[#EE8F78]/20 dark:text-[#F4A693]',
+      'bg-[#E06D53]/15 text-[#B84A32] dark:bg-[#F58C73]/22 dark:text-[#FFAF9C] dark:ring-1 dark:ring-[#F58C73]/30',
     activeSidebarClass:
-      'bg-[#E06D53]/12 font-semibold text-[#B84A32] shadow-2xs dark:bg-[#EE8F78]/20 dark:text-[#F4A693]',
-    dotClass: 'bg-[#E06D53] dark:bg-[#EE8F78]',
-    iconAccent: 'text-[#E06D53] dark:text-[#EE8F78]',
+      'bg-[#E06D53]/14 font-semibold text-[#B84A32] shadow-2xs dark:bg-gradient-to-r dark:from-[#F58C73]/24 dark:to-[#F7B259]/14 dark:text-[#FFAF9C] dark:ring-1 dark:ring-[#F58C73]/28',
+    dotClass: 'bg-[#E06D53] dark:bg-[#F58C73]',
+    iconAccent: 'text-[#E06D53] dark:text-[#F58C73]',
   },
   {
     id: 'life',
@@ -102,11 +102,11 @@ const TABS: {
     pageTitle: 'Viață',
     icon: NavLifeIcon,
     activePillClass:
-      'bg-[#7269C4]/13 text-[#5249A2] dark:bg-[#A39CE8]/20 dark:text-[#BDB7F4]',
+      'bg-[#7269C4]/15 text-[#5249A2] dark:bg-[#A59BF5]/22 dark:text-[#CBC5FA] dark:ring-1 dark:ring-[#A59BF5]/30',
     activeSidebarClass:
-      'bg-[#7269C4]/12 font-semibold text-[#5249A2] shadow-2xs dark:bg-[#A39CE8]/20 dark:text-[#BDB7F4]',
-    dotClass: 'bg-[#7269C4] dark:bg-[#A39CE8]',
-    iconAccent: 'text-[#7269C4] dark:text-[#A39CE8]',
+      'bg-[#7269C4]/14 font-semibold text-[#5249A2] shadow-2xs dark:bg-gradient-to-r dark:from-[#A59BF5]/24 dark:to-[#C59EF5]/14 dark:text-[#CBC5FA] dark:ring-1 dark:ring-[#A59BF5]/28',
+    dotClass: 'bg-[#7269C4] dark:bg-[#A59BF5]',
+    iconAccent: 'text-[#7269C4] dark:text-[#A59BF5]',
   },
   {
     id: 'progress',
@@ -114,11 +114,11 @@ const TABS: {
     pageTitle: 'Progres',
     icon: NavProgressIcon,
     activePillClass:
-      'bg-[#2F95B8]/13 text-[#1D6E8A] dark:bg-[#5CC3E3]/20 dark:text-[#7FD3EE]',
+      'bg-[#2F95B8]/15 text-[#1D6E8A] dark:bg-[#59CCF0]/22 dark:text-[#8BE0FA] dark:ring-1 dark:ring-[#59CCF0]/30',
     activeSidebarClass:
-      'bg-[#2F95B8]/12 font-semibold text-[#1D6E8A] shadow-2xs dark:bg-[#5CC3E3]/20 dark:text-[#7FD3EE]',
-    dotClass: 'bg-[#2F95B8] dark:bg-[#5CC3E3]',
-    iconAccent: 'text-[#2F95B8] dark:text-[#5CC3E3]',
+      'bg-[#2F95B8]/14 font-semibold text-[#1D6E8A] shadow-2xs dark:bg-gradient-to-r dark:from-[#59CCF0]/24 dark:to-[#A59BF5]/14 dark:text-[#8BE0FA] dark:ring-1 dark:ring-[#59CCF0]/28',
+    dotClass: 'bg-[#2F95B8] dark:bg-[#59CCF0]',
+    iconAccent: 'text-[#2F95B8] dark:text-[#59CCF0]',
   },
 ];
 
@@ -332,13 +332,13 @@ const IosWorkspace: React.FC = () => {
           <button
             type="button"
             onClick={() => setLevelModalOpen(true)}
-            className="hidden w-full items-center justify-between gap-2 rounded-2xl bg-gradient-to-r from-[#2E856E]/12 via-[#38A169]/10 to-[#2F95B8]/12 px-3 py-2 text-left transition hover:brightness-95 active:scale-[0.98] sm:flex landscape:hidden lg:landscape:flex dark:from-[#5CC5A5]/15 dark:to-[#5CC3E3]/15"
+            className="hidden w-full items-center justify-between gap-2 rounded-2xl border border-[#2E856E]/18 bg-gradient-to-r from-[#2E856E]/14 via-[#38A169]/12 to-[#2F95B8]/14 px-3 py-2 text-left transition hover:brightness-105 active:scale-[0.98] sm:flex landscape:hidden lg:landscape:flex dark:border-[#52D1AA]/24 dark:from-[#163C38]/90 dark:via-[#163643]/85 dark:to-[#242347]/85"
           >
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1D6B57] tabular-nums dark:text-[#7CD7BB]">
-              <Sparkles className="h-3.5 w-3.5 text-[#2F95B8] dark:text-[#5CC3E3]" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1D6B57] tabular-nums dark:text-[#86ECD0]">
+              <Sparkles className="h-3.5 w-3.5 text-[#2F95B8] dark:text-[#59CCF0]" />
               Lv {playerLevel.level}
             </span>
-            <span className="text-[10.5px] font-semibold text-[#606B66] tabular-nums dark:text-[#9BA6A0]">
+            <span className="text-[10.5px] font-semibold text-[#606B66] tabular-nums dark:text-[#A4C0B9]">
               {playerLevel.progressPercent}%
             </span>
           </button>
@@ -484,7 +484,7 @@ const IosWorkspace: React.FC = () => {
             {activeTab === 'progress' && (
               <div className="mx-auto w-full max-w-2xl space-y-5 pb-8">
                 {/* Rich Deep-Jewel Gradient Progres Hero Card */}
-                <section className="animate-card-rise relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#163B32] via-[#1D4E44] to-[#1A394C] p-5 text-white shadow-[0_16px_38px_-14px_rgba(22,59,50,0.52)]">
+                <section className="animate-card-rise relative overflow-hidden rounded-[28px] border border-[#5EE09A]/22 bg-gradient-to-br from-[#143D35] via-[#1A4B4B] to-[#232D52] p-5 text-white shadow-[0_18px_40px_-14px_rgba(12,48,44,0.62)]">
                   {/* Ambient soft luminous orbs */}
                   <div
                     aria-hidden

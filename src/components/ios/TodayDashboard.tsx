@@ -267,13 +267,13 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
                 className={`flex flex-col items-center rounded-2xl py-2.5 transition-all duration-200 active:scale-90 ${
                   selected
                     ? day.isFuture
-                      ? 'bg-gradient-to-b from-[#236B88] to-[#2F95B8] text-white shadow-[0_8px_18px_-4px_rgba(47,149,184,0.45)]'
-                      : 'bg-gradient-to-b from-[#1D3B32] to-[#2B5246] text-[#FCFBF8] shadow-[0_8px_18px_-4px_rgba(29,59,50,0.45)] dark:from-[#E9E6DC] dark:to-[#DAD6C9] dark:text-[#17231F]'
+                      ? 'bg-gradient-to-b from-[#237499] to-[#3B6AC9] text-white shadow-[0_8px_20px_-4px_rgba(47,149,184,0.52)]'
+                      : 'bg-gradient-to-b from-[#1D6B58] to-[#247D8A] text-[#FCFBF8] shadow-[0_8px_20px_-4px_rgba(32,126,112,0.5)] dark:from-[#269E82] dark:to-[#2884AE] dark:text-white dark:shadow-[0_8px_22px_-4px_rgba(40,162,134,0.58)]'
                     : day.isVacation
-                      ? 'bg-[#2F95B8]/14 text-[#1E6F8D] hover:bg-[#2F95B8]/22 dark:bg-[#5CC3E3]/18 dark:text-[#5CC3E3]'
+                      ? 'bg-[#2F95B8]/16 text-[#1E6F8D] hover:bg-[#2F95B8]/24 dark:bg-[#59CCF0]/20 dark:text-[#7CD9F7]'
                       : day.isFuture
-                        ? 'text-[#6A7B80] hover:bg-[#2F95B8]/10 hover:text-[#1D6E8A] dark:text-[#86979C] dark:hover:bg-[#5CC3E3]/12 dark:hover:text-[#7FD3EE]'
-                        : 'text-[#56635E] hover:bg-white/70 dark:text-[#9AA7A1] dark:hover:bg-white/[0.06]'
+                        ? 'text-[#5F747A] hover:bg-[#2F95B8]/12 hover:text-[#1D6E8A] dark:bg-white/[0.025] dark:text-[#8EB0B9] dark:hover:bg-[#59CCF0]/15 dark:hover:text-[#7FD3EE]'
+                        : 'text-[#4F615C] hover:bg-[#F7F4EC]/80 dark:bg-white/[0.03] dark:text-[#A4BEB8] dark:hover:bg-[#52D1AA]/12 dark:hover:text-white'
                 }`}
               >
                 <span className="text-[10px] font-bold uppercase tracking-wide opacity-75">
@@ -308,7 +308,7 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
 
         {/* Pre-Launch Test Mode Strip (only before 2027-01-04) */}
         {isTestMode && (
-          <div className="ios-card overflow-hidden rounded-2xl border-[#7269C4]/25 bg-gradient-to-r from-[#F4F2FC] via-[#FFFFFF] to-[#EDF8F4] dark:border-[#A39CE8]/25 dark:from-[#1D1B2C] dark:via-[#18201D] dark:to-[#152620]">
+          <div className="ios-card overflow-hidden rounded-2xl border-[#7269C4]/28 bg-gradient-to-r from-[#EFEBF9] via-[#F7F3EA] to-[#E6F6F0] dark:border-[#A59BF5]/30 dark:from-[#251E42]/92 dark:via-[#162734]/90 dark:to-[#13322C]/90">
             <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 text-xs">
               <button
                 type="button"
@@ -354,7 +354,7 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
             </div>
 
             <SmoothCollapse open={showTestInfo}>
-              <div className="space-y-2.5 border-t border-black/[0.06] bg-white/65 px-3.5 py-3 text-[11.5px] leading-relaxed text-[#56635E] dark:border-white/10 dark:bg-black/20 dark:text-[#A4B1AB]">
+              <div className="space-y-2.5 border-t border-black/[0.06] bg-[#FAF7F0]/75 px-3.5 py-3 text-[11.5px] leading-relaxed text-[#56635E] dark:border-white/10 dark:bg-[#0D1A21]/65 dark:text-[#A8C2BC]">
                 <p>
                   Până pe <strong>3 ianuarie 2027</strong> poți testa liber orice rutină, masă,
                   animație sau statistică. Pe <strong>Luni, 4 ianuarie 2027</strong> aplicația va
@@ -497,7 +497,7 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
 
       {/* 2B. PEACEFUL VACATION CARD (WHEN IN CONCEDIU MODE) */}
       {isVacation && (
-        <section className="animate-card-rise stagger-3 ios-card space-y-3 rounded-[26px] border-[#2F95B8]/30 bg-gradient-to-br from-[#ECF7FB] via-[#FFFFFF] to-[#F4FAFC] p-4 dark:border-[#5CC3E3]/25 dark:from-[#16272E] dark:via-[#18201D] dark:to-[#182228]">
+        <section className="animate-card-rise stagger-3 ios-card space-y-3 rounded-[26px] border-[#2F95B8]/30 bg-gradient-to-br from-[#E2F3FA] via-[#F2F7F8] to-[#EAF1FA] p-4 dark:border-[#59CCF0]/30 dark:from-[#123140]/92 dark:via-[#142736]/90 dark:to-[#1C213B]/90">
           <div className="flex items-start gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#2F95B8] to-[#56BCDD] text-white shadow-[0_6px_16px_rgba(47,149,184,0.3)]">
               <Palmtree className="h-5 w-5" />
@@ -538,13 +538,13 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
           </div>
 
           <SmoothCollapse open={showVacationPlanner}>
-            <div className="space-y-2.5 rounded-2xl bg-white/85 p-3 dark:bg-[#18201D]/90">
-              <div className="text-[11px] font-medium text-[#56635E] dark:text-[#9AA7A1]">
+            <div className="space-y-2.5 rounded-2xl bg-[#FAF7F0]/90 p-3 dark:bg-[#10232D]/90">
+              <div className="text-[11px] font-medium text-[#56635E] dark:text-[#A2BAB4]">
                 Pleci mai multe zile? Marchează toată perioada dintr-o dată:
               </div>
               <div className="grid grid-cols-2 gap-2">
-                <label className="block rounded-xl bg-[#F0EDE5] px-2.5 py-1.5 dark:bg-[#212B27]">
-                  <span className="block text-[10px] font-medium text-[#56635E] dark:text-[#9AA7A1]">
+                <label className="block rounded-xl bg-[#ECE7DB] px-2.5 py-1.5 dark:bg-[#1A313D]">
+                  <span className="block text-[10px] font-medium text-[#56635E] dark:text-[#A2BAB4]">
                     De la
                   </span>
                   <input
@@ -554,7 +554,7 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
                     className="mt-0.5 w-full bg-transparent text-xs font-bold text-[#18221F] outline-none tabular-nums dark:text-white"
                   />
                 </label>
-                <label className="block rounded-xl bg-[#F0EDE5] px-2.5 py-1.5 dark:bg-[#212B27]">
+                <label className="block rounded-xl bg-[#ECE7DB] px-2.5 py-1.5 dark:bg-[#1A313D]">
                   <span className="block text-[10px] font-medium text-[#56635E] dark:text-[#9AA7A1]">
                     Până la
                   </span>
@@ -624,7 +624,7 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
 
       {/* 7. QUIET OPTIONAL EXPANDABLES (TELEMETRY HIDDEN ON FUTURE DATES) */}
       {!isFuture && (
-        <section className="ios-card divide-y divide-black/[0.06] overflow-hidden rounded-[24px] dark:divide-white/10">
+        <section className="ios-card divide-y divide-black/[0.06] overflow-hidden rounded-[24px] bg-gradient-to-br from-[#F3F0FA]/90 via-[#F7F4EC]/90 to-[#EAF6F1]/90 dark:divide-white/10 dark:border-[#A59BF5]/20 dark:from-[#1D1E36]/88 dark:via-[#152530]/88 dark:to-[#122928]/88">
         <div>
           <button
             type="button"
@@ -727,7 +727,7 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
             <button
               type="button"
               onClick={() => onOpenTab('progress', 'capsules')}
-              className="ios-card flex w-full items-center gap-3 rounded-[22px] bg-gradient-to-r from-[#FDF1EE] to-[#FFFFFF] px-4 py-3.5 text-left transition hover:-translate-y-0.5 active:scale-[0.99] dark:from-[#2B1D1B] dark:to-[#18201D]"
+              className="ios-card flex w-full items-center gap-3 rounded-[22px] bg-gradient-to-r from-[#FBECE7] to-[#F7F4EC] px-4 py-3.5 text-left transition hover:-translate-y-0.5 active:scale-[0.99] dark:border-[#F58C73]/22 dark:from-[#301E22]/90 dark:to-[#17242E]/90"
             >
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#E06D53] to-[#F29C7E] text-white shadow-xs">
                 <MailOpen className="h-4.5 w-4.5" />
@@ -747,7 +747,7 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
             <button
               type="button"
               onClick={() => onOpenTab('progress', 'timemachine')}
-              className="ios-card flex w-full items-center gap-3 rounded-[22px] bg-gradient-to-r from-[#F2F0FC] to-[#FFFFFF] px-4 py-3.5 text-left transition hover:-translate-y-0.5 active:scale-[0.99] dark:from-[#1F1D30] dark:to-[#18201D]"
+              className="ios-card flex w-full items-center gap-3 rounded-[22px] bg-gradient-to-r from-[#EFEBF9] to-[#F7F4EC] px-4 py-3.5 text-left transition hover:-translate-y-0.5 active:scale-[0.99] dark:border-[#A59BF5]/22 dark:from-[#221F3B]/90 dark:to-[#162530]/90"
             >
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#7269C4] to-[#9D95E8] text-white shadow-xs">
                 <CalendarHeart className="h-4.5 w-4.5" />

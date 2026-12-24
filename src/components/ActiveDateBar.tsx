@@ -68,7 +68,7 @@ export const ActiveDateBar: React.FC<{ compact?: boolean }> = ({ compact = false
               : 'px-0.5 py-0.5 text-[#606B66] dark:text-[#9BA6A0]'
             : isEditingPastDate
               ? 'rounded-2xl bg-[#FAF1E4] px-3 py-2 text-[#8D5C21] dark:bg-[#E3AA64]/15 dark:text-[#E3AA64]'
-              : 'rounded-2xl bg-white px-3 py-2 text-[#1E2623] shadow-[0_1px_4px_rgba(0,0,0,0.03)] dark:bg-[#1B211E] dark:text-white'
+              : 'ios-card rounded-2xl px-3 py-2 text-[#1E2623] dark:text-white'
       }`}
     >
       <div className="flex min-w-0 items-center gap-1">

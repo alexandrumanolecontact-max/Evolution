@@ -87,8 +87,10 @@ export const DailyHeroCard: React.FC<DailyHeroCardProps> = ({
       value: isFuture ? 'Plan' : `${moveDone}/3`,
       pct: movePct,
       icon: NavFitnessIcon,
-      iconBg: 'bg-[#E06D53]/15 text-[#D15B41] dark:bg-[#F08D76]/18 dark:text-[#F08D76]',
-      barClass: 'from-[#E06D53] to-[#F29C7E]',
+      tileClass:
+        'border-[#E06D53]/22 bg-[#FCEFE9]/88 dark:border-[#F58C73]/25 dark:bg-[#311E24]/82',
+      iconBg: 'bg-[#E06D53]/18 text-[#C85339] dark:bg-[#F58C73]/22 dark:text-[#FF9E86]',
+      barClass: 'from-[#E06D53] to-[#F5A382]',
     },
     {
       id: 'meals',
@@ -96,8 +98,10 @@ export const DailyHeroCard: React.FC<DailyHeroCardProps> = ({
       value: isFuture ? '4 mese' : `${mealsDone}/4`,
       pct: mealsPct,
       icon: NavNutritionIcon,
-      iconBg: 'bg-[#38A169]/15 text-[#277D50] dark:bg-[#61CF93]/18 dark:text-[#61CF93]',
-      barClass: 'from-[#2E856E] to-[#5CC78B]',
+      tileClass:
+        'border-[#38A169]/22 bg-[#EAF7F0]/88 dark:border-[#5EE09A]/25 dark:bg-[#14302A]/82',
+      iconBg: 'bg-[#38A169]/18 text-[#22764A] dark:bg-[#5EE09A]/22 dark:text-[#78ECA9]',
+      barClass: 'from-[#28966C] to-[#63D999]',
     },
     {
       id: 'water',
@@ -105,8 +109,10 @@ export const DailyHeroCard: React.FC<DailyHeroCardProps> = ({
       value: isFuture ? '2.0L' : `${(waterMl / 1000).toFixed(1)}L`,
       pct: waterPct,
       icon: Droplets,
-      iconBg: 'bg-[#2F95B8]/15 text-[#227694] dark:bg-[#5CC3E3]/18 dark:text-[#5CC3E3]',
-      barClass: 'from-[#2F95B8] to-[#68CCE8]',
+      tileClass:
+        'border-[#2F95B8]/22 bg-[#E8F4FA]/88 dark:border-[#59CCF0]/25 dark:bg-[#122D3C]/82',
+      iconBg: 'bg-[#2F95B8]/18 text-[#1C6E8C] dark:bg-[#59CCF0]/22 dark:text-[#7CD9F7]',
+      barClass: 'from-[#2693BA] to-[#6ED3F2]',
     },
     {
       id: 'work',
@@ -114,8 +120,10 @@ export const DailyHeroCard: React.FC<DailyHeroCardProps> = ({
       value: isFuture ? '3h' : fmtWorkShort(workMinutes),
       pct: workPct,
       icon: Clock,
-      iconBg: 'bg-[#E09132]/16 text-[#B06C19] dark:bg-[#F2B05C]/18 dark:text-[#F2B05C]',
-      barClass: 'from-[#E09132] to-[#F5C065]',
+      tileClass:
+        'border-[#E09132]/22 bg-[#FBF2E2]/88 dark:border-[#F7B259]/25 dark:bg-[#30251A]/82',
+      iconBg: 'bg-[#E09132]/18 text-[#A86515] dark:bg-[#F7B259]/22 dark:text-[#FFC373]',
+      barClass: 'from-[#E09132] to-[#F9C66A]',
     },
   ];
 
@@ -123,24 +131,28 @@ export const DailyHeroCard: React.FC<DailyHeroCardProps> = ({
     <section
       className={`ios-card relative overflow-hidden rounded-[28px] p-4 sm:p-5 ${
         isVacation
-          ? 'bg-gradient-to-br from-[#EDF7FA] via-[#FFFFFF] to-[#F5F9FB] dark:from-[#16272E] dark:via-[#18201D] dark:to-[#182127]'
+          ? 'bg-gradient-to-br from-[#E2F3FA] via-[#F2F7F8] to-[#EAEFF9] dark:border-[#59CCF0]/28 dark:from-[#113140]/92 dark:via-[#142736]/90 dark:to-[#1F213D]/90'
           : isFuture
-            ? 'bg-gradient-to-br from-[#EEF6FB] via-[#FFFFFF] to-[#F4F3FC] dark:from-[#15242C] dark:via-[#18201D] dark:to-[#1D1C2B]'
-            : 'bg-gradient-to-br from-[#FFFFFF] via-[#FBFDFB] to-[#F3F8F5] dark:from-[#1A2622] dark:via-[#18201D] dark:to-[#1B2229]'
+            ? 'bg-gradient-to-br from-[#E5F2FA] via-[#F4F2F8] to-[#ECEAF9] dark:border-[#7CD9F7]/25 dark:from-[#122C3D]/92 dark:via-[#172636]/90 dark:to-[#241E42]/90'
+            : 'bg-gradient-to-br from-[#EAF6F0] via-[#F7F3EA] to-[#EFEBF8] dark:border-[#52D1AA]/24 dark:from-[#113330]/92 dark:via-[#132736]/90 dark:to-[#221F3E]/90'
       }`}
     >
-      {/* Subtle decorative ambient glow orbs */}
+      {/* Rich decorative ambient aurora glow orbs */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full blur-3xl ${
+        className={`pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full blur-3xl ${
           isVacation
-            ? 'bg-[#2F95B8]/20 dark:bg-[#5CC3E3]/18'
-            : 'bg-[#38A169]/16 dark:bg-[#52BFA0]/16'
+            ? 'bg-[#2F95B8]/28 dark:bg-[#59CCF0]/26'
+            : 'bg-[#38A169]/22 dark:bg-[#3CE0A8]/24'
         }`}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-10 -left-8 h-28 w-28 rounded-full bg-[#E09132]/12 blur-2xl dark:bg-[#7269C4]/14"
+        className="pointer-events-none absolute -bottom-10 -left-8 h-32 w-32 rounded-full bg-[#E09132]/18 blur-2xl dark:bg-[#9C8DF5]/24"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-14 bottom-2 h-24 w-24 rounded-full bg-[#E06D53]/10 blur-2xl dark:bg-[#F59B62]/14"
       />
 
       {/* Top Row: Animated Ring + Headlines + Streak Badge */}
@@ -272,7 +284,7 @@ export const DailyHeroCard: React.FC<DailyHeroCardProps> = ({
             return (
               <div
                 key={p.id}
-                className="rounded-2xl border border-black/[0.045] bg-white/75 p-2.5 transition hover:-translate-y-0.5 hover:shadow-xs dark:border-white/[0.06] dark:bg-[#212B27]/85"
+                className={`rounded-2xl border p-2.5 transition hover:-translate-y-0.5 hover:shadow-xs ${p.tileClass}`}
               >
                 <div className="flex items-center justify-between gap-1">
                   <span
@@ -284,8 +296,8 @@ export const DailyHeroCard: React.FC<DailyHeroCardProps> = ({
                     {p.value}
                   </span>
                 </div>
-                <div className="mt-1.5 text-[10px] font-medium text-[#7D8984]">{p.label}</div>
-                <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.06] dark:bg-white/10">
+                <div className="mt-1.5 text-[10px] font-semibold text-[#5E706A] dark:text-[#A4C0B9]">{p.label}</div>
+                <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.07] dark:bg-white/12">
                   <div
                     className={`h-full rounded-full bg-gradient-to-r ${p.barClass} transition-all duration-700 ease-out`}
                     style={{ width: `${Math.max(p.pct > 0 ? 10 : 0, p.pct)}%` }}
@@ -307,8 +319,8 @@ export const DailyHeroCard: React.FC<DailyHeroCardProps> = ({
             }}
             className={`inline-flex items-center justify-center gap-1 rounded-full py-1.5 transition-all duration-200 ${
               !isVacation
-                ? 'bg-white text-[#1D6E8A] shadow-sm dark:bg-[#2B3833] dark:text-[#7FD3EE]'
-                : 'text-[#56635E] hover:text-[#18221F] dark:text-[#9AA7A1]'
+                ? 'bg-[#FCF9F2] text-[#1D6E8A] shadow-sm dark:bg-[#1E3F4D] dark:text-[#7FD3EE] dark:ring-1 dark:ring-[#59CCF0]/25'
+                : 'text-[#56635E] hover:text-[#18221F] dark:text-[#9CB8B1]'
             }`}
           >
             <Eye className="h-3 w-3" />
@@ -336,8 +348,8 @@ export const DailyHeroCard: React.FC<DailyHeroCardProps> = ({
             onClick={() => onSelectPlanMode('A')}
             className={`rounded-full py-1.5 transition-all duration-200 ${
               !isVacation && planMode === 'A'
-                ? 'bg-white text-[#18221F] shadow-sm dark:bg-[#2B3833] dark:text-white'
-                : 'text-[#56635E] hover:text-[#18221F] dark:text-[#9AA7A1]'
+                ? 'bg-[#FCF9F2] text-[#18221F] shadow-sm dark:bg-[#1F4247] dark:text-white dark:ring-1 dark:ring-[#52D1AA]/25'
+                : 'text-[#56635E] hover:text-[#18221F] dark:text-[#9CB8B1]'
             }`}
           >
             Normal
@@ -347,8 +359,8 @@ export const DailyHeroCard: React.FC<DailyHeroCardProps> = ({
             onClick={() => onSelectPlanMode('B')}
             className={`rounded-full py-1.5 transition-all duration-200 ${
               !isVacation && planMode === 'B'
-                ? 'bg-white text-[#B06C19] shadow-sm dark:bg-[#2B3833] dark:text-[#F2B05C]'
-                : 'text-[#56635E] hover:text-[#18221F] dark:text-[#9AA7A1]'
+                ? 'bg-[#FCF9F2] text-[#B06C19] shadow-sm dark:bg-[#3A2D1E] dark:text-[#FFC373] dark:ring-1 dark:ring-[#F7B259]/30'
+                : 'text-[#56635E] hover:text-[#18221F] dark:text-[#9CB8B1]'
             }`}
           >
             Zi grea
