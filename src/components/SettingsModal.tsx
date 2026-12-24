@@ -4,18 +4,23 @@ import {
   CloudOff,
   Database,
   Download,
+  FlaskConical,
   HardDrive,
   Layers,
   LogOut,
   Monitor,
   Moon,
   RefreshCw,
+  Rocket,
   ShieldCheck,
   Sun,
+  Trash2,
   Upload,
   X,
 } from 'lucide-react';
 import { useCronica } from '../context/CronicaContext';
+import { daysBetweenISO } from '../engine/cityEngine';
+import { countPreLaunchTestEntries } from '../lib/officialStart';
 import { ALL_SYNC_TABLES } from '../lib/outboxSync';
 import { exportStateAsJsonFile, parseImportedJsonFile } from '../lib/storage';
 import { useIosTheme, type IosThemeMode } from '../lib/theme';
@@ -29,6 +34,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
   const {
     state,
     todayISO,
+    officialStartDate,
+    isTestMode,
+    resetTestDataForOfficialStart,
     updateProfile,
     updateWorkoutProgramState,
     replaceFullState,
@@ -46,6 +54,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
   } = useCronica();
 
   const { mode, setMode } = useIosTheme();
+  const [confirmTestReset, setConfirmTestReset] = useState(false);
+  const testCounts = countPreLaunchTestEntries(state, officialStartDate);
+  const daysUntilOfficial = isTestMode ? Math.max(0, daysBetweenISO(todayISO, officialStartDate)) : 0;
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [authMsg, setAuthMsg] = useState<string | null>(null);
@@ -270,6 +281,75 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
                 />
               </label>
             </div>
+          </section>
+
+          {/* 2B. Official Start Date & Test Mode Reset (4 Ianuarie 2027) */}
+          <section className="ios-card space-y-2.5 rounded-2xl p-4">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#848F8A]">
+                {isTestMode ? (
+                  <FlaskConical className="h-3.5 w-3.5 text-[#7269C4]" />
+                ) : (
+                  <Rocket className="h-3.5 w-3.5 text-[#2E856E]" />
+                )}
+                Start Oficial · 4 Ianuarie 2027
+              </h3>
+              <span
+                className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                  isTestMode
+                    ? 'bg-[#7269C4]/14 text-[#5B52A8] dark:bg-[#A39CE8]/20 dark:text-[#BDB7F4]'
+                    : 'bg-[#38A169]/15 text-[#227248] dark:bg-[#61CF93]/20 dark:text-[#7CE0A8]'
+                }`}
+              >
+                {isTestMode ? `Mod Test · ${daysUntilOfficial}z rămase` : 'Activ oficial ✓'}
+              </span>
+            </div>
+
+            <p className="text-xs leading-relaxed text-[#606B66] dark:text-[#9BA6A0]">
+              {isTestMode
+                ? 'Tot ce înregistrezi până pe 3 ianuarie 2027 este în mod de test. Pe Luni, 4 ianuarie 2027 aplicația curăță automat datele de test și începe colectarea oficială de la Sesiunea #1 și Ziua 1/30 (profilul, cărțile, orarul și pregătirile tale rămân salvate).'
+                : 'Colectarea oficială a început pe 4 ianuarie 2027. Toate statisticile, streak-urile și constelația reflectă parcursul tău real.'}
+            </p>
+
+            {isTestMode && (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#EFECE4] px-3 py-2.5 text-xs dark:bg-[#242C28]">
+                <span className="text-[11px] font-medium text-[#606B66] tabular-nums dark:text-[#9BA6A0]">
+                  Date de test salvate: <strong>{testCounts.testDaysCount} zile</strong> ·{' '}
+                  <strong>{testCounts.testWorkoutsCount} antrenamente</strong>
+                </span>
+
+                {confirmTestReset ? (
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        resetTestDataForOfficialStart();
+                        setConfirmTestReset(false);
+                      }}
+                      className="inline-flex items-center gap-1 rounded-full bg-[#D4524C] px-3 py-1 text-[11px] font-bold text-white active:scale-95"
+                    >
+                      <Trash2 className="h-3 w-3" /> Confirmă
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmTestReset(false)}
+                      className="rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-[#56635E] dark:bg-[#1B211E] dark:text-[#CFD7D2]"
+                    >
+                      Anulează
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={testCounts.totalTestItems === 0}
+                    onClick={() => setConfirmTestReset(true)}
+                    className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[11px] font-bold text-[#B84A32] shadow-2xs transition hover:bg-[#FAECE9] active:scale-95 disabled:opacity-40 dark:bg-[#1B211E] dark:text-[#F08D76]"
+                  >
+                    <Trash2 className="h-3 w-3" /> Curăță datele de test
+                  </button>
+                )}
+              </div>
+            )}
           </section>
 
           {/* 3. Backup & Restore JSON (100% compatible with original Cronica backups!) */}

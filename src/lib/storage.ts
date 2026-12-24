@@ -3,6 +3,7 @@ import { getTodayISO } from '../engine/cityEngine';
 import { createDefaultReminderSettings } from '../engine/reminderEngine';
 import { idbGet, idbPut, STORE_KV } from './idb';
 import { CURRENT_SCHEMA_VERSION, migrateCronicaState, type MigrationResult } from './migrations';
+import { OFFICIAL_START_DATE_2027 } from './officialStart';
 
 const STATE_KEY = 'cronica_ios_state_v1';
 const LS_FALLBACK_KEY = 'cronica_ios_state_fallback_v1';
@@ -30,7 +31,9 @@ export function createInitialCronicaState(): CronicaState {
       displayName: 'Alex',
       cityName: 'Cronica',
       location: 'Iași, România',
-      challengeStartDate: '2027-01-04',
+      challengeStartDate: OFFICIAL_START_DATE_2027,
+      officialStartDate: OFFICIAL_START_DATE_2027,
+      officialLaunchResetDone: false,
       houseFundGoalRon: 50000,
       startingWeightKg: 80,
       targetWeightKg: 73,

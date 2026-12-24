@@ -8,10 +8,13 @@ import {
   ChevronLeft,
   ChevronRight,
   Eye,
+  FlaskConical,
   MailOpen,
   Palmtree,
+  Rocket,
   RotateCcw,
   Shield,
+  Trash2,
 } from 'lucide-react';
 import { CheckInBloomIcon } from './CronicaIcons';
 import { useCronica } from '../../context/CronicaContext';
@@ -20,6 +23,7 @@ import { resolveNutritionDay2027 } from '../../data/nutritionPlan2027';
 import { resolveTennisKneeState } from '../../data/tennisKneePlan';
 import { resolveWorkoutProgramState } from '../../data/workoutPlan2027';
 import { addDaysISO, daysBetweenISO } from '../../engine/cityEngine';
+import { countPreLaunchTestEntries } from '../../lib/officialStart';
 import { computeDailyRings, computeWeekRingsStrip } from '../../engine/dailyRingsEngine';
 import { computeOnThisDayMemories } from '../../engine/chroniclerEngine';
 import { formatCompactDateRo } from '../ActiveDateBar';
@@ -48,6 +52,9 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
     activeLog,
     isEditingPastDate,
     isViewingFutureDate,
+    officialStartDate,
+    isTestMode,
+    resetTestDataForOfficialStart,
     setActiveDate,
     resetToToday,
     setPlanMode,
@@ -57,6 +64,8 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
   } = useCronica();
 
   const datePickerRef = useRef<HTMLInputElement>(null);
+  const [showTestInfo, setShowTestInfo] = useState(false);
+  const [confirmClearTest, setConfirmClearTest] = useState(false);
   const [showTelemetry, setShowTelemetry] = useState(false);
   const [showPrepChecklist, setShowPrepChecklist] = useState(false);
   const [showRoutineOnVacation, setShowRoutineOnVacation] = useState(false);
@@ -77,13 +86,16 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
   );
 
   // Live 2027 Annual Batch Nutrition context (Sun–Tue / Wed–Sat, synced via CronicaState)
+  // On future preview dates, always follow the real calendar rotation (e.g. S1 on Jan 4, 2027)
   const resolvedNutritionDay = useMemo(
     () =>
       resolveNutritionDay2027(
         activeDate,
-        state.profile.nutritionBatchPrefs?.selectedWeekOverride ?? null
+        isViewingFutureDate
+          ? null
+          : (state.profile.nutritionBatchPrefs?.selectedWeekOverride ?? null)
       ),
-    [activeDate, state.profile.nutritionBatchPrefs?.selectedWeekOverride]
+    [activeDate, isViewingFutureDate, state.profile.nutritionBatchPrefs?.selectedWeekOverride]
   );
 
   // Live hero pillar counters
@@ -140,6 +152,14 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
   const isVacation = Boolean(activeLog.vacationMode);
   const isFuture = isViewingFutureDate;
   const daysAhead = isFuture ? Math.max(1, daysBetweenISO(todayISO, activeDate)) : 0;
+  const daysUntilOfficialStart = isTestMode
+    ? Math.max(0, daysBetweenISO(todayISO, officialStartDate))
+    : 0;
+  const isViewingOfficialDayOne = activeDate === officialStartDate;
+  const testCounts = useMemo(
+    () => (isTestMode ? countPreLaunchTestEntries(state, officialStartDate) : null),
+    [isTestMode, state, officialStartDate]
+  );
   const maxFutureISO = useMemo(() => addDaysISO(todayISO, 365), [todayISO]);
 
   const weekRangeLabel = useMemo(() => {
@@ -286,15 +306,132 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
           })}
         </div>
 
+        {/* Pre-Launch Test Mode Strip (only before 2027-01-04) */}
+        {isTestMode && (
+          <div className="ios-card overflow-hidden rounded-2xl border-[#7269C4]/25 bg-gradient-to-r from-[#F4F2FC] via-[#FFFFFF] to-[#EDF8F4] dark:border-[#A39CE8]/25 dark:from-[#1D1B2C] dark:via-[#18201D] dark:to-[#152620]">
+            <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 text-xs">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowTestInfo((v) => !v);
+                  setConfirmClearTest(false);
+                }}
+                className="flex min-w-0 flex-1 items-center gap-2 text-left"
+              >
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#7269C4]/15 text-[#5B52A8] dark:bg-[#A39CE8]/20 dark:text-[#BDB7F4]">
+                  <FlaskConical className="h-3.5 w-3.5" />
+                </span>
+                <div className="min-w-0">
+                  <div className="truncate font-bold text-[#18221F] dark:text-white">
+                    Mod Test · Start oficial: 4 Ian 2027
+                  </div>
+                  <div className="truncate text-[10.5px] text-[#6A7570] dark:text-[#9AA7A1]">
+                    {daysUntilOfficialStart === 1
+                      ? 'Mâine începem serios — azi testezi liber'
+                      : `Peste ${daysUntilOfficialStart} zile · pe 4 ianuarie pornim curat de la 0`}
+                  </div>
+                </div>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 shrink-0 text-[#7D8984] transition-transform duration-300 ${
+                    showTestInfo ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              {!isViewingOfficialDayOne ? (
+                <button
+                  type="button"
+                  onClick={() => setActiveDate(officialStartDate)}
+                  className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-[#2E856E] to-[#2F95B8] px-3 py-1 text-[11px] font-bold text-white shadow-xs transition hover:brightness-105 active:scale-95"
+                >
+                  <Rocket className="h-3 w-3" /> Vezi 4 Ian
+                </button>
+              ) : (
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#38A169]/15 px-2.5 py-1 text-[10.5px] font-bold text-[#227248] dark:bg-[#61CF93]/20 dark:text-[#7CE0A8]">
+                  <Rocket className="h-3 w-3" /> Ziua 1
+                </span>
+              )}
+            </div>
+
+            <SmoothCollapse open={showTestInfo}>
+              <div className="space-y-2.5 border-t border-black/[0.06] bg-white/65 px-3.5 py-3 text-[11.5px] leading-relaxed text-[#56635E] dark:border-white/10 dark:bg-black/20 dark:text-[#A4B1AB]">
+                <p>
+                  Până pe <strong>3 ianuarie 2027</strong> poți testa liber orice rutină, masă,
+                  animație sau statistică. Pe <strong>Luni, 4 ianuarie 2027</strong> aplicația va
+                  curăța automat datele de test și va începe colectarea oficială de la{' '}
+                  <strong>Sesiunea #1 (Upper Push)</strong>, <strong>S1 (Lot Duminică 3 Ian)</strong>{' '}
+                  și <strong>Ziua 1/30</strong>.
+                </p>
+                <p className="text-[11px] text-[#7D8984]">
+                  Profilul tău, greutatea țintă, cărțile, orarul de facultate, bifările din{' '}
+                  <em>Pregătire 2027</em> și zilele de concediu planificate pentru 2027 rămân 100%
+                  păstrate.
+                </p>
+
+                {testCounts && testCounts.totalTestItems > 0 && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <span className="text-[10.5px] font-semibold text-[#7269C4] tabular-nums dark:text-[#BDB7F4]">
+                      Date de test acum: {testCounts.testDaysCount}z · {testCounts.testWorkoutsCount}{' '}
+                      antrenamente
+                    </span>
+                    {confirmClearTest ? (
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            resetTestDataForOfficialStart();
+                            setConfirmClearTest(false);
+                            setShowTestInfo(false);
+                          }}
+                          className="inline-flex items-center gap-1 rounded-full bg-[#D4524C] px-3 py-1 text-[11px] font-bold text-white transition active:scale-95"
+                        >
+                          <Trash2 className="h-3 w-3" /> Confirmă curățarea
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setConfirmClearTest(false)}
+                          className="rounded-full bg-black/[0.06] px-2.5 py-1 text-[11px] font-semibold text-[#56635E] dark:bg-white/10 dark:text-[#CFD7D2]"
+                        >
+                          Anulează
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setConfirmClearTest(true)}
+                        className="inline-flex items-center gap-1 rounded-full bg-black/[0.05] px-3 py-1 text-[11px] font-bold text-[#56635E] transition hover:bg-[#FAECE9] hover:text-[#C2524B] dark:bg-white/10 dark:text-[#CFD7D2]"
+                      >
+                        <Trash2 className="h-3 w-3" /> Curăță datele de test
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
+            </SmoothCollapse>
+          </div>
+        )}
+
         {/* Read-Only Future Preview Banner */}
         {isFuture && (
           <div className="animate-ios-pop flex items-center justify-between gap-2 rounded-2xl border border-[#2F95B8]/25 bg-gradient-to-r from-[#E6F5FA] via-[#EEF7FC] to-[#F1EFFC] px-3.5 py-2.5 text-xs text-[#1B607A] dark:border-[#5CC3E3]/25 dark:from-[#142730] dark:via-[#16242C] dark:to-[#1E1C2E] dark:text-[#8DD8F0]">
             <span className="flex min-w-0 items-center gap-1.5 font-medium">
-              <Eye className="h-3.5 w-3.5 shrink-0 text-[#2F95B8] dark:text-[#5CC3E3]" />
+              {isViewingOfficialDayOne ? (
+                <Rocket className="h-3.5 w-3.5 shrink-0 text-[#2E856E] dark:text-[#61CF93]" />
+              ) : (
+                <Eye className="h-3.5 w-3.5 shrink-0 text-[#2F95B8] dark:text-[#5CC3E3]" />
+              )}
               <span className="truncate">
-                <strong>Previzualizare (doar citire):</strong>{' '}
-                {formatCompactDateRo(activeDate, todayISO)}
-                {daysAhead > 1 ? ` · peste ${daysAhead} zile` : ''}
+                {isViewingOfficialDayOne ? (
+                  <>
+                    <strong>Ziua 1 Oficială (doar citire):</strong> Luni, 4 Ian 2027
+                  </>
+                ) : (
+                  <>
+                    <strong>Previzualizare (doar citire):</strong>{' '}
+                    {formatCompactDateRo(activeDate, todayISO)}
+                    {daysAhead > 1 ? ` · peste ${daysAhead} zile` : ''}
+                  </>
+                )}
               </span>
             </span>
             <button

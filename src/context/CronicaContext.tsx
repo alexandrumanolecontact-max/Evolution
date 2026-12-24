@@ -53,6 +53,11 @@ import {
   saveLocalState,
 } from '../lib/storage';
 import {
+  getOfficialStartDate,
+  isPreLaunchTestMode,
+  purgeTestDataForOfficialStart,
+} from '../lib/officialStart';
+import {
   enqueueFullStateSnapshot,
   enqueueStateDiff,
   getOutboxStats,
@@ -88,6 +93,9 @@ interface CronicaContextValue {
   activeLog: DailyLog;
   isEditingPastDate: boolean;
   isViewingFutureDate: boolean;
+  officialStartDate: string;
+  isTestMode: boolean;
+  resetTestDataForOfficialStart: () => void;
   setActiveDate: (date: string) => void;
   resetToToday: () => void;
   toasts: FloatingToast[];
@@ -330,6 +338,8 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const activeDate = activeDateRaw > maxFutureISO ? maxFutureISO : activeDateRaw;
   const isEditingPastDate = activeDate < todayISO;
   const isViewingFutureDate = activeDate > todayISO;
+  const officialStartDate = getOfficialStartDate(state);
+  const isTestMode = isPreLaunchTestMode(todayISO, officialStartDate);
 
   const setActiveDate = useCallback((nextDate: string) => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(nextDate)) return;
@@ -369,6 +379,25 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
     },
     [pushToast]
   );
+
+  // Automatic one-time official launch purge on 2027-01-04 (or first boot after):
+  // wipes pre-launch test logs while preserving profile, plans, books, schedule & prepChecklist.
+  useEffect(() => {
+    if (!loaded) return;
+    if (todayISO >= officialStartDate && !state.profile.officialLaunchResetDone) {
+      setState((prev) => purgeTestDataForOfficialStart(prev, officialStartDate, true));
+      pushToast('Ziua 1 Oficială (4 Ian 2027) — Pornim curat!', 'citadel', 'upgrade');
+    }
+  }, [loaded, todayISO, officialStartDate, state.profile.officialLaunchResetDone, pushToast]);
+
+  // Manual reset button available during Test Mode so user can wipe test logs anytime
+  const resetTestDataForOfficialStart = useCallback(() => {
+    setState((prev) =>
+      purgeTestDataForOfficialStart(prev, getOfficialStartDate(prev), false)
+    );
+    setActiveDateRaw(todayRef.current);
+    pushToast('Datele de test au fost curățate ✓', 'citadel', 'upgrade');
+  }, [pushToast]);
 
   const refreshDiagnostics = useCallback(async () => {
     const [ob, ph] = await Promise.all([getOutboxStats(), getPhotoStoreStats()]);
@@ -2677,6 +2706,9 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
     activeLog,
     isEditingPastDate,
     isViewingFutureDate,
+    officialStartDate,
+    isTestMode,
+    resetTestDataForOfficialStart,
     setActiveDate,
     resetToToday,
     toasts,

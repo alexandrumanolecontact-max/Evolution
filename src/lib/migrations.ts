@@ -37,8 +37,9 @@ import { dataUrlToBlob, putPhotoRecord } from './photoStore';
  *  • v9 — 260-Session Non-Calendar 2027 Workout Engine (profile.workoutProgramState + session metadata on workouts)
  *  • v10 — 4-Phase Patella Stabilization & Return-to-Tennis Readiness Gate (profile.tennisKneeState)
  *  • v11 — 2027 Annual Batch Cooking (Sun–Tue / Wed–Sat) Preferences (profile.nutritionBatchPrefs)
+ *  • v12 — Official Start Anchor (2027-01-04) & Pre-Launch Test Mode rollover flags
  */
-export const CURRENT_SCHEMA_VERSION = 11;
+export const CURRENT_SCHEMA_VERSION = 12;
 
 export interface MigrationResult {
   state: CronicaState;
@@ -373,6 +374,23 @@ export function runSyncSchemaUpgrades(
       },
     };
     cur = 11;
+  }
+
+  // --- v11 → v12: Official Start Date Anchor (2027-01-04) & Test Mode Rollover ---
+  if (cur < 12) {
+    working = {
+      ...working,
+      profile: {
+        ...working.profile,
+        officialStartDate: working.profile.officialStartDate || '2027-01-04',
+        officialLaunchResetDone: Boolean(working.profile.officialLaunchResetDone),
+        challengeStartDate:
+          working.profile.challengeStartDate && working.profile.challengeStartDate >= '2027-01-04'
+            ? working.profile.challengeStartDate
+            : '2027-01-04',
+      },
+    };
+    cur = 12;
   }
 
   // Always guarantee schemaVersion & version match CURRENT_SCHEMA_VERSION

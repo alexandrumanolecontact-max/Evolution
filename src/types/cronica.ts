@@ -599,6 +599,10 @@ export interface UserProfile {
   tennisKneeState?: TennisKneeState;
   /** v11.0 2027 Batch Cooking (Sun–Tue / Wed–Sat) preferences & per-trip shopping checks */
   nutritionBatchPrefs?: NutritionBatchPreferences;
+  /** v12.0 Official Start Date (default '2027-01-04'); dates before this run in Test Mode */
+  officialStartDate?: string;
+  /** v12.0 True once automatic clean purge of pre-launch test logs ran on/after officialStartDate */
+  officialLaunchResetDone?: boolean;
   updatedAt?: string;
 }
 

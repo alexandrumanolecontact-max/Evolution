@@ -49,7 +49,7 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
   isFuture = false,
   onOpenTab,
 }) => {
-  const { state, todayISO, addWorkout, toggleHabit, toggleRestDay, logTennisKneeDrill } = useCronica();
+  const { state, todayISO, officialStartDate, addWorkout, toggleHabit, toggleRestDay, logTennisKneeDrill } = useCronica();
 
   const [openRow, setOpenRow] = useState<'back' | 'workout' | 'knee' | null>(null);
   const [backChecked, setBackChecked] = useState<Record<string, boolean>>({});
@@ -110,10 +110,11 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
             state.workouts,
             state.dailyLogs,
             addDaysISO,
-            daysBetweenISO
+            daysBetweenISO,
+            officialStartDate
           )
         : null,
-    [isFuture, activeDate, todayISO, programState, state.workouts, state.dailyLogs]
+    [isFuture, activeDate, todayISO, programState, state.workouts, state.dailyLogs, officialStartDate]
   );
 
   const displayedSessionNumber = futureProjection

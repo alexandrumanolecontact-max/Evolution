@@ -140,6 +140,7 @@ const IosWorkspace: React.FC = () => {
     todayISO,
     todayLog,
     activeDate,
+    isTestMode,
     toasts,
     updateProfile,
   } = useCronica();
@@ -516,6 +517,11 @@ const IosWorkspace: React.FC = () => {
                           <span className="rounded-full bg-white/15 px-2 py-0.5 text-[11px] font-bold text-[#B6F3D4] tabular-nums">
                             {playerLevel.progressPercent}%
                           </span>
+                          {isTestMode && (
+                            <span className="rounded-full bg-[#BDB7F4]/25 px-2 py-0.5 text-[10px] font-bold text-[#E1DDFC]">
+                              Mod Test
+                            </span>
+                          )}
                         </div>
                         <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/15">
                           <div

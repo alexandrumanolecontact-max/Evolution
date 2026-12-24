@@ -2438,7 +2438,8 @@ export function projectFutureWorkoutForDate(
   workouts: WorkoutEntry[],
   dailyLogs: Record<string, { vacationMode?: boolean }>,
   addDaysFn: (iso: string, delta: number) => string,
-  daysBetweenFn: (a: string, b: string) => number
+  daysBetweenFn: (a: string, b: string) => number,
+  officialStartDate = '2027-01-04'
 ): FutureWorkoutProjection {
   const daysAhead = Math.max(0, daysBetweenFn(todayISO, targetDateISO));
   if (daysAhead === 0) {
@@ -2450,16 +2451,50 @@ export function projectFutureWorkoutForDate(
     };
   }
 
-  const doneToday = workouts.some((w) => w.date === todayISO && w.templateId !== 'back_only');
-  const restOrVacToday =
-    programState.restDaysLogged.includes(todayISO) || Boolean(dailyLogs[todayISO]?.vacationMode);
-
-  // Check if today itself is a training weekday that hasn't been completed yet
   const isNaturalRestWeekday = (iso: string): boolean => {
     const [y, m, d] = iso.split('-').map(Number);
     const dow = new Date(Date.UTC(y, (m || 1) - 1, d || 1, 12)).getUTCDay();
     return dow === 0 || dow === 3; // Sunday (0) & Wednesday (3): shopping & batch cooking recovery days
   };
+
+  // While in pre-launch Test Mode (today < 2027-01-04), ANY preview on/after 2027-01-04
+  // anchors strictly to Session #1 on 2027-01-04 so the user sees their TRUE official plan!
+  if (todayISO < officialStartDate && targetDateISO >= officialStartDate) {
+    const offsetFromOfficial = Math.max(0, daysBetweenFn(officialStartDate, targetDateISO));
+    let nextSession = 1;
+    let isProjectedRestDay = false;
+    let isProjectedVacation = false;
+    let assignedSession = 1;
+
+    const span = Math.min(365, offsetFromOfficial);
+    for (let i = 0; i <= span; i++) {
+      const d = addDaysFn(officialStartDate, i);
+      const isVac = Boolean(dailyLogs[d]?.vacationMode);
+      const isRest = isNaturalRestWeekday(d);
+
+      if (i === span) {
+        isProjectedVacation = isVac;
+        isProjectedRestDay = !isVac && isRest;
+        assignedSession = nextSession;
+        break;
+      }
+
+      if (!isVac && !isRest) {
+        nextSession = Math.min(TOTAL_SESSIONS_2027, nextSession + 1);
+      }
+    }
+
+    return {
+      daysAhead,
+      isProjectedRestDay,
+      isProjectedVacation,
+      sessionNumber: assignedSession,
+    };
+  }
+
+  const doneToday = workouts.some((w) => w.date === todayISO && w.templateId !== 'back_only');
+  const restOrVacToday =
+    programState.restDaysLogged.includes(todayISO) || Boolean(dailyLogs[todayISO]?.vacationMode);
 
   let nextSession = programState.currentSessionNumber;
   // If today is NOT already completed, NOT rest/vacation, and NOT a natural recovery day, assume today consumes `currentSessionNumber`
