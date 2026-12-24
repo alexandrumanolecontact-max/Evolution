@@ -21,8 +21,10 @@ import {
   computeSessionPrescriptions2027,
   getPhaseForSession,
   getSessionPlan2027,
+  projectFutureWorkoutForDate,
   resolveWorkoutProgramState,
 } from '../../../data/workoutPlan2027';
+import { addDaysISO, daysBetweenISO } from '../../../engine/cityEngine';
 import { calculatePlateLoading } from '../../../engine/plateCalculator';
 import { playGentleChime } from '../../../lib/chime';
 import type { ExerciseVisualGuide } from '../../../data/exerciseGuides';
@@ -37,15 +39,17 @@ import type { AppTabId } from '../TodayDashboard';
 interface DailyFitnessBlockProps {
   activeDate: string;
   activeLog: DailyLog;
+  isFuture?: boolean;
   onOpenTab: (tab: AppTabId, subTab?: string) => void;
 }
 
 export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
   activeDate,
   activeLog,
+  isFuture = false,
   onOpenTab,
 }) => {
-  const { state, addWorkout, toggleHabit, toggleRestDay, logTennisKneeDrill } = useCronica();
+  const { state, todayISO, addWorkout, toggleHabit, toggleRestDay, logTennisKneeDrill } = useCronica();
 
   const [openRow, setOpenRow] = useState<'back' | 'workout' | 'knee' | null>(null);
   const [backChecked, setBackChecked] = useState<Record<string, boolean>>({});
@@ -95,33 +99,58 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
     [programState.dumbbellHandleKg, programState.ezBarKg]
   );
 
+  // Project upcoming workout session (#1..#260) realistically when previewing a future date!
+  const futureProjection = useMemo(
+    () =>
+      isFuture
+        ? projectFutureWorkoutForDate(
+            activeDate,
+            todayISO,
+            programState,
+            state.workouts,
+            state.dailyLogs,
+            addDaysISO,
+            daysBetweenISO
+          )
+        : null,
+    [isFuture, activeDate, todayISO, programState, state.workouts, state.dailyLogs]
+  );
+
+  const displayedSessionNumber = futureProjection
+    ? futureProjection.sessionNumber
+    : programState.currentSessionNumber;
+  const isProjectedFutureRest = Boolean(futureProjection?.isProjectedRestDay);
+
   const currentPhase = useMemo(
-    () => getPhaseForSession(programState.currentSessionNumber).phase,
-    [programState.currentSessionNumber]
+    () => getPhaseForSession(displayedSessionNumber).phase,
+    [displayedSessionNumber]
   );
 
   const postureConfig = useMemo(() => getPosturePhaseConfig(currentPhase), [currentPhase]);
   const postureExercises = useMemo(() => {
-    if (activeLog.planMode === 'B') {
+    if (!isFuture && activeLog.planMode === 'B') {
       return postureConfig.exercises.filter((e) => e.includedInPlanB);
     }
     return postureConfig.exercises;
-  }, [postureConfig, activeLog.planMode]);
+  }, [postureConfig, activeLog.planMode, isFuture]);
   const postureDurationMin =
-    activeLog.planMode === 'B' ? postureConfig.planBDurationMin : postureConfig.planADurationMin;
+    !isFuture && activeLog.planMode === 'B'
+      ? postureConfig.planBDurationMin
+      : postureConfig.planADurationMin;
 
   const backDoneOnDate = useMemo(
     () =>
+      !isFuture &&
       Boolean(
         activeLog.habits.back_routine ||
           state.workouts.some((w) => w.date === activeDate && w.templateId === 'back_only')
       ),
-    [activeLog.habits.back_routine, state.workouts, activeDate]
+    [isFuture, activeLog.habits.back_routine, state.workouts, activeDate]
   );
 
   const sessionPlan = useMemo(
-    () => getSessionPlan2027(programState.currentSessionNumber),
-    [programState.currentSessionNumber]
+    () => getSessionPlan2027(displayedSessionNumber),
+    [displayedSessionNumber]
   );
 
   const prescriptions = useMemo(
@@ -302,9 +331,12 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
           <div className="flex items-center gap-3 px-4 py-3.5 transition hover:bg-black/[0.012] dark:hover:bg-white/[0.02]">
             <button
               type="button"
-              onClick={() => toggleHabit('back_routine', activeDate)}
+              disabled={isFuture}
+              onClick={() => {
+                if (!isFuture) toggleHabit('back_routine', activeDate);
+              }}
               aria-label="Bifează rutina de spate"
-              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 transition active:scale-90 ${
+              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 transition active:scale-90 disabled:cursor-default disabled:opacity-55 ${
                 backDoneOnDate
                   ? 'animate-check-pop border-[#38A169] bg-gradient-to-br from-[#38A169] to-[#5CC78B] text-white shadow-[0_4px_10px_rgba(56,161,105,0.3)]'
                   : 'border-[#D3CEC2] hover:border-[#38A169] dark:border-[#58655E]'
@@ -352,19 +384,21 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
                       : ex.prescription;
                   return (
                     <div key={ex.id} className="flex items-start gap-2.5 py-2.5">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setBackChecked((prev) => ({ ...prev, [ex.id]: !prev[ex.id] }))
-                        }
-                        className={`mt-1 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border transition ${
-                          done
-                            ? 'animate-check-pop border-[#38A169] bg-[#38A169] text-white'
-                            : 'border-[#D3CEC2] dark:border-[#58655E]'
-                        }`}
-                      >
-                        {done && <Check className="h-3 w-3 stroke-[3]" />}
-                      </button>
+                      {!isFuture && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setBackChecked((prev) => ({ ...prev, [ex.id]: !prev[ex.id] }))
+                          }
+                          className={`mt-1 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border transition ${
+                            done
+                              ? 'animate-check-pop border-[#38A169] bg-[#38A169] text-white'
+                              : 'border-[#D3CEC2] dark:border-[#58655E]'
+                          }`}
+                        >
+                          {done && <Check className="h-3 w-3 stroke-[3]" />}
+                        </button>
+                      )}
                       <ExerciseGuideThumbButton
                         exerciseId={ex.id}
                         exerciseName={ex.name}
@@ -375,7 +409,7 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
                         <div className="flex items-baseline justify-between gap-2">
                           <span
                             className={`text-xs font-semibold ${
-                              done
+                              !isFuture && done
                                 ? 'text-[#7D8984] line-through'
                                 : 'text-[#18221F] dark:text-white'
                             }`}
@@ -389,7 +423,7 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
                         <div className="mt-0.5 text-[11px] leading-snug text-[#7D8984]">
                           {ex.cue}
                         </div>
-                        {ex.timerSec && (
+                        {!isFuture && ex.timerSec && (
                           <button
                             type="button"
                             onClick={() => startHoldTimer(ex.name, ex.timerSec!)}
@@ -404,18 +438,24 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
                 })}
               </div>
 
-              <button
-                type="button"
-                onClick={handleFinishBackRoutine}
-                className={`mt-3 flex w-full items-center justify-center gap-1.5 rounded-full py-2.5 text-xs font-bold transition active:scale-[0.98] ${
-                  backDoneOnDate
-                    ? 'bg-[#38A169]/15 text-[#227248] dark:text-[#61CF93]'
-                    : 'bg-gradient-to-r from-[#2E856E] to-[#38A169] text-white shadow-sm'
-                }`}
-              >
-                <Check className="h-3.5 w-3.5 stroke-[2.5]" />
-                {backDoneOnDate ? 'Rutina de spate salvată ✓' : 'Finalizează rutina de spate ✓'}
-              </button>
+              {isFuture ? (
+                <div className="mt-2.5 text-center text-[11px] font-medium text-[#1D6E8A] dark:text-[#7FD3EE]">
+                  Mod previzualizare · apasă pe orice miniatură pentru a vedea animația exercițiului.
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleFinishBackRoutine}
+                  className={`mt-3 flex w-full items-center justify-center gap-1.5 rounded-full py-2.5 text-xs font-bold transition active:scale-[0.98] ${
+                    backDoneOnDate
+                      ? 'bg-[#38A169]/15 text-[#227248] dark:text-[#61CF93]'
+                      : 'bg-gradient-to-r from-[#2E856E] to-[#38A169] text-white shadow-sm'
+                  }`}
+                >
+                  <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+                  {backDoneOnDate ? 'Rutina de spate salvată ✓' : 'Finalizează rutina de spate ✓'}
+                </button>
+              )}
             </div>
           </SmoothCollapse>
         </div>
@@ -428,16 +468,16 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
               onClick={() => setOpenRow((r) => (r === 'workout' ? null : 'workout'))}
               aria-label="Deschide antrenamentul de azi"
               className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition active:scale-90 ${
-                dateMainWorkout || activeLog.habits.workout_cardio
+                !isFuture && (dateMainWorkout || activeLog.habits.workout_cardio)
                   ? 'animate-check-pop bg-gradient-to-br from-[#38A169] to-[#5CC78B] text-white shadow-[0_4px_10px_rgba(56,161,105,0.3)]'
-                  : isRestDayOnDate
+                  : isRestDayOnDate || isProjectedFutureRest
                     ? 'bg-gradient-to-br from-[#7269C4] to-[#9D95E8] text-white shadow-xs'
                     : 'bg-gradient-to-br from-[#E06D53] to-[#F29C7E] text-white shadow-[0_4px_12px_rgba(224,109,83,0.34)]'
               }`}
             >
-              {dateMainWorkout || activeLog.habits.workout_cardio ? (
+              {!isFuture && (dateMainWorkout || activeLog.habits.workout_cardio) ? (
                 <Check className="h-3.5 w-3.5 stroke-[3]" />
-              ) : isRestDayOnDate ? (
+              ) : isRestDayOnDate || isProjectedFutureRest ? (
                 <Moon className="h-3.5 w-3.5" />
               ) : (
                 <Dumbbell className="h-3.5 w-3.5" />
@@ -452,23 +492,27 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
               <div className="min-w-0">
                 <div
                   className={`truncate text-[14px] font-bold ${
-                    dateMainWorkout
+                    !isFuture && dateMainWorkout
                       ? 'text-[#7D8984] line-through'
                       : 'text-[#18221F] dark:text-white'
                   }`}
                 >
-                  {dateMainWorkout
+                  {!isFuture && dateMainWorkout
                     ? `${dateMainWorkout.title} · Finalizat ✓`
-                    : isRestDayOnDate
-                      ? 'Zi de pauză activă'
-                      : `#${sessionPlan.sessionNumber} · ${sessionPlan.shortTitle}`}
+                    : isFuture && isProjectedFutureRest
+                      ? 'Zi de recuperare & gătit (estimat)'
+                      : isRestDayOnDate
+                        ? 'Zi de pauză activă'
+                        : `#${sessionPlan.sessionNumber} · ${sessionPlan.shortTitle}${isFuture ? ' (estimat)' : ''}`}
                 </div>
                 <div className="truncate text-xs text-[#7D8984] tabular-nums">
-                  {dateMainWorkout
+                  {!isFuture && dateMainWorkout
                     ? `${dateMainWorkout.durationMin} min${dateMainWorkout.totalVolumeKg > 0 ? ` · ${dateMainWorkout.totalVolumeKg} kg volum` : ''}`
-                    : isRestDayOnDate
-                      ? `Următoarea sesiune: #${sessionPlan.sessionNumber} ${sessionPlan.shortTitle}`
-                      : `${prescriptions.length} exerciții · ~${sessionPlan.estimatedMin} min · Faza ${sessionPlan.phase.phase}${sessionPlan.isDeload ? ' · Deload' : ''}`}
+                    : isFuture && isProjectedFutureRest
+                      ? `Următoarea sesiune: #${sessionPlan.sessionNumber} ${sessionPlan.shortTitle} (apasă pt. previzualizare)`
+                      : isRestDayOnDate
+                        ? `Următoarea sesiune: #${sessionPlan.sessionNumber} ${sessionPlan.shortTitle}`
+                        : `${prescriptions.length} exerciții · ~${sessionPlan.estimatedMin} min · Faza ${sessionPlan.phase.phase}${sessionPlan.isDeload ? ' · Deload' : ''}`}
                 </div>
               </div>
               <ChevronDown
@@ -511,22 +555,24 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
 
                       return (
                         <div key={p.spec.id} className="flex items-start gap-2.5 py-2.5">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setWorkoutExChecked((prev) => ({
-                                ...prev,
-                                [p.spec.id]: !prev[p.spec.id],
-                              }))
-                            }
-                            className={`mt-1 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border transition ${
-                              done
-                                ? 'animate-check-pop border-[#38A169] bg-[#38A169] text-white'
-                                : 'border-[#D3CEC2] dark:border-[#58655E]'
-                            }`}
-                          >
-                            {done && <Check className="h-3 w-3 stroke-[3]" />}
-                          </button>
+                          {!isFuture && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setWorkoutExChecked((prev) => ({
+                                  ...prev,
+                                  [p.spec.id]: !prev[p.spec.id],
+                                }))
+                              }
+                              className={`mt-1 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border transition ${
+                                done
+                                  ? 'animate-check-pop border-[#38A169] bg-[#38A169] text-white'
+                                  : 'border-[#D3CEC2] dark:border-[#58655E]'
+                              }`}
+                            >
+                              {done && <Check className="h-3 w-3 stroke-[3]" />}
+                            </button>
+                          )}
 
                           <ExerciseGuideThumbButton
                             exerciseId={p.spec.id}
@@ -539,7 +585,7 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
                             <div className="flex items-baseline justify-between gap-2">
                               <span
                                 className={`text-xs font-semibold ${
-                                  done
+                                  !isFuture && done
                                     ? 'text-[#7D8984] line-through'
                                     : 'text-[#18221F] dark:text-white'
                                 }`}
@@ -562,7 +608,7 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
                               )}
                             </div>
 
-                            {isWeighted && (
+                            {!isFuture && isWeighted && (
                               <div className="mt-1.5 flex items-center gap-2">
                                 <span className="text-[10.5px] text-[#7D8984]">Discuri:</span>
                                 <div className="inline-flex items-center gap-1 rounded-full bg-black/[0.045] px-1.5 py-0.5 dark:bg-white/10">
@@ -650,56 +696,66 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
                     </div>
                   )}
 
-                  <button
-                    type="button"
-                    onClick={() => setKneePainFree((v) => !v)}
-                    className="flex items-center gap-2 text-xs text-[#56635E] dark:text-[#9AA7A1]"
-                  >
-                    <span
-                      className={`flex h-4 w-4 items-center justify-center rounded border ${
-                        kneePainFree
-                          ? 'border-[#38A169] bg-[#38A169] text-white'
-                          : 'border-[#D3CEC2] dark:border-[#58655E]'
-                      }`}
-                    >
-                      {kneePainFree && <Check className="h-3 w-3 stroke-[3]" />}
-                    </span>
-                    <span>Genunchi & rotule fără durere azi</span>
-                  </button>
+                  {isFuture ? (
+                    <div className="rounded-2xl bg-[#2F95B8]/10 px-3.5 py-2.5 text-center text-[11px] font-medium text-[#1D6E8A] dark:bg-[#5CC3E3]/14 dark:text-[#7FD3EE]">
+                      {isProjectedFutureRest
+                        ? `Duminica și Miercurea sunt zile estimate de recuperare & gătit — următoarea sesiune va fi #${sessionPlan.sessionNumber} (${sessionPlan.shortTitle}).`
+                        : `Estimare bazată pe ritmul de 5 antrenamente/săptămână · poți previzualiza animația oricărui exercițiu.`}
+                    </div>
+                  ) : (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => setKneePainFree((v) => !v)}
+                        className="flex items-center gap-2 text-xs text-[#56635E] dark:text-[#9AA7A1]"
+                      >
+                        <span
+                          className={`flex h-4 w-4 items-center justify-center rounded border ${
+                            kneePainFree
+                              ? 'border-[#38A169] bg-[#38A169] text-white'
+                              : 'border-[#D3CEC2] dark:border-[#58655E]'
+                          }`}
+                        >
+                          {kneePainFree && <Check className="h-3 w-3 stroke-[3]" />}
+                        </span>
+                        <span>Genunchi & rotule fără durere azi</span>
+                      </button>
 
-                  <div className="flex flex-wrap items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={handleFinishMainWorkout}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#E06D53] to-[#D15B41] px-4 py-2.5 text-xs font-bold text-white shadow-[0_6px_16px_rgba(224,109,83,0.3)] transition hover:brightness-105 active:scale-[0.98]"
-                    >
-                      <Check className="h-3.5 w-3.5 stroke-[2.5]" />
-                      Finalizează Sesiunea #{sessionPlan.sessionNumber} ✓
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        toggleRestDay(activeDate);
-                        setOpenRow(null);
-                      }}
-                      className={`rounded-full px-3.5 py-2.5 text-xs font-bold transition active:scale-95 ${
-                        isRestDayOnDate
-                          ? 'bg-[#7269C4]/18 text-[#5B52A8] dark:text-[#9E96EB]'
-                          : 'bg-black/[0.05] text-[#56635E] hover:bg-black/10 dark:bg-white/10 dark:text-[#CFD7D2]'
-                      }`}
-                    >
-                      {isRestDayOnDate ? 'Anulează pauza' : 'Zi de pauză'}
-                    </button>
-                  </div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={handleFinishMainWorkout}
+                          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#E06D53] to-[#D15B41] px-4 py-2.5 text-xs font-bold text-white shadow-[0_6px_16px_rgba(224,109,83,0.3)] transition hover:brightness-105 active:scale-[0.98]"
+                        >
+                          <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+                          Finalizează Sesiunea #{sessionPlan.sessionNumber} ✓
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            toggleRestDay(activeDate);
+                            setOpenRow(null);
+                          }}
+                          className={`rounded-full px-3.5 py-2.5 text-xs font-bold transition active:scale-95 ${
+                            isRestDayOnDate
+                              ? 'bg-[#7269C4]/18 text-[#5B52A8] dark:text-[#9E96EB]'
+                              : 'bg-black/[0.05] text-[#56635E] hover:bg-black/10 dark:bg-white/10 dark:text-[#CFD7D2]'
+                          }`}
+                        >
+                          {isRestDayOnDate ? 'Anulează pauza' : 'Zi de pauză'}
+                        </button>
+                      </div>
 
-                  <button
-                    type="button"
-                    onClick={() => onOpenTab('fitness')}
-                    className="flex w-full items-center justify-center gap-1 text-[11px] font-semibold text-[#7D8984] hover:text-[#2E856E]"
-                  >
-                    <Sparkles className="h-3 w-3" />
-                    Deschide cronometru de pauze & ghid vizual în Sală →
-                  </button>
+                      <button
+                        type="button"
+                        onClick={() => onOpenTab('fitness')}
+                        className="flex w-full items-center justify-center gap-1 text-[11px] font-semibold text-[#7D8984] hover:text-[#2E856E]"
+                      >
+                        <Sparkles className="h-3 w-3" />
+                        Deschide cronometru de pauze & ghid vizual în Sală →
+                      </button>
+                    </>
+                  )}
                 </div>
               )}
             </div>
@@ -761,19 +817,21 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
                   const done = Boolean(kneeChecked[drill.id]);
                   return (
                     <div key={drill.id} className="flex items-start gap-2.5 py-2.5">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setKneeChecked((prev) => ({ ...prev, [drill.id]: !prev[drill.id] }))
-                        }
-                        className={`mt-1 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border transition ${
-                          done
-                            ? 'animate-check-pop border-[#38A169] bg-[#38A169] text-white'
-                            : 'border-[#D3CEC2] dark:border-[#58655E]'
-                        }`}
-                      >
-                        {done && <Check className="h-3 w-3 stroke-[3]" />}
-                      </button>
+                      {!isFuture && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setKneeChecked((prev) => ({ ...prev, [drill.id]: !prev[drill.id] }))
+                          }
+                          className={`mt-1 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border transition ${
+                            done
+                              ? 'animate-check-pop border-[#38A169] bg-[#38A169] text-white'
+                              : 'border-[#D3CEC2] dark:border-[#58655E]'
+                          }`}
+                        >
+                          {done && <Check className="h-3 w-3 stroke-[3]" />}
+                        </button>
+                      )}
                       <ExerciseGuideThumbButton
                         exerciseId={drill.id}
                         exerciseName={drill.name}
@@ -784,7 +842,7 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
                         <div className="flex items-baseline justify-between gap-2">
                           <span
                             className={`text-xs font-semibold ${
-                              done
+                              !isFuture && done
                                 ? 'text-[#7D8984] line-through'
                                 : 'text-[#18221F] dark:text-white'
                             }`}
@@ -798,7 +856,7 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
                         <div className="mt-0.5 text-[11px] leading-snug text-[#7D8984]">
                           {drill.cue}
                         </div>
-                        {drill.timerSec && (
+                        {!isFuture && drill.timerSec && (
                           <button
                             type="button"
                             onClick={() => startHoldTimer(drill.name, drill.timerSec!)}
@@ -813,30 +871,36 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
                 })}
               </div>
 
-              <div className="mt-3 flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    logTennisKneeDrill(true, activeDate);
-                    playGentleChime('complete');
-                    setOpenRow(null);
-                  }}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#2E856E] to-[#38A169] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:brightness-105 active:scale-[0.98]"
-                >
-                  <Check className="h-3.5 w-3.5 stroke-[2.5]" />
-                  {kneeDoneOnDate ? 'Rotule stabile salvat ✓' : 'Rotule stabile · Salvează ✓'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    logTennisKneeDrill(false, activeDate);
-                    setOpenRow(null);
-                  }}
-                  className="rounded-full bg-black/[0.05] px-3 py-2.5 text-xs font-semibold text-[#56635E] dark:bg-white/10 dark:text-[#CFD7D2]"
-                >
-                  Ușor disconfort
-                </button>
-              </div>
+              {isFuture ? (
+                <div className="mt-2.5 text-center text-[11px] font-medium text-[#1D6E8A] dark:text-[#7FD3EE]">
+                  Mod previzualizare · apasă pe orice miniatură pentru animație.
+                </div>
+              ) : (
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      logTennisKneeDrill(true, activeDate);
+                      playGentleChime('complete');
+                      setOpenRow(null);
+                    }}
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#2E856E] to-[#38A169] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:brightness-105 active:scale-[0.98]"
+                  >
+                    <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+                    {kneeDoneOnDate ? 'Rotule stabile salvat ✓' : 'Rotule stabile · Salvează ✓'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      logTennisKneeDrill(false, activeDate);
+                      setOpenRow(null);
+                    }}
+                    className="rounded-full bg-black/[0.05] px-3 py-2.5 text-xs font-semibold text-[#56635E] dark:bg-white/10 dark:text-[#CFD7D2]"
+                  >
+                    Ușor disconfort
+                  </button>
+                </div>
+              )}
             </div>
           </SmoothCollapse>
         </div>

@@ -87,6 +87,7 @@ interface CronicaContextValue {
   activeDate: string;
   activeLog: DailyLog;
   isEditingPastDate: boolean;
+  isViewingFutureDate: boolean;
   setActiveDate: (date: string) => void;
   resetToToday: () => void;
   toasts: FloatingToast[];
@@ -306,8 +307,8 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
         const oldToday = todayRef.current;
         todayRef.current = realNow;
         setTodayISO(realNow);
-        // Automatically follow real time whenever user was on "Astăzi" (never strand on yesterday!)
-        setActiveDateRaw((prev) => (prev === oldToday || prev > realNow ? realNow : prev));
+        // Automatically follow real time whenever user was on "Astăzi"
+        setActiveDateRaw((prev) => (prev === oldToday ? realNow : prev));
       }
     };
     const intervalId = window.setInterval(syncRealToday, 30_000);
@@ -325,13 +326,16 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
     };
   }, []);
 
-  const activeDate = activeDateRaw > todayISO ? todayISO : activeDateRaw;
-  const isEditingPastDate = activeDate !== todayISO;
+  const maxFutureISO = useMemo(() => addDaysISO(todayISO, 365), [todayISO]);
+  const activeDate = activeDateRaw > maxFutureISO ? maxFutureISO : activeDateRaw;
+  const isEditingPastDate = activeDate < todayISO;
+  const isViewingFutureDate = activeDate > todayISO;
 
   const setActiveDate = useCallback((nextDate: string) => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(nextDate)) return;
     const realToday = getTodayISO();
-    setActiveDateRaw(nextDate > realToday ? realToday : nextDate);
+    const maxFuture = addDaysISO(realToday, 365);
+    setActiveDateRaw(nextDate > maxFuture ? maxFuture : nextDate);
   }, []);
 
   const resetToToday = useCallback(() => {
@@ -352,6 +356,18 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
       }, 2400);
     },
     []
+  );
+
+  // Hard read-only safeguard: future dates can be previewed freely, never logged as completed
+  const guardFutureWrite = useCallback(
+    (targetDate: string): boolean => {
+      if (targetDate > todayRef.current) {
+        pushToast('Zi viitoare — doar previzualizare', undefined, 'scrolls');
+        return true;
+      }
+      return false;
+    },
+    [pushToast]
   );
 
   const refreshDiagnostics = useCallback(async () => {
@@ -738,6 +754,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   const toggleDailySupplements2027 = useCallback(
     (date = getTodayISO()) => {
+      if (guardFutureWrite(date)) return;
       const nowIso = new Date().toISOString();
       setState((prev) => {
         const cur: NutritionBatchPreferences = prev.profile.nutritionBatchPrefs || {
@@ -857,6 +874,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
   );
 
   const updateDailyLog = useCallback((patch: Partial<DailyLog>, date = getTodayISO()) => {
+    if (guardFutureWrite(date)) return;
     const nowIso = new Date().toISOString();
     setState((prev) => {
       const existing = prev.dailyLogs[date] || createDefaultDailyLog(date);
@@ -877,6 +895,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   const toggleHabit = useCallback(
     (habitId: HabitId, date = getTodayISO()) => {
+      if (guardFutureWrite(date)) return;
       const nowIso = new Date().toISOString();
       setState((prev) => {
         const existing = prev.dailyLogs[date] || createDefaultDailyLog(date);
@@ -1018,6 +1037,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   const addWater = useCallback(
     (deltaMl: number, date = getTodayISO()) => {
+      if (guardFutureWrite(date)) return;
       const nowIso = new Date().toISOString();
       setState((prev) => {
         const existing = prev.dailyLogs[date] || createDefaultDailyLog(date);
@@ -1065,6 +1085,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   const setWaterMl = useCallback(
     (targetMl: number, date = getTodayISO()) => {
+      if (guardFutureWrite(date)) return;
       const clamped = Math.max(0, Math.min(6000, Math.round(targetMl)));
       const nowIso = new Date().toISOString();
       setState((prev) => {
@@ -1112,6 +1133,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
   );
 
   const toggleGregerItem = useCallback((itemId: string, date = getTodayISO()) => {
+    if (guardFutureWrite(date)) return;
     const nowIso = new Date().toISOString();
     setState((prev) => {
       const existing = prev.dailyLogs[date] || createDefaultDailyLog(date);
@@ -1130,6 +1152,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   const toggleMealCompleted = useCallback(
     (mealId: string, date = getTodayISO(), mealNutrition?: LoggedMealNutrition) => {
+      if (guardFutureWrite(date)) return;
       const nowIso = new Date().toISOString();
       setState((prev) => {
         const existing = prev.dailyLogs[date] || createDefaultDailyLog(date);
@@ -1251,6 +1274,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
       },
       date = getTodayISO()
     ) => {
+      if (guardFutureWrite(date)) return;
       const cleanTitle = entry.title.trim();
       if (!cleanTitle) return;
       const nowIso = new Date().toISOString();
@@ -1364,6 +1388,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
   );
 
   const removeCustomMeal = useCallback((entryKey: string, date = getTodayISO()) => {
+    if (guardFutureWrite(date)) return;
     const nowIso = new Date().toISOString();
     setState((prev) => {
       const existing = prev.dailyLogs[date] || createDefaultDailyLog(date);
@@ -1473,6 +1498,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   const addWorkout = useCallback(
     (entry: Omit<WorkoutEntry, 'id' | 'createdAt'>) => {
+      if (guardFutureWrite(entry.date)) return;
       const nowIso = new Date().toISOString();
       const prBrokenNames = detectNewPersonalRecords(state.workouts, entry);
       const full: WorkoutEntry = {
@@ -1608,6 +1634,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   const toggleRestDay = useCallback(
     (date = getTodayISO()) => {
+      if (guardFutureWrite(date)) return;
       const nowIso = new Date().toISOString();
       setState((prev) => {
         const current = resolveWorkoutProgramState(prev.profile.workoutProgramState);
@@ -1637,6 +1664,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   const logTennisKneeDrill = useCallback(
     (stable: boolean, date = getTodayISO()) => {
+      if (guardFutureWrite(date)) return;
       const nowIso = new Date().toISOString();
       let toastText = stable
         ? 'Protecție Rotulă salvată (100% stabil ✓)'
@@ -1827,6 +1855,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   const logReadingSession = useCallback(
     (session: Omit<ReadingSession, 'id'>) => {
+      if (guardFutureWrite(session.date)) return;
       const nowIso = new Date().toISOString();
       const full: ReadingSession = { ...session, id: uid('read'), updatedAt: nowIso };
       setState((prev) => {
@@ -1931,6 +1960,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   const addDeepWorkSession = useCallback(
     (session: Omit<DeepWorkSession, 'id' | 'createdAt'>) => {
+      if (guardFutureWrite(session.date)) return;
       const nowIso = new Date().toISOString();
       const full: DeepWorkSession = {
         ...session,
@@ -2646,6 +2676,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
     activeDate,
     activeLog,
     isEditingPastDate,
+    isViewingFutureDate,
     setActiveDate,
     resetToToday,
     toasts,

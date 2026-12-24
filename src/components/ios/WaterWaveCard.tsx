@@ -4,16 +4,21 @@ import { Droplets, Minus, Plus } from 'lucide-react';
 interface WaterWaveCardProps {
   waterMl: number;
   onAddWater: (deltaMl: number) => void;
+  readOnly?: boolean;
 }
 
 /**
  * Interactive Hydration Strip with animated dual-layer SVG ocean waves
  * rising smoothly as daily water intake progresses toward 2.00 L.
  */
-export const WaterWaveCard: React.FC<WaterWaveCardProps> = ({ waterMl, onAddWater }) => {
-  const pct = Math.min(100, Math.round((waterMl / 2000) * 100));
+export const WaterWaveCard: React.FC<WaterWaveCardProps> = ({
+  waterMl,
+  onAddWater,
+  readOnly = false,
+}) => {
+  const pct = readOnly ? 100 : Math.min(100, Math.round((waterMl / 2000) * 100));
   // Visual wave fill stays subtle (between 14% and 92%) so controls always stay crystal-clear
-  const waveHeightPct = waterMl <= 0 ? 12 : Math.min(92, Math.max(22, pct * 0.88));
+  const waveHeightPct = readOnly ? 32 : waterMl <= 0 ? 12 : Math.min(92, Math.max(22, pct * 0.88));
 
   return (
     <div className="relative overflow-hidden bg-gradient-to-br from-[#F0F9FC] via-[#F7FCFE] to-[#FFFFFF] p-4 dark:from-[#13262E] dark:via-[#162329] dark:to-[#18201D]">
@@ -68,40 +73,52 @@ export const WaterWaveCard: React.FC<WaterWaveCardProps> = ({ waterMl, onAddWate
               ) : null}
             </div>
             <div className="text-xs font-medium text-[#56635E] tabular-nums dark:text-[#9AA7A1]">
-              <strong className="text-[#18221F] dark:text-white">
-                {(waterMl / 1000).toFixed(2)}
-              </strong>{' '}
-              / 2.00 L · {pct}%
+              {readOnly ? (
+                <span>Țintă zilnică: 2.00 L (dimineață + pe parcursul zilei)</span>
+              ) : (
+                <>
+                  <strong className="text-[#18221F] dark:text-white">
+                    {(waterMl / 1000).toFixed(2)}
+                  </strong>{' '}
+                  / 2.00 L · {pct}%
+                </>
+              )}
             </div>
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5">
-          {waterMl > 0 && (
+        {readOnly ? (
+          <span className="shrink-0 rounded-full bg-[#2F95B8]/14 px-3 py-1 text-[11px] font-bold text-[#1D6E8A] dark:bg-[#5CC3E3]/18 dark:text-[#7FD3EE]">
+            2.00 L
+          </span>
+        ) : (
+          <div className="flex shrink-0 items-center gap-1.5">
+            {waterMl > 0 && (
+              <button
+                type="button"
+                onClick={() => onAddWater(-250)}
+                aria-label="Scade 250 ml"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/85 text-[#56635E] shadow-2xs backdrop-blur-xs transition hover:bg-white active:scale-90 dark:bg-[#212B27]/90 dark:text-[#CFD7D2]"
+              >
+                <Minus className="h-3.5 w-3.5" />
+              </button>
+            )}
             <button
               type="button"
-              onClick={() => onAddWater(-250)}
-              aria-label="Scade 250 ml"
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-white/85 text-[#56635E] shadow-2xs backdrop-blur-xs transition hover:bg-white active:scale-90 dark:bg-[#212B27]/90 dark:text-[#CFD7D2]"
+              onClick={() => onAddWater(250)}
+              className="inline-flex items-center gap-0.5 rounded-full bg-white/90 px-3 py-1.5 text-xs font-bold text-[#18221F] shadow-2xs backdrop-blur-xs transition hover:bg-white active:scale-90 dark:bg-[#212B27]/90 dark:text-white"
             >
-              <Minus className="h-3.5 w-3.5" />
+              <Plus className="h-3 w-3" /> 250
             </button>
-          )}
-          <button
-            type="button"
-            onClick={() => onAddWater(250)}
-            className="inline-flex items-center gap-0.5 rounded-full bg-white/90 px-3 py-1.5 text-xs font-bold text-[#18221F] shadow-2xs backdrop-blur-xs transition hover:bg-white active:scale-90 dark:bg-[#212B27]/90 dark:text-white"
-          >
-            <Plus className="h-3 w-3" /> 250
-          </button>
-          <button
-            type="button"
-            onClick={() => onAddWater(500)}
-            className="inline-flex items-center gap-0.5 rounded-full bg-gradient-to-r from-[#2F95B8] to-[#237B9C] px-3.5 py-1.5 text-xs font-bold text-white shadow-[0_6px_14px_rgba(47,149,184,0.34)] transition hover:brightness-105 active:scale-90"
-          >
-            <Plus className="h-3 w-3" /> 500
-          </button>
-        </div>
+            <button
+              type="button"
+              onClick={() => onAddWater(500)}
+              className="inline-flex items-center gap-0.5 rounded-full bg-gradient-to-r from-[#2F95B8] to-[#237B9C] px-3.5 py-1.5 text-xs font-bold text-white shadow-[0_6px_14px_rgba(47,149,184,0.34)] transition hover:brightness-105 active:scale-90"
+            >
+              <Plus className="h-3 w-3" /> 500
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Crisp Shimmering Progress Bar */}

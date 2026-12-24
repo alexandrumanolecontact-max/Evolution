@@ -18,6 +18,7 @@ import { SmoothCollapse } from '../SmoothCollapse';
 interface DailyMindAndRoutineBlockProps {
   activeDate: string;
   activeLog: DailyLog;
+  isFuture?: boolean;
 }
 
 const ANCHOR_HABIT_IDS: HabitId[] = [
@@ -54,6 +55,7 @@ function shiftTime(hhmm: string, deltaMin: number): string {
 export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> = ({
   activeDate,
   activeLog,
+  isFuture = false,
 }) => {
   const {
     state,
@@ -228,43 +230,53 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
             <div className="flex items-center gap-3">
               <button
                 type="button"
-                onClick={() => toggleHabit('deep_work', activeDate)}
+                disabled={isFuture}
+                onClick={() => {
+                  if (!isFuture) toggleHabit('deep_work', activeDate);
+                }}
                 aria-label="Bifează 3 ore de lucru"
-                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition active:scale-90 ${
-                  workDone
+                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition active:scale-90 disabled:cursor-default ${
+                  !isFuture && workDone
                     ? 'animate-check-pop bg-gradient-to-br from-[#38A169] to-[#5CC78B] text-white shadow-[0_4px_10px_rgba(56,161,105,0.28)]'
                     : 'bg-gradient-to-br from-[#E09132] to-[#F3B252] text-white shadow-[0_4px_12px_rgba(224,145,50,0.3)]'
                 }`}
               >
-                {workDone ? <Check className="h-3.5 w-3.5 stroke-[3]" /> : <Clock className="h-3.5 w-3.5" />}
+                {!isFuture && workDone ? <Check className="h-3.5 w-3.5 stroke-[3]" /> : <Clock className="h-3.5 w-3.5" />}
               </button>
 
               <button
                 type="button"
-                onClick={() => setOpenRow((r) => (r === 'focus' ? null : 'focus'))}
-                className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left"
+                disabled={isFuture}
+                onClick={() => {
+                  if (!isFuture) setOpenRow((r) => (r === 'focus' ? null : 'focus'));
+                }}
+                className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left disabled:cursor-default"
               >
                 <div className="min-w-0">
                   <div
                     className={`truncate text-[14px] font-bold ${
-                      workDone ? 'text-[#7D8984] line-through' : 'text-[#18221F] dark:text-white'
+                      !isFuture && workDone ? 'text-[#7D8984] line-through' : 'text-[#18221F] dark:text-white'
                     }`}
                   >
-                    {isPlanB ? 'Lucru · minim 45 min' : 'Lucru · 3 ore'}
+                    {!isFuture && isPlanB ? 'Lucru · minim 45 min' : 'Lucru · 3 ore'}
                   </div>
                   <div className="truncate text-xs text-[#7D8984] tabular-nums">
-                    {dateWorkMinutes > 0
-                      ? `${formatDurationHm(dateWorkMinutes)} / ${isPlanB ? '45 min' : '3h'}${workRemainingMin > 0 ? ` · mai rămân ${formatDurationHm(workRemainingMin)}` : ' · țintă atinsă ✓'}`
-                      : isPlanB
-                        ? 'Zi grea · orice bloc scurt contează'
-                        : '0 / 3 ore · în 1–3 blocuri, după ritmul tău'}
+                    {isFuture
+                      ? 'Țintă planificată: 3 ore în 1–3 blocuri flexibile'
+                      : dateWorkMinutes > 0
+                        ? `${formatDurationHm(dateWorkMinutes)} / ${isPlanB ? '45 min' : '3h'}${workRemainingMin > 0 ? ` · mai rămân ${formatDurationHm(workRemainingMin)}` : ' · țintă atinsă ✓'}`
+                        : isPlanB
+                          ? 'Zi grea · orice bloc scurt contează'
+                          : '0 / 3 ore · în 1–3 blocuri, după ritmul tău'}
                   </div>
                 </div>
-                <ChevronDown
-                  className={`h-4 w-4 shrink-0 text-[#7D8984] transition-transform duration-300 ${
-                    openRow === 'focus' ? 'rotate-180' : ''
-                  }`}
-                />
+                {!isFuture && (
+                  <ChevronDown
+                    className={`h-4 w-4 shrink-0 text-[#7D8984] transition-transform duration-300 ${
+                      openRow === 'focus' ? 'rotate-180' : ''
+                    }`}
+                  />
+                )}
               </button>
             </div>
 
@@ -280,7 +292,7 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
             )}
           </div>
 
-          <SmoothCollapse open={openRow === 'focus'}>
+          <SmoothCollapse open={!isFuture && openRow === 'focus'}>
             <div className="space-y-3 border-t border-black/[0.05] bg-black/[0.015] px-4 py-3.5 dark:border-white/10 dark:bg-white/[0.02]">
               <div className="flex items-center justify-between text-[11px] text-[#7D8984] tabular-nums">
                 <span>
@@ -357,15 +369,18 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
             <div className="flex items-center gap-3">
               <button
                 type="button"
-                onClick={() => toggleHabit('reading_15min', activeDate)}
+                disabled={isFuture}
+                onClick={() => {
+                  if (!isFuture) toggleHabit('reading_15min', activeDate);
+                }}
                 aria-label="Bifează lectura de azi"
-                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition active:scale-90 ${
-                  activeLog.habits.reading_15min
+                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition active:scale-90 disabled:cursor-default ${
+                  !isFuture && activeLog.habits.reading_15min
                     ? 'animate-check-pop bg-gradient-to-br from-[#38A169] to-[#5CC78B] text-white shadow-[0_4px_10px_rgba(56,161,105,0.28)]'
                     : 'bg-gradient-to-br from-[#2E856E] to-[#3BA396] text-white shadow-[0_4px_12px_rgba(46,133,110,0.28)]'
                 }`}
               >
-                {activeLog.habits.reading_15min ? (
+                {!isFuture && activeLog.habits.reading_15min ? (
                   <Check className="h-3.5 w-3.5 stroke-[3]" />
                 ) : (
                   <BookOpen className="h-3.5 w-3.5" />
@@ -374,13 +389,16 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
 
               <button
                 type="button"
-                onClick={() => setOpenRow((r) => (r === 'reading' ? null : 'reading'))}
-                className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left"
+                disabled={isFuture}
+                onClick={() => {
+                  if (!isFuture) setOpenRow((r) => (r === 'reading' ? null : 'reading'));
+                }}
+                className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left disabled:cursor-default"
               >
                 <div className="min-w-0">
                   <div
                     className={`truncate text-[14px] font-bold ${
-                      activeLog.habits.reading_15min
+                      !isFuture && activeLog.habits.reading_15min
                         ? 'text-[#7D8984] line-through'
                         : 'text-[#18221F] dark:text-white'
                     }`}
@@ -389,20 +407,22 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                   </div>
                   <div className="truncate text-xs text-[#7D8984] tabular-nums">
                     {currentBook
-                      ? `${currentBook.title} · p. ${currentBook.currentPage}/${currentBook.totalPages} (${bookPct}%)${datePagesRead > 0 ? ` · +${datePagesRead} azi` : ''}`
+                      ? `${currentBook.title} · p. ${currentBook.currentPage}/${currentBook.totalPages} (${bookPct}%)${!isFuture && datePagesRead > 0 ? ` · +${datePagesRead} azi` : ''}`
                       : '15–20 min înainte de somn'}
                   </div>
                 </div>
-                <ChevronDown
-                  className={`h-4 w-4 shrink-0 text-[#7D8984] transition-transform duration-300 ${
-                    openRow === 'reading' ? 'rotate-180' : ''
-                  }`}
-                />
+                {!isFuture && (
+                  <ChevronDown
+                    className={`h-4 w-4 shrink-0 text-[#7D8984] transition-transform duration-300 ${
+                      openRow === 'reading' ? 'rotate-180' : ''
+                    }`}
+                  />
+                )}
               </button>
             </div>
           </div>
 
-          <SmoothCollapse open={openRow === 'reading' && Boolean(currentBook)}>
+          <SmoothCollapse open={!isFuture && openRow === 'reading' && Boolean(currentBook)}>
             {currentBook && (
               <div className="space-y-3 border-t border-black/[0.05] bg-black/[0.015] px-4 py-3.5 dark:border-white/10 dark:bg-white/[0.02]">
                 {activeBooks.length > 1 && (
@@ -481,41 +501,51 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
           <div className="flex items-center gap-3 px-4 py-3.5 transition hover:bg-black/[0.012] dark:hover:bg-white/[0.02]">
             <button
               type="button"
-              onClick={() => setOpenRow((r) => (r === 'sleep' ? null : 'sleep'))}
+              disabled={isFuture}
+              onClick={() => {
+                if (!isFuture) setOpenRow((r) => (r === 'sleep' ? null : 'sleep'));
+              }}
               aria-label="Deschide jurnal somn"
-              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition active:scale-90 ${
-                sleepLogged
+              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition active:scale-90 disabled:cursor-default ${
+                !isFuture && sleepLogged
                   ? 'animate-check-pop bg-gradient-to-br from-[#7269C4] to-[#9D95E8] text-white shadow-[0_4px_12px_rgba(114,105,196,0.32)]'
                   : 'bg-[#7269C4]/14 text-[#7269C4] dark:bg-[#9E96EB]/20 dark:text-[#9E96EB]'
               }`}
             >
-              {sleepLogged ? <Check className="h-3.5 w-3.5 stroke-[3]" /> : <Moon className="h-3.5 w-3.5" />}
+              {!isFuture && sleepLogged ? <Check className="h-3.5 w-3.5 stroke-[3]" /> : <Moon className="h-3.5 w-3.5" />}
             </button>
 
             <button
               type="button"
-              onClick={() => setOpenRow((r) => (r === 'sleep' ? null : 'sleep'))}
-              className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left"
+              disabled={isFuture}
+              onClick={() => {
+                if (!isFuture) setOpenRow((r) => (r === 'sleep' ? null : 'sleep'));
+              }}
+              className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left disabled:cursor-default"
             >
               <div className="min-w-0">
                 <div className="truncate text-[14px] font-bold text-[#18221F] dark:text-white">
                   Somn & Energie
                 </div>
                 <div className="truncate text-xs text-[#7D8984] tabular-nums">
-                  {sleepLogged
-                    ? `${activeLog.sleepHours}h (${activeLog.sleepBedtime || defaultBedtime}–${activeLog.sleepWaketime || targetWake})${activeLog.energyScore ? ` · Energie ${activeLog.energyScore}/10` : ''}`
-                    : `Neînregistrat · țintă 8h → ${targetWake}`}
+                  {isFuture
+                    ? `Program țintă: ${defaultBedtime}–${targetWake} (8h)`
+                    : sleepLogged
+                      ? `${activeLog.sleepHours}h (${activeLog.sleepBedtime || defaultBedtime}–${activeLog.sleepWaketime || targetWake})${activeLog.energyScore ? ` · Energie ${activeLog.energyScore}/10` : ''}`
+                      : `Neînregistrat · țintă 8h → ${targetWake}`}
                 </div>
               </div>
-              <ChevronDown
-                className={`h-4 w-4 shrink-0 text-[#7D8984] transition-transform duration-300 ${
-                  openRow === 'sleep' ? 'rotate-180' : ''
-                }`}
-              />
+              {!isFuture && (
+                <ChevronDown
+                  className={`h-4 w-4 shrink-0 text-[#7D8984] transition-transform duration-300 ${
+                    openRow === 'sleep' ? 'rotate-180' : ''
+                  }`}
+                />
+              )}
             </button>
           </div>
 
-          <SmoothCollapse open={openRow === 'sleep'}>
+          <SmoothCollapse open={!isFuture && openRow === 'sleep'}>
             <div className="space-y-3 border-t border-black/[0.05] bg-black/[0.015] px-4 py-3.5 dark:border-white/10 dark:bg-white/[0.02]">
               <div className="grid grid-cols-2 gap-2.5">
                 <label className="block rounded-2xl bg-white/90 px-3 py-2 dark:bg-[#18201D]">
@@ -589,21 +619,26 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
 
         {/* 3 CLEAN REMAINING ANCHOR HABITS */}
         {anchorHabits.map((h) => {
-          const checked = Boolean(activeLog.habits[h.id]);
+          const checked = !isFuture && Boolean(activeLog.habits[h.id]);
           return (
             <button
               key={h.id}
               type="button"
-              onClick={() => toggleHabit(h.id, activeDate)}
-              className="flex w-full items-center gap-3 px-4 py-3.5 text-left transition hover:bg-black/[0.015] active:bg-black/[0.03] dark:hover:bg-white/[0.02]"
+              disabled={isFuture}
+              onClick={() => {
+                if (!isFuture) toggleHabit(h.id, activeDate);
+              }}
+              className="flex w-full items-center gap-3 px-4 py-3.5 text-left transition hover:bg-black/[0.015] active:bg-black/[0.03] disabled:cursor-default disabled:hover:bg-transparent dark:hover:bg-white/[0.02]"
             >
               <span
                 className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 transition ${
                   checked
                     ? 'animate-check-pop border-[#38A169] bg-gradient-to-br from-[#38A169] to-[#5CC78B] text-white shadow-xs'
-                    : isPlanB
-                      ? 'border-[#E09132]'
-                      : 'border-[#D3CEC2] dark:border-[#58655E]'
+                    : isFuture
+                      ? 'border-[#2F95B8]/30 bg-[#2F95B8]/6'
+                      : isPlanB
+                        ? 'border-[#E09132]'
+                        : 'border-[#D3CEC2] dark:border-[#58655E]'
                 }`}
               >
                 {checked && <Check className="h-3.5 w-3.5 stroke-[3]" />}
@@ -616,7 +651,7 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                 >
                   {h.shortTitle}
                 </div>
-                {isPlanB && <div className="mt-0.5 text-[11px] text-[#7D8984]">{h.planB}</div>}
+                {!isFuture && isPlanB && <div className="mt-0.5 text-[11px] text-[#7D8984]">{h.planB}</div>}
               </div>
             </button>
           );

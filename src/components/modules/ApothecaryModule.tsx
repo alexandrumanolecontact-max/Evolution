@@ -75,6 +75,7 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
     state,
     activeDate,
     activeLog,
+    isViewingFutureDate,
     addWater,
     setWaterMl,
     toggleGregerItem,
@@ -494,17 +495,23 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
                   {resolvedDay.dayNameRo}, {activeDate} · {resolvedDay.activeBatch.label}
                 </div>
                 <div className="font-display text-sm font-bold text-[#1E2623] dark:text-white">
-                  Progres nutrițional azi (strict 1 pers.)
+                  {isViewingFutureDate
+                    ? 'Meniu planificat (previzualizare · 1 pers.)'
+                    : 'Progres nutrițional azi (strict 1 pers.)'}
                 </div>
               </div>
               <span
                 className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold tabular-nums ${
-                  eatenCount >= 3
-                    ? 'bg-[#EBF4EE] text-[#2D6A4E] dark:bg-[#4E9671]/20 dark:text-[#72C198]'
-                    : 'bg-[#EFECE4] text-[#606B66] dark:bg-[#242C28] dark:text-[#9BA6A0]'
+                  isViewingFutureDate
+                    ? 'bg-[#2F95B8]/14 text-[#1D6E8A] dark:bg-[#5CC3E3]/20 dark:text-[#7FD3EE]'
+                    : eatenCount >= 3
+                      ? 'bg-[#EBF4EE] text-[#2D6A4E] dark:bg-[#4E9671]/20 dark:text-[#72C198]'
+                      : 'bg-[#EFECE4] text-[#606B66] dark:bg-[#242C28] dark:text-[#9BA6A0]'
                 }`}
               >
-                {eatenCount}/4 mese {eatenCount >= 3 ? '✓' : ''}
+                {isViewingFutureDate
+                  ? `~${kcalTarget} kcal · ~${proteinTarget}g P`
+                  : `${eatenCount}/4 mese ${eatenCount >= 3 ? '✓' : ''}`}
               </span>
             </div>
 
@@ -592,28 +599,30 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
               return (
                 <div key={meal.id}>
                   <div className="flex items-center gap-3 px-4 py-3.5">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        customReplacement
-                          ? removeCustomMeal(meal.completionKey, activeDate)
-                          : handleToggleMeal(meal)
-                      }
-                      aria-label={
-                        customReplacement
-                          ? `Șterge înlocuirea pentru ${meal.slotLabel}`
-                          : `Bifează ${meal.slotLabel}`
-                      }
-                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-all active:scale-90 ${
-                        done
-                          ? customReplacement
-                            ? 'animate-check-pop border-[#E09132] bg-gradient-to-br from-[#E09132] to-[#E06D53] text-white shadow-sm shadow-[#E09132]/30'
-                            : 'animate-check-pop border-[#38A169] bg-gradient-to-br from-[#2E856E] to-[#38A169] text-white shadow-sm shadow-[#38A169]/30'
-                          : 'border-[#D3CEC2] hover:border-[#38A169]/60 dark:border-[#58655E]'
-                      }`}
-                    >
-                      {done && <Check className="h-3.5 w-3.5 stroke-[3]" />}
-                    </button>
+                    {!isViewingFutureDate && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          customReplacement
+                            ? removeCustomMeal(meal.completionKey, activeDate)
+                            : handleToggleMeal(meal)
+                        }
+                        aria-label={
+                          customReplacement
+                            ? `Șterge înlocuirea pentru ${meal.slotLabel}`
+                            : `Bifează ${meal.slotLabel}`
+                        }
+                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-all active:scale-90 ${
+                          done
+                            ? customReplacement
+                              ? 'animate-check-pop border-[#E09132] bg-gradient-to-br from-[#E09132] to-[#E06D53] text-white shadow-sm shadow-[#E09132]/30'
+                              : 'animate-check-pop border-[#38A169] bg-gradient-to-br from-[#2E856E] to-[#38A169] text-white shadow-sm shadow-[#38A169]/30'
+                            : 'border-[#D3CEC2] hover:border-[#38A169]/60 dark:border-[#58655E]'
+                        }`}
+                      >
+                        {done && <Check className="h-3.5 w-3.5 stroke-[3]" />}
+                      </button>
+                    )}
 
                     <button
                       type="button"
@@ -754,32 +763,38 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
                           </div>
 
                           <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                            <button
-                              type="button"
-                              onClick={() => handleToggleMeal(meal)}
-                              className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full py-2 text-xs font-semibold transition active:scale-95 ${
-                                done
-                                  ? 'bg-[#4E9671]/15 text-[#2D6A4E] dark:text-[#72C198]'
-                                  : 'bg-[#3B7A69] text-white hover:bg-[#2E6455]'
-                              }`}
-                            >
-                              <Check className="h-3.5 w-3.5 stroke-[2.5]" />
-                              {done ? 'Masă bifată ✓' : 'Mâncat ✓'}
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => openCustomFormFor(meal.completionKey)}
-                              className="inline-flex items-center gap-1 rounded-full bg-[#FAF1E4] px-3 py-2 text-xs font-semibold text-[#8D5C21] transition active:scale-95 dark:bg-[#E3AA64]/18 dark:text-[#E3AA64]"
-                            >
-                              <RefreshCw className="h-3 w-3" /> Înlocuiește
-                            </button>
+                            {!isViewingFutureDate && (
+                              <>
+                                <button
+                                  type="button"
+                                  onClick={() => handleToggleMeal(meal)}
+                                  className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full py-2 text-xs font-semibold transition active:scale-95 ${
+                                    done
+                                      ? 'bg-[#4E9671]/15 text-[#2D6A4E] dark:text-[#72C198]'
+                                      : 'bg-[#3B7A69] text-white hover:bg-[#2E6455]'
+                                  }`}
+                                >
+                                  <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+                                  {done ? 'Masă bifată ✓' : 'Mâncat ✓'}
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => openCustomFormFor(meal.completionKey)}
+                                  className="inline-flex items-center gap-1 rounded-full bg-[#FAF1E4] px-3 py-2 text-xs font-semibold text-[#8D5C21] transition active:scale-95 dark:bg-[#E3AA64]/18 dark:text-[#E3AA64]"
+                                >
+                                  <RefreshCw className="h-3 w-3" /> Înlocuiește
+                                </button>
+                              </>
+                            )}
                             <button
                               type="button"
                               onClick={() => handleCopyMealRecipe(meal)}
-                              className="inline-flex items-center gap-1 rounded-full bg-black/[0.05] px-3 py-2 text-xs font-semibold text-[#1E2623] transition hover:bg-black/10 active:scale-95 dark:bg-white/10 dark:text-white"
+                              className={`inline-flex items-center justify-center gap-1 rounded-full bg-black/[0.05] px-3 py-2 text-xs font-semibold text-[#1E2623] transition hover:bg-black/10 active:scale-95 dark:bg-white/10 dark:text-white ${
+                                isViewingFutureDate ? 'flex-1' : ''
+                              }`}
                             >
                               <Copy className="h-3.5 w-3.5" />
-                              {copiedId === meal.id ? 'Copiat ✓' : 'Gemini'}
+                              {copiedId === meal.id ? 'Copiat ✓' : 'Copiază rețeta (Gemini)'}
                             </button>
                           </div>
                         </>
@@ -824,34 +839,37 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
               </div>
             ))}
 
-            {/* Inline trigger or CustomMealForm */}
-            <div className="p-3.5">
-              {showCustomForm ? (
-                <CustomMealForm
-                  initialTargetKey={customTarget}
-                  onSave={(entry) => {
-                    logCustomMeal(entry, activeDate);
-                    setShowCustomForm(false);
-                  }}
-                  onCancel={() => setShowCustomForm(false)}
-                />
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => openCustomFormFor('extra')}
-                  className="flex w-full items-center justify-center gap-1.5 rounded-2xl border border-dashed border-[#D3CEC2] py-2.5 text-xs font-semibold text-[#3B7A69] transition hover:border-[#3B7A69] hover:bg-[#3B7A69]/[0.05] active:scale-[0.99] dark:border-white/15 dark:text-[#68B59E]"
-                >
-                  <Plus className="h-3.5 w-3.5" />
-                  Adaugă masă manuală (în plus / în loc de)
-                </button>
-              )}
-            </div>
+            {/* Inline trigger or CustomMealForm (hidden on future dates) */}
+            {!isViewingFutureDate && (
+              <div className="p-3.5">
+                {showCustomForm ? (
+                  <CustomMealForm
+                    initialTargetKey={customTarget}
+                    onSave={(entry) => {
+                      logCustomMeal(entry, activeDate);
+                      setShowCustomForm(false);
+                    }}
+                    onCancel={() => setShowCustomForm(false)}
+                  />
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => openCustomFormFor('extra')}
+                    className="flex w-full items-center justify-center gap-1.5 rounded-2xl border border-dashed border-[#D3CEC2] py-2.5 text-xs font-semibold text-[#3B7A69] transition hover:border-[#3B7A69] hover:bg-[#3B7A69]/[0.05] active:scale-[0.99] dark:border-white/15 dark:text-[#68B59E]"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    Adaugă masă manuală (în plus / în loc de)
+                  </button>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Daily Supplements Quick Pill */}
-          <button
-            type="button"
-            onClick={() => toggleDailySupplements2027(activeDate)}
+          {!isViewingFutureDate && (
+            <button
+              type="button"
+              onClick={() => toggleDailySupplements2027(activeDate)}
             className={`ios-card flex w-full items-center justify-between gap-3 rounded-[22px] px-4 py-3.5 text-left transition active:scale-[0.99] ${
               supplementsChecked ? 'ring-1.5 ring-[#4E9671]' : ''
             }`}
@@ -885,14 +903,16 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
               {supplementsChecked ? 'Luat ✓' : 'Bifează'}
             </span>
           </button>
+          )}
 
           {/* Animated Liquid Ocean Wave Hydration Card (Habits #1 & #6 side effects) */}
           <div className="ios-card overflow-hidden rounded-[26px]">
             <WaterWaveCard
               waterMl={waterMl}
+              readOnly={isViewingFutureDate}
               onAddWater={(delta) => addWater(delta, activeDate)}
             />
-            {waterMl < 2000 && (
+            {!isViewingFutureDate && waterMl < 2000 && (
               <div className="flex items-center justify-between border-t border-black/[0.05] bg-white/75 px-4 py-2 text-[11px] dark:border-white/10 dark:bg-[#171F1C]/80">
                 <span className="text-[#848F8A]">Bifează automat obiceiurile #1 & #6</span>
                 <button
@@ -906,8 +926,9 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
             )}
           </div>
 
-          {/* Preserved Daily Dr. Greger Checklist */}
-          <div className="ios-card rounded-[24px] p-4">
+          {/* Preserved Daily Dr. Greger Checklist (hidden on future dates) */}
+          {!isViewingFutureDate && (
+            <div className="ios-card rounded-[24px] p-4">
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#2D6A4E] dark:text-[#72C198]">
                 <Leaf className="h-4 w-4" /> Checklist Greger Zilnic
@@ -941,6 +962,7 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
               })}
             </div>
           </div>
+          )}
         </div>
       )}
 

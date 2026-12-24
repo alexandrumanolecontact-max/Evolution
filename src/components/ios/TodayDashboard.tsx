@@ -1,10 +1,13 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  CalendarDays,
   CalendarHeart,
   CalendarRange,
   Check,
   ChevronDown,
+  ChevronLeft,
   ChevronRight,
+  Eye,
   MailOpen,
   Palmtree,
   RotateCcw,
@@ -16,7 +19,7 @@ import { PREP_CHECKLIST_ITEMS } from '../../data/biblia2027';
 import { resolveNutritionDay2027 } from '../../data/nutritionPlan2027';
 import { resolveTennisKneeState } from '../../data/tennisKneePlan';
 import { resolveWorkoutProgramState } from '../../data/workoutPlan2027';
-import { addDaysISO } from '../../engine/cityEngine';
+import { addDaysISO, daysBetweenISO } from '../../engine/cityEngine';
 import { computeDailyRings, computeWeekRingsStrip } from '../../engine/dailyRingsEngine';
 import { computeOnThisDayMemories } from '../../engine/chroniclerEngine';
 import { formatCompactDateRo } from '../ActiveDateBar';
@@ -44,6 +47,7 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
     activeDate,
     activeLog,
     isEditingPastDate,
+    isViewingFutureDate,
     setActiveDate,
     resetToToday,
     setPlanMode,
@@ -52,6 +56,7 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
     togglePrepChecklist,
   } = useCronica();
 
+  const datePickerRef = useRef<HTMLInputElement>(null);
   const [showTelemetry, setShowTelemetry] = useState(false);
   const [showPrepChecklist, setShowPrepChecklist] = useState(false);
   const [showRoutineOnVacation, setShowRoutineOnVacation] = useState(false);
@@ -133,6 +138,40 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
   ).length;
 
   const isVacation = Boolean(activeLog.vacationMode);
+  const isFuture = isViewingFutureDate;
+  const daysAhead = isFuture ? Math.max(1, daysBetweenISO(todayISO, activeDate)) : 0;
+  const maxFutureISO = useMemo(() => addDaysISO(todayISO, 365), [todayISO]);
+
+  const weekRangeLabel = useMemo(() => {
+    if (weekStrip.length < 7) return '';
+    const first = weekStrip[0].date;
+    const last = weekStrip[6].date;
+    const MONTHS_RO = [
+      'Ian', 'Feb', 'Mar', 'Apr', 'Mai', 'Iun',
+      'Iul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+    ];
+    const [fy, fm, fd] = first.split('-').map(Number);
+    const [ly, lm, ld] = last.split('-').map(Number);
+    if (fm === lm) {
+      return `${fd}–${ld} ${MONTHS_RO[(fm || 1) - 1]} ${ly}`;
+    }
+    return `${fd} ${MONTHS_RO[(fm || 1) - 1]} – ${ld} ${MONTHS_RO[(lm || 1) - 1]} ${fy === ly ? ly : `${fy}/${ly}`}`;
+  }, [weekStrip]);
+
+  const openDatePicker = () => {
+    const el = datePickerRef.current;
+    if (!el) return;
+    if (typeof el.showPicker === 'function') {
+      try {
+        el.showPicker();
+        return;
+      } catch {
+        // fallback below
+      }
+    }
+    el.focus();
+    el.click();
+  };
 
   const hasTelemetryValues = Boolean(
     activeLog.energyScore ||
@@ -144,8 +183,55 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
 
   return (
     <div className="mx-auto w-full max-w-2xl space-y-5 pb-10">
-      {/* 1. AIRY BORDERLESS 7-DAY WEEK STRIP */}
+      {/* 1. AIRY 7-DAY WEEK STRIP + FUTURE/PAST WEEK NAVIGATION */}
       <div className="animate-card-rise stagger-1 space-y-2">
+        <div className="flex items-center justify-between gap-2 px-1">
+          <button
+            type="button"
+            onClick={() => setActiveDate(addDaysISO(activeDate, -7))}
+            className="flex h-7 w-7 items-center justify-center rounded-full bg-black/[0.04] text-[#56635E] transition hover:bg-black/[0.08] active:scale-90 dark:bg-white/[0.06] dark:text-[#9AA7A1]"
+            aria-label="Săptămâna anterioară"
+            title="Săptămâna anterioară"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+
+          <div className="relative flex items-center">
+            <button
+              type="button"
+              onClick={openDatePicker}
+              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11.5px] font-bold text-[#56635E] transition hover:bg-black/[0.045] active:scale-95 tabular-nums dark:text-[#B6C2BC] dark:hover:bg-white/[0.07]"
+              title="Alege orice zi din calendar (inclusiv zile viitoare)"
+            >
+              <CalendarDays className="h-3.5 w-3.5 text-[#2E856E] dark:text-[#5CC5A5]" />
+              <span>{weekRangeLabel}</span>
+            </button>
+            <input
+              ref={datePickerRef}
+              type="date"
+              value={activeDate}
+              max={maxFutureISO}
+              onChange={(e) => {
+                if (e.target.value) setActiveDate(e.target.value);
+              }}
+              aria-label="Sari la o dată"
+              className="pointer-events-none absolute inset-0 h-full w-full opacity-0"
+              tabIndex={-1}
+            />
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setActiveDate(addDaysISO(activeDate, 7))}
+            disabled={addDaysISO(activeDate, 7) > maxFutureISO}
+            className="flex h-7 w-7 items-center justify-center rounded-full bg-black/[0.04] text-[#56635E] transition hover:bg-black/[0.08] active:scale-90 disabled:opacity-30 dark:bg-white/[0.06] dark:text-[#9AA7A1]"
+            aria-label="Săptămâna următoare"
+            title="Săptămâna următoare (previzualizare)"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </div>
+
         <div className="grid grid-cols-7 gap-1.5 px-0.5">
           {weekStrip.map((day) => {
             const selected = day.date === activeDate;
@@ -156,14 +242,18 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
               <button
                 key={day.date}
                 type="button"
-                disabled={day.isFuture && !day.isVacation}
                 onClick={() => setActiveDate(day.date)}
-                className={`flex flex-col items-center rounded-2xl py-2.5 transition-all duration-200 active:scale-90 disabled:opacity-30 ${
+                title={day.isFuture ? `${day.date} (previzualizare plan)` : day.date}
+                className={`flex flex-col items-center rounded-2xl py-2.5 transition-all duration-200 active:scale-90 ${
                   selected
-                    ? 'bg-gradient-to-b from-[#1D3B32] to-[#2B5246] text-[#FCFBF8] shadow-[0_8px_18px_-4px_rgba(29,59,50,0.45)] dark:from-[#E9E6DC] dark:to-[#DAD6C9] dark:text-[#17231F]'
+                    ? day.isFuture
+                      ? 'bg-gradient-to-b from-[#236B88] to-[#2F95B8] text-white shadow-[0_8px_18px_-4px_rgba(47,149,184,0.45)]'
+                      : 'bg-gradient-to-b from-[#1D3B32] to-[#2B5246] text-[#FCFBF8] shadow-[0_8px_18px_-4px_rgba(29,59,50,0.45)] dark:from-[#E9E6DC] dark:to-[#DAD6C9] dark:text-[#17231F]'
                     : day.isVacation
                       ? 'bg-[#2F95B8]/14 text-[#1E6F8D] hover:bg-[#2F95B8]/22 dark:bg-[#5CC3E3]/18 dark:text-[#5CC3E3]'
-                      : 'text-[#56635E] hover:bg-white/70 dark:text-[#9AA7A1] dark:hover:bg-white/[0.06]'
+                      : day.isFuture
+                        ? 'text-[#6A7B80] hover:bg-[#2F95B8]/10 hover:text-[#1D6E8A] dark:text-[#86979C] dark:hover:bg-[#5CC3E3]/12 dark:hover:text-[#7FD3EE]'
+                        : 'text-[#56635E] hover:bg-white/70 dark:text-[#9AA7A1] dark:hover:bg-white/[0.06]'
                 }`}
               >
                 <span className="text-[10px] font-bold uppercase tracking-wide opacity-75">
@@ -176,15 +266,19 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
                   className={`mt-1.5 h-1.5 w-1.5 rounded-full transition-transform ${
                     day.isVacation
                       ? selected
-                        ? 'bg-[#5CC3E3] dark:bg-[#2F95B8]'
+                        ? 'bg-[#A6E4F7]'
                         : 'bg-[#2F95B8]'
-                      : strongDay
-                        ? 'scale-110 bg-[#38A169]'
-                        : hasActivity
-                          ? selected
-                            ? 'bg-[#61CF93] dark:bg-[#2E856E]'
-                            : 'bg-[#2E856E]'
-                          : 'bg-transparent'
+                      : day.isFuture
+                        ? selected
+                          ? 'bg-white/90'
+                          : 'bg-[#2F95B8]/35'
+                        : strongDay
+                          ? 'scale-110 bg-[#38A169]'
+                          : hasActivity
+                            ? selected
+                              ? 'bg-[#61CF93] dark:bg-[#2E856E]'
+                              : 'bg-[#2E856E]'
+                            : 'bg-transparent'
                   }`}
                 />
               </button>
@@ -192,7 +286,28 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
           })}
         </div>
 
-        {/* Date-return strip ONLY when inspecting a past/future day */}
+        {/* Read-Only Future Preview Banner */}
+        {isFuture && (
+          <div className="animate-ios-pop flex items-center justify-between gap-2 rounded-2xl border border-[#2F95B8]/25 bg-gradient-to-r from-[#E6F5FA] via-[#EEF7FC] to-[#F1EFFC] px-3.5 py-2.5 text-xs text-[#1B607A] dark:border-[#5CC3E3]/25 dark:from-[#142730] dark:via-[#16242C] dark:to-[#1E1C2E] dark:text-[#8DD8F0]">
+            <span className="flex min-w-0 items-center gap-1.5 font-medium">
+              <Eye className="h-3.5 w-3.5 shrink-0 text-[#2F95B8] dark:text-[#5CC3E3]" />
+              <span className="truncate">
+                <strong>Previzualizare (doar citire):</strong>{' '}
+                {formatCompactDateRo(activeDate, todayISO)}
+                {daysAhead > 1 ? ` · peste ${daysAhead} zile` : ''}
+              </span>
+            </span>
+            <button
+              type="button"
+              onClick={resetToToday}
+              className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-[#2E856E] to-[#2F95B8] px-3 py-1 text-[11px] font-bold text-white shadow-xs transition active:scale-95"
+            >
+              <RotateCcw className="h-3 w-3" /> Înapoi la Azi
+            </button>
+          </div>
+        )}
+
+        {/* Past-date banner ONLY when inspecting a past day */}
         {isEditingPastDate && (
           <div className="animate-ios-pop flex items-center justify-between rounded-2xl border border-[#E09132]/25 bg-gradient-to-r from-[#FDF3E3] to-[#FAF1E4] px-3.5 py-2 text-xs text-[#8D5C21] dark:border-[#F2B05C]/25 dark:from-[#2B2318] dark:to-[#241E16] dark:text-[#F2B05C]">
             <span className="font-medium">
@@ -217,6 +332,8 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
           vitalityScore={summary.vitalityScore}
           isDaySuccessful={summary.isDaySuccessful}
           isVacation={isVacation}
+          isFuture={isFuture}
+          daysAhead={daysAhead}
           planMode={activeLog.planMode}
           streak={city.currentStreak}
           moveDone={moveDone}
@@ -227,16 +344,19 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
           onActivateVacation={() => {
             if (!isVacation) toggleVacationMode(activeDate);
           }}
+          onToggleFutureVacation={() => toggleVacationMode(activeDate)}
         />
       </div>
 
-      {/* 2A. LIVING SKY MOTIVATION SANCTUARY (COMPACT LIVE CONSTELLATION) */}
-      <div className="animate-card-rise stagger-3">
-        <ConstellationSkyCard
-          variant="compact"
-          onOpenFullSky={() => onOpenTab('progress', 'sky')}
-        />
-      </div>
+      {/* 2A. LIVING SKY MOTIVATION SANCTUARY (HIDDEN IN FUTURE PREVIEW TO KEEP FOCUS ON PLAN) */}
+      {!isFuture && (
+        <div className="animate-card-rise stagger-3">
+          <ConstellationSkyCard
+            variant="compact"
+            onOpenFullSky={() => onOpenTab('progress', 'sky')}
+          />
+        </div>
+      )}
 
       {/* 2B. PEACEFUL VACATION CARD (WHEN IN CONCEDIU MODE) */}
       {isVacation && (
@@ -332,6 +452,7 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
             <DailyPrepAndScheduleBlock
               activeDate={activeDate}
               resolvedDay={resolvedNutritionDay}
+              isFuture={isFuture}
               onOpenTab={onOpenTab}
             />
           </div>
@@ -340,6 +461,7 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
             <DailyFitnessBlock
               activeDate={activeDate}
               activeLog={activeLog}
+              isFuture={isFuture}
               onOpenTab={onOpenTab}
             />
           </div>
@@ -349,17 +471,23 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
               activeDate={activeDate}
               activeLog={activeLog}
               resolvedDay={resolvedNutritionDay}
+              isFuture={isFuture}
             />
           </div>
 
           <div className="animate-card-rise stagger-6">
-            <DailyMindAndRoutineBlock activeDate={activeDate} activeLog={activeLog} />
+            <DailyMindAndRoutineBlock
+              activeDate={activeDate}
+              activeLog={activeLog}
+              isFuture={isFuture}
+            />
           </div>
         </>
       )}
 
-      {/* 7. QUIET OPTIONAL EXPANDABLES (TELEMETRY + 2027 PREP WITH SMOOTH COLLAPSE) */}
-      <section className="ios-card divide-y divide-black/[0.06] overflow-hidden rounded-[24px] dark:divide-white/10">
+      {/* 7. QUIET OPTIONAL EXPANDABLES (TELEMETRY HIDDEN ON FUTURE DATES) */}
+      {!isFuture && (
+        <section className="ios-card divide-y divide-black/[0.06] overflow-hidden rounded-[24px] dark:divide-white/10">
         <div>
           <button
             type="button"
@@ -453,9 +581,10 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
           </SmoothCollapse>
         </div>
       </section>
+      )}
 
-      {/* 8. SUBTLE MEMORY / READY CAPSULE CARD (ONLY WHEN RELEVANT) */}
-      {(readyCapsules.length > 0 || topFlashback) && (
+      {/* 8. SUBTLE MEMORY / READY CAPSULE CARD (ONLY ON TODAY) */}
+      {!isFuture && (readyCapsules.length > 0 || topFlashback) && (
         <section className="space-y-2">
           {readyCapsules.length > 0 && (
             <button

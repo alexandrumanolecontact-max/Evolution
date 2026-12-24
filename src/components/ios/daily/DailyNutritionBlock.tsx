@@ -31,6 +31,7 @@ interface DailyNutritionBlockProps {
   activeDate: string;
   activeLog: DailyLog;
   resolvedDay: ResolvedActiveNutritionDay2027;
+  isFuture?: boolean;
 }
 
 const SLOT_BADGE_STYLE: Record<MealSlotId, string> = {
@@ -44,6 +45,7 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
   activeDate,
   activeLog,
   resolvedDay,
+  isFuture = false,
 }) => {
   const {
     state,
@@ -132,10 +134,14 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
       <div className="flex items-center justify-between gap-2 px-1">
         <div className="flex min-w-0 items-baseline gap-2">
           <h2 className="shrink-0 text-xs font-bold uppercase tracking-wider text-[#7D8984]">
-            Mâncare · {mealsDoneCount}/4{extraMeals.length > 0 ? `+${extraMeals.length}` : ''}
+            {isFuture
+              ? `Meniu planificat · ${resolvedDay.weekPlan.code}`
+              : `Mâncare · ${mealsDoneCount}/4${extraMeals.length > 0 ? `+${extraMeals.length}` : ''}`}
           </h2>
           <span className="truncate text-[11px] font-semibold text-[#2E856E] tabular-nums dark:text-[#52BFA0]">
-            {dailyTotals.kcal} kcal · {dailyTotals.proteina}g P
+            {isFuture
+              ? `~${kcalTarget} kcal · ~${protTarget}g P`
+              : `${dailyTotals.kcal} kcal · ${dailyTotals.proteina}g P`}
           </span>
         </div>
 
@@ -159,7 +165,11 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
 
       <div className="ios-card divide-y divide-black/[0.06] overflow-hidden rounded-[26px] dark:divide-white/10">
         {/* TOP ROW: ANIMATED LIQUID WATER WAVE CARD */}
-        <WaterWaveCard waterMl={waterMl} onAddWater={(ml) => addWater(ml, activeDate)} />
+        <WaterWaveCard
+          waterMl={waterMl}
+          readOnly={isFuture}
+          onAddWater={(ml) => addWater(ml, activeDate)}
+        />
 
         {/* LIVE COLORFUL 3-MACRO MINI BAR RIBBON (WHEN ANY MEAL IS LOGGED) */}
         {dailyTotals.kcal > 0 && (
@@ -227,28 +237,30 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
           return (
             <div key={meal.id}>
               <div className="flex items-center gap-3 px-4 py-3.5 transition hover:bg-black/[0.012] dark:hover:bg-white/[0.02]">
-                <button
-                  type="button"
-                  onClick={() =>
-                    customReplacement
-                      ? removeCustomMeal(meal.completionKey, activeDate)
-                      : handleToggleMeal(meal)
-                  }
-                  aria-label={
-                    customReplacement
-                      ? `Șterge înlocuirea pentru ${meal.slotLabel}`
-                      : `Bifează ${meal.slotLabel}`
-                  }
-                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 transition active:scale-90 ${
-                    done
-                      ? customReplacement
-                        ? 'animate-check-pop border-[#E09132] bg-gradient-to-br from-[#E09132] to-[#F3B252] text-white shadow-xs'
-                        : 'animate-check-pop border-[#38A169] bg-gradient-to-br from-[#38A169] to-[#5CC78B] text-white shadow-[0_4px_10px_rgba(56,161,105,0.28)]'
-                      : 'border-[#D3CEC2] hover:border-[#38A169] dark:border-[#58655E]'
-                  }`}
-                >
-                  {done && <Check className="h-3.5 w-3.5 stroke-[3]" />}
-                </button>
+                {!isFuture && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      customReplacement
+                        ? removeCustomMeal(meal.completionKey, activeDate)
+                        : handleToggleMeal(meal)
+                    }
+                    aria-label={
+                      customReplacement
+                        ? `Șterge înlocuirea pentru ${meal.slotLabel}`
+                        : `Bifează ${meal.slotLabel}`
+                    }
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 transition active:scale-90 ${
+                      done
+                        ? customReplacement
+                          ? 'animate-check-pop border-[#E09132] bg-gradient-to-br from-[#E09132] to-[#F3B252] text-white shadow-xs'
+                          : 'animate-check-pop border-[#38A169] bg-gradient-to-br from-[#38A169] to-[#5CC78B] text-white shadow-[0_4px_10px_rgba(56,161,105,0.28)]'
+                        : 'border-[#D3CEC2] hover:border-[#38A169] dark:border-[#58655E]'
+                    }`}
+                  >
+                    {done && <Check className="h-3.5 w-3.5 stroke-[3]" />}
+                  </button>
+                )}
 
                 <button
                   type="button"
@@ -382,32 +394,38 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
                       </div>
 
                       <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => handleToggleMeal(meal)}
-                          className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full py-2 text-xs font-bold transition active:scale-95 ${
-                            done
-                              ? 'bg-[#38A169]/15 text-[#227248] dark:text-[#61CF93]'
-                              : 'bg-gradient-to-r from-[#2E856E] to-[#38A169] text-white shadow-xs'
-                          }`}
-                        >
-                          <Check className="h-3.5 w-3.5 stroke-[2.5]" />
-                          {done ? 'Masă bifată ✓' : 'Mâncat ✓'}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => openCustomFormFor(meal.completionKey)}
-                          className="inline-flex items-center gap-1 rounded-full bg-[#FEF3DF] px-3 py-2 text-xs font-bold text-[#B06C19] transition active:scale-95 dark:bg-[#F2B05C]/18 dark:text-[#F2B05C]"
-                        >
-                          <RefreshCw className="h-3 w-3" /> Înlocuiește
-                        </button>
+                        {!isFuture && (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => handleToggleMeal(meal)}
+                              className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full py-2 text-xs font-bold transition active:scale-95 ${
+                                done
+                                  ? 'bg-[#38A169]/15 text-[#227248] dark:text-[#61CF93]'
+                                  : 'bg-gradient-to-r from-[#2E856E] to-[#38A169] text-white shadow-xs'
+                              }`}
+                            >
+                              <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+                              {done ? 'Masă bifată ✓' : 'Mâncat ✓'}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => openCustomFormFor(meal.completionKey)}
+                              className="inline-flex items-center gap-1 rounded-full bg-[#FEF3DF] px-3 py-2 text-xs font-bold text-[#B06C19] transition active:scale-95 dark:bg-[#F2B05C]/18 dark:text-[#F2B05C]"
+                            >
+                              <RefreshCw className="h-3 w-3" /> Înlocuiește
+                            </button>
+                          </>
+                        )}
                         <button
                           type="button"
                           onClick={() => handleCopyMealPrompt(meal)}
-                          className="inline-flex items-center gap-1 rounded-full bg-black/[0.05] px-3 py-2 text-xs font-bold text-[#18221F] transition hover:bg-black/10 active:scale-95 dark:bg-white/10 dark:text-white"
+                          className={`inline-flex items-center justify-center gap-1 rounded-full bg-black/[0.05] px-3 py-2 text-xs font-bold text-[#18221F] transition hover:bg-black/10 active:scale-95 dark:bg-white/10 dark:text-white ${
+                            isFuture ? 'flex-1' : ''
+                          }`}
                         >
                           <Copy className="h-3.5 w-3.5" />
-                          {copiedMealId === meal.id ? 'Copiat ✓' : 'Gemini'}
+                          {copiedMealId === meal.id ? 'Copiat ✓' : 'Copiază rețeta (Gemini)'}
                         </button>
                       </div>
                     </>
@@ -452,31 +470,34 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
           </div>
         ))}
 
-        {/* ADD CUSTOM / OFF-PLAN MEAL TRIGGER OR INLINE FORM */}
-        <div className="p-3.5">
-          {showCustomForm ? (
-            <CustomMealForm
-              initialTargetKey={customTarget}
-              onSave={(entry) => {
-                logCustomMeal(entry, activeDate);
-                setShowCustomForm(false);
-              }}
-              onCancel={() => setShowCustomForm(false)}
-            />
-          ) : (
-            <button
-              type="button"
-              onClick={() => openCustomFormFor('extra')}
-              className="flex w-full items-center justify-center gap-1.5 rounded-2xl border border-dashed border-[#2E856E]/35 bg-[#2E856E]/[0.04] py-2.5 text-xs font-bold text-[#2E856E] transition hover:border-[#2E856E] hover:bg-[#2E856E]/[0.08] active:scale-[0.99] dark:border-[#52BFA0]/30 dark:bg-[#52BFA0]/[0.06] dark:text-[#52BFA0]"
-            >
-              <Plus className="h-3.5 w-3.5" />
-              Adaugă masă manuală (în plus / în loc de)
-            </button>
-          )}
-        </div>
+        {/* ADD CUSTOM / OFF-PLAN MEAL TRIGGER OR INLINE FORM (HIDDEN ON FUTURE DATES) */}
+        {!isFuture && (
+          <div className="p-3.5">
+            {showCustomForm ? (
+              <CustomMealForm
+                initialTargetKey={customTarget}
+                onSave={(entry) => {
+                  logCustomMeal(entry, activeDate);
+                  setShowCustomForm(false);
+                }}
+                onCancel={() => setShowCustomForm(false)}
+              />
+            ) : (
+              <button
+                type="button"
+                onClick={() => openCustomFormFor('extra')}
+                className="flex w-full items-center justify-center gap-1.5 rounded-2xl border border-dashed border-[#2E856E]/35 bg-[#2E856E]/[0.04] py-2.5 text-xs font-bold text-[#2E856E] transition hover:border-[#2E856E] hover:bg-[#2E856E]/[0.08] active:scale-[0.99] dark:border-[#52BFA0]/30 dark:bg-[#52BFA0]/[0.06] dark:text-[#52BFA0]"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                Adaugă masă manuală (în plus / în loc de)
+              </button>
+            )}
+          </div>
+        )}
 
-        {/* BOTTOM STRIP: SUPPLEMENTS + NUTRITION HABITS + GREGER */}
-        <div className="space-y-3 p-4">
+        {/* BOTTOM STRIP: SUPPLEMENTS + NUTRITION HABITS + GREGER (HIDDEN ON FUTURE DATES) */}
+        {!isFuture && (
+          <div className="space-y-3 p-4">
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
@@ -562,6 +583,7 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
             </SmoothCollapse>
           </div>
         </div>
+        )}
       </div>
     </section>
   );

@@ -152,22 +152,23 @@ export const LifeHubView: React.FC<LifeHubViewProps> = ({ initialSubTab }) => {
                   <button
                     key={d.date}
                     type="button"
-                    disabled={d.isFuture}
                     onClick={() => setActiveDate(d.date)}
-                    title={`${d.date}: ${d.isVacation ? 'Mod concediu (protejat)' : `${d.count}/11 obiceiuri`}`}
-                    className={`flex flex-col items-center justify-center rounded-xl py-2 text-[11px] font-bold transition-all duration-200 hover:scale-[1.03] active:scale-95 tabular-nums disabled:opacity-40 ${
+                    title={`${d.date}: ${d.isVacation ? 'Mod concediu (protejat)' : d.isFuture ? 'Zi viitoare (previzualizare)' : `${d.count}/11 obiceiuri`}`}
+                    className={`flex flex-col items-center justify-center rounded-xl py-2 text-[11px] font-bold transition-all duration-200 hover:scale-[1.03] active:scale-95 tabular-nums ${
                       d.isVacation
                         ? 'bg-gradient-to-br from-[#2F95B8]/25 to-[#5CC3E3]/20 text-[#1D6E8A] dark:from-[#2F95B8]/35 dark:to-[#5CC3E3]/25 dark:text-[#7FD3EE]'
                         : d.success
                           ? 'bg-gradient-to-br from-[#2E856E] to-[#38A169] text-white shadow-sm shadow-[#2E856E]/25'
                           : d.isToday
                             ? 'bg-[#2E856E]/15 text-[#1D6B57] ring-1.5 ring-[#2E856E] dark:text-[#7CD7BB]'
-                            : 'bg-[#EFECE4]/90 text-[#3B4540] dark:bg-[#242C28] dark:text-[#CFD7D2]'
+                            : d.isFuture
+                              ? 'bg-[#2F95B8]/8 text-[#4D7888] dark:bg-[#5CC3E3]/10 dark:text-[#8FB8C6]'
+                              : 'bg-[#EFECE4]/90 text-[#3B4540] dark:bg-[#242C28] dark:text-[#CFD7D2]'
                     }`}
                   >
                     <span>Z{d.dayNum}</span>
                     <span className="text-[9px] opacity-85">
-                      {d.isVacation ? 'Pauză' : d.success ? <CheckCircle2 className="h-3 w-3" /> : `${d.count}/11`}
+                      {d.isVacation ? 'Pauză' : d.success ? <CheckCircle2 className="h-3 w-3" /> : d.isFuture ? 'Plan' : `${d.count}/11`}
                     </span>
                   </button>
                 ))}

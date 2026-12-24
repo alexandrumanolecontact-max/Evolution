@@ -19,12 +19,14 @@ import type { AppTabId } from '../TodayDashboard';
 interface DailyPrepAndScheduleBlockProps {
   activeDate: string;
   resolvedDay: ResolvedActiveNutritionDay2027;
+  isFuture?: boolean;
   onOpenTab: (tab: AppTabId, subTab?: string) => void;
 }
 
 export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps> = ({
   activeDate,
   resolvedDay,
+  isFuture = false,
   onOpenTab,
 }) => {
   const {
@@ -113,23 +115,27 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
               <div className="min-w-0">
                 <div className="truncate text-[14px] font-bold text-[#18221F] dark:text-white">
                   {isShoppingOrCookDay
-                    ? allPrepDone
+                    ? allPrepDone && !isFuture
                       ? `${batch.label} (${batch.daysRangeLabel}) gata ✓`
                       : `Cumpărături & gătit · ${batch.cookDayName}`
-                    : 'Fără cumpărături azi'}
+                    : isFuture
+                      ? 'Fără cumpărături în această zi'
+                      : 'Fără cumpărături azi'}
                 </div>
                 <div className="truncate text-xs text-[#7D8984] tabular-nums">
                   {isShoppingOrCookDay
-                    ? `${batch.daysRangeLabel} · ${checkedShop}/${totalShop} produse · ${isLotCooked ? 'Gătit ✓' : `${batch.cookTimeMin}m paralel`}`
+                    ? isFuture
+                      ? `${batch.daysRangeLabel} · ${totalShop} produse · ${batch.cookTimeMin}m gătit paralel`
+                      : `${batch.daysRangeLabel} · ${checkedShop}/${totalShop} produse · ${isLotCooked ? 'Gătit ✓' : `${batch.cookTimeMin}m paralel`}`
                     : `Următoarea sesiune: ${nextShopDayLabel}`}
                 </div>
               </div>
             </div>
 
             <div className="flex shrink-0 items-center gap-2">
-              {isShoppingOrCookDay && !allPrepDone && (
+              {isShoppingOrCookDay && (!allPrepDone || isFuture) && (
                 <span className="rounded-full bg-gradient-to-r from-[#E09132] to-[#E9A645] px-2.5 py-0.5 text-[10.5px] font-bold text-white shadow-xs">
-                  Azi
+                  {isFuture ? 'Zi gătit' : 'Azi'}
                 </span>
               )}
               <ChevronDown
@@ -211,21 +217,24 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
                               <button
                                 key={item.id}
                                 type="button"
-                                onClick={() => toggleTripShoppingItem(tripKey, item.id)}
-                                className="flex w-full items-center gap-2.5 py-2 text-left text-xs transition active:scale-[0.99]"
+                                disabled={isFuture}
+                                onClick={() => {
+                                  if (!isFuture) toggleTripShoppingItem(tripKey, item.id);
+                                }}
+                                className="flex w-full items-center gap-2.5 py-2 text-left text-xs transition active:scale-[0.99] disabled:cursor-default"
                               >
                                 <span
                                   className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border transition ${
-                                    checked
+                                    !isFuture && checked
                                       ? 'animate-check-pop border-[#38A169] bg-[#38A169] text-white'
                                       : 'border-[#D3CEC2] dark:border-[#58655E]'
                                   }`}
                                 >
-                                  {checked && <Check className="h-3 w-3 stroke-[3]" />}
+                                  {!isFuture && checked && <Check className="h-3 w-3 stroke-[3]" />}
                                 </span>
                                 <span
                                   className={`min-w-0 flex-1 truncate ${
-                                    checked
+                                    !isFuture && checked
                                       ? 'text-[#7D8984] line-through'
                                       : 'text-[#18221F] dark:text-white'
                                   }`}
@@ -254,22 +263,25 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
                         <button
                           key={step.id}
                           type="button"
-                          onClick={() => toggleCookedStep(tripKey, step.id)}
-                          className="flex w-full items-start gap-2.5 py-2.5 text-left text-xs"
+                          disabled={isFuture}
+                          onClick={() => {
+                            if (!isFuture) toggleCookedStep(tripKey, step.id);
+                          }}
+                          className="flex w-full items-start gap-2.5 py-2.5 text-left text-xs disabled:cursor-default"
                         >
                           <span
                             className={`mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border transition ${
-                              done
+                              !isFuture && done
                                 ? 'animate-check-pop border-[#38A169] bg-[#38A169] text-white'
                                 : 'border-[#D3CEC2] dark:border-[#58655E]'
                             }`}
                           >
-                            {done && <Check className="h-3 w-3 stroke-[3]" />}
+                            {!isFuture && done && <Check className="h-3 w-3 stroke-[3]" />}
                           </span>
                           <div className="min-w-0 flex-1">
                             <div
                               className={`font-semibold ${
-                                done
+                                !isFuture && done
                                   ? 'text-[#7D8984] line-through'
                                   : 'text-[#18221F] dark:text-white'
                               }`}
@@ -286,18 +298,20 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
                     })}
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => toggleCookedTrip(tripKey)}
-                    className={`flex w-full items-center justify-center gap-1.5 rounded-full py-2 text-xs font-bold transition active:scale-95 ${
-                      isLotCooked
-                        ? 'bg-[#38A169]/15 text-[#227248] dark:text-[#61CF93]'
-                        : 'bg-gradient-to-r from-[#2E856E] to-[#38A169] text-white shadow-xs'
-                    }`}
-                  >
-                    <Check className="h-3.5 w-3.5 stroke-[2.5]" />
-                    {isLotCooked ? 'Lot gătit & la frigider ✓' : 'Marchează Lotul Gătit ✓'}
-                  </button>
+                  {!isFuture && (
+                    <button
+                      type="button"
+                      onClick={() => toggleCookedTrip(tripKey)}
+                      className={`flex w-full items-center justify-center gap-1.5 rounded-full py-2 text-xs font-bold transition active:scale-95 ${
+                        isLotCooked
+                          ? 'bg-[#38A169]/15 text-[#227248] dark:text-[#61CF93]'
+                          : 'bg-gradient-to-r from-[#2E856E] to-[#38A169] text-white shadow-xs'
+                      }`}
+                    >
+                      <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+                      {isLotCooked ? 'Lot gătit & la frigider ✓' : 'Marchează Lotul Gătit ✓'}
+                    </button>
+                  )}
                 </div>
               )}
             </div>
@@ -323,21 +337,27 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
                 </div>
               </div>
 
-              <button
-                type="button"
-                disabled={ticked}
-                onClick={() => {
-                  incrementFacultySession(course.id);
-                  setFacultyTickedToday((prev) => ({ ...prev, [course.id]: true }));
-                }}
-                className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition active:scale-95 ${
-                  ticked
-                    ? 'animate-check-pop bg-[#38A169]/15 text-[#227248] dark:text-[#61CF93]'
-                    : 'bg-[#7269C4]/12 text-[#5B52A8] hover:bg-[#7269C4]/20 dark:bg-[#9E96EB]/20 dark:text-[#9E96EB]'
-                }`}
-              >
-                {ticked ? 'Prezent ✓' : '+ Prezent'}
-              </button>
+              {isFuture ? (
+                <span className="shrink-0 rounded-full bg-[#7269C4]/10 px-3 py-1 text-[11px] font-bold text-[#5B52A8] dark:bg-[#9E96EB]/16 dark:text-[#B8B2F2]">
+                  Programat
+                </span>
+              ) : (
+                <button
+                  type="button"
+                  disabled={ticked}
+                  onClick={() => {
+                    incrementFacultySession(course.id);
+                    setFacultyTickedToday((prev) => ({ ...prev, [course.id]: true }));
+                  }}
+                  className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition active:scale-95 ${
+                    ticked
+                      ? 'animate-check-pop bg-[#38A169]/15 text-[#227248] dark:text-[#61CF93]'
+                      : 'bg-[#7269C4]/12 text-[#5B52A8] hover:bg-[#7269C4]/20 dark:bg-[#9E96EB]/20 dark:text-[#9E96EB]'
+                  }`}
+                >
+                  {ticked ? 'Prezent ✓' : '+ Prezent'}
+                </button>
+              )}
             </div>
           );
         })}
