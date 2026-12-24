@@ -28,12 +28,37 @@ const SUB_TABS: {
   id: LifeSubTabId;
   label: string;
   icon: React.ComponentType<{ className?: string }>;
-  accent: string;
+  activeText: string;
+  iconColor: string;
 }[] = [
-  { id: 'career', label: 'Focus', icon: Briefcase, accent: '#C78A42' },
-  { id: 'sleep', label: 'Somn', icon: Moon, accent: '#6F6AA6' },
-  { id: 'library', label: 'Lectură', icon: BookOpen, accent: '#4A968C' },
-  { id: 'campaigns', label: 'Campanii', icon: Target, accent: '#3B7A69' },
+  {
+    id: 'career',
+    label: 'Focus',
+    icon: Briefcase,
+    activeText: 'text-[#B86E18] dark:text-[#F0A94E]',
+    iconColor: 'text-[#E09132] dark:text-[#F0A94E]',
+  },
+  {
+    id: 'sleep',
+    label: 'Somn',
+    icon: Moon,
+    activeText: 'text-[#5249A2] dark:text-[#BDB7F4]',
+    iconColor: 'text-[#7269C4] dark:text-[#A39CE8]',
+  },
+  {
+    id: 'library',
+    label: 'Lectură',
+    icon: BookOpen,
+    activeText: 'text-[#1D6E8A] dark:text-[#7FD3EE]',
+    iconColor: 'text-[#2F95B8] dark:text-[#5CC3E3]',
+  },
+  {
+    id: 'campaigns',
+    label: 'Campanii',
+    icon: Target,
+    activeText: 'text-[#1D6B57] dark:text-[#7CD7BB]',
+    iconColor: 'text-[#2E856E] dark:text-[#5CC5A5]',
+  },
 ];
 
 export const LifeHubView: React.FC<LifeHubViewProps> = ({ initialSubTab }) => {
@@ -70,7 +95,7 @@ export const LifeHubView: React.FC<LifeHubViewProps> = ({ initialSubTab }) => {
 
   return (
     <div className="mx-auto w-full max-w-2xl space-y-5 pb-8">
-      {/* Native iOS Segmented Control */}
+      {/* Colorful Native iOS Segmented Control */}
       <div className="ios-segmented grid grid-cols-4 gap-1 rounded-2xl p-1">
         {SUB_TABS.map((t) => {
           const Icon = t.icon;
@@ -80,13 +105,13 @@ export const LifeHubView: React.FC<LifeHubViewProps> = ({ initialSubTab }) => {
               key={t.id}
               type="button"
               onClick={() => setSubTab(t.id)}
-              className={`flex items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-[11.5px] font-semibold transition sm:gap-1.5 sm:px-2 sm:text-xs ${
+              className={`flex items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-[11.5px] font-semibold transition-all duration-200 active:scale-[0.97] sm:gap-1.5 sm:px-2 sm:text-xs ${
                 active
-                  ? 'bg-white text-[#1E2623] shadow-2xs dark:bg-[#2F3934] dark:text-white'
+                  ? `bg-white shadow-sm dark:bg-[#2A3631] ${t.activeText}`
                   : 'text-[#606B66] hover:text-[#1E2623] dark:text-[#9BA6A0] dark:hover:text-white'
               }`}
             >
-              <Icon className="hidden h-3.5 w-3.5 shrink-0 sm:inline" />
+              <Icon className={`h-3.5 w-3.5 shrink-0 ${active ? t.iconColor : 'opacity-70'}`} />
               <span className="truncate">{t.label}</span>
             </button>
           );
@@ -97,7 +122,7 @@ export const LifeHubView: React.FC<LifeHubViewProps> = ({ initialSubTab }) => {
       {subTab !== 'campaigns' && <ActiveDateBar compact />}
 
       {/* Active Pillar Content */}
-      <div className="ios-module-scope">
+      <div key={subTab} className="ios-module-scope animate-view-enter">
         {subTab === 'career' && <GuildModule />}
         {subTab === 'sleep' && <ClocktowerModule />}
         {subTab === 'library' && <LibraryModule />}
@@ -130,14 +155,14 @@ export const LifeHubView: React.FC<LifeHubViewProps> = ({ initialSubTab }) => {
                     disabled={d.isFuture}
                     onClick={() => setActiveDate(d.date)}
                     title={`${d.date}: ${d.isVacation ? 'Mod concediu (protejat)' : `${d.count}/11 obiceiuri`}`}
-                    className={`flex flex-col items-center justify-center rounded-xl py-2 text-[11px] font-bold transition tabular-nums disabled:opacity-40 ${
+                    className={`flex flex-col items-center justify-center rounded-xl py-2 text-[11px] font-bold transition-all duration-200 hover:scale-[1.03] active:scale-95 tabular-nums disabled:opacity-40 ${
                       d.isVacation
-                        ? 'bg-[#4C8FA6]/20 text-[#2F6275] dark:bg-[#4C8FA6]/30 dark:text-[#74B9CF]'
+                        ? 'bg-gradient-to-br from-[#2F95B8]/25 to-[#5CC3E3]/20 text-[#1D6E8A] dark:from-[#2F95B8]/35 dark:to-[#5CC3E3]/25 dark:text-[#7FD3EE]'
                         : d.success
-                          ? 'bg-[#4E9671] text-white'
+                          ? 'bg-gradient-to-br from-[#2E856E] to-[#38A169] text-white shadow-sm shadow-[#2E856E]/25'
                           : d.isToday
-                            ? 'bg-[#3B7A69]/15 text-[#3B7A69] ring-1.5 ring-[#3B7A69]'
-                            : 'bg-[#EFECE4] text-[#3B4540] dark:bg-[#242C28] dark:text-[#CFD7D2]'
+                            ? 'bg-[#2E856E]/15 text-[#1D6B57] ring-1.5 ring-[#2E856E] dark:text-[#7CD7BB]'
+                            : 'bg-[#EFECE4]/90 text-[#3B4540] dark:bg-[#242C28] dark:text-[#CFD7D2]'
                     }`}
                   >
                     <span>Z{d.dayNum}</span>

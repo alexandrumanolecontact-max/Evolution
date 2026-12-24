@@ -51,19 +51,78 @@ const TABS: {
   label: string;
   pageTitle: string;
   icon: React.ComponentType<{ className?: string }>;
+  activePillClass: string;
+  activeSidebarClass: string;
+  dotClass: string;
+  iconAccent: string;
 }[] = [
-  { id: 'today', label: 'Azi', pageTitle: 'Azi', icon: Calendar },
-  { id: 'nutrition', label: 'Nutriție', pageTitle: 'Nutriție', icon: Utensils },
-  { id: 'fitness', label: 'Sală', pageTitle: 'Sală', icon: Dumbbell },
-  { id: 'life', label: 'Viață', pageTitle: 'Viață', icon: Compass },
-  { id: 'progress', label: 'Progres', pageTitle: 'Progres', icon: BarChart3 },
+  {
+    id: 'today',
+    label: 'Azi',
+    pageTitle: 'Azi',
+    icon: Calendar,
+    activePillClass:
+      'bg-[#2E856E]/13 text-[#1D6B57] dark:bg-[#5CC5A5]/20 dark:text-[#7CD7BB]',
+    activeSidebarClass:
+      'bg-[#2E856E]/12 font-semibold text-[#1D6B57] shadow-2xs dark:bg-[#5CC5A5]/20 dark:text-[#7CD7BB]',
+    dotClass: 'bg-[#2E856E] dark:bg-[#5CC5A5]',
+    iconAccent: 'text-[#2E856E] dark:text-[#5CC5A5]',
+  },
+  {
+    id: 'nutrition',
+    label: 'Nutriție',
+    pageTitle: 'Nutriție',
+    icon: Utensils,
+    activePillClass:
+      'bg-[#38A169]/13 text-[#227549] dark:bg-[#68CC96]/20 dark:text-[#82DDA9]',
+    activeSidebarClass:
+      'bg-[#38A169]/12 font-semibold text-[#227549] shadow-2xs dark:bg-[#68CC96]/20 dark:text-[#82DDA9]',
+    dotClass: 'bg-[#38A169] dark:bg-[#68CC96]',
+    iconAccent: 'text-[#38A169] dark:text-[#68CC96]',
+  },
+  {
+    id: 'fitness',
+    label: 'Sală',
+    pageTitle: 'Sală',
+    icon: Dumbbell,
+    activePillClass:
+      'bg-[#E06D53]/13 text-[#B84A32] dark:bg-[#EE8F78]/20 dark:text-[#F4A693]',
+    activeSidebarClass:
+      'bg-[#E06D53]/12 font-semibold text-[#B84A32] shadow-2xs dark:bg-[#EE8F78]/20 dark:text-[#F4A693]',
+    dotClass: 'bg-[#E06D53] dark:bg-[#EE8F78]',
+    iconAccent: 'text-[#E06D53] dark:text-[#EE8F78]',
+  },
+  {
+    id: 'life',
+    label: 'Viață',
+    pageTitle: 'Viață',
+    icon: Compass,
+    activePillClass:
+      'bg-[#7269C4]/13 text-[#5249A2] dark:bg-[#A39CE8]/20 dark:text-[#BDB7F4]',
+    activeSidebarClass:
+      'bg-[#7269C4]/12 font-semibold text-[#5249A2] shadow-2xs dark:bg-[#A39CE8]/20 dark:text-[#BDB7F4]',
+    dotClass: 'bg-[#7269C4] dark:bg-[#A39CE8]',
+    iconAccent: 'text-[#7269C4] dark:text-[#A39CE8]',
+  },
+  {
+    id: 'progress',
+    label: 'Progres',
+    pageTitle: 'Progres',
+    icon: BarChart3,
+    activePillClass:
+      'bg-[#2F95B8]/13 text-[#1D6E8A] dark:bg-[#5CC3E3]/20 dark:text-[#7FD3EE]',
+    activeSidebarClass:
+      'bg-[#2F95B8]/12 font-semibold text-[#1D6E8A] shadow-2xs dark:bg-[#5CC3E3]/20 dark:text-[#7FD3EE]',
+    dotClass: 'bg-[#2F95B8] dark:bg-[#5CC3E3]',
+    iconAccent: 'text-[#2F95B8] dark:text-[#5CC3E3]',
+  },
 ];
 
-function getGreetingRo(): string {
+function getGreetingRo(): { text: string; isEvening: boolean } {
   const h = new Date().getHours();
-  if (h < 12) return 'Bună dimineața';
-  if (h < 18) return 'Bună ziua';
-  return 'Bună seara';
+  if (h < 12) return { text: 'Bună dimineața', isEvening: false };
+  if (h < 18) return { text: 'Bună ziua', isEvening: false };
+  return { text: 'Bună seara', isEvening: true };
 }
 
 const IosWorkspace: React.FC = () => {
@@ -195,10 +254,10 @@ const IosWorkspace: React.FC = () => {
   if (!loaded) {
     return (
       <div className="ios-canvas flex h-dvh w-screen flex-col items-center justify-center">
-        <div className="flex h-12 w-12 animate-pulse items-center justify-center rounded-2xl bg-[#1E2623] dark:bg-[#242C28]">
-          <Activity className="h-6 w-6 text-white" />
+        <div className="animate-gentle-float flex h-14 w-14 items-center justify-center rounded-[20px] bg-gradient-to-br from-[#2E856E] via-[#38A169] to-[#2F95B8] shadow-xl shadow-[#2E856E]/30">
+          <Activity className="h-7 w-7 text-white" />
         </div>
-        <div className="mt-3 font-display text-base font-semibold text-[#1E2623] dark:text-white">
+        <div className="mt-3.5 font-display text-base font-bold tracking-tight text-[#1E2623] dark:text-white">
           Cronica
         </div>
       </div>
@@ -206,9 +265,10 @@ const IosWorkspace: React.FC = () => {
   }
 
   const activeTabMeta = TABS.find((t) => t.id === activeTab) || TABS[0];
+  const greeting = getGreetingRo();
   const headerSubtitle =
     activeTab === 'today'
-      ? `${getGreetingRo()}, ${state.profile.displayName || 'Alex'}`
+      ? `${greeting.text}, ${state.profile.displayName || 'Alex'}`
       : formatCompactDateRo(activeDate, todayISO);
 
   return (
@@ -228,7 +288,7 @@ const IosWorkspace: React.FC = () => {
             </div>
           </div>
 
-          <nav aria-label="Navigare principală" className="space-y-0.5 sm:space-y-1">
+          <nav aria-label="Navigare principală" className="space-y-1">
             {TABS.map((tab) => {
               const Icon = tab.icon;
               const active = activeTab === tab.id;
@@ -237,21 +297,45 @@ const IosWorkspace: React.FC = () => {
                   key={tab.id}
                   type="button"
                   onClick={() => handleOpenTab(tab.id)}
-                  className={`flex w-full items-center gap-3 rounded-2xl px-2.5 py-2 text-left text-sm font-medium transition sm:justify-start sm:px-3 sm:py-2.5 landscape:justify-center landscape:py-1.5 lg:landscape:justify-start lg:landscape:py-2.5 ${
+                  className={`group flex w-full items-center gap-3 rounded-2xl px-2.5 py-2 text-left text-sm font-medium transition-all duration-200 active:scale-[0.98] sm:justify-start sm:px-3 sm:py-2.5 landscape:justify-center landscape:py-1.5 lg:landscape:justify-start lg:landscape:py-2.5 ${
                     active
-                      ? 'bg-[#3B7A69]/12 font-semibold text-[#3B7A69] dark:bg-[#68B59E]/20 dark:text-[#68B59E]'
+                      ? tab.activeSidebarClass
                       : 'text-[#606B66] hover:bg-black/[0.04] hover:text-[#1E2623] dark:text-[#9BA6A0] dark:hover:bg-white/[0.06] dark:hover:text-white'
                   }`}
                   title={tab.label}
                 >
-                  <Icon className="h-[18px] w-[18px] shrink-0 sm:h-5 sm:w-5" />
+                  <Icon
+                    className={`h-[18px] w-[18px] shrink-0 transition-transform duration-200 sm:h-5 sm:w-5 ${
+                      active ? 'scale-105' : 'group-hover:scale-105'
+                    }`}
+                  />
                   <span className="truncate sm:inline landscape:hidden lg:landscape:inline">
                     {tab.label}
                   </span>
+                  {active && (
+                    <span
+                      className={`ml-auto hidden h-1.5 w-1.5 rounded-full sm:block landscape:hidden lg:landscape:block ${tab.dotClass}`}
+                    />
+                  )}
                 </button>
               );
             })}
           </nav>
+
+          {/* Subtle Level Pill inside expanded Sidebar */}
+          <button
+            type="button"
+            onClick={() => setLevelModalOpen(true)}
+            className="hidden w-full items-center justify-between gap-2 rounded-2xl bg-gradient-to-r from-[#2E856E]/12 via-[#38A169]/10 to-[#2F95B8]/12 px-3 py-2 text-left transition hover:brightness-95 active:scale-[0.98] sm:flex landscape:hidden lg:landscape:flex dark:from-[#5CC5A5]/15 dark:to-[#5CC3E3]/15"
+          >
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1D6B57] tabular-nums dark:text-[#7CD7BB]">
+              <Sparkles className="h-3.5 w-3.5 text-[#2F95B8] dark:text-[#5CC3E3]" />
+              Lv {playerLevel.level}
+            </span>
+            <span className="text-[10.5px] font-semibold text-[#606B66] tabular-nums dark:text-[#9BA6A0]">
+              {playerLevel.progressPercent}%
+            </span>
+          </button>
         </div>
 
         <div className="flex items-center justify-around gap-1 border-t border-black/[0.06] p-2 sm:p-3 landscape:flex-col lg:landscape:flex-row dark:border-white/10">
@@ -294,31 +378,58 @@ const IosWorkspace: React.FC = () => {
 
       {/* Main Content Area */}
       <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden">
-        {/* Quiet, Spacious iOS Header (ZERO pill clutter!) */}
+        {/* Luminous Frosted iOS Header */}
         <header className="ios-glass-bar safe-top safe-right z-30 shrink-0 border-b px-4 pb-3 pt-2.5 sm:px-6">
           <div className="mx-auto flex w-full max-w-2xl items-end justify-between gap-3">
             <div className="min-w-0">
-              <div className="text-[11px] font-medium text-[#848F8A]">{headerSubtitle}</div>
-              <h1 className="truncate font-display text-[26px] font-bold leading-tight tracking-tight text-[#1E2623] dark:text-white">
-                {activeTabMeta.pageTitle}
-              </h1>
+              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#7A8781] dark:text-[#9BA6A0]">
+                {activeTab === 'today' ? (
+                  greeting.isEvening ? (
+                    <Moon className="h-3 w-3 shrink-0 text-[#7269C4] dark:text-[#A39CE8]" />
+                  ) : (
+                    <Sun className="h-3 w-3 shrink-0 text-[#E09132] dark:text-[#F0A94E]" />
+                  )
+                ) : (
+                  <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${activeTabMeta.dotClass}`} />
+                )}
+                <span className="truncate">{headerSubtitle}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <h1 className="truncate font-display text-[26px] font-bold leading-tight tracking-tight text-[#1E2623] dark:text-white">
+                  {activeTabMeta.pageTitle}
+                </h1>
+              </div>
             </div>
 
-            {/* Only 2 quiet utility icons on Portrait Mobile */}
+            {/* Compact Luminous Level Pill + 2 Frosted Utility Icons on Portrait Mobile */}
             <div className="flex shrink-0 items-center gap-1.5 pb-0.5 sm:hidden landscape:hidden">
               <button
                 type="button"
+                onClick={() => setLevelModalOpen(true)}
+                className="inline-flex h-9 items-center gap-1 rounded-full bg-gradient-to-r from-[#2E856E] to-[#2F95B8] px-3 text-[11.5px] font-bold text-white shadow-sm shadow-[#2E856E]/25 transition hover:brightness-105 active:scale-95 tabular-nums"
+                aria-label={`Nivel ${playerLevel.level}`}
+              >
+                <Sparkles className="h-3 w-3 text-[#FFE08A]" />
+                Lv {playerLevel.level}
+              </button>
+
+              <button
+                type="button"
                 onClick={() => setRemindersOpen(true)}
-                className="relative flex h-9 w-9 items-center justify-center rounded-full bg-black/[0.045] text-[#3B4540] transition hover:bg-black/[0.08] active:scale-95 dark:bg-white/[0.08] dark:text-[#F4F2EC]"
+                className={`relative flex h-9 w-9 items-center justify-center rounded-full transition active:scale-95 ${
+                  reminderEval.dueItems.length > 0
+                    ? 'bg-[#E09132]/15 text-[#B86E18] hover:bg-[#E09132]/22 dark:bg-[#F0A94E]/20 dark:text-[#F0A94E]'
+                    : 'bg-black/[0.045] text-[#3B4540] hover:bg-black/[0.08] dark:bg-white/[0.08] dark:text-[#F4F2EC]'
+                }`}
                 aria-label="Remindere"
               >
                 {reminderEval.dueItems.length > 0 ? (
-                  <BellRing className="h-[18px] w-[18px] text-[#C78A42]" />
+                  <BellRing className="h-[18px] w-[18px]" />
                 ) : (
                   <Bell className="h-[18px] w-[18px]" />
                 )}
                 {reminderEval.dueItems.length > 0 && (
-                  <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-[#C2524B]" />
+                  <span className="absolute right-2 top-2 h-2 w-2 animate-pulse rounded-full bg-[#E06D53]" />
                 )}
               </button>
 
@@ -339,134 +450,161 @@ const IosWorkspace: React.FC = () => {
           ref={scrollRef}
           className="ios-scroll safe-right flex-1 overflow-y-auto px-4 pb-28 pt-5 sm:px-6 sm:pb-10 landscape:pb-6"
         >
-          {activeTab === 'today' && <TodayDashboard onOpenTab={handleOpenTab} />}
+          <div key={activeTab} className="animate-view-enter">
+            {activeTab === 'today' && <TodayDashboard onOpenTab={handleOpenTab} />}
 
-          {activeTab === 'nutrition' && (
-            <div className="ios-module-scope mx-auto w-full max-w-2xl pb-8">
-              <ApothecaryModule onOpenHydrationHeatmap={() => setQuickTool('watermill')} />
-            </div>
-          )}
+            {activeTab === 'nutrition' && (
+              <div className="ios-module-scope mx-auto w-full max-w-2xl pb-8">
+                <ApothecaryModule onOpenHydrationHeatmap={() => setQuickTool('watermill')} />
+              </div>
+            )}
 
-          {activeTab === 'fitness' && (
-            <div className="ios-module-scope mx-auto w-full max-w-2xl pb-8">
-              <BarracksModule
-                onOpenPrTool={() => setQuickTool('blacksmith')}
-                onOpenTennisTool={() => setQuickTool('tennis_court')}
+            {activeTab === 'fitness' && (
+              <div className="ios-module-scope mx-auto w-full max-w-2xl pb-8">
+                <BarracksModule
+                  onOpenPrTool={() => setQuickTool('blacksmith')}
+                  onOpenTennisTool={() => setQuickTool('tennis_court')}
+                />
+              </div>
+            )}
+
+            {activeTab === 'life' && (
+              <LifeHubView
+                initialSubTab={lifeSubTab}
+                onOpenQuickTool={(tool) => setQuickTool(tool)}
               />
-            </div>
-          )}
+            )}
 
-          {activeTab === 'life' && (
-            <LifeHubView
-              initialSubTab={lifeSubTab}
-              onOpenQuickTool={(tool) => setQuickTool(tool)}
-            />
-          )}
+            {activeTab === 'progress' && (
+              <div className="mx-auto w-full max-w-2xl space-y-5 pb-8">
+                {/* Rich Deep-Jewel Gradient Progres Hero Card */}
+                <section className="animate-card-rise relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#163B32] via-[#1D4E44] to-[#1A394C] p-5 text-white shadow-[0_16px_38px_-14px_rgba(22,59,50,0.52)]">
+                  {/* Ambient soft luminous orbs */}
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-[#5CC3E3]/25 blur-3xl"
+                  />
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute -bottom-12 -left-10 h-36 w-36 rounded-full bg-[#61CF93]/22 blur-3xl"
+                  />
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute right-12 top-1/2 h-24 w-24 rounded-full bg-[#F0A94E]/15 blur-2xl"
+                  />
 
-          {activeTab === 'progress' && (
-            <div className="mx-auto w-full max-w-2xl space-y-5 pb-8">
-              {/* Calm Personal Overview Card (Level, Streak, Weight) */}
-              <section className="ios-card rounded-[26px] p-4">
-                <div className="flex items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setLevelModalOpen(true)}
-                    className="flex min-w-0 flex-1 items-center gap-3 text-left"
-                  >
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#3B7A69] text-sm font-bold text-white tabular-nums">
-                      Lv {playerLevel.level}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1.5">
-                        <span className="truncate text-sm font-bold text-[#1E2623] dark:text-white">
-                          {playerLevel.rankTitle}
-                        </span>
-                        <span className="text-xs text-[#848F8A] tabular-nums">
-                          · {playerLevel.progressPercent}%
-                        </span>
+                  <div className="relative z-10">
+                    <button
+                      type="button"
+                      onClick={() => setLevelModalOpen(true)}
+                      className="group flex w-full items-center gap-3.5 text-left"
+                    >
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#61CF93] via-[#38A169] to-[#2F95B8] text-[15px] font-extrabold text-white shadow-lg shadow-[#2F95B8]/30 ring-2 ring-white/20 transition-transform duration-300 group-hover:scale-105 tabular-nums">
+                        Lv {playerLevel.level}
+                      </span>
+
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-1.5">
+                          <span className="truncate font-display text-[16px] font-bold text-white">
+                            {playerLevel.rankTitle}
+                          </span>
+                          <span className="rounded-full bg-white/15 px-2 py-0.5 text-[11px] font-bold text-[#B6F3D4] tabular-nums">
+                            {playerLevel.progressPercent}%
+                          </span>
+                        </div>
+                        <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/15">
+                          <div
+                            className="animate-shimmer h-full rounded-full bg-gradient-to-r from-[#61CF93] via-[#5CC3E3] to-[#A39CE8] transition-all duration-700"
+                            style={{ width: `${Math.max(6, playerLevel.progressPercent)}%` }}
+                          />
+                        </div>
                       </div>
-                      <div className="mt-1.5 h-1.5 w-full max-w-[200px] overflow-hidden rounded-full bg-black/[0.06] dark:bg-white/10">
-                        <div
-                          className="h-full rounded-full bg-[#3B7A69]"
-                          style={{ width: `${Math.max(4, playerLevel.progressPercent)}%` }}
-                        />
+
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-white/80 transition group-hover:bg-white/20 group-hover:text-white">
+                        <ChevronRight className="h-4 w-4" />
+                      </span>
+                    </button>
+
+                    <div className="mt-4 grid grid-cols-3 gap-2 text-center tabular-nums">
+                      <div className="rounded-2xl border border-white/12 bg-white/[0.08] px-2 py-2.5 backdrop-blur-md">
+                        <div className="inline-flex items-center gap-1 text-[14px] font-extrabold text-white">
+                          <Flame className="h-3.5 w-3.5 text-[#F4A55B]" /> {city.currentStreak}z
+                        </div>
+                        <div className="mt-0.5 text-[10.5px] font-medium text-white/70">
+                          Streak activ
+                        </div>
+                      </div>
+                      <div className="rounded-2xl border border-white/12 bg-white/[0.08] px-2 py-2.5 backdrop-blur-md">
+                        <div className="inline-flex items-center gap-1 text-[14px] font-extrabold text-white">
+                          <Scale className="h-3.5 w-3.5 text-[#6CE0A0]" /> {city.stats.latestWeightKg} kg
+                        </div>
+                        <div className="mt-0.5 text-[10.5px] font-medium text-white/70">
+                          Țintă {state.profile.targetWeightKg} kg
+                        </div>
+                      </div>
+                      <div className="rounded-2xl border border-white/12 bg-white/[0.08] px-2 py-2.5 backdrop-blur-md">
+                        <div className="inline-flex items-center gap-1 text-[14px] font-extrabold text-white">
+                          <Star className="h-3.5 w-3.5 text-[#7CD7F5]" />{' '}
+                          {playerLevel.totalXp.toLocaleString('ro-RO')}
+                        </div>
+                        <div className="mt-0.5 text-[10.5px] font-medium text-white/70">
+                          XP total
+                        </div>
                       </div>
                     </div>
-                    <ChevronRight className="h-4 w-4 shrink-0 text-[#C6C0B4]" />
+                  </div>
+                </section>
+
+                {/* Color-Tinted Quick Utility Pills */}
+                <div className="animate-card-rise stagger-2 no-scrollbar flex items-center gap-2 overflow-x-auto pb-0.5">
+                  <button
+                    type="button"
+                    onClick={() => setQuickTool('blacksmith')}
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#E06D53]/25 bg-[#E06D53]/10 px-3.5 py-2 text-xs font-semibold text-[#B84A32] transition hover:bg-[#E06D53]/18 active:scale-95 dark:border-[#EE8F78]/25 dark:bg-[#EE8F78]/15 dark:text-[#F4A693]"
+                  >
+                    <Award className="h-3.5 w-3.5 text-[#E06D53] dark:text-[#EE8F78]" /> Recorduri (PR)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setQuickTool('watermill')}
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#2F95B8]/25 bg-[#2F95B8]/10 px-3.5 py-2 text-xs font-semibold text-[#1D6E8A] transition hover:bg-[#2F95B8]/18 active:scale-95 dark:border-[#5CC3E3]/25 dark:bg-[#5CC3E3]/15 dark:text-[#7FD3EE]"
+                  >
+                    <Droplets className="h-3.5 w-3.5 text-[#2F95B8] dark:text-[#5CC3E3]" /> Apă 28 zile
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setQuickTool('tennis_court')}
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#38A169]/25 bg-[#38A169]/10 px-3.5 py-2 text-xs font-semibold text-[#227549] transition hover:bg-[#38A169]/18 active:scale-95 dark:border-[#68CC96]/25 dark:bg-[#68CC96]/15 dark:text-[#82DDA9]"
+                  >
+                    <Activity className="h-3.5 w-3.5 text-[#38A169] dark:text-[#68CC96]" /> Tenis
                   </button>
                 </div>
 
-                <div className="mt-3.5 grid grid-cols-3 gap-2 border-t border-black/[0.06] pt-3 text-center text-xs tabular-nums dark:border-white/10">
-                  <div>
-                    <div className="inline-flex items-center gap-1 font-bold text-[#1E2623] dark:text-white">
-                      <Flame className="h-3.5 w-3.5 text-[#C78A42]" /> {city.currentStreak}z
-                    </div>
-                    <div className="text-[10.5px] text-[#848F8A]">Streak activ</div>
-                  </div>
-                  <div>
-                    <div className="inline-flex items-center gap-1 font-bold text-[#1E2623] dark:text-white">
-                      <Scale className="h-3.5 w-3.5 text-[#4E9671]" /> {city.stats.latestWeightKg} kg
-                    </div>
-                    <div className="text-[10.5px] text-[#848F8A]">Țintă {state.profile.targetWeightKg} kg</div>
-                  </div>
-                  <div>
-                    <div className="inline-flex items-center gap-1 font-bold text-[#1E2623] dark:text-white">
-                      <Star className="h-3.5 w-3.5 text-[#3B7A69]" /> {playerLevel.totalXp.toLocaleString('ro-RO')}
-                    </div>
-                    <div className="text-[10.5px] text-[#848F8A]">XP total</div>
-                  </div>
+                <div className="ios-module-scope animate-card-rise stagger-3">
+                  <ChronicleModule
+                    initialTab={progressInitialTab}
+                    onNavigateBuilding={(b) => {
+                      if (b === 'citadel') handleOpenTab('today');
+                      else if (b === 'apothecary') handleOpenTab('nutrition');
+                      else if (b === 'barracks') handleOpenTab('fitness');
+                      else if (b === 'guild') handleOpenTab('life', 'career');
+                      else if (b === 'clocktower') handleOpenTab('life', 'sleep');
+                      else if (b === 'library') handleOpenTab('life', 'library');
+                      else handleOpenTab('progress', 'stats');
+                    }}
+                  />
                 </div>
-              </section>
-
-              {/* Subtle 1-row quick utilities */}
-              <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-0.5">
-                <button
-                  type="button"
-                  onClick={() => setQuickTool('blacksmith')}
-                  className="ios-card inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-[#1E2623] dark:text-white"
-                >
-                  <Award className="h-3.5 w-3.5 text-[#C96E5B]" /> Recorduri (PR)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setQuickTool('watermill')}
-                  className="ios-card inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-[#1E2623] dark:text-white"
-                >
-                  <Droplets className="h-3.5 w-3.5 text-[#4C8FA6]" /> Apă 28 zile
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setQuickTool('tennis_court')}
-                  className="ios-card inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-[#1E2623] dark:text-white"
-                >
-                  <Activity className="h-3.5 w-3.5 text-[#4E9671]" /> Tenis
-                </button>
               </div>
-
-              <div className="ios-module-scope">
-                <ChronicleModule
-                  initialTab={progressInitialTab}
-                  onNavigateBuilding={(b) => {
-                    if (b === 'citadel') handleOpenTab('today');
-                    else if (b === 'apothecary') handleOpenTab('nutrition');
-                    else if (b === 'barracks') handleOpenTab('fitness');
-                    else if (b === 'guild') handleOpenTab('life', 'career');
-                    else if (b === 'clocktower') handleOpenTab('life', 'sleep');
-                    else if (b === 'library') handleOpenTab('life', 'library');
-                    else handleOpenTab('progress', 'stats');
-                  }}
-                />
-              </div>
-            </div>
-          )}
+            )}
+          </div>
         </main>
 
-        {/* Clean Frosted Glass iOS Bottom Tab Bar (Portrait Mobile) */}
+        {/* Luminous Frosted Glass Floating Bottom Tab Bar (Portrait Mobile) */}
         <nav
           aria-label="Bara de navigare"
           className="safe-bottom pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-3.5 pb-2.5 sm:hidden landscape:hidden"
         >
-          <div className="ios-tab-pill pointer-events-auto flex w-full max-w-md items-center justify-between gap-1 rounded-[26px] p-1.5">
+          <div className="ios-tab-pill pointer-events-auto flex w-full max-w-md items-center justify-between gap-1 rounded-[28px] p-1.5">
             {TABS.map((tab) => {
               const Icon = tab.icon;
               const active = activeTab === tab.id;
@@ -475,14 +613,29 @@ const IosWorkspace: React.FC = () => {
                   key={tab.id}
                   type="button"
                   onClick={() => handleOpenTab(tab.id)}
-                  className={`flex flex-1 flex-col items-center justify-center rounded-[20px] py-1.5 transition active:scale-95 ${
+                  className={`relative flex flex-1 flex-col items-center justify-center rounded-[22px] py-1.5 transition-all duration-200 active:scale-92 ${
                     active
-                      ? 'bg-[#3B7A69]/11 text-[#3B7A69] dark:bg-[#68B59E]/22 dark:text-[#68B59E]'
-                      : 'text-[#848F8A]'
+                      ? tab.activePillClass
+                      : 'text-[#848F8A] hover:text-[#4B5853] dark:hover:text-[#D5DDD9]'
                   }`}
                 >
-                  <Icon className="h-[19px] w-[19px]" />
-                  <span className="mt-0.5 text-[10px] font-medium tracking-tight">{tab.label}</span>
+                  <Icon
+                    className={`h-[19px] w-[19px] transition-transform duration-250 ${
+                      active ? 'scale-110 -translate-y-0.5' : ''
+                    }`}
+                  />
+                  <span
+                    className={`mt-0.5 text-[10px] tracking-tight transition-all ${
+                      active ? 'font-bold' : 'font-medium'
+                    }`}
+                  >
+                    {tab.label}
+                  </span>
+                  <span
+                    className={`mt-0.5 h-1 rounded-full transition-all duration-300 ${
+                      active ? `w-3.5 opacity-100 ${tab.dotClass}` : 'w-0 opacity-0'
+                    }`}
+                  />
                 </button>
               );
             })}
@@ -500,12 +653,14 @@ const IosWorkspace: React.FC = () => {
               dismissLevelUpBanner();
               setLevelModalOpen(true);
             }}
-            className="animate-ios-pop pointer-events-auto flex cursor-pointer items-center gap-3 rounded-[22px] border border-white/15 bg-[#1E2925]/95 px-4 py-3 text-white shadow-2xl backdrop-blur-xl"
+            className="animate-ios-pop pointer-events-auto flex cursor-pointer items-center gap-3 rounded-[24px] border border-white/20 bg-gradient-to-r from-[#163B32]/95 via-[#1D4E44]/95 to-[#1A394C]/95 px-4 py-3 text-white shadow-2xl shadow-[#163B32]/40 backdrop-blur-xl"
           >
-            <Sparkles className="h-5 w-5 shrink-0 text-[#74B9CF]" />
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#61CF93] to-[#2F95B8] shadow-md">
+              <Sparkles className="h-4.5 w-4.5 text-white" />
+            </span>
             <div className="min-w-0">
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-[#74B9CF]">
-                Nivel Nou
+              <div className="text-[10px] font-bold uppercase tracking-wider text-[#9DE4C0]">
+                Nivel Nou Atins
               </div>
               <div className="text-sm font-bold">
                 Nivelul {levelUpBanner.level} · {levelUpBanner.rankTitle}
@@ -518,7 +673,7 @@ const IosWorkspace: React.FC = () => {
                 dismissLevelUpBanner();
               }}
               aria-label="Închide notificarea"
-              className="ml-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 text-white/80"
+              className="ml-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/12 text-white/80 transition hover:bg-white/20"
             >
               <X className="h-3.5 w-3.5" />
             </button>

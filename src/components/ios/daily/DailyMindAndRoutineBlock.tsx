@@ -3,7 +3,7 @@ import {
   BookOpen,
   Check,
   ChevronDown,
-  ChevronUp,
+  Clock,
   Moon,
   Pause,
   Play,
@@ -13,6 +13,7 @@ import { useCronica } from '../../../context/CronicaContext';
 import { DAILY_HABITS } from '../../../data/biblia2027';
 import { playGentleChime } from '../../../lib/chime';
 import type { DailyLog, HabitId } from '../../../types/cronica';
+import { SmoothCollapse } from '../SmoothCollapse';
 
 interface DailyMindAndRoutineBlockProps {
   activeDate: string;
@@ -64,7 +65,6 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
 
   const [openRow, setOpenRow] = useState<'focus' | 'reading' | 'sleep' | null>(null);
 
-  // 1. Generic 3-Hour Daily Work state + built-in live timer (no specific project required)
   const [workMin, setWorkMin] = useState<number>(60);
   const [workNote, setWorkNote] = useState('');
   const [timerRunning, setTimerRunning] = useState(false);
@@ -93,7 +93,6 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
     [state.deepWorkSessions, activeDate]
   );
 
-  // 2. Reading inline state
   const activeBooks = useMemo(
     () => state.books.filter((b) => b.status !== 'finished'),
     [state.books]
@@ -113,6 +112,10 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
   const currentBook =
     state.books.find((b) => b.id === selectedBookId) || activeBooks[0] || state.books[0];
 
+  const bookPct = currentBook
+    ? Math.min(100, Math.round((currentBook.currentPage / Math.max(1, currentBook.totalPages)) * 100))
+    : 0;
+
   const datePagesRead = useMemo(
     () =>
       state.readingSessions
@@ -121,7 +124,6 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
     [state.readingSessions, activeDate]
   );
 
-  // 3. Sleep inline state (synced with activeDate)
   const targetWake = state.profile.targetWakeTime || '06:30';
   const defaultBedtime = useMemo(() => shiftTime(targetWake, -8 * 60), [targetWake]);
 
@@ -204,35 +206,37 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
   return (
     <section className="space-y-2">
       <div className="flex items-center justify-between px-1">
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-[#848F8A]">
+        <h2 className="text-xs font-bold uppercase tracking-wider text-[#7D8984]">
           Lucru, Somn & Rutină
         </h2>
         {timerSecLeft > 0 && (
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#C78A42]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#8D5C21] tabular-nums dark:text-[#E3AA64]">
+          <span className="animate-ios-pop inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#E09132]/20 to-[#E06D53]/20 px-2.5 py-0.5 text-[11px] font-bold text-[#B06C19] tabular-nums dark:text-[#F2B05C]">
+            <span className="h-1.5 w-1.5 animate-ping rounded-full bg-[#E09132]" />
             <Timer className="h-3 w-3" />
             {Math.floor(timerSecLeft / 60)}:{String(timerSecLeft % 60).padStart(2, '0')}
           </span>
         )}
       </div>
 
-      <div className="ios-card divide-y divide-black/[0.06] overflow-hidden rounded-[24px] dark:divide-white/10">
-        {/* ROW 1: GENERIC 3 HOURS OF WORK (VAGUE, PROJECT-FREE) */}
+      <div className="ios-card divide-y divide-black/[0.06] overflow-hidden rounded-[26px] dark:divide-white/10">
+        {/* Subtle Gold -> Emerald -> Lavender Top Accent Line */}
+        <div className="h-1 w-full bg-gradient-to-r from-[#E09132] via-[#2E856E] to-[#7269C4]" />
+
+        {/* ROW 1: GENERIC 3 HOURS OF WORK */}
         <div>
-          <div className="px-4 py-3.5">
+          <div className="px-4 py-3.5 transition hover:bg-black/[0.012] dark:hover:bg-white/[0.02]">
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => toggleHabit('deep_work', activeDate)}
                 aria-label="Bifează 3 ore de lucru"
-                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition active:scale-90 ${
+                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition active:scale-90 ${
                   workDone
-                    ? 'border-[#3B7A69] bg-[#3B7A69] text-white'
-                    : isPlanB
-                      ? 'border-[#C78A42]'
-                      : 'border-[#D3CEC2] dark:border-[#58655E]'
+                    ? 'animate-check-pop bg-gradient-to-br from-[#38A169] to-[#5CC78B] text-white shadow-[0_4px_10px_rgba(56,161,105,0.28)]'
+                    : 'bg-gradient-to-br from-[#E09132] to-[#F3B252] text-white shadow-[0_4px_12px_rgba(224,145,50,0.3)]'
                 }`}
               >
-                {workDone && <Check className="h-3.5 w-3.5 stroke-[3]" />}
+                {workDone ? <Check className="h-3.5 w-3.5 stroke-[3]" /> : <Clock className="h-3.5 w-3.5" />}
               </button>
 
               <button
@@ -242,15 +246,13 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
               >
                 <div className="min-w-0">
                   <div
-                    className={`truncate text-[14px] font-semibold ${
-                      workDone
-                        ? 'text-[#848F8A] line-through'
-                        : 'text-[#1E2623] dark:text-white'
+                    className={`truncate text-[14px] font-bold ${
+                      workDone ? 'text-[#7D8984] line-through' : 'text-[#18221F] dark:text-white'
                     }`}
                   >
                     {isPlanB ? 'Lucru · minim 45 min' : 'Lucru · 3 ore'}
                   </div>
-                  <div className="truncate text-xs text-[#848F8A] tabular-nums">
+                  <div className="truncate text-xs text-[#7D8984] tabular-nums">
                     {dateWorkMinutes > 0
                       ? `${formatDurationHm(dateWorkMinutes)} / ${isPlanB ? '45 min' : '3h'}${workRemainingMin > 0 ? ` · mai rămân ${formatDurationHm(workRemainingMin)}` : ' · țintă atinsă ✓'}`
                       : isPlanB
@@ -258,29 +260,33 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                         : '0 / 3 ore · în 1–3 blocuri, după ritmul tău'}
                   </div>
                 </div>
-                {openRow === 'focus' ? (
-                  <ChevronUp className="h-4 w-4 shrink-0 text-[#848F8A]" />
-                ) : (
-                  <ChevronDown className="h-4 w-4 shrink-0 text-[#848F8A]" />
-                )}
+                <ChevronDown
+                  className={`h-4 w-4 shrink-0 text-[#7D8984] transition-transform duration-300 ${
+                    openRow === 'focus' ? 'rotate-180' : ''
+                  }`}
+                />
               </button>
             </div>
 
             {dateWorkMinutes > 0 && (
-              <div className="mt-2.5 ml-9 h-1.5 overflow-hidden rounded-full bg-black/[0.05] dark:bg-white/10">
+              <div className="mt-2.5 ml-10 h-1.5 overflow-hidden rounded-full bg-black/[0.06] dark:bg-white/10">
                 <div
-                  className="h-full rounded-full bg-[#C78A42] transition-all duration-500"
+                  className={`h-full rounded-full bg-gradient-to-r from-[#E09132] to-[#38A169] transition-all duration-700 ease-out ${
+                    workPct < 100 ? 'animate-shimmer' : ''
+                  }`}
                   style={{ width: `${workPct}%` }}
                 />
               </div>
             )}
           </div>
 
-          {openRow === 'focus' && (
+          <SmoothCollapse open={openRow === 'focus'}>
             <div className="space-y-3 border-t border-black/[0.05] bg-black/[0.015] px-4 py-3.5 dark:border-white/10 dark:bg-white/[0.02]">
-              <div className="flex items-center justify-between text-[11px] text-[#848F8A] tabular-nums">
-                <span>Progres azi: {formatDurationHm(dateWorkMinutes)} / {isPlanB ? '45 min' : '3 ore'}</span>
-                <span className="font-semibold text-[#C78A42]">{workPct}%</span>
+              <div className="flex items-center justify-between text-[11px] text-[#7D8984] tabular-nums">
+                <span>
+                  Progres azi: {formatDurationHm(dateWorkMinutes)} / {isPlanB ? '45 min' : '3 ore'}
+                </span>
+                <span className="font-bold text-[#E09132]">{workPct}%</span>
               </div>
 
               <div className="flex items-center gap-1.5">
@@ -293,10 +299,10 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                       setTimerRunning(false);
                       setTimerSecLeft(0);
                     }}
-                    className={`flex-1 rounded-xl py-1.5 text-xs font-semibold tabular-nums transition ${
+                    className={`flex-1 rounded-xl py-1.5 text-xs font-bold tabular-nums transition ${
                       workMin === m
-                        ? 'bg-[#3B7A69] text-white'
-                        : 'bg-white/85 text-[#1E2623] dark:bg-[#1B211E] dark:text-[#E6E3DA]'
+                        ? 'bg-gradient-to-r from-[#E09132] to-[#E9A645] text-white shadow-xs'
+                        : 'bg-white/90 text-[#18221F] dark:bg-[#18201D] dark:text-[#E6E3DA]'
                     }`}
                   >
                     {m === 180 ? '3h' : `${m}m`}
@@ -309,7 +315,7 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                 value={workNote}
                 onChange={(e) => setWorkNote(e.target.value)}
                 placeholder="Notiță opțională..."
-                className="w-full rounded-2xl border border-black/[0.08] bg-white px-3.5 py-2 text-xs text-[#1E2623] outline-none focus:border-[#3B7A69] dark:border-white/10 dark:bg-[#1B211E] dark:text-white"
+                className="w-full rounded-2xl border border-black/[0.08] bg-white px-3.5 py-2 text-xs text-[#18221F] outline-none focus:border-[#E09132] dark:border-white/10 dark:bg-[#18201D] dark:text-white"
               />
 
               <div className="flex items-center gap-2">
@@ -324,7 +330,7 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                       playGentleChime('step');
                     }
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-black/[0.06] px-3.5 py-2 text-xs font-semibold text-[#1E2623] transition active:scale-95 dark:bg-white/10 dark:text-white"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-black/[0.06] px-3.5 py-2 text-xs font-bold text-[#18221F] transition active:scale-95 dark:bg-white/10 dark:text-white"
                 >
                   {timerRunning ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
                   {timerRunning
@@ -335,144 +341,155 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                 <button
                   type="button"
                   onClick={() => handleLogWork()}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#3B7A69] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#2E6455] active:scale-[0.98]"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#2E856E] to-[#38A169] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:brightness-105 active:scale-[0.98]"
                 >
                   <Check className="h-3.5 w-3.5 stroke-[2.5]" />
                   Adaugă {workMin === 180 ? '3 ore' : `${workMin} min`} ✓
                 </button>
               </div>
             </div>
-          )}
+          </SmoothCollapse>
         </div>
 
         {/* ROW 2: READING */}
         <div>
-          <div className="flex items-center gap-3 px-4 py-3.5">
-            <button
-              type="button"
-              onClick={() => toggleHabit('reading_15min', activeDate)}
-              aria-label="Bifează lectura de azi"
-              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition active:scale-90 ${
-                activeLog.habits.reading_15min
-                  ? 'border-[#3B7A69] bg-[#3B7A69] text-white'
-                  : isPlanB
-                    ? 'border-[#C78A42]'
-                    : 'border-[#D3CEC2] dark:border-[#58655E]'
-              }`}
-            >
-              {activeLog.habits.reading_15min && <Check className="h-3.5 w-3.5 stroke-[3]" />}
-            </button>
+          <div className="px-4 py-3.5 transition hover:bg-black/[0.012] dark:hover:bg-white/[0.02]">
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => toggleHabit('reading_15min', activeDate)}
+                aria-label="Bifează lectura de azi"
+                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition active:scale-90 ${
+                  activeLog.habits.reading_15min
+                    ? 'animate-check-pop bg-gradient-to-br from-[#38A169] to-[#5CC78B] text-white shadow-[0_4px_10px_rgba(56,161,105,0.28)]'
+                    : 'bg-gradient-to-br from-[#2E856E] to-[#3BA396] text-white shadow-[0_4px_12px_rgba(46,133,110,0.28)]'
+                }`}
+              >
+                {activeLog.habits.reading_15min ? (
+                  <Check className="h-3.5 w-3.5 stroke-[3]" />
+                ) : (
+                  <BookOpen className="h-3.5 w-3.5" />
+                )}
+              </button>
 
-            <button
-              type="button"
-              onClick={() => setOpenRow((r) => (r === 'reading' ? null : 'reading'))}
-              className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left"
-            >
-              <div className="min-w-0">
-                <div
-                  className={`truncate text-[14px] font-semibold ${
-                    activeLog.habits.reading_15min
-                      ? 'text-[#848F8A] line-through'
-                      : 'text-[#1E2623] dark:text-white'
+              <button
+                type="button"
+                onClick={() => setOpenRow((r) => (r === 'reading' ? null : 'reading'))}
+                className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left"
+              >
+                <div className="min-w-0">
+                  <div
+                    className={`truncate text-[14px] font-bold ${
+                      activeLog.habits.reading_15min
+                        ? 'text-[#7D8984] line-through'
+                        : 'text-[#18221F] dark:text-white'
+                    }`}
+                  >
+                    Lectură
+                  </div>
+                  <div className="truncate text-xs text-[#7D8984] tabular-nums">
+                    {currentBook
+                      ? `${currentBook.title} · p. ${currentBook.currentPage}/${currentBook.totalPages} (${bookPct}%)${datePagesRead > 0 ? ` · +${datePagesRead} azi` : ''}`
+                      : '15–20 min înainte de somn'}
+                  </div>
+                </div>
+                <ChevronDown
+                  className={`h-4 w-4 shrink-0 text-[#7D8984] transition-transform duration-300 ${
+                    openRow === 'reading' ? 'rotate-180' : ''
                   }`}
-                >
-                  Lectură
-                </div>
-                <div className="truncate text-xs text-[#848F8A] tabular-nums">
-                  {currentBook
-                    ? `${currentBook.title} · p. ${currentBook.currentPage}/${currentBook.totalPages}${datePagesRead > 0 ? ` (+${datePagesRead} azi)` : ''}`
-                    : '15–20 min înainte de somn'}
-                </div>
-              </div>
-              {openRow === 'reading' ? (
-                <ChevronUp className="h-4 w-4 shrink-0 text-[#848F8A]" />
-              ) : (
-                <ChevronDown className="h-4 w-4 shrink-0 text-[#848F8A]" />
-              )}
-            </button>
+                />
+              </button>
+            </div>
           </div>
 
-          {openRow === 'reading' && currentBook && (
-            <div className="space-y-3 border-t border-black/[0.05] bg-black/[0.015] px-4 py-3.5 dark:border-white/10 dark:bg-white/[0.02]">
-              {activeBooks.length > 1 && (
-                <select
-                  value={currentBook.id}
-                  onChange={(e) => setSelectedBookId(e.target.value)}
-                  className="w-full rounded-2xl border border-black/[0.08] bg-white px-3 py-2 text-xs font-medium text-[#1E2623] outline-none dark:border-white/10 dark:bg-[#1B211E] dark:text-white"
-                >
-                  {activeBooks.map((b) => (
-                    <option key={b.id} value={b.id}>
-                      {b.title} (p. {b.currentPage}/{b.totalPages})
-                    </option>
-                  ))}
-                </select>
-              )}
-
-              {/* 1-tap quick page buttons */}
-              <div className="flex items-center gap-1.5">
-                {[5, 10, 15, 20].map((p) => (
-                  <button
-                    key={p}
-                    type="button"
-                    onClick={() => handleLogReading(p)}
-                    className="flex-1 rounded-xl bg-white/90 py-2 text-xs font-semibold text-[#1E2623] shadow-2xs transition hover:bg-[#3B7A69] hover:text-white active:scale-95 tabular-nums dark:bg-[#1B211E] dark:text-white"
+          <SmoothCollapse open={openRow === 'reading' && Boolean(currentBook)}>
+            {currentBook && (
+              <div className="space-y-3 border-t border-black/[0.05] bg-black/[0.015] px-4 py-3.5 dark:border-white/10 dark:bg-white/[0.02]">
+                {activeBooks.length > 1 && (
+                  <select
+                    value={currentBook.id}
+                    onChange={(e) => setSelectedBookId(e.target.value)}
+                    className="w-full rounded-2xl border border-black/[0.08] bg-white px-3 py-2 text-xs font-medium text-[#18221F] outline-none dark:border-white/10 dark:bg-[#18201D] dark:text-white"
                   >
-                    +{p} pag
-                  </button>
-                ))}
-              </div>
+                    {activeBooks.map((b) => (
+                      <option key={b.id} value={b.id}>
+                        {b.title} (p. {b.currentPage}/{b.totalPages})
+                      </option>
+                    ))}
+                  </select>
+                )}
 
-              {/* Custom pages & minutes */}
-              <div className="flex items-center gap-2">
-                <label className="flex flex-1 items-center justify-between rounded-xl bg-white/85 px-3 py-1.5 text-xs dark:bg-[#1B211E]">
-                  <span className="text-[#848F8A]">Pagini</span>
-                  <input
-                    type="number"
-                    min={1}
-                    max={300}
-                    value={pagesInput}
-                    onChange={(e) => setPagesInput(Math.max(1, Number(e.target.value) || 1))}
-                    className="w-12 bg-transparent text-right font-bold text-[#1E2623] outline-none tabular-nums dark:text-white"
+                <div className="h-1.5 overflow-hidden rounded-full bg-black/[0.06] dark:bg-white/10">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-[#2E856E] to-[#3BA396] transition-all duration-500"
+                    style={{ width: `${bookPct}%` }}
                   />
-                </label>
-                <label className="flex flex-1 items-center justify-between rounded-xl bg-white/85 px-3 py-1.5 text-xs dark:bg-[#1B211E]">
-                  <span className="text-[#848F8A]">Min</span>
-                  <input
-                    type="number"
-                    min={1}
-                    max={240}
-                    value={readMinInput}
-                    onChange={(e) => setReadMinInput(Math.max(1, Number(e.target.value) || 1))}
-                    className="w-12 bg-transparent text-right font-bold text-[#1E2623] outline-none tabular-nums dark:text-white"
-                  />
-                </label>
-                <button
-                  type="button"
-                  onClick={() => handleLogReading()}
-                  className="inline-flex items-center gap-1 rounded-full bg-[#3B7A69] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#2E6455] active:scale-95"
-                >
-                  <BookOpen className="h-3.5 w-3.5" />
-                  Salvează
-                </button>
+                </div>
+
+                <div className="flex items-center gap-1.5">
+                  {[5, 10, 15, 20].map((p) => (
+                    <button
+                      key={p}
+                      type="button"
+                      onClick={() => handleLogReading(p)}
+                      className="flex-1 rounded-xl bg-white/90 py-2 text-xs font-bold text-[#18221F] shadow-2xs transition hover:bg-[#2E856E] hover:text-white active:scale-95 tabular-nums dark:bg-[#18201D] dark:text-white"
+                    >
+                      +{p} pag
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <label className="flex flex-1 items-center justify-between rounded-xl bg-white/90 px-3 py-1.5 text-xs dark:bg-[#18201D]">
+                    <span className="text-[#7D8984]">Pagini</span>
+                    <input
+                      type="number"
+                      min={1}
+                      max={300}
+                      value={pagesInput}
+                      onChange={(e) => setPagesInput(Math.max(1, Number(e.target.value) || 1))}
+                      className="w-12 bg-transparent text-right font-bold text-[#18221F] outline-none tabular-nums dark:text-white"
+                    />
+                  </label>
+                  <label className="flex flex-1 items-center justify-between rounded-xl bg-white/90 px-3 py-1.5 text-xs dark:bg-[#18201D]">
+                    <span className="text-[#7D8984]">Min</span>
+                    <input
+                      type="number"
+                      min={1}
+                      max={240}
+                      value={readMinInput}
+                      onChange={(e) => setReadMinInput(Math.max(1, Number(e.target.value) || 1))}
+                      className="w-12 bg-transparent text-right font-bold text-[#18221F] outline-none tabular-nums dark:text-white"
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => handleLogReading()}
+                    className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#2E856E] to-[#38A169] px-4 py-2 text-xs font-bold text-white shadow-xs transition active:scale-95"
+                  >
+                    <BookOpen className="h-3.5 w-3.5" />
+                    Salvează
+                  </button>
+                </div>
               </div>
-            </div>
-          )}
+            )}
+          </SmoothCollapse>
         </div>
 
         {/* ROW 3: SLEEP & ENERGY */}
         <div>
-          <div className="flex items-center gap-3 px-4 py-3.5">
+          <div className="flex items-center gap-3 px-4 py-3.5 transition hover:bg-black/[0.012] dark:hover:bg-white/[0.02]">
             <button
               type="button"
               onClick={() => setOpenRow((r) => (r === 'sleep' ? null : 'sleep'))}
               aria-label="Deschide jurnal somn"
-              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition ${
+              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition active:scale-90 ${
                 sleepLogged
-                  ? 'border-[#6F6AA6] bg-[#6F6AA6] text-white'
-                  : 'border-[#D3CEC2] text-[#848F8A] dark:border-[#58655E]'
+                  ? 'animate-check-pop bg-gradient-to-br from-[#7269C4] to-[#9D95E8] text-white shadow-[0_4px_12px_rgba(114,105,196,0.32)]'
+                  : 'bg-[#7269C4]/14 text-[#7269C4] dark:bg-[#9E96EB]/20 dark:text-[#9E96EB]'
               }`}
             >
-              {sleepLogged ? <Check className="h-3.5 w-3.5 stroke-[3]" /> : <Moon className="h-3 w-3" />}
+              {sleepLogged ? <Check className="h-3.5 w-3.5 stroke-[3]" /> : <Moon className="h-3.5 w-3.5" />}
             </button>
 
             <button
@@ -481,48 +498,48 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
               className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left"
             >
               <div className="min-w-0">
-                <div className="truncate text-[14px] font-semibold text-[#1E2623] dark:text-white">
+                <div className="truncate text-[14px] font-bold text-[#18221F] dark:text-white">
                   Somn & Energie
                 </div>
-                <div className="truncate text-xs text-[#848F8A] tabular-nums">
+                <div className="truncate text-xs text-[#7D8984] tabular-nums">
                   {sleepLogged
                     ? `${activeLog.sleepHours}h (${activeLog.sleepBedtime || defaultBedtime}–${activeLog.sleepWaketime || targetWake})${activeLog.energyScore ? ` · Energie ${activeLog.energyScore}/10` : ''}`
                     : `Neînregistrat · țintă 8h → ${targetWake}`}
                 </div>
               </div>
-              {openRow === 'sleep' ? (
-                <ChevronUp className="h-4 w-4 shrink-0 text-[#848F8A]" />
-              ) : (
-                <ChevronDown className="h-4 w-4 shrink-0 text-[#848F8A]" />
-              )}
+              <ChevronDown
+                className={`h-4 w-4 shrink-0 text-[#7D8984] transition-transform duration-300 ${
+                  openRow === 'sleep' ? 'rotate-180' : ''
+                }`}
+              />
             </button>
           </div>
 
-          {openRow === 'sleep' && (
+          <SmoothCollapse open={openRow === 'sleep'}>
             <div className="space-y-3 border-t border-black/[0.05] bg-black/[0.015] px-4 py-3.5 dark:border-white/10 dark:bg-white/[0.02]">
               <div className="grid grid-cols-2 gap-2.5">
-                <label className="block rounded-2xl bg-white/85 px-3 py-2 dark:bg-[#1B211E]">
-                  <span className="block text-[10.5px] font-medium text-[#848F8A]">Culcare</span>
+                <label className="block rounded-2xl bg-white/90 px-3 py-2 dark:bg-[#18201D]">
+                  <span className="block text-[10.5px] font-medium text-[#7D8984]">Culcare</span>
                   <input
                     type="time"
                     value={bedtime}
                     onChange={(e) => setBedtime(e.target.value)}
-                    className="mt-0.5 w-full bg-transparent text-sm font-bold text-[#1E2623] outline-none tabular-nums dark:text-white"
+                    className="mt-0.5 w-full bg-transparent text-sm font-bold text-[#18221F] outline-none tabular-nums dark:text-white"
                   />
                 </label>
-                <label className="block rounded-2xl bg-white/85 px-3 py-2 dark:bg-[#1B211E]">
-                  <span className="block text-[10.5px] font-medium text-[#848F8A]">Trezire</span>
+                <label className="block rounded-2xl bg-white/90 px-3 py-2 dark:bg-[#18201D]">
+                  <span className="block text-[10.5px] font-medium text-[#7D8984]">Trezire</span>
                   <input
                     type="time"
                     value={waketime}
                     onChange={(e) => setWaketime(e.target.value)}
-                    className="mt-0.5 w-full bg-transparent text-sm font-bold text-[#1E2623] outline-none tabular-nums dark:text-white"
+                    className="mt-0.5 w-full bg-transparent text-sm font-bold text-[#18221F] outline-none tabular-nums dark:text-white"
                   />
                 </label>
               </div>
 
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs text-[#848F8A]">Calitate somn</span>
+                <span className="text-xs text-[#7D8984]">Calitate somn</span>
                 <div className="flex items-center gap-1">
                   {[1, 2, 3, 4, 5].map((q) => (
                     <button
@@ -531,8 +548,8 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                       onClick={() => setSleepQuality(q)}
                       className={`h-7 w-7 rounded-full text-xs font-bold tabular-nums transition ${
                         sleepQuality === q
-                          ? 'bg-[#6F6AA6] text-white'
-                          : 'bg-white/85 text-[#606B66] dark:bg-[#1B211E] dark:text-[#9BA6A0]'
+                          ? 'bg-gradient-to-br from-[#7269C4] to-[#9D95E8] text-white shadow-xs'
+                          : 'bg-white/90 text-[#56635E] dark:bg-[#18201D] dark:text-[#9AA7A1]'
                       }`}
                     >
                       {q}
@@ -543,8 +560,8 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
 
               <div>
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-[#848F8A]">Energie azi</span>
-                  <span className="font-bold text-[#1E2623] tabular-nums dark:text-white">
+                  <span className="text-[#7D8984]">Energie azi</span>
+                  <span className="font-bold text-[#18221F] tabular-nums dark:text-white">
                     {energyScore}/10
                   </span>
                 </div>
@@ -554,23 +571,23 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                   max={10}
                   value={energyScore}
                   onChange={(e) => setEnergyScore(Number(e.target.value))}
-                  className="mt-1.5 w-full accent-[#6F6AA6]"
+                  className="mt-1.5 w-full accent-[#7269C4]"
                 />
               </div>
 
               <button
                 type="button"
                 onClick={handleSaveSleep}
-                className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#6F6AA6] py-2.5 text-xs font-semibold text-white transition hover:bg-[#5C5791] active:scale-[0.98]"
+                className="flex w-full items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#7269C4] to-[#5B52A8] py-2.5 text-xs font-bold text-white shadow-sm transition hover:brightness-105 active:scale-[0.98]"
               >
                 <Check className="h-3.5 w-3.5 stroke-[2.5]" />
                 Salvează somnul ({previewSleepHours}h) ✓
               </button>
             </div>
-          )}
+          </SmoothCollapse>
         </div>
 
-        {/* 3 CLEAN REMAINING ANCHOR HABITS (ZERO DUPLICATION WITH ABOVE BLOCKS) */}
+        {/* 3 CLEAN REMAINING ANCHOR HABITS */}
         {anchorHabits.map((h) => {
           const checked = Boolean(activeLog.habits[h.id]);
           return (
@@ -578,14 +595,14 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
               key={h.id}
               type="button"
               onClick={() => toggleHabit(h.id, activeDate)}
-              className="flex w-full items-center gap-3 px-4 py-3.5 text-left transition hover:bg-black/[0.02] active:bg-black/[0.04] dark:hover:bg-white/[0.03]"
+              className="flex w-full items-center gap-3 px-4 py-3.5 text-left transition hover:bg-black/[0.015] active:bg-black/[0.03] dark:hover:bg-white/[0.02]"
             >
               <span
-                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition ${
+                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 transition ${
                   checked
-                    ? 'border-[#3B7A69] bg-[#3B7A69] text-white'
+                    ? 'animate-check-pop border-[#38A169] bg-gradient-to-br from-[#38A169] to-[#5CC78B] text-white shadow-xs'
                     : isPlanB
-                      ? 'border-[#C78A42]'
+                      ? 'border-[#E09132]'
                       : 'border-[#D3CEC2] dark:border-[#58655E]'
                 }`}
               >
@@ -593,17 +610,13 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
               </span>
               <div className="min-w-0 flex-1">
                 <div
-                  className={`text-[14px] font-medium ${
-                    checked
-                      ? 'text-[#848F8A] line-through'
-                      : 'text-[#1E2623] dark:text-white'
+                  className={`text-[14px] font-semibold ${
+                    checked ? 'text-[#7D8984] line-through' : 'text-[#18221F] dark:text-white'
                   }`}
                 >
                   {h.shortTitle}
                 </div>
-                {isPlanB && (
-                  <div className="mt-0.5 text-[11px] text-[#848F8A]">{h.planB}</div>
-                )}
+                {isPlanB && <div className="mt-0.5 text-[11px] text-[#7D8984]">{h.planB}</div>}
               </div>
             </button>
           );

@@ -4,55 +4,55 @@
 
 @layer base {
   :root {
-    /* Nordic Sage & Warm Stone — Calm, Modern, Eye-Friendly Palette */
-    --ios-bg: #f4f2ec;
-    --ios-surface: #fcfbf8;
-    --ios-surface-secondary: #efece4;
-    --ios-surface-tertiary: #e6e2d8;
-    --ios-separator: rgba(30, 38, 35, 0.075);
-    --ios-separator-strong: #d8d3c8;
-    --ios-label: #1e2623;
-    --ios-label-secondary: #606b66;
-    --ios-label-tertiary: #848f8a;
+    /* Refined Vivid-Calm Botanical Palette — Warm, Colorful, Professional */
+    --ios-bg: #f5f3ee;
+    --ios-surface: #ffffff;
+    --ios-surface-secondary: #f0ede5;
+    --ios-surface-tertiary: #e6e2d7;
+    --ios-separator: rgba(26, 36, 32, 0.075);
+    --ios-separator-strong: #d7d2c6;
+    --ios-label: #18221f;
+    --ios-label-secondary: #56635e;
+    --ios-label-tertiary: #7d8984;
 
-    /* Relaxing Botanical Semantic Accents */
-    --ios-blue: #3b7a69;
-    --ios-green: #4e9671;
-    --ios-mint: #4a968c;
-    --ios-cyan: #4c8fa6;
-    --ios-indigo: #6f6aa6;
-    --ios-purple: #8e72a8;
-    --ios-pink: #c96e5b;
-    --ios-red: #c2524b;
-    --ios-orange: #c78a42;
-    --ios-yellow: #d9a94e;
-    --ios-ring-move: #c96e5b;
-    --ios-ring-nutrition: #4e9671;
-    --ios-ring-mind: #3b7a69;
+    /* Jewel-Toned Relaxing Semantic Accents */
+    --ios-blue: #2e856e;
+    --ios-green: #38a169;
+    --ios-mint: #3ba396;
+    --ios-cyan: #2f95b8;
+    --ios-indigo: #7269c4;
+    --ios-purple: #926ec2;
+    --ios-pink: #e06d53;
+    --ios-red: #d4524c;
+    --ios-orange: #e09132;
+    --ios-yellow: #eab340;
+    --ios-ring-move: #e06d53;
+    --ios-ring-nutrition: #38a169;
+    --ios-ring-mind: #2e856e;
   }
 
   .dark {
-    /* Midnight Moss & Velvet Slate — Gentle Evening Dark Mode */
-    --ios-bg: #121614;
-    --ios-surface: #1b211e;
-    --ios-surface-secondary: #242c28;
-    --ios-surface-tertiary: #2f3934;
-    --ios-separator: rgba(241, 239, 232, 0.09);
-    --ios-separator-strong: #34403a;
-    --ios-label: #f1efe8;
-    --ios-label-secondary: #9ba6a0;
-    --ios-label-tertiary: #738079;
+    /* Midnight Aurora & Velvet Moss — Deep, Rich, Eye-Friendly Dark Mode */
+    --ios-bg: #0f1412;
+    --ios-surface: #18201d;
+    --ios-surface-secondary: #212b27;
+    --ios-surface-tertiary: #2b3833;
+    --ios-separator: rgba(242, 240, 232, 0.09);
+    --ios-separator-strong: #32403a;
+    --ios-label: #f4f2eb;
+    --ios-label-secondary: #9aa7a1;
+    --ios-label-tertiary: #718079;
 
-    --ios-blue: #68b59e;
-    --ios-green: #72c198;
-    --ios-mint: #6fc2b7;
-    --ios-cyan: #74b9cf;
-    --ios-indigo: #9d98d4;
-    --ios-purple: #b599cf;
-    --ios-pink: #e08c7b;
-    --ios-red: #e07a73;
-    --ios-orange: #e3aa64;
-    --ios-yellow: #e8be6b;
+    --ios-blue: #52bfa0;
+    --ios-green: #61cf93;
+    --ios-mint: #63cfc1;
+    --ios-cyan: #5cc3e3;
+    --ios-indigo: #9e96eb;
+    --ios-purple: #bc9ce8;
+    --ios-pink: #f08d76;
+    --ios-red: #ee7f79;
+    --ios-orange: #f2b05c;
+    --ios-yellow: #f4cb69;
   }
 
   html,
@@ -76,7 +76,7 @@
 /* Modern Apple Display Typography */
 .font-display {
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
-  letter-spacing: -0.022em;
+  letter-spacing: -0.024em;
 }
 
 .font-serif-editorial {
@@ -87,83 +87,99 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Serene Organic Canvas & Frosted Porcelain Materials */
+/* Luminous Animated Ambient Aurora Canvas */
 .ios-canvas,
 .parchment-surface {
   background-color: var(--ios-bg);
   background-image:
-    radial-gradient(ellipse 80% 45% at 18% 0%, rgba(59, 122, 105, 0.055) 0%, transparent 65%),
-    radial-gradient(ellipse 70% 40% at 88% 8%, rgba(199, 138, 66, 0.045) 0%, transparent 60%);
+    radial-gradient(ellipse 85% 48% at 12% -4%, rgba(46, 133, 110, 0.13) 0%, transparent 62%),
+    radial-gradient(ellipse 75% 44% at 92% 4%, rgba(224, 145, 50, 0.11) 0%, transparent 58%),
+    radial-gradient(ellipse 65% 45% at 50% 42%, rgba(47, 149, 184, 0.06) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 40% at 85% 95%, rgba(114, 105, 196, 0.08) 0%, transparent 62%);
   color: var(--ios-label);
 }
 
 .dark .ios-canvas,
 .dark .parchment-surface {
   background-image:
-    radial-gradient(ellipse 80% 45% at 18% 0%, rgba(104, 181, 158, 0.075) 0%, transparent 65%),
-    radial-gradient(ellipse 70% 40% at 88% 8%, rgba(111, 106, 166, 0.06) 0%, transparent 60%);
+    radial-gradient(ellipse 85% 48% at 12% -4%, rgba(82, 191, 160, 0.14) 0%, transparent 62%),
+    radial-gradient(ellipse 75% 44% at 92% 6%, rgba(114, 105, 196, 0.14) 0%, transparent 58%),
+    radial-gradient(ellipse 65% 45% at 48% 55%, rgba(47, 149, 184, 0.07) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 40% at 85% 95%, rgba(224, 109, 83, 0.09) 0%, transparent 62%);
 }
 
+/* Tactile Elevated Cards with Crisp Glass Rim */
 .ios-card {
-  background-color: var(--ios-surface);
-  border: 1px solid var(--ios-separator);
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   box-shadow:
-    0 1px 2px rgba(30, 38, 35, 0.022),
-    0 8px 24px rgba(30, 38, 35, 0.032);
+    0 1px 2px rgba(24, 34, 31, 0.04),
+    0 10px 28px -6px rgba(24, 34, 31, 0.065),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
 }
 
 .dark .ios-card {
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.38);
+  background-color: rgba(24, 32, 29, 0.9);
+  border: 1px solid rgba(244, 242, 235, 0.09);
+  box-shadow:
+    0 6px 26px -4px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .ios-glass-bar {
-  background: rgba(246, 244, 238, 0.84);
-  backdrop-filter: saturate(170%) blur(22px);
-  -webkit-backdrop-filter: saturate(170%) blur(22px);
-  border-color: rgba(30, 38, 35, 0.08);
+  background: rgba(248, 246, 241, 0.78);
+  backdrop-filter: saturate(190%) blur(24px);
+  -webkit-backdrop-filter: saturate(190%) blur(24px);
+  border-color: rgba(24, 34, 31, 0.08);
 }
 
 .dark .ios-glass-bar {
-  background: rgba(20, 25, 23, 0.84);
-  border-color: rgba(241, 239, 232, 0.09);
+  background: rgba(16, 22, 20, 0.82);
+  border-color: rgba(244, 242, 235, 0.09);
 }
 
 .ios-tab-pill {
-  background: rgba(252, 251, 248, 0.88);
-  backdrop-filter: saturate(180%) blur(24px);
-  -webkit-backdrop-filter: saturate(180%) blur(24px);
-  border: 1px solid rgba(30, 38, 35, 0.08);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: saturate(200%) blur(26px);
+  -webkit-backdrop-filter: saturate(200%) blur(26px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow:
-    0 8px 28px rgba(30, 38, 35, 0.08),
-    0 1px 3px rgba(30, 38, 35, 0.04);
+    0 12px 36px -6px rgba(24, 34, 31, 0.14),
+    0 2px 6px rgba(24, 34, 31, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
 .dark .ios-tab-pill {
-  background: rgba(27, 33, 30, 0.88);
-  border: 1px solid rgba(241, 239, 232, 0.1);
-  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.58);
+  background: rgba(24, 32, 29, 0.9);
+  border: 1px solid rgba(244, 242, 235, 0.12);
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .ios-segmented {
-  background-color: rgba(30, 38, 35, 0.065);
+  background-color: rgba(24, 34, 31, 0.065);
 }
 
 .dark .ios-segmented {
-  background-color: rgba(241, 239, 232, 0.09);
+  background-color: rgba(244, 242, 235, 0.09);
 }
 
 .hud-glass {
-  background: rgba(252, 251, 248, 0.88);
-  backdrop-filter: saturate(175%) blur(20px);
-  -webkit-backdrop-filter: saturate(175%) blur(20px);
-  border: 1px solid rgba(30, 38, 35, 0.08);
-  box-shadow: 0 4px 20px rgba(30, 38, 35, 0.06);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: saturate(185%) blur(22px);
+  -webkit-backdrop-filter: saturate(185%) blur(22px);
+  border: 1px solid rgba(24, 34, 31, 0.08);
+  box-shadow: 0 8px 26px rgba(24, 34, 31, 0.09);
 }
 
 .dark .hud-glass {
-  background: rgba(27, 33, 30, 0.88);
-  border: 1px solid rgba(241, 239, 232, 0.1);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.48);
+  background: rgba(24, 32, 29, 0.9);
+  border: 1px solid rgba(244, 242, 235, 0.11);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.54);
 }
 
 /* Native iOS-like subtle scrollbars */
@@ -178,15 +194,14 @@
 }
 .cronica-scroll::-webkit-scrollbar-thumb,
 .ios-scroll::-webkit-scrollbar-thumb {
-  background: rgba(96, 107, 102, 0.24);
+  background: rgba(86, 99, 94, 0.24);
   border-radius: 999px;
 }
 .cronica-scroll::-webkit-scrollbar-thumb:hover,
 .ios-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(96, 107, 102, 0.42);
+  background: rgba(86, 99, 94, 0.42);
 }
 
-/* Hide scrollbars on horizontal iOS pill strips */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -195,11 +210,18 @@
   scrollbar-width: none;
 }
 
-/* Smooth Apple Spring Micro-animations */
+/* =========================================================================
+   FLUID MOTION & SWIFTUI-STYLE MICRO-ANIMATIONS
+   ========================================================================= */
+
 @keyframes iosPopIn {
   0% {
     opacity: 0;
-    transform: translateY(-8px) scale(0.96);
+    transform: translateY(-10px) scale(0.94);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.01);
   }
   100% {
     opacity: 1;
@@ -207,12 +229,96 @@
   }
 }
 
-@keyframes ringPulse {
+@keyframes viewEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cardRise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes checkPop {
+  0% {
+    transform: scale(0.75);
+  }
+  55% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes waveFlow {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes waveFlowReverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes gentleFloat {
   0%, 100% {
-    filter: drop-shadow(0 0 0px rgba(59, 122, 105, 0));
+    transform: translateY(0px);
   }
   50% {
-    filter: drop-shadow(0 0 8px rgba(78, 150, 113, 0.4));
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes sparkleBurst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.5);
+  }
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx, 14px), var(--ty, -18px)) scale(1.15);
+  }
+}
+
+@keyframes ringPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 0px rgba(46, 133, 110, 0));
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgba(56, 161, 105, 0.45));
   }
 }
 
@@ -243,7 +349,52 @@
 }
 
 .animate-ios-pop {
-  animation: iosPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: iosPopIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-view-enter {
+  animation: viewEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-card-rise {
+  animation: cardRise 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stagger-1 { animation-delay: 25ms; }
+.stagger-2 { animation-delay: 75ms; }
+.stagger-3 { animation-delay: 125ms; }
+.stagger-4 { animation-delay: 175ms; }
+.stagger-5 { animation-delay: 225ms; }
+.stagger-6 { animation-delay: 275ms; }
+
+.animate-check-pop {
+  animation: checkPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-wave-slow {
+  animation: waveFlow 7s linear infinite;
+}
+
+.animate-wave-reverse {
+  animation: waveFlowReverse 10s linear infinite;
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 3.6s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.animate-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: shimmerSweep 3.4s ease-in-out infinite;
+  pointer-events: none;
 }
 
 .animate-parchment-unfold {
@@ -254,15 +405,46 @@
   animation: waxSealCrack 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Automatic Soft Light-Warmth & Midnight-Moss Dark Mode mapping for module utility surfaces */
+/* Smooth GPU Accordion Container */
+.ios-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease;
+}
+.ios-collapse[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.ios-collapse-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-view-enter,
+  .animate-card-rise,
+  .animate-wave-slow,
+  .animate-wave-reverse,
+  .animate-gentle-float,
+  .animate-shimmer::after {
+    animation: none !important;
+  }
+}
+
+/* =========================================================================
+   AUTOMATIC LIGHT WARMTH & MIDNIGHT AURORA DARK MAPPING FOR MODULES
+   ========================================================================= */
 .ios-module-scope .bg-\[\#FFFFFF\],
 .ios-module-scope .bg-\[\#ffffff\] {
-  background-color: #fcfbf8;
+  background-color: #ffffff;
 }
 .ios-module-scope .bg-\[\#F8F8FA\],
 .ios-module-scope .bg-\[\#F5F5F7\],
 .ios-module-scope .bg-\[\#F2F2F7\] {
-  background-color: #efece4;
+  background-color: #f0ede5;
 }
 .ios-module-scope .border-\[\#E5E5EA\],
 .ios-module-scope .border-\[\#D1D1D6\],
@@ -277,7 +459,7 @@
 .dark .ios-module-scope .bg-\[\#FAF6EC\],
 .dark .ios-module-scope .bg-\[\#FBF6EA\],
 .dark .ios-module-scope .bg-\[\#FDFBF7\] {
-  background-color: #1b211e;
+  background-color: #18201d;
 }
 .dark .ios-module-scope .bg-\[\#F8F8FA\],
 .dark .ios-module-scope .bg-\[\#F5F5F7\],
@@ -293,13 +475,13 @@
 .dark .ios-module-scope [class*="bg-white/"],
 .dark .ios-module-scope [class*="bg-[#FFFFFF]/"],
 .dark .ios-module-scope [class*="bg-[#FCFBF8]/"] {
-  background-color: #242c28;
+  background-color: #212b27;
 }
 .dark .ios-module-scope .bg-\[\#E5E5EA\],
 .dark .ios-module-scope .bg-\[\#E4DFD4\],
 .dark .ios-module-scope .bg-\[\#EBEBF0\],
 .dark .ios-module-scope .bg-\[\#D1D1D6\] {
-  background-color: #2f3934;
+  background-color: #2b3833;
 }
 .dark .ios-module-scope .border-\[\#E5E5EA\],
 .dark .ios-module-scope .border-\[\#E4DFD4\],
@@ -307,12 +489,12 @@
 .dark .ios-module-scope .border-\[\#EBEBF0\],
 .dark .ios-module-scope .border-\[\#D8CAB0\],
 .dark .ios-module-scope .border-\[\#C7C7CC\] {
-  border-color: rgba(241, 239, 232, 0.1);
+  border-color: rgba(244, 242, 235, 0.1);
 }
 .dark .ios-module-scope .text-\[\#1C1C1E\],
 .dark .ios-module-scope .text-\[\#1E2623\],
 .dark .ios-module-scope .text-\[\#2C241E\] {
-  color: #f1efe8;
+  color: #f4f2eb;
 }
 .dark .ios-module-scope .text-\[\#3A3A3C\],
 .dark .ios-module-scope .text-\[\#48484A\],
@@ -325,20 +507,20 @@
 .dark .ios-module-scope .text-\[\#8E8E93\],
 .dark .ios-module-scope .text-\[\#5C4E42\],
 .dark .ios-module-scope .text-\[\#6B5B4D\] {
-  color: #9ba6a0;
+  color: #9aa7a1;
 }
 .dark .ios-module-scope input:not([type='checkbox']):not([type='radio']),
 .dark .ios-module-scope select,
 .dark .ios-module-scope textarea {
-  background-color: #242c28;
-  color: #f1efe8;
-  border-color: rgba(241, 239, 232, 0.14);
+  background-color: #212b27;
+  color: #f4f2eb;
+  border-color: rgba(244, 242, 235, 0.14);
 }
 .dark .ios-module-scope .bg-\[\#EBF5EE\],
 .dark .ios-module-scope .bg-\[\#EAF7EE\],
 .dark .ios-module-scope .bg-\[\#EBF4EE\],
 .dark .ios-module-scope .bg-\[\#D7EBDC\] {
-  background-color: rgba(114, 193, 152, 0.16);
+  background-color: rgba(97, 207, 147, 0.16);
 }
 .dark .ios-module-scope .bg-\[\#EDF5FF\],
 .dark .ios-module-scope .bg-\[\#EBF3FF\],
@@ -347,69 +529,75 @@
 .dark .ios-module-scope .bg-\[\#E6F1F5\],
 .dark .ios-module-scope .bg-\[\#D5E8F0\],
 .dark .ios-module-scope .bg-\[\#D6EBFF\] {
-  background-color: rgba(104, 181, 158, 0.17);
+  background-color: rgba(82, 191, 160, 0.18);
 }
 .dark .ios-module-scope .bg-\[\#FFF4E5\],
 .dark .ios-module-scope .bg-\[\#FAF1E4\],
 .dark .ios-module-scope .bg-\[\#FFF6E8\] {
-  background-color: rgba(227, 170, 100, 0.16);
+  background-color: rgba(242, 176, 92, 0.17);
 }
 .dark .ios-module-scope .bg-\[\#FFECEF\],
 .dark .ios-module-scope .bg-\[\#FAECE9\],
 .dark .ios-module-scope .bg-\[\#FEECEF\] {
-  background-color: rgba(224, 140, 123, 0.17);
+  background-color: rgba(240, 141, 118, 0.18);
 }
 .dark .ios-module-scope .bg-\[\#F2EEFF\],
 .dark .ios-module-scope .bg-\[\#EFEEF7\],
 .dark .ios-module-scope .bg-\[\#ECE5F4\] {
-  background-color: rgba(157, 152, 212, 0.18);
+  background-color: rgba(158, 150, 235, 0.19);
 }
 .dark .ios-module-scope .text-\[\#1E7E34\],
 .dark .ios-module-scope .text-\[\#248A3D\],
 .dark .ios-module-scope .text-\[\#2D6A4E\] {
-  color: #72c198;
+  color: #61cf93;
 }
 .dark .ios-module-scope .text-\[\#0066CC\],
 .dark .ios-module-scope .text-\[\#007AFF\],
-.dark .ios-module-scope .text-\[\#3B7A69\] {
-  color: #68b59e;
+.dark .ios-module-scope .text-\[\#3B7A69\],
+.dark .ios-module-scope .text-\[\#2E856E\] {
+  color: #52bfa0;
 }
 .dark .ios-module-scope .text-\[\#C93400\],
 .dark .ios-module-scope .text-\[\#D70015\],
 .dark .ios-module-scope .text-\[\#D70040\],
 .dark .ios-module-scope .text-\[\#C96E5B\],
+.dark .ios-module-scope .text-\[\#E06D53\],
 .dark .ios-module-scope .text-\[\#C2524B\] {
-  color: #e08c7b;
+  color: #f08d76;
 }
 .dark .ios-module-scope .text-\[\#B25000\],
 .dark .ios-module-scope .text-\[\#C86D00\],
 .dark .ios-module-scope .text-\[\#8D5C21\],
 .dark .ios-module-scope .text-\[\#7C5318\],
 .dark .ios-module-scope .text-\[\#6E4D1B\] {
-  color: #e3aa64;
+  color: #f2b05c;
 }
 .dark .ios-module-scope .text-\[\#4B49C8\],
 .dark .ios-module-scope .text-\[\#5856D6\],
-.dark .ios-module-scope .text-\[\#6F6AA6\] {
-  color: #a9a4dc;
+.dark .ios-module-scope .text-\[\#6F6AA6\],
+.dark .ios-module-scope .text-\[\#7269C4\] {
+  color: #a9a2ee;
 }
-/* Keep white text crisp on solid colored buttons inside dark module scope */
 .dark .ios-module-scope .bg-\[\#007AFF\],
 .dark .ios-module-scope .bg-\[\#3B7A69\],
+.dark .ios-module-scope .bg-\[\#2E856E\],
 .dark .ios-module-scope .bg-\[\#248A3D\],
 .dark .ios-module-scope .bg-\[\#2D6A4E\],
 .dark .ios-module-scope .bg-\[\#34C759\],
 .dark .ios-module-scope .bg-\[\#4E9671\],
 .dark .ios-module-scope .bg-\[\#FA114F\],
 .dark .ios-module-scope .bg-\[\#C96E5B\],
+.dark .ios-module-scope .bg-\[\#E06D53\],
 .dark .ios-module-scope .bg-\[\#FF9500\],
 .dark .ios-module-scope .bg-\[\#C78A42\],
+.dark .ios-module-scope .bg-\[\#E09132\],
 .dark .ios-module-scope .bg-\[\#5856D6\],
-.dark .ios-module-scope .bg-\[\#6F6AA6\] {
+.dark .ios-module-scope .bg-\[\#6F6AA6\],
+.dark .ios-module-scope .bg-\[\#7269C4\] {
   color: #ffffff;
 }
 
-/* Safe area helpers for mobile notches & landscape home indicator */
+/* Safe area helpers */
 .safe-top {
   padding-top: max(0.5rem, env(safe-area-inset-top));
 }

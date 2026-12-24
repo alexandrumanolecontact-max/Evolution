@@ -10,7 +10,6 @@ import {
   Eye,
   EyeOff,
   Leaf,
-  Minus,
   Package,
   Pause,
   Pill,
@@ -49,6 +48,23 @@ import { copyTextToClipboard } from '../../lib/nutritionStorage';
 import { playGentleChime } from '../../lib/chime';
 import { NutritionPharmacyTab } from '../nutrition/NutritionPharmacyTab';
 import { CustomMealForm, type CustomMealTargetKey } from '../nutrition/CustomMealForm';
+import { SmoothCollapse } from '../ios/SmoothCollapse';
+import { WaterWaveCard } from '../ios/WaterWaveCard';
+
+function getSlotBadgeClass(completionKey: string): string {
+  switch (completionKey) {
+    case 'mic_dejun':
+      return 'bg-[#E09132]/14 text-[#A96414] dark:bg-[#F0A94E]/20 dark:text-[#F0A94E]';
+    case 'pranz':
+      return 'bg-[#38A169]/14 text-[#1E7246] dark:bg-[#61CF93]/20 dark:text-[#61CF93]';
+    case 'gustare':
+      return 'bg-[#2F95B8]/14 text-[#1A6B88] dark:bg-[#5CC3E3]/20 dark:text-[#5CC3E3]';
+    case 'cina':
+      return 'bg-[#7269C4]/14 text-[#5047A0] dark:bg-[#A39CE8]/20 dark:text-[#B5B0F2]';
+    default:
+      return 'bg-[#2E856E]/14 text-[#1E6A56] dark:bg-[#5CC5A5]/20 dark:text-[#7CD7BB]';
+  }
+}
 
 type NutritionTabId = 'today' | 'batch' | 'shopping' | 'pharmacy';
 
@@ -186,7 +202,6 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
 
   const supplementsChecked = Boolean(batchPrefs.supplementsCheckedByDate?.[activeDate]);
   const waterMl = activeLog.waterMl || 0;
-  const waterPct = Math.min(100, Math.round((waterMl / 2000) * 100));
 
   const gregerItems = activeLog.gregerItems || [];
   const gregerDoneCount = DAILY_GREGER_CHECKLIST.filter((item) =>
@@ -324,9 +339,9 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
                         wk.weekIndex === resolvedDay.autoWeekIndex ? null : wk.weekIndex,
                     })
                   }
-                  className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition ${
+                  className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition-all duration-200 active:scale-95 ${
                     isSelected
-                      ? 'bg-[#23332D] text-[#FCFBF8] dark:bg-[#EAE6DC] dark:text-[#1A2420]'
+                      ? 'bg-gradient-to-r from-[#2E856E] to-[#38A169] text-white shadow-sm shadow-[#2E856E]/25'
                       : 'bg-[#EFECE4] text-[#606B66] hover:text-[#1E2623] dark:bg-[#242C28] dark:text-[#9BA6A0]'
                   }`}
                   title={wk.title}
@@ -371,7 +386,7 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
           </span>
         </div>
 
-        {showSeasonDetail && (
+        <SmoothCollapse open={showSeasonDetail}>
           <div className="mt-2.5 space-y-1.5 border-t border-[#E4DFD4] pt-2.5 dark:border-white/10">
             <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#2D6A4E] dark:text-[#72C198]">
               Adaptare sezonieră ({resolvedDay.season.name}) — înlocuiri recomandate
@@ -387,18 +402,22 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
               </div>
             ))}
           </div>
-        )}
+        </SmoothCollapse>
       </div>
 
       {/* 3. HIGHLIGHTED SHOPPING & COOKING DAY BANNER (AUTOMATIC ON SUNDAY & WEDNESDAY) */}
       {resolvedDay.isShoppingCookDay && (
-        <div className="ios-card rounded-[24px] border-[#C78A42]/35 bg-gradient-to-br from-[#FAF1E4] to-[#FCFBF8] p-4 dark:border-[#E3AA64]/30 dark:from-[#292319] dark:to-[#1B211E]">
-          <div className="flex items-start gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#C78A42]/18 text-[#8D5C21] dark:bg-[#E3AA64]/20 dark:text-[#E3AA64]">
+        <div className="ios-card relative overflow-hidden rounded-[26px] border-[#E09132]/35 bg-gradient-to-br from-[#FFF5E6] via-[#FFF9F0] to-[#FCFBF8] p-4 dark:border-[#F0A94E]/30 dark:from-[#2B2216] dark:via-[#211E17] dark:to-[#18201D]">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[#E09132]/18 blur-2xl"
+          />
+          <div className="relative z-10 flex items-start gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#E09132] to-[#E06D53] text-white shadow-md shadow-[#E09132]/25">
               <ShoppingBasket className="h-5 w-5" />
             </span>
             <div className="min-w-0 flex-1">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-[#8D5C21] dark:text-[#E3AA64]">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-[#B86E18] dark:text-[#F0A94E]">
                 Zi de Cumpărături & Gătit ({resolvedDay.dayNameRo})
               </div>
               <div className="mt-0.5 text-[14px] font-bold text-[#1E2623] dark:text-white">
@@ -410,14 +429,14 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
             </div>
           </div>
 
-          <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className="relative z-10 mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
             <button
               type="button"
               onClick={() => {
                 setViewedBatchId(resolvedDay.activeBatchId);
                 setTab('shopping');
               }}
-              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#3B7A69] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#2E6455] active:scale-[0.98]"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#2E856E] to-[#38A169] px-3.5 py-2 text-xs font-semibold text-white shadow-sm shadow-[#2E856E]/25 transition hover:brightness-105 active:scale-[0.98]"
             >
               <ShoppingBasket className="h-3.5 w-3.5" />
               Deschide Lista de Cumpărături
@@ -428,7 +447,7 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
                 setViewedBatchId(resolvedDay.activeBatchId);
                 setTab('batch');
               }}
-              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#23332D] px-3.5 py-2 text-xs font-semibold text-[#FCFBF8] transition hover:opacity-90 active:scale-[0.98] dark:bg-[#EAE6DC] dark:text-[#1A2420]"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#E09132] to-[#E06D53] px-3.5 py-2 text-xs font-semibold text-white shadow-sm shadow-[#E09132]/25 transition hover:brightness-105 active:scale-[0.98]"
             >
               <ChefHat className="h-3.5 w-3.5" />
               Mod Gătit Paralel ({resolvedDay.activeBatch.cookTimeMin} min)
@@ -437,23 +456,23 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
         </div>
       )}
 
-      {/* 4. CLEAN 4-TAB SEGMENTED CONTROL: Azi · Gătit 60m · Listă · Farmacie */}
+      {/* 4. COLORFUL 4-TAB SEGMENTED CONTROL: Azi · Gătit 60m · Listă · Farmacie */}
       <div className="ios-segmented grid grid-cols-4 gap-1 rounded-2xl p-1">
         {(
           [
-            { id: 'today', label: 'Azi' },
-            { id: 'batch', label: 'Gătit 60m' },
-            { id: 'shopping', label: 'Listă' },
-            { id: 'pharmacy', label: 'Farmacie' },
+            { id: 'today', label: 'Azi', activeColor: 'text-[#1E7246] dark:text-[#61CF93]' },
+            { id: 'batch', label: 'Gătit 60m', activeColor: 'text-[#B86E18] dark:text-[#F0A94E]' },
+            { id: 'shopping', label: 'Listă', activeColor: 'text-[#1D6E8A] dark:text-[#7FD3EE]' },
+            { id: 'pharmacy', label: 'Farmacie', activeColor: 'text-[#5249A2] dark:text-[#BDB7F4]' },
           ] as const
         ).map((t) => (
           <button
             key={t.id}
             type="button"
             onClick={() => setTab(t.id)}
-            className={`rounded-xl px-1.5 py-2 text-[11.5px] font-semibold transition ${
+            className={`rounded-xl px-1.5 py-2 text-[11.5px] font-semibold transition-all duration-200 active:scale-[0.97] ${
               tab === t.id
-                ? 'bg-white text-[#1E2623] shadow-2xs dark:bg-[#2F3934] dark:text-white'
+                ? `bg-white shadow-sm dark:bg-[#2A3631] ${t.activeColor}`
                 : 'text-[#606B66] hover:text-[#1E2623] dark:text-[#9BA6A0]'
             }`}
           >
@@ -466,7 +485,7 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
           TAB 1: MENIU AZI (4 MESE + SUPLIMENTE + APĂ + GREGER)
          ===================================================================== */}
       {tab === 'today' && (
-        <div className="space-y-4">
+        <div key="today" className="animate-view-enter space-y-4">
           {/* Live 1-Person Daily Macro Summary */}
           <div className="ios-card rounded-[24px] p-4">
             <div className="flex items-center justify-between gap-2">
@@ -585,12 +604,12 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
                           ? `Șterge înlocuirea pentru ${meal.slotLabel}`
                           : `Bifează ${meal.slotLabel}`
                       }
-                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition active:scale-90 ${
+                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-all active:scale-90 ${
                         done
                           ? customReplacement
-                            ? 'border-[#C78A42] bg-[#C78A42] text-white'
-                            : 'border-[#4E9671] bg-[#4E9671] text-white'
-                          : 'border-[#D3CEC2] dark:border-[#58655E]'
+                            ? 'animate-check-pop border-[#E09132] bg-gradient-to-br from-[#E09132] to-[#E06D53] text-white shadow-sm shadow-[#E09132]/30'
+                            : 'animate-check-pop border-[#38A169] bg-gradient-to-br from-[#2E856E] to-[#38A169] text-white shadow-sm shadow-[#38A169]/30'
+                          : 'border-[#D3CEC2] hover:border-[#38A169]/60 dark:border-[#58655E]'
                       }`}
                     >
                       {done && <Check className="h-3.5 w-3.5 stroke-[3]" />}
@@ -603,7 +622,11 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
-                          <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#3B7A69] dark:text-[#68B59E]">
+                          <span
+                            className={`rounded-full px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider ${getSlotBadgeClass(
+                              meal.completionKey
+                            )}`}
+                          >
                             {meal.slotLabel}
                           </span>
                           {customReplacement ? (
@@ -634,15 +657,15 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
                           {m.kcal} kcal · {m.proteina}g P · {m.grasimiSaturate}g sat · {m.fibre}g fibre
                         </div>
                       </div>
-                      {isOpen ? (
-                        <ChevronUp className="h-4 w-4 shrink-0 text-[#848F8A]" />
-                      ) : (
-                        <ChevronDown className="h-4 w-4 shrink-0 text-[#848F8A]" />
-                      )}
+                      <ChevronDown
+                        className={`h-4 w-4 shrink-0 text-[#848F8A] transition-transform duration-300 ${
+                          isOpen ? 'rotate-180 text-[#2E856E]' : ''
+                        }`}
+                      />
                     </button>
                   </div>
 
-                  {isOpen && (
+                  <SmoothCollapse open={isOpen}>
                     <div className="border-t border-black/[0.05] bg-black/[0.015] px-4 py-3.5 dark:border-white/10 dark:bg-white/[0.02]">
                       {customReplacement ? (
                         <div className="space-y-2.5">
@@ -762,7 +785,7 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
                         </>
                       )}
                     </div>
-                  )}
+                  </SmoothCollapse>
                 </div>
               );
             })}
@@ -863,68 +886,19 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
             </span>
           </button>
 
-          {/* Preserved Hydration Counter (Habits #1 & #6 side effects) */}
-          <div className="ios-card rounded-[24px] p-4">
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex min-w-0 items-center gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-[#4C8FA6]/14 text-[#4C8FA6] dark:text-[#74B9CF]">
-                  <Droplets className="h-4.5 w-4.5" />
-                </span>
-                <div>
-                  <div className="flex items-center gap-1.5 text-[14px] font-semibold text-[#1E2623] dark:text-white">
-                    <span>Apă & Hidratare</span>
-                    {waterMl >= 2000 && (
-                      <span className="rounded-full bg-[#4E9671]/15 px-2 py-0.5 text-[10px] font-bold text-[#2D6A4E] dark:text-[#72C198]">
-                        2 L ✓
-                      </span>
-                    )}
-                  </div>
-                  <div className="text-xs text-[#848F8A] tabular-nums">
-                    {(waterMl / 1000).toFixed(2)} / 2.00 L · bifează automat obiceiurile #1 & #6
-                  </div>
-                </div>
-              </div>
-              <div className="flex shrink-0 items-center gap-1.5">
-                {waterMl > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => addWater(-250, activeDate)}
-                    aria-label="Scade 250 ml"
-                    className="flex h-8 w-8 items-center justify-center rounded-full bg-black/[0.05] text-[#606B66] dark:bg-white/10 dark:text-[#CFD7D2]"
-                  >
-                    <Minus className="h-3.5 w-3.5" />
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => addWater(250, activeDate)}
-                  className="inline-flex items-center gap-0.5 rounded-full bg-black/[0.05] px-3 py-1.5 text-xs font-semibold text-[#1E2623] dark:bg-white/10 dark:text-white"
-                >
-                  <Plus className="h-3 w-3" /> 250
-                </button>
-                <button
-                  type="button"
-                  onClick={() => addWater(500, activeDate)}
-                  className="inline-flex items-center gap-0.5 rounded-full bg-[#4C8FA6] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#3F7B90]"
-                >
-                  <Plus className="h-3 w-3" /> 500
-                </button>
-              </div>
-            </div>
-
-            <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-black/[0.06] dark:bg-white/10">
-              <div
-                className="h-full rounded-full bg-[#4C8FA6] transition-all duration-500"
-                style={{ width: `${waterPct}%` }}
-              />
-            </div>
-
+          {/* Animated Liquid Ocean Wave Hydration Card (Habits #1 & #6 side effects) */}
+          <div className="ios-card overflow-hidden rounded-[26px]">
+            <WaterWaveCard
+              waterMl={waterMl}
+              onAddWater={(delta) => addWater(delta, activeDate)}
+            />
             {waterMl < 2000 && (
-              <div className="mt-2.5 flex justify-end">
+              <div className="flex items-center justify-between border-t border-black/[0.05] bg-white/75 px-4 py-2 text-[11px] dark:border-white/10 dark:bg-[#171F1C]/80">
+                <span className="text-[#848F8A]">Bifează automat obiceiurile #1 & #6</span>
                 <button
                   type="button"
                   onClick={() => setWaterMl(2000, activeDate)}
-                  className="text-[11px] font-semibold text-[#4C8FA6] hover:underline dark:text-[#74B9CF]"
+                  className="font-semibold text-[#2F95B8] hover:underline dark:text-[#5CC3E3]"
                 >
                   Setează 2.00 L direct →
                 </button>
@@ -974,7 +948,7 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
           TAB 2: MOD GĂTIT PARALEL ÎN 60 MINUTE + REȚETE LOT
          ===================================================================== */}
       {tab === 'batch' && (
-        <div className="space-y-4">
+        <div key="batch" className="animate-view-enter space-y-4">
           {/* Batch Switcher: Duminică (3 zile) vs Miercuri (4 zile) */}
           <div className="ios-segmented grid grid-cols-2 gap-1 rounded-2xl p-1">
             {(
@@ -1001,19 +975,27 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
             ))}
           </div>
 
-          {/* 60-Minute Parallel Batch Timer Card */}
-          <div className="rounded-[24px] border border-white/10 bg-gradient-to-br from-[#21302A] to-[#17211D] p-5 text-white shadow-sm">
-            <div className="flex items-center justify-between gap-2 text-xs">
-              <span className="inline-flex items-center gap-1.5 font-semibold text-[#72C198]">
+          {/* Rich Jewel-Gradient 60-Minute Parallel Batch Timer Card */}
+          <div className="relative overflow-hidden rounded-[26px] border border-white/15 bg-gradient-to-br from-[#173A32] via-[#1D4B41] to-[#1A3544] p-5 text-white shadow-[0_14px_34px_-12px_rgba(23,58,50,0.48)]">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[#5CC3E3]/22 blur-2xl"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -bottom-10 -left-8 h-32 w-32 rounded-full bg-[#61CF93]/20 blur-2xl"
+            />
+            <div className="relative z-10 flex items-center justify-between gap-2 text-xs">
+              <span className="inline-flex items-center gap-1.5 font-bold text-[#7FDDA8]">
                 <Timer className="h-4 w-4" /> Gătit Paralel · {viewedBatch.cookTimeMin} min
               </span>
-              <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10.5px] font-semibold text-white/85">
+              <span className="rounded-full bg-white/12 px-2.5 py-0.5 text-[10.5px] font-semibold text-white/90">
                 {multiplier === 2 ? '2× (2 pers.)' : '1× (1 pers.)'} · {viewedTripKey}
               </span>
             </div>
 
-            <div className="mt-3 text-center">
-              <div className="text-[11px] text-white/65">{cookTimerLabel}</div>
+            <div className="relative z-10 mt-3 text-center">
+              <div className="text-[11px] text-white/70">{cookTimerLabel}</div>
               <div className="my-2 font-display text-5xl font-bold tracking-tight tabular-nums">
                 {timerMinDisplay}:{timerSecDisplay}
               </div>
@@ -1021,7 +1003,7 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
                 <button
                   type="button"
                   onClick={() => setCookTimerRunning((r) => !r)}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#3B7A69] px-5 py-2 text-xs font-semibold text-white transition hover:bg-[#4E9671]"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#38A169] to-[#2F95B8] px-5 py-2 text-xs font-bold text-white shadow-md shadow-[#2F95B8]/30 transition hover:brightness-105 active:scale-95"
                 >
                   {cookTimerRunning ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
                   {cookTimerRunning ? 'Pauză' : 'Pornește'}
@@ -1033,7 +1015,7 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
                     setCookSecondsLeft(viewedBatch.cookTimeMin * 60);
                     setCookTimerLabel(`Lot ${viewedBatch.cookDayName} (${viewedBatch.cookTimeMin} min)`);
                   }}
-                  className="rounded-full bg-white/12 p-2 text-white/80 hover:bg-white/20"
+                  className="rounded-full bg-white/12 p-2 text-white/85 transition hover:bg-white/22 active:scale-95"
                   aria-label="Resetează timer"
                 >
                   <RotateCcw className="h-4 w-4" />
@@ -1170,7 +1152,7 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
           TAB 3: LISTA DE CUMPĂRĂTURI PERSISTENTĂ PER LOT + CĂMARA LUNARĂ
          ===================================================================== */}
       {tab === 'shopping' && (
-        <div className="space-y-4">
+        <div key="shopping" className="animate-view-enter space-y-4">
           {/* Batch Switcher: Duminică (3 zile) vs Miercuri (4 zile) */}
           <div className="ios-segmented grid grid-cols-2 gap-1 rounded-2xl p-1">
             {(
@@ -1333,14 +1315,14 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
                   </div>
                 </div>
               </div>
-              {showPantry ? (
-                <ChevronUp className="h-4 w-4 shrink-0 text-[#848F8A]" />
-              ) : (
-                <ChevronDown className="h-4 w-4 shrink-0 text-[#848F8A]" />
-              )}
+              <ChevronDown
+                className={`h-4 w-4 shrink-0 text-[#848F8A] transition-transform duration-300 ${
+                  showPantry ? 'rotate-180 text-[#7269C4]' : ''
+                }`}
+              />
             </button>
 
-            {showPantry && (
+            <SmoothCollapse open={showPantry}>
               <div className="divide-y divide-black/[0.05] border-t border-black/[0.06] px-4 pb-3 dark:divide-white/10 dark:border-white/10">
                 {MONTHLY_PANTRY_ITEMS_2027.map((p) => (
                   <div key={p.id} className="py-2.5">
@@ -1356,7 +1338,7 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
                   </div>
                 ))}
               </div>
-            )}
+            </SmoothCollapse>
           </div>
         </div>
       )}
@@ -1365,7 +1347,7 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
           TAB 4: FARMACIA DIN BUCĂTĂRIE (ALERTE DIGESTIVE, CONDIMENTE & LDL)
          ===================================================================== */}
       {tab === 'pharmacy' && (
-        <div className="space-y-4">
+        <div key="pharmacy" className="animate-view-enter space-y-4">
           <div className="ios-card rounded-[24px] p-4">
             <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#3B7A69] dark:text-[#68B59E]">
               <Sparkles className="h-4 w-4" /> Adaptare Sezonieră — {resolvedDay.season.name}

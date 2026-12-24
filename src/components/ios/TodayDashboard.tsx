@@ -6,7 +6,6 @@ import {
   Check,
   ChevronDown,
   ChevronRight,
-  ChevronUp,
   MailOpen,
   Palmtree,
   RotateCcw,
@@ -15,11 +14,15 @@ import {
 import { useCronica } from '../../context/CronicaContext';
 import { PREP_CHECKLIST_ITEMS } from '../../data/biblia2027';
 import { resolveNutritionDay2027 } from '../../data/nutritionPlan2027';
+import { resolveTennisKneeState } from '../../data/tennisKneePlan';
+import { resolveWorkoutProgramState } from '../../data/workoutPlan2027';
 import { addDaysISO } from '../../engine/cityEngine';
 import { computeDailyRings, computeWeekRingsStrip } from '../../engine/dailyRingsEngine';
 import { computeOnThisDayMemories } from '../../engine/chroniclerEngine';
 import { formatCompactDateRo } from '../ActiveDateBar';
 import { DailyTelemetryCard } from '../citadel/DailyTelemetryCard';
+import { DailyHeroCard } from './DailyHeroCard';
+import { SmoothCollapse } from './SmoothCollapse';
 import { DailyPrepAndScheduleBlock } from './daily/DailyPrepAndScheduleBlock';
 import { DailyFitnessBlock } from './daily/DailyFitnessBlock';
 import { DailyNutritionBlock } from './daily/DailyNutritionBlock';
@@ -77,6 +80,44 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
     [activeDate, state.profile.nutritionBatchPrefs?.selectedWeekOverride]
   );
 
+  // Live hero pillar counters
+  const moveDone = useMemo(() => {
+    const prog = resolveWorkoutProgramState(state.profile.workoutProgramState);
+    const tennis = resolveTennisKneeState(state.profile.tennisKneeState);
+    const backDone =
+      Boolean(activeLog.habits.back_routine) ||
+      state.workouts.some((w) => w.date === activeDate && w.templateId === 'back_only');
+    const workoutDone =
+      Boolean(activeLog.habits.workout_cardio) ||
+      prog.restDaysLogged.includes(activeDate) ||
+      state.workouts.some((w) => w.date === activeDate && w.templateId !== 'back_only');
+    const kneeDone = tennis.recentStabilityLog.some((e) => e.date === activeDate);
+    return (backDone ? 1 : 0) + (workoutDone ? 1 : 0) + (kneeDone ? 1 : 0);
+  }, [
+    state.profile.workoutProgramState,
+    state.profile.tennisKneeState,
+    state.workouts,
+    activeDate,
+    activeLog.habits.back_routine,
+    activeLog.habits.workout_cardio,
+  ]);
+
+  const mealsDone = useMemo(
+    () =>
+      resolvedNutritionDay.todayMeals.filter((m) =>
+        (activeLog.mealsCompleted || []).includes(m.completionKey)
+      ).length,
+    [resolvedNutritionDay.todayMeals, activeLog.mealsCompleted]
+  );
+
+  const workMinutes = useMemo(
+    () =>
+      state.deepWorkSessions
+        .filter((s) => s.date === activeDate)
+        .reduce((sum, s) => sum + s.durationMin, 0),
+    [state.deepWorkSessions, activeDate]
+  );
+
   const readyCapsules = useMemo(
     () => (state.timeCapsules || []).filter((c) => !c.openedAt && c.unlockDate <= todayISO),
     [state.timeCapsules, todayISO]
@@ -92,16 +133,6 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
 
   const isVacation = Boolean(activeLog.vacationMode);
 
-  const dayMoodText = isVacation
-    ? 'Mod concediu · pauză protejată'
-    : summary.vitalityScore >= 85
-      ? 'Zi excelentă'
-      : summary.isDaySuccessful
-        ? 'Zi validată ✓'
-        : summary.vitalityScore >= 35
-          ? 'Ești în ritm'
-          : 'Un pas pe rând';
-
   const hasTelemetryValues = Boolean(
     activeLog.energyScore ||
       activeLog.moodScore ||
@@ -111,10 +142,10 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
   );
 
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-5 pb-8">
+    <div className="mx-auto w-full max-w-2xl space-y-5 pb-10">
       {/* 1. AIRY BORDERLESS 7-DAY WEEK STRIP */}
-      <div className="space-y-2">
-        <div className="grid grid-cols-7 gap-1 px-0.5">
+      <div className="animate-card-rise stagger-1 space-y-2">
+        <div className="grid grid-cols-7 gap-1.5 px-0.5">
           {weekStrip.map((day) => {
             const selected = day.date === activeDate;
             const hasActivity = day.movePct > 0 || day.nutritionPct > 0 || day.mindPct > 0;
@@ -126,30 +157,32 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
                 type="button"
                 disabled={day.isFuture && !day.isVacation}
                 onClick={() => setActiveDate(day.date)}
-                className={`flex flex-col items-center rounded-2xl py-2 transition active:scale-95 disabled:opacity-30 ${
+                className={`flex flex-col items-center rounded-2xl py-2.5 transition-all duration-200 active:scale-90 disabled:opacity-30 ${
                   selected
-                    ? 'bg-[#23332D] text-[#FCFBF8] shadow-sm dark:bg-[#EAE6DC] dark:text-[#1A2420]'
+                    ? 'bg-gradient-to-b from-[#1D3B32] to-[#2B5246] text-[#FCFBF8] shadow-[0_8px_18px_-4px_rgba(29,59,50,0.45)] dark:from-[#E9E6DC] dark:to-[#DAD6C9] dark:text-[#17231F]'
                     : day.isVacation
-                      ? 'bg-[#4C8FA6]/12 text-[#2F6275] hover:bg-[#4C8FA6]/20 dark:bg-[#4C8FA6]/20 dark:text-[#74B9CF]'
-                      : 'text-[#606B66] hover:bg-black/[0.04] dark:text-[#9BA6A0] dark:hover:bg-white/[0.06]'
+                      ? 'bg-[#2F95B8]/14 text-[#1E6F8D] hover:bg-[#2F95B8]/22 dark:bg-[#5CC3E3]/18 dark:text-[#5CC3E3]'
+                      : 'text-[#56635E] hover:bg-white/70 dark:text-[#9AA7A1] dark:hover:bg-white/[0.06]'
                 }`}
               >
-                <span className="text-[10px] font-semibold uppercase tracking-wide opacity-75">
+                <span className="text-[10px] font-bold uppercase tracking-wide opacity-75">
                   {day.weekdayShort}
                 </span>
-                <span className="mt-1 text-[14px] font-bold tabular-nums">{day.dayNumber}</span>
+                <span className="mt-1 text-[14px] font-extrabold tabular-nums">
+                  {day.dayNumber}
+                </span>
                 <span
-                  className={`mt-1 h-1.5 w-1.5 rounded-full ${
+                  className={`mt-1.5 h-1.5 w-1.5 rounded-full transition-transform ${
                     day.isVacation
                       ? selected
-                        ? 'bg-[#74B9CF] dark:bg-[#4C8FA6]'
-                        : 'bg-[#4C8FA6]'
+                        ? 'bg-[#5CC3E3] dark:bg-[#2F95B8]'
+                        : 'bg-[#2F95B8]'
                       : strongDay
-                        ? 'bg-[#4E9671]'
+                        ? 'scale-110 bg-[#38A169]'
                         : hasActivity
                           ? selected
-                            ? 'bg-[#74B9CF] dark:bg-[#3B7A69]'
-                            : 'bg-[#3B7A69]'
+                            ? 'bg-[#61CF93] dark:bg-[#2E856E]'
+                            : 'bg-[#2E856E]'
                           : 'bg-transparent'
                   }`}
                 />
@@ -160,14 +193,14 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
 
         {/* Date-return strip ONLY when inspecting a past/future day */}
         {isEditingPastDate && (
-          <div className="flex items-center justify-between rounded-2xl bg-[#FAF1E4] px-3.5 py-2 text-xs text-[#8D5C21] dark:bg-[#E3AA64]/15 dark:text-[#E3AA64]">
+          <div className="animate-ios-pop flex items-center justify-between rounded-2xl border border-[#E09132]/25 bg-gradient-to-r from-[#FDF3E3] to-[#FAF1E4] px-3.5 py-2 text-xs text-[#8D5C21] dark:border-[#F2B05C]/25 dark:from-[#2B2318] dark:to-[#241E16] dark:text-[#F2B05C]">
             <span className="font-medium">
               Vizualizezi <strong>{formatCompactDateRo(activeDate, todayISO)}</strong>
             </span>
             <button
               type="button"
               onClick={resetToToday}
-              className="inline-flex items-center gap-1 rounded-full bg-[#3B7A69] px-3 py-1 text-[11px] font-semibold text-white"
+              className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#2E856E] to-[#38A169] px-3 py-1 text-[11px] font-bold text-white shadow-xs transition active:scale-95"
             >
               <RotateCcw className="h-3 w-3" /> Înapoi la Azi
             </button>
@@ -175,108 +208,39 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
         )}
       </div>
 
-      {/* 2. SLIM, CALM DAILY PROGRESS HEADER + 3-WAY MODE (Normal · Zi grea · Concediu) */}
-      <section className="ios-card rounded-[24px] px-4 py-3.5">
-        <div className="flex items-center justify-between gap-2">
-          <div className="min-w-0">
-            {isVacation ? (
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 font-display text-base font-bold text-[#3D7A8E] dark:text-[#74B9CF]">
-                  <Palmtree className="h-4.5 w-4.5" />
-                  Mod Concediu
-                </span>
-                {city.currentStreak > 0 && (
-                  <span className="rounded-full bg-[#4C8FA6]/12 px-2 py-0.5 text-[11px] font-semibold text-[#3D7A8E] tabular-nums dark:bg-[#4C8FA6]/22 dark:text-[#74B9CF]">
-                    Streak {city.currentStreak}z protejat
-                  </span>
-                )}
-              </div>
-            ) : (
-              <div className="flex items-baseline gap-2">
-                <span className="font-display text-lg font-bold tracking-tight text-[#1E2623] tabular-nums dark:text-white">
-                  {summary.habitsDone}
-                  <span className="text-sm font-medium text-[#848F8A]">/{summary.habitsTotal}</span>
-                </span>
-                <span className="text-xs font-semibold text-[#3B7A69] tabular-nums dark:text-[#68B59E]">
-                  {summary.vitalityScore}%
-                </span>
-                <span className="truncate text-xs text-[#848F8A]">
-                  · {dayMoodText}
-                  {city.currentStreak > 0 ? ` · ${city.currentStreak}z` : ''}
-                </span>
-              </div>
-            )}
-          </div>
-        </div>
-
-        <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.06] dark:bg-white/10">
-          <div
-            className={`h-full rounded-full transition-all duration-700 ease-out ${
-              isVacation
-                ? 'bg-gradient-to-r from-[#4C8FA6] to-[#74B9CF]'
-                : 'bg-gradient-to-r from-[#3B7A69] via-[#4E9671] to-[#6FAF8B]'
-            }`}
-            style={{
-              width: isVacation
-                ? '100%'
-                : `${Math.max(summary.vitalityScore > 0 ? 4 : 0, summary.vitalityScore)}%`,
-            }}
-          />
-        </div>
-
-        {/* Clean 3-option mode switcher: Normal · Zi grea · Concediu */}
-        <div className="ios-segmented mt-3 grid grid-cols-3 gap-1 rounded-full p-0.5 text-[11.5px] font-semibold">
-          <button
-            type="button"
-            onClick={() => setPlanMode('A', activeDate)}
-            className={`rounded-full py-1.5 transition ${
-              !isVacation && activeLog.planMode === 'A'
-                ? 'bg-white text-[#1E2623] shadow-2xs dark:bg-[#2F3934] dark:text-white'
-                : 'text-[#606B66] dark:text-[#9BA6A0]'
-            }`}
-          >
-            Normal
-          </button>
-          <button
-            type="button"
-            onClick={() => setPlanMode('B', activeDate)}
-            className={`rounded-full py-1.5 transition ${
-              !isVacation && activeLog.planMode === 'B'
-                ? 'bg-white text-[#8D5C21] shadow-2xs dark:bg-[#2F3934] dark:text-[#E3AA64]'
-                : 'text-[#606B66] dark:text-[#9BA6A0]'
-            }`}
-          >
-            Zi grea
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              if (!isVacation) toggleVacationMode(activeDate);
-            }}
-            className={`inline-flex items-center justify-center gap-1 rounded-full py-1.5 transition ${
-              isVacation
-                ? 'bg-[#4C8FA6] text-white shadow-2xs'
-                : 'text-[#606B66] dark:text-[#9BA6A0]'
-            }`}
-          >
-            <Palmtree className="h-3 w-3" />
-            Concediu
-          </button>
-        </div>
-      </section>
+      {/* 2. RICH ANIMATED DAILY HERO CARD (RING + 4 COLOR PILLARS + MODE SWITCH) */}
+      <div className="animate-card-rise stagger-2">
+        <DailyHeroCard
+          habitsDone={summary.habitsDone}
+          habitsTotal={summary.habitsTotal}
+          vitalityScore={summary.vitalityScore}
+          isDaySuccessful={summary.isDaySuccessful}
+          isVacation={isVacation}
+          planMode={activeLog.planMode}
+          streak={city.currentStreak}
+          moveDone={moveDone}
+          mealsDone={mealsDone}
+          waterMl={activeLog.waterMl || 0}
+          workMinutes={workMinutes}
+          onSelectPlanMode={(mode) => setPlanMode(mode, activeDate)}
+          onActivateVacation={() => {
+            if (!isVacation) toggleVacationMode(activeDate);
+          }}
+        />
+      </div>
 
       {/* 2B. PEACEFUL VACATION CARD (WHEN IN CONCEDIU MODE) */}
       {isVacation && (
-        <section className="ios-card space-y-3 rounded-[24px] border-[#4C8FA6]/25 bg-gradient-to-br from-[#F3F8FA] to-[#FCFBF8] p-4 dark:border-[#74B9CF]/25 dark:from-[#182529] dark:to-[#1B211E]">
+        <section className="animate-card-rise stagger-3 ios-card space-y-3 rounded-[26px] border-[#2F95B8]/30 bg-gradient-to-br from-[#ECF7FB] via-[#FFFFFF] to-[#F4FAFC] p-4 dark:border-[#5CC3E3]/25 dark:from-[#16272E] dark:via-[#18201D] dark:to-[#182228]">
           <div className="flex items-start gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#4C8FA6]/15 text-[#4C8FA6] dark:bg-[#4C8FA6]/25 dark:text-[#74B9CF]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#2F95B8] to-[#56BCDD] text-white shadow-[0_6px_16px_rgba(47,149,184,0.3)]">
               <Palmtree className="h-5 w-5" />
             </span>
             <div className="min-w-0 flex-1">
-              <div className="text-[14px] font-bold text-[#1E2623] dark:text-white">
+              <div className="text-[14px] font-bold text-[#18221F] dark:text-white">
                 Zi liberă, fără presiune
               </div>
-              <p className="mt-0.5 text-xs leading-relaxed text-[#606B66] dark:text-[#9BA6A0]">
+              <p className="mt-0.5 text-xs leading-relaxed text-[#56635E] dark:text-[#9AA7A1]">
                 Ești plecat / în concediu — această zi nu îți rupe streak-ul, nu îți scade mediile
                 din Statistici și pune pe silențios reminderele de rutină.
               </p>
@@ -287,7 +251,7 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
             <button
               type="button"
               onClick={() => setShowVacationPlanner((v) => !v)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#4C8FA6]/14 px-3.5 py-1.5 text-xs font-semibold text-[#2F6275] transition hover:bg-[#4C8FA6]/22 active:scale-95 dark:bg-[#4C8FA6]/25 dark:text-[#74B9CF]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#2F95B8]/15 px-3.5 py-1.5 text-xs font-bold text-[#1E6F8D] transition hover:bg-[#2F95B8]/25 active:scale-95 dark:bg-[#5CC3E3]/20 dark:text-[#5CC3E3]"
             >
               <CalendarRange className="h-3.5 w-3.5" />
               {showVacationPlanner ? 'Ascunde perioada' : 'Marchează mai multe zile'}
@@ -296,43 +260,43 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
             <button
               type="button"
               onClick={() => setShowRoutineOnVacation((v) => !v)}
-              className="inline-flex items-center gap-1 rounded-full bg-black/[0.05] px-3 py-1.5 text-xs font-medium text-[#606B66] transition hover:bg-black/10 dark:bg-white/10 dark:text-[#CFD7D2]"
+              className="inline-flex items-center gap-1 rounded-full bg-black/[0.05] px-3 py-1.5 text-xs font-semibold text-[#56635E] transition hover:bg-black/10 dark:bg-white/10 dark:text-[#CFD7D2]"
             >
               {showRoutineOnVacation ? 'Ascunde rutina zilnică' : 'Notează ceva opțional azi'}
-              {showRoutineOnVacation ? (
-                <ChevronUp className="h-3.5 w-3.5" />
-              ) : (
-                <ChevronDown className="h-3.5 w-3.5" />
-              )}
+              <ChevronDown
+                className={`h-3.5 w-3.5 transition-transform duration-300 ${
+                  showRoutineOnVacation ? 'rotate-180' : ''
+                }`}
+              />
             </button>
           </div>
 
-          {showVacationPlanner && (
-            <div className="space-y-2.5 rounded-2xl bg-white/80 p-3 dark:bg-[#1B211E]/90">
-              <div className="text-[11px] font-medium text-[#606B66] dark:text-[#9BA6A0]">
+          <SmoothCollapse open={showVacationPlanner}>
+            <div className="space-y-2.5 rounded-2xl bg-white/85 p-3 dark:bg-[#18201D]/90">
+              <div className="text-[11px] font-medium text-[#56635E] dark:text-[#9AA7A1]">
                 Pleci mai multe zile? Marchează toată perioada dintr-o dată:
               </div>
               <div className="grid grid-cols-2 gap-2">
-                <label className="block rounded-xl bg-[#EFECE4] px-2.5 py-1.5 dark:bg-[#242C28]">
-                  <span className="block text-[10px] font-medium text-[#606B66] dark:text-[#9BA6A0]">
+                <label className="block rounded-xl bg-[#F0EDE5] px-2.5 py-1.5 dark:bg-[#212B27]">
+                  <span className="block text-[10px] font-medium text-[#56635E] dark:text-[#9AA7A1]">
                     De la
                   </span>
                   <input
                     type="date"
                     value={vacStart}
                     onChange={(e) => setVacStart(e.target.value)}
-                    className="mt-0.5 w-full bg-transparent text-xs font-bold text-[#1E2623] outline-none tabular-nums dark:text-white"
+                    className="mt-0.5 w-full bg-transparent text-xs font-bold text-[#18221F] outline-none tabular-nums dark:text-white"
                   />
                 </label>
-                <label className="block rounded-xl bg-[#EFECE4] px-2.5 py-1.5 dark:bg-[#242C28]">
-                  <span className="block text-[10px] font-medium text-[#606B66] dark:text-[#9BA6A0]">
+                <label className="block rounded-xl bg-[#F0EDE5] px-2.5 py-1.5 dark:bg-[#212B27]">
+                  <span className="block text-[10px] font-medium text-[#56635E] dark:text-[#9AA7A1]">
                     Până la
                   </span>
                   <input
                     type="date"
                     value={vacEnd}
                     onChange={(e) => setVacEnd(e.target.value)}
-                    className="mt-0.5 w-full bg-transparent text-xs font-bold text-[#1E2623] outline-none tabular-nums dark:text-white"
+                    className="mt-0.5 w-full bg-transparent text-xs font-bold text-[#18221F] outline-none tabular-nums dark:text-white"
                   />
                 </label>
               </div>
@@ -342,99 +306,111 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
                   setVacationRange(vacStart, vacEnd, true);
                   setShowVacationPlanner(false);
                 }}
-                className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#4C8FA6] py-2 text-xs font-semibold text-white transition hover:bg-[#3D7A8E] active:scale-[0.98]"
+                className="flex w-full items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#2F95B8] to-[#237B9C] py-2 text-xs font-bold text-white shadow-sm transition hover:brightness-105 active:scale-[0.98]"
               >
                 <Check className="h-3.5 w-3.5 stroke-[2.5]" />
                 Salvează perioada de concediu ✓
               </button>
             </div>
-          )}
+          </SmoothCollapse>
         </section>
       )}
 
-      {/* 3–6. DAILY EXECUTION BLOCKS (Tucked gently away on Vacation unless user expands them!) */}
+      {/* 3–6. DAILY EXECUTION BLOCKS (WITH STAGGERED ENTRANCES) */}
       {(!isVacation || showRoutineOnVacation) && (
         <>
-          <DailyPrepAndScheduleBlock
-            activeDate={activeDate}
-            resolvedDay={resolvedNutritionDay}
-            onOpenTab={onOpenTab}
-          />
+          <div className="animate-card-rise stagger-3">
+            <DailyPrepAndScheduleBlock
+              activeDate={activeDate}
+              resolvedDay={resolvedNutritionDay}
+              onOpenTab={onOpenTab}
+            />
+          </div>
 
-          <DailyFitnessBlock
-            activeDate={activeDate}
-            activeLog={activeLog}
-            onOpenTab={onOpenTab}
-          />
+          <div className="animate-card-rise stagger-4">
+            <DailyFitnessBlock
+              activeDate={activeDate}
+              activeLog={activeLog}
+              onOpenTab={onOpenTab}
+            />
+          </div>
 
-          <DailyNutritionBlock
-            activeDate={activeDate}
-            activeLog={activeLog}
-            resolvedDay={resolvedNutritionDay}
-          />
+          <div className="animate-card-rise stagger-5">
+            <DailyNutritionBlock
+              activeDate={activeDate}
+              activeLog={activeLog}
+              resolvedDay={resolvedNutritionDay}
+            />
+          </div>
 
-          <DailyMindAndRoutineBlock activeDate={activeDate} activeLog={activeLog} />
+          <div className="animate-card-rise stagger-6">
+            <DailyMindAndRoutineBlock activeDate={activeDate} activeLog={activeLog} />
+          </div>
         </>
       )}
 
-      {/* 7. QUIET OPTIONAL EXPANDABLES (TELEMETRY + 2027 PREP) */}
+      {/* 7. QUIET OPTIONAL EXPANDABLES (TELEMETRY + 2027 PREP WITH SMOOTH COLLAPSE) */}
       <section className="ios-card divide-y divide-black/[0.06] overflow-hidden rounded-[24px] dark:divide-white/10">
         <div>
           <button
             type="button"
             onClick={() => setShowTelemetry((v) => !v)}
-            className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left"
+            className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition hover:bg-black/[0.015] dark:hover:bg-white/[0.02]"
           >
             <div className="flex items-center gap-3">
-              <Activity className="h-4.5 w-4.5 text-[#6F6AA6]" />
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#7269C4]/14 text-[#7269C4] dark:bg-[#9E96EB]/18 dark:text-[#9E96EB]">
+                <Activity className="h-4 w-4" />
+              </span>
               <div>
-                <div className="text-sm font-medium text-[#1E2623] dark:text-white">
+                <div className="text-sm font-semibold text-[#18221F] dark:text-white">
                   Cum te simți azi?
                 </div>
-                <div className="text-[11px] text-[#848F8A]">
+                <div className="text-[11px] text-[#7D8984]">
                   {hasTelemetryValues
                     ? 'Check-in completat — apasă pentru editare'
                     : 'Energie, spate, genunchi, pași și notițe'}
                 </div>
               </div>
             </div>
-            {showTelemetry ? (
-              <ChevronUp className="h-4 w-4 text-[#848F8A]" />
-            ) : (
-              <ChevronDown className="h-4 w-4 text-[#848F8A]" />
-            )}
+            <ChevronDown
+              className={`h-4 w-4 text-[#7D8984] transition-transform duration-300 ${
+                showTelemetry ? 'rotate-180' : ''
+              }`}
+            />
           </button>
-          {showTelemetry && (
+          <SmoothCollapse open={showTelemetry}>
             <div className="ios-module-scope px-3 pb-4">
               <DailyTelemetryCard selectedDate={activeDate} log={activeLog} />
             </div>
-          )}
+          </SmoothCollapse>
         </div>
 
         <div>
           <button
             type="button"
             onClick={() => setShowPrepChecklist((v) => !v)}
-            className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left"
+            className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition hover:bg-black/[0.015] dark:hover:bg-white/[0.02]"
           >
             <div className="flex items-center gap-3">
-              <Shield className="h-4.5 w-4.5 text-[#3B7A69]" />
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#2E856E]/14 text-[#2E856E] dark:bg-[#52BFA0]/18 dark:text-[#52BFA0]">
+                <Shield className="h-4 w-4" />
+              </span>
               <div>
-                <div className="text-sm font-medium text-[#1E2623] dark:text-white">
+                <div className="text-sm font-semibold text-[#18221F] dark:text-white">
                   Pregătire 2027
                 </div>
-                <div className="text-[11px] text-[#848F8A] tabular-nums">
+                <div className="text-[11px] text-[#7D8984] tabular-nums">
                   {prepDoneCount} din {PREP_CHECKLIST_ITEMS.length} bifate
                 </div>
               </div>
             </div>
-            {showPrepChecklist ? (
-              <ChevronUp className="h-4 w-4 text-[#848F8A]" />
-            ) : (
-              <ChevronDown className="h-4 w-4 text-[#848F8A]" />
-            )}
+            <ChevronDown
+              className={`h-4 w-4 text-[#7D8984] transition-transform duration-300 ${
+                showPrepChecklist ? 'rotate-180' : ''
+              }`}
+            />
           </button>
-          {showPrepChecklist && (
+          <SmoothCollapse open={showPrepChecklist}>
             <div className="divide-y divide-black/[0.05] px-4 pb-3 dark:divide-white/10">
               {PREP_CHECKLIST_ITEMS.map((item) => {
                 const done = Boolean(state.profile.prepChecklist[item.id]);
@@ -446,9 +422,9 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
                     className="flex w-full items-center gap-3 py-2.5 text-left text-xs"
                   >
                     <span
-                      className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border ${
+                      className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border transition ${
                         done
-                          ? 'border-[#4E9671] bg-[#4E9671] text-white'
+                          ? 'animate-check-pop border-[#38A169] bg-[#38A169] text-white'
                           : 'border-[#D3CEC2] dark:border-[#58655E]'
                       }`}
                     >
@@ -456,7 +432,7 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
                     </span>
                     <span
                       className={`flex-1 ${
-                        done ? 'text-[#848F8A] line-through' : 'text-[#1E2623] dark:text-white'
+                        done ? 'text-[#7D8984] line-through' : 'text-[#18221F] dark:text-white'
                       }`}
                     >
                       {item.title}
@@ -465,7 +441,7 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
                 );
               })}
             </div>
-          )}
+          </SmoothCollapse>
         </div>
       </section>
 
@@ -476,14 +452,16 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
             <button
               type="button"
               onClick={() => onOpenTab('progress', 'capsules')}
-              className="ios-card flex w-full items-center gap-3 rounded-[22px] px-4 py-3.5 text-left transition active:scale-[0.99]"
+              className="ios-card flex w-full items-center gap-3 rounded-[22px] bg-gradient-to-r from-[#FDF1EE] to-[#FFFFFF] px-4 py-3.5 text-left transition hover:-translate-y-0.5 active:scale-[0.99] dark:from-[#2B1D1B] dark:to-[#18201D]"
             >
-              <MailOpen className="h-5 w-5 shrink-0 text-[#C96E5B]" />
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#E06D53] to-[#F29C7E] text-white shadow-xs">
+                <MailOpen className="h-4.5 w-4.5" />
+              </span>
               <div className="min-w-0 flex-1">
-                <div className="text-[11px] font-semibold text-[#C96E5B]">
+                <div className="text-[11px] font-bold text-[#D15B41] dark:text-[#F08D76]">
                   Capsulă gata de deschis
                 </div>
-                <div className="truncate text-sm font-semibold text-[#1E2623] dark:text-white">
+                <div className="truncate text-sm font-semibold text-[#18221F] dark:text-white">
                   {readyCapsules[0].title}
                 </div>
               </div>
@@ -494,14 +472,16 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
             <button
               type="button"
               onClick={() => onOpenTab('progress', 'timemachine')}
-              className="ios-card flex w-full items-center gap-3 rounded-[22px] px-4 py-3.5 text-left transition active:scale-[0.99]"
+              className="ios-card flex w-full items-center gap-3 rounded-[22px] bg-gradient-to-r from-[#F2F0FC] to-[#FFFFFF] px-4 py-3.5 text-left transition hover:-translate-y-0.5 active:scale-[0.99] dark:from-[#1F1D30] dark:to-[#18201D]"
             >
-              <CalendarHeart className="h-5 w-5 shrink-0 text-[#6F6AA6]" />
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#7269C4] to-[#9D95E8] text-white shadow-xs">
+                <CalendarHeart className="h-4.5 w-4.5" />
+              </span>
               <div className="min-w-0 flex-1">
-                <div className="text-[11px] font-semibold text-[#6F6AA6]">
+                <div className="text-[11px] font-bold text-[#7269C4] dark:text-[#9E96EB]">
                   În ziua asta · {topFlashback.horizonLabel}
                 </div>
-                <div className="truncate text-sm font-semibold text-[#1E2623] dark:text-white">
+                <div className="truncate text-sm font-semibold text-[#18221F] dark:text-white">
                   {topFlashback.memoryTitle || topFlashback.experienceTitle || topFlashback.date}
                 </div>
               </div>

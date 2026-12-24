@@ -1,0 +1,118 @@
+import React from 'react';
+import { Droplets, Minus, Plus } from 'lucide-react';
+
+interface WaterWaveCardProps {
+  waterMl: number;
+  onAddWater: (deltaMl: number) => void;
+}
+
+/**
+ * Interactive Hydration Strip with animated dual-layer SVG ocean waves
+ * rising smoothly as daily water intake progresses toward 2.00 L.
+ */
+export const WaterWaveCard: React.FC<WaterWaveCardProps> = ({ waterMl, onAddWater }) => {
+  const pct = Math.min(100, Math.round((waterMl / 2000) * 100));
+  // Visual wave fill stays subtle (between 14% and 92%) so controls always stay crystal-clear
+  const waveHeightPct = waterMl <= 0 ? 12 : Math.min(92, Math.max(22, pct * 0.88));
+
+  return (
+    <div className="relative overflow-hidden bg-gradient-to-br from-[#F0F9FC] via-[#F7FCFE] to-[#FFFFFF] p-4 dark:from-[#13262E] dark:via-[#162329] dark:to-[#18201D]">
+      {/* Animated Rising Liquid Ocean Layer */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 transition-all duration-700 ease-out"
+        style={{ height: `${waveHeightPct}%` }}
+      >
+        {/* Back gentle wave */}
+        <svg
+          viewBox="0 0 1200 120"
+          preserveAspectRatio="none"
+          className="animate-wave-reverse absolute -top-3.5 left-0 h-5 w-[200%] text-[#2F95B8]/12 dark:text-[#5CC3E3]/14"
+        >
+          <path
+            d="M0,48 C150,96 300,0 450,48 C600,96 750,0 900,48 C1050,96 1150,24 1200,48 L1200,120 L0,120 Z"
+            fill="currentColor"
+          />
+        </svg>
+        {/* Front primary wave */}
+        <svg
+          viewBox="0 0 1200 120"
+          preserveAspectRatio="none"
+          className="animate-wave-slow absolute -top-2.5 left-0 h-4 w-[200%] text-[#2F95B8]/18 dark:text-[#5CC3E3]/20"
+        >
+          <path
+            d="M0,40 C200,90 400,0 600,40 C800,80 1000,0 1200,40 L1200,120 L0,120 Z"
+            fill="currentColor"
+          />
+        </svg>
+        <div className="h-full w-full bg-gradient-to-b from-[#2F95B8]/16 to-[#2F95B8]/24 dark:from-[#5CC3E3]/18 dark:to-[#5CC3E3]/26" />
+      </div>
+
+      {/* Foreground Controls */}
+      <div className="relative z-10 flex items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#2F95B8] to-[#4DB8D8] text-white shadow-[0_6px_16px_rgba(47,149,184,0.32)]">
+            <Droplets className="h-5 w-5" />
+          </span>
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5">
+              <span className="text-[14px] font-bold text-[#18221F] dark:text-white">Apă</span>
+              {waterMl >= 2000 ? (
+                <span className="animate-check-pop rounded-full bg-[#38A169]/20 px-2 py-0.5 text-[10px] font-bold text-[#1F7549] dark:text-[#61CF93]">
+                  2 L ✓
+                </span>
+              ) : waterMl >= 500 ? (
+                <span className="rounded-full bg-[#2F95B8]/18 px-2 py-0.5 text-[10px] font-bold text-[#1E6F8D] dark:text-[#5CC3E3]">
+                  Dimineață ✓
+                </span>
+              ) : null}
+            </div>
+            <div className="text-xs font-medium text-[#56635E] tabular-nums dark:text-[#9AA7A1]">
+              <strong className="text-[#18221F] dark:text-white">
+                {(waterMl / 1000).toFixed(2)}
+              </strong>{' '}
+              / 2.00 L · {pct}%
+            </div>
+          </div>
+        </div>
+
+        <div className="flex shrink-0 items-center gap-1.5">
+          {waterMl > 0 && (
+            <button
+              type="button"
+              onClick={() => onAddWater(-250)}
+              aria-label="Scade 250 ml"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-white/85 text-[#56635E] shadow-2xs backdrop-blur-xs transition hover:bg-white active:scale-90 dark:bg-[#212B27]/90 dark:text-[#CFD7D2]"
+            >
+              <Minus className="h-3.5 w-3.5" />
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => onAddWater(250)}
+            className="inline-flex items-center gap-0.5 rounded-full bg-white/90 px-3 py-1.5 text-xs font-bold text-[#18221F] shadow-2xs backdrop-blur-xs transition hover:bg-white active:scale-90 dark:bg-[#212B27]/90 dark:text-white"
+          >
+            <Plus className="h-3 w-3" /> 250
+          </button>
+          <button
+            type="button"
+            onClick={() => onAddWater(500)}
+            className="inline-flex items-center gap-0.5 rounded-full bg-gradient-to-r from-[#2F95B8] to-[#237B9C] px-3.5 py-1.5 text-xs font-bold text-white shadow-[0_6px_14px_rgba(47,149,184,0.34)] transition hover:brightness-105 active:scale-90"
+          >
+            <Plus className="h-3 w-3" /> 500
+          </button>
+        </div>
+      </div>
+
+      {/* Crisp Shimmering Progress Bar */}
+      <div className="relative z-10 mt-3 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.07] dark:bg-white/12">
+        <div
+          className={`h-full rounded-full bg-gradient-to-r from-[#2F95B8] via-[#4BB6D6] to-[#38A169] transition-all duration-700 ease-out ${
+            pct > 0 && pct < 100 ? 'animate-shimmer' : ''
+          }`}
+          style={{ width: `${pct}%` }}
+        />
+      </div>
+    </div>
+  );
+};
