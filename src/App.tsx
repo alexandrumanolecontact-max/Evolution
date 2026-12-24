@@ -1,23 +1,16 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Activity,
   Award,
-  BarChart3,
   Bell,
   BellRing,
-  Calendar,
   ChevronRight,
-  Compass,
   Droplets,
-  Dumbbell,
   Flame,
   Moon,
   Scale,
-  Settings,
   Sparkles,
   Star,
   Sun,
-  Utensils,
   X,
 } from 'lucide-react';
 import type { ReminderRule, ReminderTargetView, SecondaryModuleId } from './types/cronica';
@@ -45,12 +38,23 @@ import { TodayDashboard, type AppTabId, type LifeSubTabId } from './components/i
 import { LifeHubView } from './components/ios/LifeHubView';
 import { QuickToolSheet } from './components/ios/QuickToolSheet';
 import { ToastOverlay } from './components/ios/ToastOverlay';
+import {
+  CronicaLogoMark,
+  NavFitnessIcon,
+  NavLifeIcon,
+  NavNutritionIcon,
+  NavProgressIcon,
+  NavSettingsIcon,
+  NavTodayIcon,
+  TennisBallIcon,
+  type CustomIconProps,
+} from './components/ios/CronicaIcons';
 
 const TABS: {
   id: AppTabId;
   label: string;
   pageTitle: string;
-  icon: React.ComponentType<{ className?: string }>;
+  icon: React.ComponentType<CustomIconProps>;
   activePillClass: string;
   activeSidebarClass: string;
   dotClass: string;
@@ -60,7 +64,7 @@ const TABS: {
     id: 'today',
     label: 'Azi',
     pageTitle: 'Azi',
-    icon: Calendar,
+    icon: NavTodayIcon,
     activePillClass:
       'bg-[#2E856E]/13 text-[#1D6B57] dark:bg-[#5CC5A5]/20 dark:text-[#7CD7BB]',
     activeSidebarClass:
@@ -72,7 +76,7 @@ const TABS: {
     id: 'nutrition',
     label: 'Nutriție',
     pageTitle: 'Nutriție',
-    icon: Utensils,
+    icon: NavNutritionIcon,
     activePillClass:
       'bg-[#38A169]/13 text-[#227549] dark:bg-[#68CC96]/20 dark:text-[#82DDA9]',
     activeSidebarClass:
@@ -84,7 +88,7 @@ const TABS: {
     id: 'fitness',
     label: 'Sală',
     pageTitle: 'Sală',
-    icon: Dumbbell,
+    icon: NavFitnessIcon,
     activePillClass:
       'bg-[#E06D53]/13 text-[#B84A32] dark:bg-[#EE8F78]/20 dark:text-[#F4A693]',
     activeSidebarClass:
@@ -96,7 +100,7 @@ const TABS: {
     id: 'life',
     label: 'Viață',
     pageTitle: 'Viață',
-    icon: Compass,
+    icon: NavLifeIcon,
     activePillClass:
       'bg-[#7269C4]/13 text-[#5249A2] dark:bg-[#A39CE8]/20 dark:text-[#BDB7F4]',
     activeSidebarClass:
@@ -108,7 +112,7 @@ const TABS: {
     id: 'progress',
     label: 'Progres',
     pageTitle: 'Progres',
-    icon: BarChart3,
+    icon: NavProgressIcon,
     activePillClass:
       'bg-[#2F95B8]/13 text-[#1D6E8A] dark:bg-[#5CC3E3]/20 dark:text-[#7FD3EE]',
     activeSidebarClass:
@@ -254,9 +258,7 @@ const IosWorkspace: React.FC = () => {
   if (!loaded) {
     return (
       <div className="ios-canvas flex h-dvh w-screen flex-col items-center justify-center">
-        <div className="animate-gentle-float flex h-14 w-14 items-center justify-center rounded-[20px] bg-gradient-to-br from-[#2E856E] via-[#38A169] to-[#2F95B8] shadow-xl shadow-[#2E856E]/30">
-          <Activity className="h-7 w-7 text-white" />
-        </div>
+        <CronicaLogoMark className="animate-gentle-float h-14 w-14 drop-shadow-[0_12px_24px_rgba(23,61,52,0.32)]" />
         <div className="mt-3.5 font-display text-base font-bold tracking-tight text-[#1E2623] dark:text-white">
           Cronica
         </div>
@@ -277,7 +279,7 @@ const IosWorkspace: React.FC = () => {
       <aside className="ios-glass-bar ios-scroll safe-left hidden shrink-0 flex-col justify-between overflow-y-auto border-r sm:flex sm:w-[216px] landscape:flex landscape:w-[72px] lg:landscape:w-[216px]">
         <div className="space-y-2 p-2 sm:space-y-4 sm:p-3 landscape:space-y-1.5 landscape:p-1.5 lg:landscape:space-y-4 lg:landscape:p-3">
           <div className="flex items-center justify-center gap-2.5 px-1 pt-0.5 sm:justify-start sm:px-2 sm:pt-1 landscape:justify-center lg:landscape:justify-start">
-            <img src="/favicon.svg" alt="Cronica" className="h-8 w-8 shrink-0 rounded-xl" />
+            <CronicaLogoMark className="h-9 w-9 shrink-0 drop-shadow-[0_4px_10px_rgba(23,61,52,0.26)]" />
             <div className="min-w-0 sm:block landscape:hidden lg:landscape:block">
               <div className="truncate font-display text-base font-bold text-[#1E2623] dark:text-white">
                 Cronica
@@ -305,7 +307,8 @@ const IosWorkspace: React.FC = () => {
                   title={tab.label}
                 >
                   <Icon
-                    className={`h-[18px] w-[18px] shrink-0 transition-transform duration-200 sm:h-5 sm:w-5 ${
+                    active={active}
+                    className={`h-[19px] w-[19px] shrink-0 transition-transform duration-200 sm:h-5 sm:w-5 ${
                       active ? 'scale-105' : 'group-hover:scale-105'
                     }`}
                   />
@@ -371,7 +374,7 @@ const IosWorkspace: React.FC = () => {
             title="Setări"
             aria-label="Setări"
           >
-            <Settings className="h-4 w-4" />
+            <NavSettingsIcon className="h-4 w-4" />
           </button>
         </div>
       </aside>
@@ -439,7 +442,7 @@ const IosWorkspace: React.FC = () => {
                 className="flex h-9 w-9 items-center justify-center rounded-full bg-black/[0.045] text-[#3B4540] transition hover:bg-black/[0.08] active:scale-95 dark:bg-white/[0.08] dark:text-[#F4F2EC]"
                 aria-label="Setări"
               >
-                <Settings className="h-[18px] w-[18px]" />
+                <NavSettingsIcon className="h-[18px] w-[18px]" />
               </button>
             </div>
           </div>
@@ -576,7 +579,7 @@ const IosWorkspace: React.FC = () => {
                     onClick={() => setQuickTool('tennis_court')}
                     className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#38A169]/25 bg-[#38A169]/10 px-3.5 py-2 text-xs font-semibold text-[#227549] transition hover:bg-[#38A169]/18 active:scale-95 dark:border-[#68CC96]/25 dark:bg-[#68CC96]/15 dark:text-[#82DDA9]"
                   >
-                    <Activity className="h-3.5 w-3.5 text-[#38A169] dark:text-[#68CC96]" /> Tenis
+                    <TennisBallIcon className="h-3.5 w-3.5 text-[#38A169] dark:text-[#68CC96]" /> Tenis
                   </button>
                 </div>
 
@@ -620,7 +623,8 @@ const IosWorkspace: React.FC = () => {
                   }`}
                 >
                   <Icon
-                    className={`h-[19px] w-[19px] transition-transform duration-250 ${
+                    active={active}
+                    className={`h-[20px] w-[20px] transition-transform duration-250 ${
                       active ? 'scale-110 -translate-y-0.5' : ''
                     }`}
                   />

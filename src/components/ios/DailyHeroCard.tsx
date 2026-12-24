@@ -2,12 +2,11 @@ import React from 'react';
 import {
   Clock,
   Droplets,
-  Dumbbell,
   Flame,
   Palmtree,
   Sparkles,
-  Utensils,
 } from 'lucide-react';
+import { NavFitnessIcon, NavNutritionIcon } from './CronicaIcons';
 
 interface DailyHeroCardProps {
   habitsDone: number;
@@ -78,7 +77,7 @@ export const DailyHeroCard: React.FC<DailyHeroCardProps> = ({
       label: 'Mișcare',
       value: `${moveDone}/3`,
       pct: movePct,
-      icon: Dumbbell,
+      icon: NavFitnessIcon,
       iconBg: 'bg-[#E06D53]/15 text-[#D15B41] dark:bg-[#F08D76]/18 dark:text-[#F08D76]',
       barClass: 'from-[#E06D53] to-[#F29C7E]',
     },
@@ -87,7 +86,7 @@ export const DailyHeroCard: React.FC<DailyHeroCardProps> = ({
       label: 'Mâncare',
       value: `${mealsDone}/4`,
       pct: mealsPct,
-      icon: Utensils,
+      icon: NavNutritionIcon,
       iconBg: 'bg-[#38A169]/15 text-[#277D50] dark:bg-[#61CF93]/18 dark:text-[#61CF93]',
       barClass: 'from-[#2E856E] to-[#5CC78B]',
     },

@@ -1,27 +1,61 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#22332D" />
-      <stop offset="100%" stop-color="#15201C" />
+    <linearGradient id="crBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#173D34" />
+      <stop offset="52%" stop-color="#1F594B" />
+      <stop offset="100%" stop-color="#1A4456" />
     </linearGradient>
-    <linearGradient id="sage" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#7BC4AB" />
-      <stop offset="100%" stop-color="#3B7A69" />
+    <radialGradient id="crGlow" cx="76%" cy="26%" r="55%">
+      <stop offset="0%" stop-color="#7EE0B5" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#7EE0B5" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="crArc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2FCF7" />
+      <stop offset="55%" stop-color="#9BEAC5" />
+      <stop offset="100%" stop-color="#58C7DC" />
     </linearGradient>
-    <linearGradient id="clay" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#E5A28E" />
-      <stop offset="100%" stop-color="#C96E5B" />
+    <linearGradient id="crStar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFE49E" />
+      <stop offset="100%" stop-color="#E89A3C" />
     </linearGradient>
-    <linearGradient id="mist" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#9BD0DF" />
-      <stop offset="100%" stop-color="#4C8FA6" />
+    <linearGradient id="crAccent" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F19B7D" />
+      <stop offset="100%" stop-color="#FFE08A" />
     </linearGradient>
   </defs>
-  <rect width="120" height="120" rx="28" fill="url(#bg)" />
-  <circle cx="60" cy="60" r="40" fill="none" stroke="rgba(123,196,171,0.2)" stroke-width="8" />
-  <circle cx="60" cy="60" r="40" fill="none" stroke="url(#sage)" stroke-width="8" stroke-linecap="round" stroke-dasharray="198 252" transform="rotate(-90 60 60)" />
-  <circle cx="60" cy="60" r="28" fill="none" stroke="rgba(229,162,142,0.2)" stroke-width="8" />
-  <circle cx="60" cy="60" r="28" fill="none" stroke="url(#clay)" stroke-width="8" stroke-linecap="round" stroke-dasharray="135 176" transform="rotate(-90 60 60)" />
-  <circle cx="60" cy="60" r="16" fill="none" stroke="rgba(155,208,223,0.22)" stroke-width="8" />
-  <circle cx="60" cy="60" r="16" fill="none" stroke="url(#mist)" stroke-width="8" stroke-linecap="round" stroke-dasharray="78 100" transform="rotate(-90 60 60)" />
+
+  <!-- Sculpted emblem base -->
+  <rect width="120" height="120" rx="30" fill="url(#crBg)" />
+  <rect width="120" height="120" rx="30" fill="url(#crGlow)" />
+  <rect x="2.5" y="2.5" width="115" height="115" rx="27.5" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2" />
+
+  <!-- Stylized open C chronicle ribbon -->
+  <path
+    d="M84 36.5 A33 33 0 1 0 84 83.5"
+    fill="none"
+    stroke="url(#crArc)"
+    stroke-width="12.5"
+    stroke-linecap="round"
+  />
+
+  <!-- Inner rising leaf / progress wave inside C -->
+  <path
+    d="M44 68 C51 54, 62 50, 74 49 C68 61, 58 69, 44 68 Z"
+    fill="url(#crAccent)"
+    opacity="0.92"
+  />
+  <path
+    d="M46 67 C54 62, 62 57, 70 51"
+    fill="none"
+    stroke="#184138"
+    stroke-width="2.2"
+    stroke-linecap="round"
+    opacity="0.55"
+  />
+
+  <!-- Guiding 4-point north-star spark at opening -->
+  <path
+    d="M88 45 L91 54 L100 57 L91 60 L88 69 L85 60 L76 57 L85 54 Z"
+    fill="url(#crStar)"
+  />
 </svg>

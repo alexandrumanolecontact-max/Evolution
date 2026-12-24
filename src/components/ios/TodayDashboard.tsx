@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  Activity,
   CalendarHeart,
   CalendarRange,
   Check,
@@ -11,6 +10,7 @@ import {
   RotateCcw,
   Shield,
 } from 'lucide-react';
+import { CheckInBloomIcon } from './CronicaIcons';
 import { useCronica } from '../../context/CronicaContext';
 import { PREP_CHECKLIST_ITEMS } from '../../data/biblia2027';
 import { resolveNutritionDay2027 } from '../../data/nutritionPlan2027';
@@ -359,7 +359,7 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
           >
             <div className="flex items-center gap-3">
               <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#7269C4]/14 text-[#7269C4] dark:bg-[#9E96EB]/18 dark:text-[#9E96EB]">
-                <Activity className="h-4 w-4" />
+                <CheckInBloomIcon className="h-4.5 w-4.5" />
               </span>
               <div>
                 <div className="text-sm font-semibold text-[#18221F] dark:text-white">

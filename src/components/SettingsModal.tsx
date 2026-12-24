@@ -132,7 +132,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
                 Setări & Date
               </h2>
               <p className="text-xs text-[#848F8A]">
-                Profil personal, temă iOS, backup JSON și stocare locală (v{state.schemaVersion})
+                Profil personal, temă, backup JSON și stocare locală (v{state.schemaVersion})
               </p>
             </div>
             <button
@@ -147,10 +147,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
         </div>
 
         <div className="ios-scroll safe-bottom flex-1 space-y-4 overflow-y-auto p-4">
-          {/* 1. Appearance (Light / Dark / System iOS) */}
+          {/* 1. Appearance (Light / Dark / System) */}
           <section className="ios-card space-y-2.5 rounded-2xl p-4">
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#848F8A]">
-              Aspect iOS (Temă)
+              Aspect (Temă)
             </h3>
             <div className="ios-segmented grid grid-cols-3 gap-1 rounded-xl p-1">
               {(
