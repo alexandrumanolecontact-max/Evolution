@@ -805,7 +805,7 @@ export const ChronicleModule: React.FC<{
                     <dd className="text-[#3A3A3C]">{r.health}</dd>
                   </div>
                   <div>
-                    <dt className="font-bold text-[#007AFF]">Carieră, Bani & Mental:</dt>
+                    <dt className="font-bold text-[#007AFF]">Ritm & Claritate:</dt>
                     <dd className="text-[#3A3A3C]">{r.career}</dd>
                   </div>
                 </dl>

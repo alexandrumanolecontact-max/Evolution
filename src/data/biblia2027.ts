@@ -93,9 +93,9 @@ export const DAILY_HABITS: HabitDefinition[] = [
   {
     id: 'deep_work',
     order: 8,
-    title: '90 min Deep Work (Fotografie / QA / Carieră)',
-    shortTitle: '90 min Deep Work',
-    planB: 'Plan B: 20 min focusate cu telefonul în altă cameră',
+    title: '3 ore de lucru focusat',
+    shortTitle: '3 ore de lucru',
+    planB: 'Plan B: minim 45 min de lucru focusat fără telefon',
     building: 'guild',
     resource: 'gold',
     rewardAmount: 25,
@@ -170,11 +170,11 @@ export const MODULAR_DAY_ARCHITECTURE: DaySegment[] = [
   },
   {
     id: 'block_money',
-    name: 'Blocul Mobil 2 — Bani & Proiecte',
+    name: 'Blocul Mobil 2 — 3 Ore de Lucru',
     timeRange: 'Flexibil (după-amiază)',
     type: 'mobile',
     details:
-      '90 min Deep Work focusat (Luni–Vineri) fără întreruperi: Fotografie evenimente Iași, portofoliu, outreach clienți sau aplicații QA Automation.',
+      '3 ore de lucru focusat (în 1–3 blocuri, după ritmul tău), fără întreruperi și cu telefonul departe — indiferent pe ce proiect alegi să lucrezi azi.',
   },
   {
     id: 'snack',
@@ -1096,20 +1096,20 @@ export const TRANSFORMATION_ROADMAP = [
     daysTarget: 30,
     body: '-2 până la -3.5 kg (apă + grăsime), abdomen mai puțin balonat, tonus muscular vizibil mai bun.',
     health: 'Digestie liniștită, durerea matinală de spate scade drastic, zero dureri la genunchi.',
-    career: 'Ceața mentală dispare; 1 carte terminată; 50–100 mesaje locale trimise în Iași.',
+    career: 'Ceața mentală dispare; 1 carte terminată; ritm stabil de 3 ore de lucru pe zi.',
   },
   {
     horizon: 'La 3 Luni',
     daysTarget: 90,
     body: '73–75 kg stabilizat, talie -4–6 cm, umeri și spate mai definite.',
     health: 'Scădere tipică 15–25% a colesterolului LDL (moment ideal să repeți profilul lipidic!); rotule vizibil mai stabile.',
-    career: '3–4 cărți citite; primele contracte și avansuri foto încasate; claritate pe direcția profesională.',
+    career: '3–4 cărți citite; sute de ore de lucru focusat acumulate; claritate pe direcția proiectelor tale.',
   },
   {
     horizon: 'La 6 Luni',
     daysTarget: 180,
     body: '71–74 kg fizic atletic, definit, umeri trași înapoi și postură dreaptă.',
     health: 'Profil lipidic în parametri optimi; forță solidă în picioare -> reluarea treptată a tenisului fără teamă!',
-    career: '6–8 cărți citite; portofoliu foto solid cu recomandări locale și flux predictibil pentru casă.',
+    career: '6–8 cărți citite; disciplină zilnică solidă și progres vizibil pe proiectele pe care le alegi.',
   },
 ];

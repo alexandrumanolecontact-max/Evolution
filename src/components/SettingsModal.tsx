@@ -211,40 +211,26 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
               </label>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5">
-              <label className="block">
-                <span className="text-[11px] font-semibold text-[#6E6E73] dark:text-[#98989D]">
-                  Start Provocare 30 Zile
-                </span>
-                <div className="mt-1 flex gap-1">
-                  <input
-                    type="date"
-                    value={state.profile.challengeStartDate}
-                    onChange={(e) => updateProfile({ challengeStartDate: e.target.value })}
-                    className="w-full rounded-xl border border-[#D1D1D6] bg-[#F8F8FA] px-2.5 py-2 text-xs font-bold text-[#1C1C1E] tabular-nums dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => updateProfile({ challengeStartDate: todayISO })}
-                    className="shrink-0 rounded-xl bg-[#007AFF] px-2.5 text-[10.5px] font-bold text-white"
-                  >
-                    Azi
-                  </button>
-                </div>
-              </label>
-              <label className="block">
-                <span className="text-[11px] font-semibold text-[#6E6E73] dark:text-[#98989D]">
-                  Țintă Fond Casă (RON)
-                </span>
+            <label className="block">
+              <span className="text-[11px] font-semibold text-[#6E6E73] dark:text-[#98989D]">
+                Start Provocare 30 Zile
+              </span>
+              <div className="mt-1 flex gap-1.5">
                 <input
-                  type="number"
-                  step={1000}
-                  value={state.profile.houseFundGoalRon}
-                  onChange={(e) => updateProfile({ houseFundGoalRon: Number(e.target.value) || 50000 })}
-                  className="mt-1 w-full rounded-xl border border-[#D1D1D6] bg-[#F8F8FA] px-3 py-2 text-xs font-bold text-[#1C1C1E] tabular-nums dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
+                  type="date"
+                  value={state.profile.challengeStartDate}
+                  onChange={(e) => updateProfile({ challengeStartDate: e.target.value })}
+                  className="w-full rounded-xl border border-[#D1D1D6] bg-[#F8F8FA] px-2.5 py-2 text-xs font-bold text-[#1C1C1E] tabular-nums dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
                 />
-              </label>
-            </div>
+                <button
+                  type="button"
+                  onClick={() => updateProfile({ challengeStartDate: todayISO })}
+                  className="shrink-0 rounded-xl bg-[#007AFF] px-3 text-[10.5px] font-bold text-white"
+                >
+                  Azi
+                </button>
+              </div>
+            </label>
 
             <div className="grid grid-cols-2 gap-2.5 border-t border-[#E5E5EA] pt-3 dark:border-white/10">
               <label className="block">

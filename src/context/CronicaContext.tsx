@@ -680,7 +680,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
             no_junk: { label: '+25 XP · Zero junk food', b: 'apothecary', t: 'wood', xp: 25 },
             water_full: { label: '+15 XP · Țintă 2 L lichide atinsă!', b: 'apothecary', t: 'wood', xp: 15 },
             workout_cardio: { label: '+35 XP · Antrenament finalizat', b: 'barracks', t: 'stone', xp: 35 },
-            deep_work: { label: '+40 XP · Bloc Deep Work complet', b: 'guild', t: 'gold', xp: 40 },
+            deep_work: { label: '+40 XP · 3 ore de lucru complet', b: 'guild', t: 'gold', xp: 40 },
             phone_away_evening: { label: '+15 XP · Detox seară activ', b: 'clocktower', t: 'wood', xp: 15 },
             evening_skincare: { label: '+12 XP · Rutină îngrijire seară', b: 'clocktower', t: 'wood', xp: 12 },
             reading_15min: { label: '+20 XP · Lectură de seară', b: 'library', t: 'scrolls', xp: 20 },
@@ -1486,12 +1486,13 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
             .filter((d) => d.date === session.date)
             .reduce((s, d) => s + d.durationMin, 0) + session.durationMin;
         const nextHabits = { ...existing.habits };
-        if (totalTodayMin >= 20) nextHabits.deep_work = true;
+        const workTargetMin = existing.planMode === 'B' ? 45 : 180;
+        if (totalTodayMin >= workTargetMin) nextHabits.deep_work = true;
 
         const dwEv = makeActivityEvent({
           category: 'deep_work',
           action: `deep_work_${session.category}`,
-          label: `Deep Work (${session.category}): ${session.durationMin} min`,
+          label: `Lucru: ${session.durationMin} min`,
           date: session.date,
           valueNum: session.durationMin,
           unit: 'min',

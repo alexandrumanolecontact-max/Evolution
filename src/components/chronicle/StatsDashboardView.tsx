@@ -4,7 +4,6 @@ import {
   BarChart3,
   BookOpen,
   Clock,
-  Coins,
   Database,
   Download,
   Droplets,
@@ -83,17 +82,15 @@ type VolumeMetricKey =
   | 'deepWorkHours'
   | 'waterL'
   | 'stepsAvg'
-  | 'screenMinAvg'
-  | 'incomeRon';
+  | 'screenMinAvg';
 
 const VOLUME_METRICS: { key: VolumeMetricKey; label: string; unit: string; color: string }[] = [
   { key: 'tonnageKg', label: 'Tonaj', unit: 'kg', color: '#FA114F' },
   { key: 'pages', label: 'Pagini', unit: 'pag', color: '#007AFF' },
-  { key: 'deepWorkHours', label: 'Deep Work', unit: 'h', color: '#FF9500' },
+  { key: 'deepWorkHours', label: 'Lucru', unit: 'h', color: '#FF9500' },
   { key: 'waterL', label: 'Apă', unit: 'L', color: '#32ADE6' },
   { key: 'stepsAvg', label: 'Pași', unit: 'pași', color: '#248A3D' },
   { key: 'screenMinAvg', label: 'Telefon', unit: 'min', color: '#8A4E62' },
-  { key: 'incomeRon', label: 'Venit', unit: 'RON', color: '#FF9500' },
 ];
 
 type HealthLineKey =
@@ -381,7 +378,7 @@ export const StatsDashboardView: React.FC = () => {
         <div className="rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3">
           <div className="flex items-center justify-between">
             <span className="flex items-center gap-1 text-[10px] font-bold uppercase text-[#6E6E73]">
-              <Clock className="h-3.5 w-3.5 text-[#FF9500]" /> Deep Work
+              <Clock className="h-3.5 w-3.5 text-[#FF9500]" /> Ore Lucru
             </span>
             <DeltaBadge kpi={report.kpis.deepWorkHours} />
           </div>
@@ -419,21 +416,6 @@ export const StatsDashboardView: React.FC = () => {
             {report.kpis.avgSleepHours.current > 0 ? `${report.kpis.avgSleepHours.current} h` : '—'}
           </div>
           <div className="text-[10px] text-[#6E6E73] tabular-nums">Țintă: 8.0 h / noapte</div>
-        </div>
-
-        <div className="rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3">
-          <div className="flex items-center justify-between">
-            <span className="flex items-center gap-1 text-[10px] font-bold uppercase text-[#6E6E73]">
-              <Coins className="h-3.5 w-3.5 text-[#FF9500]" /> Venituri
-            </span>
-            <DeltaBadge kpi={report.kpis.incomeRon} />
-          </div>
-          <div className="mt-1 font-display text-lg font-bold text-[#1C1C1E] tabular-nums">
-            {report.kpis.incomeRon.current.toLocaleString('ro-RO')} RON
-          </div>
-          <div className="text-[10px] text-[#6E6E73] tabular-nums">
-            Economii casă: +{report.kpis.houseSavingsRon.current.toLocaleString('ro-RO')} RON
-          </div>
         </div>
 
         <div className="rounded-2xl border border-[#E5E5EA] bg-[#FFFFFF] p-3">

@@ -148,7 +148,7 @@ export const CampaignsView: React.FC = () => {
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="ex. Lansare Portofoliu Foto / 5 Cărți în 90 Zile"
+              placeholder="ex. 5 Cărți în 90 Zile / 30 Zile consecvente"
               className="w-full rounded-xl border border-[#D1D1D6] bg-[#F5F5F7] px-3 py-2 text-xs font-medium dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
             />
             <div className="grid grid-cols-2 gap-2">
@@ -166,7 +166,7 @@ export const CampaignsView: React.FC = () => {
                 onChange={(e) => setDomain(e.target.value as CustomCampaign['domain'])}
                 className="rounded-xl border border-[#D1D1D6] bg-[#F5F5F7] px-2.5 py-2 text-xs font-medium dark:border-white/15 dark:bg-[#2C2C2E] dark:text-white"
               >
-                <option value="guild">Focus & Bani</option>
+                <option value="guild">Lucru & Focus</option>
                 <option value="barracks">Sală & Sport</option>
                 <option value="library">Lectură & Studiu</option>
                 <option value="apothecary">Nutriție & Sănătate</option>

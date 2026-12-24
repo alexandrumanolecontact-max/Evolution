@@ -3,7 +3,6 @@ import {
   BookOpen,
   Briefcase,
   Calendar,
-  Camera,
   CheckCircle2,
   Clock,
   Moon,
@@ -37,7 +36,7 @@ const SUB_TABS: {
   { id: 'campaigns', label: 'Campanii', icon: Target, accent: '#007AFF' },
 ];
 
-export const LifeHubView: React.FC<LifeHubViewProps> = ({ initialSubTab, onOpenQuickTool }) => {
+export const LifeHubView: React.FC<LifeHubViewProps> = ({ initialSubTab }) => {
   const { state, todayISO, setActiveDate } = useCronica();
   const [subTab, setSubTab] = useState<LifeSubTabId>(initialSubTab || 'career');
 
@@ -94,24 +93,6 @@ export const LifeHubView: React.FC<LifeHubViewProps> = ({ initialSubTab, onOpenQ
 
       {/* Compact Date Strip */}
       {subTab !== 'campaigns' && <ActiveDateBar compact />}
-
-      {/* Subtle 1-line link to Photo Packages & Portfolio */}
-      {subTab === 'career' && (
-        <button
-          type="button"
-          onClick={() => onOpenQuickTool('photo_studio')}
-          className="ios-card flex w-full items-center justify-between gap-2 rounded-2xl px-4 py-3 text-left text-xs transition hover:opacity-90 active:scale-[0.99]"
-        >
-          <span className="flex items-center gap-2 font-semibold text-[#1D1D1F] dark:text-white">
-            <Camera className="h-4 w-4 text-[#FF9500]" />
-            Studio Foto Iași
-            <span className="font-normal text-[#86868B]">
-              · {state.photoPackages.length} pachete · {state.portfolioShots.length}/30 cadre
-            </span>
-          </span>
-          <span className="font-semibold text-[#007AFF] dark:text-[#409CFF]">Deschide →</span>
-        </button>
-      )}
 
       {/* Active Pillar Content */}
       <div className="ios-module-scope">

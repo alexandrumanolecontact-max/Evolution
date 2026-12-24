@@ -41,15 +41,23 @@ export function computeLegendaryCampaigns(
   const lipidPct = lipidRetested ? 100 : lipidEntries.length === 1 ? 50 : 0;
   const heartOverall = Math.round(cleanPct * 0.5 + gregerPct * 0.25 + lipidPct * 0.25);
 
-  // 2. Campania „Primii 5 Clienți Foto” (pipeline CRM Ghildă)
-  const photoContacts = state.outreachContacts.filter((c) => c.contactType === 'fotografie' || c.contactType === 'parteneriat');
-  const sentCount = photoContacts.filter((c) => c.status !== 'de_contactat').length;
-  const activeConvos = photoContacts.filter((c) => ['discutie', 'oferta', 'rezervat'].includes(c.status)).length;
-  const booked = photoContacts.filter((c) => c.status === 'rezervat').length;
-  const sentPct = Math.min(100, Math.round((sentCount / 50) * 100));
-  const convoPct = Math.min(100, Math.round((activeConvos / 10) * 100));
-  const bookedPct = Math.min(100, Math.round((booked / 5) * 100));
-  const guildOverall = Math.round(sentPct * 0.25 + convoPct * 0.25 + bookedPct * 0.5);
+  // 2. Campania „Ritm de Lucru · 3h/zi” (consecvență zilnică de lucru, fără proiect specific)
+  const workByDate = new Map<string, number>();
+  for (const s of state.deepWorkSessions) {
+    workByDate.set(s.date, (workByDate.get(s.date) || 0) + s.durationMin);
+  }
+  const days3hWork = new Set<string>();
+  for (const [date, mins] of workByDate.entries()) {
+    if (mins >= 180) days3hWork.add(date);
+  }
+  for (const l of logs) {
+    if (l.habits?.deep_work) days3hWork.add(l.date);
+  }
+  const days3hCount = days3hWork.size;
+  const totalWorkHours = city.stats.totalDeepWorkHours;
+  const days3hPct = Math.min(100, Math.round((days3hCount / 30) * 100));
+  const hoursPct = Math.min(100, Math.round((totalWorkHours / 90) * 100));
+  const guildOverall = Math.round(days3hPct * 0.55 + hoursPct * 0.45);
 
   // 3. Campania „Înapoi pe Teren” (32 antrenamente Lower pain-free + greutate țintă -> Teren Tenis)
   const painFreeLower = state.workouts.filter(
@@ -100,34 +108,28 @@ export function computeLegendaryCampaigns(
     },
     {
       id: 'first_5_photo',
-      title: 'Primii 5 Clienți Foto',
-      subtitle: 'Transformă portofoliul și outreach-ul din Iași în 5 contracte reale',
-      horizonLabel: '90 zile · Focus',
+      title: 'Ritm de Lucru · 3h/zi',
+      subtitle: 'Construiește disciplina zilnică de 3 ore de lucru focusat, indiferent de proiect',
+      horizonLabel: '60 zile · Lucru',
       domain: 'guild',
-      rewardMonumentName: 'Studio Iași · 5 Clienți',
+      rewardMonumentName: 'Disciplină 3h/zi',
       rewardMonumentKind: 'monument_guild',
-      rewardNote: 'Validează primele 5 contracte foto și consolidează venitul recurent',
+      rewardNote: 'Consolidează un ritm stabil de lucru pe care îl poți aplica oricărui proiect alegi',
       mapAnchor: { xPct: 37.5, yPct: 71.5 },
       overallPercent: guildOverall,
-      completed: booked >= 5,
+      completed: days3hCount >= 30 && totalWorkHours >= 90,
       steps: [
         {
-          label: 'Propuneri & mesaje locale trimise în Iași',
-          currentText: `${sentCount} / 50 mesaje`,
-          percent: sentPct,
-          done: sentCount >= 50,
+          label: 'Zile cu ținta de 3 ore de lucru completată',
+          currentText: `${days3hCount} / 30 zile`,
+          percent: days3hPct,
+          done: days3hCount >= 30,
         },
         {
-          label: 'Discuții active & oferte trimise',
-          currentText: `${activeConvos} / 10 discuții`,
-          percent: convoPct,
-          done: activeConvos >= 10,
-        },
-        {
-          label: 'Contracte foto rezervate / semnate',
-          currentText: `${booked} / 5 clienți`,
-          percent: bookedPct,
-          done: booked >= 5,
+          label: 'Total ore de lucru focusat cumulate',
+          currentText: `${totalWorkHours} / 90 ore`,
+          percent: hoursPct,
+          done: totalWorkHours >= 90,
         },
       ],
     },

@@ -28,8 +28,8 @@ export function createDefaultReminderRules(): ReminderRule[] {
     },
     {
       id: 'rem-deepwork',
-      title: 'Bloc Deep Work (Foto / QA)',
-      body: '90 min de focus real fără telefon. Dacă n-ai chef, pornește timer-ul de 5 minute!',
+      title: 'Bloc de Lucru (3 ore)',
+      body: 'Începe un bloc de lucru focusat fără telefon (ținta zilei: 3 ore).',
       time: '10:00',
       daysOfWeek: [1, 2, 3, 4, 5],
       enabled: true,
@@ -135,6 +135,10 @@ function sanitizeLegacyReminderRule(rule: ReminderRule): ReminderRule {
   let body = rule.body;
   if (title === 'Hidratare & Fântâna Cetății') title = 'Hidratare & Apă';
   if (title === 'Raport Săptămânal RPG') title = 'Sumar Săptămânal';
+  if (title === 'Bloc Deep Work (Foto / QA)') {
+    title = 'Bloc de Lucru (3 ore)';
+    body = 'Începe un bloc de lucru focusat fără telefon (ținta zilei: 3 ore).';
+  }
   body = body
     .replace('Antrenorul Live din Cazarmă', 'Antrenorul Live din Sală')
     .replace('Radar-ul de caracter și capitolul nou din Cronicar!', 'statisticile și rezumatul săptămânii.');

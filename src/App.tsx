@@ -6,7 +6,6 @@ import {
   Bell,
   BellRing,
   Calendar,
-  Camera,
   ChevronRight,
   Compass,
   Droplets,
@@ -434,13 +433,6 @@ const IosWorkspace: React.FC = () => {
                   className="ios-card inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-[#1D1D1F] dark:text-white"
                 >
                   <Droplets className="h-3.5 w-3.5 text-[#32ADE6]" /> Apă 28 zile
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setQuickTool('photo_studio')}
-                  className="ios-card inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-[#1D1D1F] dark:text-white"
-                >
-                  <Camera className="h-3.5 w-3.5 text-[#FF9500]" /> Studio Foto
                 </button>
                 <button
                   type="button"

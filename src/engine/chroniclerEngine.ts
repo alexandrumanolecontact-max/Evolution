@@ -155,11 +155,8 @@ function composeChapterText(
       booksFinished.length > 0 ? `, terminând cartea „${booksFinished[0]}”` : '';
     p2Parts.push(`La lectură ai parcurs ${pagesRead} pagini reale${finStr}.`);
   }
-  if (deepWorkHours > 0 || incomeRon > 0) {
-    const dwStr = deepWorkHours > 0 ? `${deepWorkHours} ore de Deep Work` : '';
-    const incStr = incomeRon > 0 ? `${incomeRon.toLocaleString('ro-RO')} RON încasați` : '';
-    const joined = [dwStr, incStr].filter(Boolean).join(' și ');
-    p2Parts.push(`Pe partea de carieră și focus, munca constantă a adus ${joined}.`);
+  if (deepWorkHours > 0) {
+    p2Parts.push(`Pe partea de focus, ai acumulat ${deepWorkHours} ore de lucru concentrat.`);
   }
   if (builtNames.length > 0) {
     p2Parts.push(

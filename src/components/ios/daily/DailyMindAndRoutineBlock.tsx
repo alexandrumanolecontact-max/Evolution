@@ -12,7 +12,7 @@ import {
 import { useCronica } from '../../../context/CronicaContext';
 import { DAILY_HABITS } from '../../../data/biblia2027';
 import { playGentleChime } from '../../../lib/chime';
-import type { DailyLog, DeepWorkSession, HabitId } from '../../../types/cronica';
+import type { DailyLog, HabitId } from '../../../types/cronica';
 
 interface DailyMindAndRoutineBlockProps {
   activeDate: string;
@@ -25,12 +25,14 @@ const ANCHOR_HABIT_IDS: HabitId[] = [
   'evening_skincare',
 ];
 
-const FOCUS_CATEGORIES: { id: DeepWorkSession['category']; label: string }[] = [
-  { id: 'fotografie', label: 'Fotografie' },
-  { id: 'qa', label: 'QA' },
-  { id: 'facultate', label: 'Facultate' },
-  { id: 'business', label: 'Business' },
-];
+function formatDurationHm(totalMin: number): string {
+  if (totalMin <= 0) return '0 min';
+  const h = Math.floor(totalMin / 60);
+  const m = totalMin % 60;
+  if (h === 0) return `${m} min`;
+  if (m === 0) return `${h}h`;
+  return `${h}h ${m}m`;
+}
 
 function calcSleepHours(bed: string, wake: string): number {
   const [bh, bm] = bed.split(':').map(Number);
@@ -62,10 +64,9 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
 
   const [openRow, setOpenRow] = useState<'focus' | 'reading' | 'sleep' | null>(null);
 
-  // 1. Focus / Deep Work inline state + built-in live timer
-  const [focusCat, setFocusCat] = useState<DeepWorkSession['category']>('fotografie');
-  const [focusMin, setFocusMin] = useState<number>(30);
-  const [focusGoal, setFocusGoal] = useState('');
+  // 1. Generic 3-Hour Daily Work state + built-in live timer (no specific project required)
+  const [workMin, setWorkMin] = useState<number>(60);
+  const [workNote, setWorkNote] = useState('');
   const [timerRunning, setTimerRunning] = useState(false);
   const [timerSecLeft, setTimerSecLeft] = useState(0);
 
@@ -84,7 +85,7 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
     return () => window.clearInterval(id);
   }, [timerRunning, timerSecLeft]);
 
-  const dateFocusMinutes = useMemo(
+  const dateWorkMinutes = useMemo(
     () =>
       state.deepWorkSessions
         .filter((s) => s.date === activeDate)
@@ -144,21 +145,28 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
     []
   );
 
-  const handleLogFocus = () => {
+  const isPlanB = activeLog.planMode === 'B';
+  const workTargetMin = isPlanB ? 45 : 180;
+  const workPct = Math.min(100, Math.round((dateWorkMinutes / workTargetMin) * 100));
+  const workRemainingMin = Math.max(0, workTargetMin - dateWorkMinutes);
+  const workDone = Boolean(activeLog.habits.deep_work || dateWorkMinutes >= workTargetMin);
+
+  const handleLogWork = (overrideMin?: number) => {
     const minutesToSave =
-      timerSecLeft > 0
-        ? Math.max(5, Math.round((focusMin * 60 - timerSecLeft) / 60) || focusMin)
-        : focusMin;
+      overrideMin ??
+      (timerSecLeft > 0
+        ? Math.max(5, Math.round((workMin * 60 - timerSecLeft) / 60) || workMin)
+        : workMin);
     addDeepWorkSession({
       date: activeDate,
-      category: focusCat,
+      category: 'altele',
       durationMin: minutesToSave,
-      goal: focusGoal.trim() || `Sesiune ${focusCat}`,
+      goal: workNote.trim() || 'Sesiune de lucru',
       completed: true,
     });
     setTimerRunning(false);
     setTimerSecLeft(0);
-    setFocusGoal('');
+    setWorkNote('');
     playGentleChime('complete');
     setOpenRow(null);
   };
@@ -193,13 +201,11 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
     setOpenRow(null);
   };
 
-  const isPlanB = activeLog.planMode === 'B';
-
   return (
     <section className="space-y-2">
       <div className="flex items-center justify-between px-1">
         <h2 className="text-xs font-semibold uppercase tracking-wider text-[#86868B]">
-          Focus, Somn & Rutină
+          Lucru, Somn & Rutină
         </h2>
         {timerSecLeft > 0 && (
           <span className="inline-flex items-center gap-1 rounded-full bg-[#FF9500]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#C86D00] tabular-nums dark:text-[#FFB340]">
@@ -210,100 +216,99 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
       </div>
 
       <div className="ios-card divide-y divide-black/[0.06] overflow-hidden rounded-[24px] dark:divide-white/10">
-        {/* ROW 1: DEEP WORK / FOCUS */}
+        {/* ROW 1: GENERIC 3 HOURS OF WORK (VAGUE, PROJECT-FREE) */}
         <div>
-          <div className="flex items-center gap-3 px-4 py-3.5">
-            <button
-              type="button"
-              onClick={() => toggleHabit('deep_work', activeDate)}
-              aria-label="Bifează Deep Work"
-              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition active:scale-90 ${
-                activeLog.habits.deep_work
-                  ? 'border-[#007AFF] bg-[#007AFF] text-white'
-                  : isPlanB
-                    ? 'border-[#FF9500]'
-                    : 'border-[#D1D1D6] dark:border-[#636366]'
-              }`}
-            >
-              {activeLog.habits.deep_work && <Check className="h-3.5 w-3.5 stroke-[3]" />}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setOpenRow((r) => (r === 'focus' ? null : 'focus'))}
-              className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left"
-            >
-              <div className="min-w-0">
-                <div
-                  className={`truncate text-[14px] font-semibold ${
-                    activeLog.habits.deep_work
-                      ? 'text-[#86868B] line-through'
-                      : 'text-[#1D1D1F] dark:text-white'
-                  }`}
-                >
-                  Focus / Deep Work
-                </div>
-                <div className="truncate text-xs text-[#86868B] tabular-nums">
-                  {dateFocusMinutes > 0
-                    ? `${dateFocusMinutes} min logate azi`
+          <div className="px-4 py-3.5">
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => toggleHabit('deep_work', activeDate)}
+                aria-label="Bifează 3 ore de lucru"
+                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition active:scale-90 ${
+                  workDone
+                    ? 'border-[#007AFF] bg-[#007AFF] text-white'
                     : isPlanB
-                      ? 'Plan B: doar 15 minute fără telefon'
-                      : 'Fotografie, QA, Facultate sau Business'}
+                      ? 'border-[#FF9500]'
+                      : 'border-[#D1D1D6] dark:border-[#636366]'
+                }`}
+              >
+                {workDone && <Check className="h-3.5 w-3.5 stroke-[3]" />}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setOpenRow((r) => (r === 'focus' ? null : 'focus'))}
+                className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left"
+              >
+                <div className="min-w-0">
+                  <div
+                    className={`truncate text-[14px] font-semibold ${
+                      workDone
+                        ? 'text-[#86868B] line-through'
+                        : 'text-[#1D1D1F] dark:text-white'
+                    }`}
+                  >
+                    {isPlanB ? 'Lucru · minim 45 min' : 'Lucru · 3 ore'}
+                  </div>
+                  <div className="truncate text-xs text-[#86868B] tabular-nums">
+                    {dateWorkMinutes > 0
+                      ? `${formatDurationHm(dateWorkMinutes)} / ${isPlanB ? '45 min' : '3h'}${workRemainingMin > 0 ? ` · mai rămân ${formatDurationHm(workRemainingMin)}` : ' · țintă atinsă ✓'}`
+                      : isPlanB
+                        ? 'Zi grea · orice bloc scurt contează'
+                        : '0 / 3 ore · în 1–3 blocuri, după ritmul tău'}
+                  </div>
                 </div>
+                {openRow === 'focus' ? (
+                  <ChevronUp className="h-4 w-4 shrink-0 text-[#86868B]" />
+                ) : (
+                  <ChevronDown className="h-4 w-4 shrink-0 text-[#86868B]" />
+                )}
+              </button>
+            </div>
+
+            {dateWorkMinutes > 0 && (
+              <div className="mt-2.5 ml-9 h-1.5 overflow-hidden rounded-full bg-black/[0.05] dark:bg-white/10">
+                <div
+                  className="h-full rounded-full bg-[#FF9500] transition-all duration-500"
+                  style={{ width: `${workPct}%` }}
+                />
               </div>
-              {openRow === 'focus' ? (
-                <ChevronUp className="h-4 w-4 shrink-0 text-[#86868B]" />
-              ) : (
-                <ChevronDown className="h-4 w-4 shrink-0 text-[#86868B]" />
-              )}
-            </button>
+            )}
           </div>
 
           {openRow === 'focus' && (
             <div className="space-y-3 border-t border-black/[0.05] bg-black/[0.015] px-4 py-3.5 dark:border-white/10 dark:bg-white/[0.02]">
-              <div className="flex flex-wrap gap-1.5">
-                {FOCUS_CATEGORIES.map((c) => (
-                  <button
-                    key={c.id}
-                    type="button"
-                    onClick={() => setFocusCat(c.id)}
-                    className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
-                      focusCat === c.id
-                        ? 'bg-[#1D1D1F] text-white dark:bg-white dark:text-[#1C1C1E]'
-                        : 'bg-black/[0.05] text-[#6E6E73] dark:bg-white/10 dark:text-[#AEAEB2]'
-                    }`}
-                  >
-                    {c.label}
-                  </button>
-                ))}
+              <div className="flex items-center justify-between text-[11px] text-[#86868B] tabular-nums">
+                <span>Progres azi: {formatDurationHm(dateWorkMinutes)} / {isPlanB ? '45 min' : '3 ore'}</span>
+                <span className="font-semibold text-[#FF9500]">{workPct}%</span>
               </div>
 
               <div className="flex items-center gap-1.5">
-                {[5, 15, 30, 45, 90].map((m) => (
+                {[30, 45, 60, 90, 180].map((m) => (
                   <button
                     key={m}
                     type="button"
                     onClick={() => {
-                      setFocusMin(m);
+                      setWorkMin(m);
                       setTimerRunning(false);
                       setTimerSecLeft(0);
                     }}
                     className={`flex-1 rounded-xl py-1.5 text-xs font-semibold tabular-nums transition ${
-                      focusMin === m
+                      workMin === m
                         ? 'bg-[#007AFF] text-white'
                         : 'bg-white/85 text-[#1D1D1F] dark:bg-[#1C1C1E] dark:text-[#E5E5EA]'
                     }`}
                   >
-                    {m}m
+                    {m === 180 ? '3h' : `${m}m`}
                   </button>
                 ))}
               </div>
 
               <input
                 type="text"
-                value={focusGoal}
-                onChange={(e) => setFocusGoal(e.target.value)}
-                placeholder="Ce termini în sesiunea asta? (opțional)"
+                value={workNote}
+                onChange={(e) => setWorkNote(e.target.value)}
+                placeholder="Notiță opțională..."
                 className="w-full rounded-2xl border border-black/[0.08] bg-white px-3.5 py-2 text-xs text-[#1D1D1F] outline-none focus:border-[#007AFF] dark:border-white/10 dark:bg-[#1C1C1E] dark:text-white"
               />
 
@@ -314,7 +319,7 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                     if (timerRunning) {
                       setTimerRunning(false);
                     } else {
-                      if (timerSecLeft <= 0) setTimerSecLeft(focusMin * 60);
+                      if (timerSecLeft <= 0) setTimerSecLeft(workMin * 60);
                       setTimerRunning(true);
                       playGentleChime('step');
                     }
@@ -324,16 +329,16 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                   {timerRunning ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
                   {timerRunning
                     ? `${Math.floor(timerSecLeft / 60)}:${String(timerSecLeft % 60).padStart(2, '0')}`
-                    : `Timer ${focusMin}m`}
+                    : `Timer ${workMin === 180 ? '3h' : `${workMin}m`}`}
                 </button>
 
                 <button
                   type="button"
-                  onClick={handleLogFocus}
+                  onClick={() => handleLogWork()}
                   className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#007AFF] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#0066D6] active:scale-[0.98]"
                 >
                   <Check className="h-3.5 w-3.5 stroke-[2.5]" />
-                  Loghează {focusMin} min ✓
+                  Adaugă {workMin === 180 ? '3 ore' : `${workMin} min`} ✓
                 </button>
               </div>
             </div>

@@ -141,7 +141,8 @@ export function computeDailyRings(state: CronicaState, dateISO: string): DailyRi
     mindRaw = (habitsDone / 3) * 100;
   } else {
     if (habits.airplane_morning) mindRaw += 18;
-    if (habits.deep_work || dayDeepWorkMin >= 25) mindRaw += 26;
+    if (habits.deep_work || dayDeepWorkMin >= 180) mindRaw += 26;
+    else if (dayDeepWorkMin > 0) mindRaw += Math.round((dayDeepWorkMin / 180) * 26);
     if (habits.reading_15min || dayReadingPages >= 5) mindRaw += 22;
     if (habits.phone_away_evening) mindRaw += 14;
     if (habits.evening_skincare) mindRaw += 10;
@@ -156,7 +157,7 @@ export function computeDailyRings(state: CronicaState, dateISO: string): DailyRi
   }
 
   const mindParts: string[] = [`${habitsDone}/${habitsTotal} obiceiuri`];
-  if (dayDeepWorkMin > 0) mindParts.push(`${dayDeepWorkMin}m focus`);
+  if (dayDeepWorkMin > 0) mindParts.push(`${(dayDeepWorkMin / 60).toFixed(1)}h/3h lucru`);
   if (dayReadingPages > 0) mindParts.push(`${dayReadingPages} pag`);
   if (log?.sleepHours) mindParts.push(`${log.sleepHours}h somn`);
 

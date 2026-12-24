@@ -137,7 +137,7 @@ export const LibraryModule: React.FC = () => {
     };
     return [
       { id: 'h', name: 'Sănătate & Minte', accent: '#248A3D', ...toLv(buckets.health) },
-      { id: 'b', name: 'Business & Foto', accent: '#FF9500', ...toLv(buckets.business) },
+      { id: 'b', name: 'Proiecte & Strategie', accent: '#FF9500', ...toLv(buckets.business) },
       { id: 's', name: 'Știință & Construcții', accent: '#007AFF', ...toLv(buckets.science) },
     ];
   }, [state.books, state.readingSessions, state.facultyCourses]);
