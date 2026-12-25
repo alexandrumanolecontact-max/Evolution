@@ -13,6 +13,7 @@ import {
   Palmtree,
   Rocket,
   RotateCcw,
+  Scale,
   Shield,
   Trash2,
 } from 'lucide-react';
@@ -32,6 +33,11 @@ import { DailyHeroCard } from './DailyHeroCard';
 import { StreakShieldCard } from './StreakShieldCard';
 import { ConstellationSkyCard } from './ConstellationSkyCard';
 import { MakeTimeFocusCard } from './MakeTimeFocusCard';
+import {
+  getLatestWeightForMonth,
+  getMonthWeighInContext,
+  MonthlyWeighInCard,
+} from './MonthlyWeighInCard';
 import { SmoothCollapse } from './SmoothCollapse';
 import { DailyPrepAndScheduleBlock } from './daily/DailyPrepAndScheduleBlock';
 import { DailyFitnessBlock } from './daily/DailyFitnessBlock';
@@ -70,6 +76,7 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
   const [showTestInfo, setShowTestInfo] = useState(false);
   const [confirmClearTest, setConfirmClearTest] = useState(false);
   const [showTelemetry, setShowTelemetry] = useState(false);
+  const [showMonthlyScale, setShowMonthlyScale] = useState(false);
   const [showPrepChecklist, setShowPrepChecklist] = useState(false);
   const [showRoutineOnVacation, setShowRoutineOnVacation] = useState(false);
   const [showVacationPlanner, setShowVacationPlanner] = useState(false);
@@ -151,6 +158,12 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
   const prepDoneCount = PREP_CHECKLIST_ITEMS.filter(
     (i) => state.profile.prepChecklist[i.id]
   ).length;
+
+  const weighInCtx = useMemo(() => getMonthWeighInContext(activeDate), [activeDate]);
+  const currentMonthWeighIn = useMemo(
+    () => getLatestWeightForMonth(state.measurements, weighInCtx.monthKey, false),
+    [state.measurements, weighInCtx.monthKey]
+  );
 
   const isVacation = Boolean(activeLog.vacationMode);
   const isFuture = isViewingFutureDate;
@@ -613,6 +626,18 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
             />
           </div>
 
+          {/* Automatic End-of-Month Weigh-In Prompt (last 3 days of every month!) */}
+          {weighInCtx.isEndOfMonthWindow && (
+            <div className="animate-card-rise stagger-4">
+              <MonthlyWeighInCard
+                activeDate={activeDate}
+                isFuture={isFuture}
+                variant="dashboard"
+                onOpenBodyTab={() => onOpenTab('progress', 'measurements')}
+              />
+            </div>
+          )}
+
           <div className="animate-card-rise stagger-4">
             <DailyPrepAndScheduleBlock
               resolvedDay={resolvedNutritionDay}
@@ -685,6 +710,48 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
             </div>
           </SmoothCollapse>
         </div>
+
+        {/* Always-accessible Monthly Scale Row (when not already promoted at top during end-of-month) */}
+        {!weighInCtx.isEndOfMonthWindow && (
+          <div>
+            <button
+              type="button"
+              onClick={() => setShowMonthlyScale((v) => !v)}
+              className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition hover:bg-black/[0.015] dark:hover:bg-white/[0.02]"
+            >
+              <div className="flex items-center gap-3">
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#2E856E]/15 text-[#2E856E] dark:bg-[#52D1AA]/18 dark:text-[#6EE8B8]">
+                  <Scale className="h-4 w-4" />
+                </span>
+                <div>
+                  <div className="text-sm font-semibold text-[#18221F] dark:text-white">
+                    Cântar lunar ({weighInCtx.monthName})
+                  </div>
+                  <div className="text-[11px] text-[#7D8984] tabular-nums dark:text-[#9CB8B1]">
+                    {currentMonthWeighIn
+                      ? `${currentMonthWeighIn.weightKg} kg notat · apasă pentru editare`
+                      : `Actual: ${city.stats.latestWeightKg} kg · apare automat la final de lună`}
+                  </div>
+                </div>
+              </div>
+              <ChevronDown
+                className={`h-4 w-4 text-[#7D8984] transition-transform duration-300 ${
+                  showMonthlyScale ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+            <SmoothCollapse open={showMonthlyScale}>
+              <div className="px-3 pb-3.5">
+                <MonthlyWeighInCard
+                  activeDate={activeDate}
+                  isFuture={isFuture}
+                  variant="dashboard"
+                  onOpenBodyTab={() => onOpenTab('progress', 'measurements')}
+                />
+              </div>
+            </SmoothCollapse>
+          </div>
+        )}
 
         <div>
           <button

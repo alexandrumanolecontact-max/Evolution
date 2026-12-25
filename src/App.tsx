@@ -546,14 +546,22 @@ const IosWorkspace: React.FC = () => {
                           🛡️ {streakStatus.availableRestPasses}/{streakStatus.maxRestPasses} Rest Pass
                         </div>
                       </div>
-                      <div className="rounded-2xl border border-white/12 bg-white/[0.08] px-2 py-2.5 backdrop-blur-md">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setProgressInitialTab('measurements');
+                          setProgressTabNonce((n) => n + 1);
+                        }}
+                        className="rounded-2xl border border-white/12 bg-white/[0.08] px-2 py-2.5 backdrop-blur-md transition hover:bg-white/[0.14] active:scale-95"
+                        title="Deschide Cântar lunar & Corp"
+                      >
                         <div className="inline-flex items-center gap-1 text-[14px] font-extrabold text-white">
                           <Scale className="h-3.5 w-3.5 text-[#6CE0A0]" /> {city.stats.latestWeightKg} kg
                         </div>
-                        <div className="mt-0.5 text-[10.5px] font-medium text-white/70">
+                        <div className="mt-0.5 text-[10.5px] font-medium text-white/75">
                           Țintă {state.profile.targetWeightKg} kg
                         </div>
-                      </div>
+                      </button>
                       <div className="rounded-2xl border border-white/12 bg-white/[0.08] px-2 py-2.5 backdrop-blur-md">
                         <div className="inline-flex items-center gap-1 text-[14px] font-extrabold text-white">
                           <Star className="h-3.5 w-3.5 text-[#7CD7F5]" />{' '}
@@ -578,6 +586,16 @@ const IosWorkspace: React.FC = () => {
                     className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#7269C4]/25 bg-[#7269C4]/10 px-3.5 py-2 text-xs font-semibold text-[#5249A2] transition hover:bg-[#7269C4]/18 active:scale-95 dark:border-[#A39CE8]/25 dark:bg-[#A39CE8]/15 dark:text-[#BDB7F4]"
                   >
                     <Sparkles className="h-3.5 w-3.5 text-[#7269C4] dark:text-[#A39CE8]" /> Cerul Tău
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setProgressInitialTab('measurements');
+                      setProgressTabNonce((n) => n + 1);
+                    }}
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#2E856E]/25 bg-[#2E856E]/10 px-3.5 py-2 text-xs font-semibold text-[#1D6B57] transition hover:bg-[#2E856E]/18 active:scale-95 dark:border-[#52D1AA]/25 dark:bg-[#52D1AA]/15 dark:text-[#86ECD0]"
+                  >
+                    <Scale className="h-3.5 w-3.5 text-[#2E856E] dark:text-[#52D1AA]" /> Cântar lunar
                   </button>
                   <button
                     type="button"

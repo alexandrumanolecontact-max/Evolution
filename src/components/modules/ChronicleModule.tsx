@@ -25,6 +25,7 @@ import { TimeCapsulesView } from '../chronicle/TimeCapsulesView';
 import { TavernaView } from '../chronicle/TavernaView';
 import { StatsDashboardView } from '../chronicle/StatsDashboardView';
 import { ConstellationSkyCard } from '../ios/ConstellationSkyCard';
+import { MonthlyWeighInCard } from '../ios/MonthlyWeighInCard';
 
 export type ChronicleTabId =
   | 'sky'
@@ -454,9 +455,11 @@ export const ChronicleModule: React.FC<{
         </div>
       )}
 
-      {/* 2. BI-WEEKLY BODY MEASUREMENTS & PROGRESS PHOTOS */}
+      {/* 2. MONTHLY WEIGH-IN SCALE + BI-WEEKLY BODY MEASUREMENTS & PROGRESS PHOTOS */}
       {tab === 'measurements' && (
         <div className="space-y-3.5">
+          <MonthlyWeighInCard activeDate={todayISO} variant="full" />
+
           <div className="grid grid-cols-3 gap-2">
             <div className="rounded-xl border border-[#E4DFD4] bg-[#EFECE4] p-2.5 text-center">
               <div className="text-[10px] font-bold uppercase text-[#606B66]">Greutate</div>
