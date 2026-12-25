@@ -1,9 +1,8 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import {
   Check,
   ChefHat,
   ChevronDown,
-  GraduationCap,
   ShoppingBasket,
 } from 'lucide-react';
 import { useCronica } from '../../../context/CronicaContext';
@@ -12,26 +11,22 @@ import {
   SHOPPING_CATEGORIES_ORDER,
   type ResolvedActiveNutritionDay2027,
 } from '../../../data/nutritionPlan2027';
-import { getDayOfWeekRo } from '../../../engine/cityEngine';
 import { SmoothCollapse } from '../SmoothCollapse';
 import type { AppTabId } from '../TodayDashboard';
 
 interface DailyPrepAndScheduleBlockProps {
-  activeDate: string;
   resolvedDay: ResolvedActiveNutritionDay2027;
   isFuture?: boolean;
   onOpenTab: (tab: AppTabId, subTab?: string) => void;
 }
 
 export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps> = ({
-  activeDate,
   resolvedDay,
   isFuture = false,
   onOpenTab,
 }) => {
   const {
     state,
-    incrementFacultySession,
     toggleTripShoppingItem,
     toggleCookedTrip,
     toggleCookedStep,
@@ -39,7 +34,6 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
 
   const [expanded, setExpanded] = useState(false);
   const [innerTab, setInnerTab] = useState<'shop' | 'cook'>('shop');
-  const [facultyTickedToday, setFacultyTickedToday] = useState<Record<string, boolean>>({});
 
   const batchPrefs = state.profile.nutritionBatchPrefs;
   const multiplier: 1 | 2 = batchPrefs?.servingsMultiplier === 2 ? 2 : 1;
@@ -57,12 +51,6 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
   const cookedStepIds = batchPrefs?.cookedStepsByTrip?.[tripKey] || [];
   const isLotCooked = Boolean(batchPrefs?.cookedTrips?.[tripKey]);
 
-  const todayDow = useMemo(() => getDayOfWeekRo(activeDate), [activeDate]);
-  const todayCourses = useMemo(
-    () => state.facultyCourses.filter((c) => c.dayOfWeek === todayDow),
-    [state.facultyCourses, todayDow]
-  );
-
   const isShoppingOrCookDay = resolvedDay.isShoppingCookDay;
   const allShopDone = totalShop > 0 && checkedShop >= totalShop;
   const allPrepDone = isShoppingOrCookDay && allShopDone && isLotCooked;
@@ -75,7 +63,7 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
     <section className="space-y-2">
       <div className="flex items-center justify-between px-1">
         <h2 className="text-xs font-bold uppercase tracking-wider text-[#7D8984]">
-          Programul zilei
+          Cumpărături & gătit
         </h2>
         <span className="rounded-full bg-[#E09132]/12 px-2 py-0.5 text-[10.5px] font-bold text-[#B06C19] dark:bg-[#F2B05C]/16 dark:text-[#F2B05C]">
           {resolvedDay.weekPlan.code} · {isShoppingOrCookDay ? 'Cumpărături & gătit' : batch.daysRangeLabel}
@@ -317,50 +305,6 @@ export const DailyPrepAndScheduleBlock: React.FC<DailyPrepAndScheduleBlockProps>
             </div>
           </SmoothCollapse>
         </div>
-
-        {/* Row 2+: Today's Faculty Courses */}
-        {todayCourses.map((course) => {
-          const ticked = Boolean(facultyTickedToday[course.id]);
-          return (
-            <div key={course.id} className="flex items-center justify-between gap-3 px-4 py-3">
-              <div className="flex min-w-0 items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#7269C4] to-[#9D95E8] text-white shadow-[0_6px_14px_rgba(114,105,196,0.26)]">
-                  <GraduationCap className="h-5 w-5" />
-                </span>
-                <div className="min-w-0">
-                  <div className="truncate text-[14px] font-bold text-[#18221F] dark:text-white">
-                    {course.name}
-                  </div>
-                  <div className="text-xs text-[#7D8984] tabular-nums">
-                    {course.timeSlot} · {course.type} · {course.completedSessions} prezențe
-                  </div>
-                </div>
-              </div>
-
-              {isFuture ? (
-                <span className="shrink-0 rounded-full bg-[#7269C4]/10 px-3 py-1 text-[11px] font-bold text-[#5B52A8] dark:bg-[#9E96EB]/16 dark:text-[#B8B2F2]">
-                  Programat
-                </span>
-              ) : (
-                <button
-                  type="button"
-                  disabled={ticked}
-                  onClick={() => {
-                    incrementFacultySession(course.id);
-                    setFacultyTickedToday((prev) => ({ ...prev, [course.id]: true }));
-                  }}
-                  className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition active:scale-95 ${
-                    ticked
-                      ? 'animate-check-pop bg-[#38A169]/15 text-[#227248] dark:text-[#61CF93]'
-                      : 'bg-[#7269C4]/12 text-[#5B52A8] hover:bg-[#7269C4]/20 dark:bg-[#9E96EB]/20 dark:text-[#9E96EB]'
-                  }`}
-                >
-                  {ticked ? 'Prezent ✓' : '+ Prezent'}
-                </button>
-              )}
-            </div>
-          );
-        })}
       </div>
     </section>
   );

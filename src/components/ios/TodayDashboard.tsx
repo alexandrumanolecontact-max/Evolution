@@ -615,7 +615,6 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
 
           <div className="animate-card-rise stagger-4">
             <DailyPrepAndScheduleBlock
-              activeDate={activeDate}
               resolvedDay={resolvedNutritionDay}
               isFuture={isFuture}
               onOpenTab={onOpenTab}
