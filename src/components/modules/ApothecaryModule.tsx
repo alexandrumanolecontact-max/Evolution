@@ -7,6 +7,7 @@ import {
   Clock,
   Copy,
   Droplets,
+  Edit3,
   Eye,
   EyeOff,
   Leaf,
@@ -46,6 +47,7 @@ import {
 } from '../../engine/nutritionEngine';
 import { copyTextToClipboard } from '../../lib/nutritionStorage';
 import { playGentleChime } from '../../lib/chime';
+import type { LoggedMealNutrition } from '../../types/cronica';
 import { NutritionPharmacyTab } from '../nutrition/NutritionPharmacyTab';
 import { CustomMealForm, type CustomMealTargetKey } from '../nutrition/CustomMealForm';
 import { SmoothCollapse } from '../ios/SmoothCollapse';
@@ -123,6 +125,27 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [showCustomForm, setShowCustomForm] = useState(false);
   const [customTarget, setCustomTarget] = useState<CustomMealTargetKey>('extra');
+  const [editingCustomEntry, setEditingCustomEntry] = useState<{
+    entryKey: string;
+    meal: LoggedMealNutrition;
+  } | null>(null);
+
+  const recentCustomPresets = useMemo(() => {
+    const seen = new Set<string>();
+    const list: LoggedMealNutrition[] = [];
+    const logs = Object.values(state.dailyLogs).sort((a, b) => b.date.localeCompare(a.date));
+    for (const l of logs) {
+      for (const m of Object.values(l.mealsNutritionLog || {})) {
+        if (!m.isCustom) continue;
+        const key = `${m.title.trim().toLowerCase()}|${m.kcal}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        list.push(m);
+        if (list.length >= 5) return list;
+      }
+    }
+    return list;
+  }, [state.dailyLogs]);
 
   // Shopping tab local toggles
   const [hideCheckedShop, setHideCheckedShop] = useState(false);
@@ -828,14 +851,30 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
                     {item.fibre > 0 ? ` · Fibre ${item.fibre}g` : ''}
                   </div>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => removeCustomMeal(entryKey, activeDate)}
-                  aria-label={`Șterge ${item.title}`}
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#848F8A] transition hover:bg-[#FAECE9] hover:text-[#B55C4B]"
-                >
-                  <Trash2 className="h-3.5 w-3.5" />
-                </button>
+                <div className="flex shrink-0 items-center gap-1">
+                  {!isViewingFutureDate && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCustomTarget('extra');
+                        setEditingCustomEntry({ entryKey, meal: item });
+                        setShowCustomForm(true);
+                      }}
+                      aria-label={`Editează ${item.title}`}
+                      className="flex h-7 w-7 items-center justify-center rounded-full text-[#848F8A] transition hover:bg-black/[0.06] hover:text-[#1E2623] dark:hover:bg-white/10 dark:hover:text-white"
+                    >
+                      <Edit3 className="h-3.5 w-3.5" />
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => removeCustomMeal(entryKey, activeDate)}
+                    aria-label={`Șterge ${item.title}`}
+                    className="flex h-7 w-7 items-center justify-center rounded-full text-[#848F8A] transition hover:bg-[#FAECE9] hover:text-[#B55C4B]"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </div>
               </div>
             ))}
 
@@ -845,11 +884,17 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
                 {showCustomForm ? (
                   <CustomMealForm
                     initialTargetKey={customTarget}
+                    initialMeal={editingCustomEntry}
+                    recentPresets={recentCustomPresets}
                     onSave={(entry) => {
                       logCustomMeal(entry, activeDate);
                       setShowCustomForm(false);
+                      setEditingCustomEntry(null);
                     }}
-                    onCancel={() => setShowCustomForm(false)}
+                    onCancel={() => {
+                      setShowCustomForm(false);
+                      setEditingCustomEntry(null);
+                    }}
                   />
                 ) : (
                   <button

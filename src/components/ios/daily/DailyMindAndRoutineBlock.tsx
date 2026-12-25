@@ -8,10 +8,12 @@ import {
   Pause,
   Play,
   Timer,
+  Trash2,
 } from 'lucide-react';
 import { useCronica } from '../../../context/CronicaContext';
 import { DAILY_HABITS } from '../../../data/biblia2027';
 import { playGentleChime } from '../../../lib/chime';
+import { usePersistentFocusTimer } from '../../../lib/usePersistentFocusTimer';
 import type { DailyLog, HabitId } from '../../../types/cronica';
 import { SmoothCollapse } from '../SmoothCollapse';
 
@@ -61,7 +63,9 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
     state,
     toggleHabit,
     addDeepWorkSession,
+    deleteDeepWorkSession,
     logReadingSession,
+    deleteReadingSession,
     updateDailyLog,
   } = useCronica();
 
@@ -69,30 +73,20 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
 
   const [workMin, setWorkMin] = useState<number>(60);
   const [workNote, setWorkNote] = useState('');
-  const [timerRunning, setTimerRunning] = useState(false);
-  const [timerSecLeft, setTimerSecLeft] = useState(0);
+  // Persistent wall-clock timer (survives tab switches and stays synced with Make Time!)
+  const sharedTimer = usePersistentFocusTimer();
+  const workTimerActive = sharedTimer.isActive && sharedTimer.mode === 'work';
+  const timerRunning = workTimerActive && sharedTimer.running;
+  const timerSecLeft = workTimerActive ? sharedTimer.secondsLeft : 0;
 
-  useEffect(() => {
-    if (!timerRunning || timerSecLeft <= 0) return;
-    const id = window.setInterval(() => {
-      setTimerSecLeft((s) => {
-        if (s <= 1) {
-          setTimerRunning(false);
-          playGentleChime('complete');
-          return 0;
-        }
-        return s - 1;
-      });
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, [timerRunning, timerSecLeft]);
+  const dateWorkSessions = useMemo(
+    () => state.deepWorkSessions.filter((s) => s.date === activeDate),
+    [state.deepWorkSessions, activeDate]
+  );
 
   const dateWorkMinutes = useMemo(
-    () =>
-      state.deepWorkSessions
-        .filter((s) => s.date === activeDate)
-        .reduce((sum, s) => sum + s.durationMin, 0),
-    [state.deepWorkSessions, activeDate]
+    () => dateWorkSessions.reduce((sum, s) => sum + s.durationMin, 0),
+    [dateWorkSessions]
   );
 
   const activeBooks = useMemo(
@@ -118,12 +112,14 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
     ? Math.min(100, Math.round((currentBook.currentPage / Math.max(1, currentBook.totalPages)) * 100))
     : 0;
 
-  const datePagesRead = useMemo(
-    () =>
-      state.readingSessions
-        .filter((r) => r.date === activeDate)
-        .reduce((sum, r) => sum + r.pagesRead, 0),
+  const dateReadingSessions = useMemo(
+    () => state.readingSessions.filter((r) => r.date === activeDate),
     [state.readingSessions, activeDate]
+  );
+
+  const datePagesRead = useMemo(
+    () => dateReadingSessions.reduce((sum, r) => sum + r.pagesRead, 0),
+    [dateReadingSessions]
   );
 
   const targetWake = state.profile.targetWakeTime || '06:30';
@@ -158,8 +154,8 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
   const handleLogWork = (overrideMin?: number) => {
     const minutesToSave =
       overrideMin ??
-      (timerSecLeft > 0
-        ? Math.max(5, Math.round((workMin * 60 - timerSecLeft) / 60) || workMin)
+      (workTimerActive && sharedTimer.elapsedSec >= 300
+        ? Math.max(5, Math.round(sharedTimer.elapsedSec / 60))
         : workMin);
     addDeepWorkSession({
       date: activeDate,
@@ -168,8 +164,7 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
       goal: workNote.trim() || 'Sesiune de lucru',
       completed: true,
     });
-    setTimerRunning(false);
-    setTimerSecLeft(0);
+    if (workTimerActive) sharedTimer.reset();
     setWorkNote('');
     playGentleChime('complete');
     setOpenRow(null);
@@ -308,8 +303,7 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                     type="button"
                     onClick={() => {
                       setWorkMin(m);
-                      setTimerRunning(false);
-                      setTimerSecLeft(0);
+                      if (workTimerActive) sharedTimer.reset();
                     }}
                     className={`flex-1 rounded-xl py-1.5 text-xs font-bold tabular-nums transition ${
                       workMin === m
@@ -334,18 +328,16 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                 <button
                   type="button"
                   onClick={() => {
-                    if (timerRunning) {
-                      setTimerRunning(false);
+                    if (!workTimerActive || timerSecLeft <= 0) {
+                      sharedTimer.start(workMin, 'work', workNote.trim() || `Lucru ${workMin}m`);
                     } else {
-                      if (timerSecLeft <= 0) setTimerSecLeft(workMin * 60);
-                      setTimerRunning(true);
-                      playGentleChime('step');
+                      sharedTimer.togglePause();
                     }
                   }}
                   className="inline-flex items-center gap-1.5 rounded-full bg-black/[0.06] px-3.5 py-2 text-xs font-bold text-[#18221F] transition active:scale-95 dark:bg-white/10 dark:text-white"
                 >
                   {timerRunning ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-                  {timerRunning
+                  {workTimerActive && timerSecLeft > 0
                     ? `${Math.floor(timerSecLeft / 60)}:${String(timerSecLeft % 60).padStart(2, '0')}`
                     : `Timer ${workMin === 180 ? '3h' : `${workMin}m`}`}
                 </button>
@@ -356,9 +348,40 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                   className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#2E856E] to-[#38A169] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:brightness-105 active:scale-[0.98]"
                 >
                   <Check className="h-3.5 w-3.5 stroke-[2.5]" />
-                  Adaugă {workMin === 180 ? '3 ore' : `${workMin} min`} ✓
+                  Adaugă {workMin === 180 ? '3 ore' : `${workMin} min`}
                 </button>
               </div>
+
+              {/* 1-Tap Undo List for Work Sessions Logged Today */}
+              {dateWorkSessions.length > 0 && (
+                <div className="space-y-1 border-t border-black/[0.05] pt-2.5 dark:border-white/10">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#7D8984]">
+                    Înregistrate azi (apasă coșul pentru Undo)
+                  </div>
+                  <div className="space-y-1">
+                    {dateWorkSessions.map((s) => (
+                      <div
+                        key={s.id}
+                        className="flex items-center justify-between gap-2 rounded-xl bg-[#FAF7F0]/80 px-2.5 py-1.5 text-[11px] dark:bg-[#12222B]/85"
+                      >
+                        <span className="min-w-0 truncate text-[#18221F] dark:text-[#E6EFEA]">
+                          <strong className="tabular-nums">{formatDurationHm(s.durationMin)}</strong>
+                          {s.goal ? ` · ${s.goal}` : ''}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => deleteDeepWorkSession(s.id)}
+                          aria-label={`Șterge sesiunea de ${s.durationMin} min`}
+                          title="Șterge sesiunea"
+                          className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[#7D8984] transition hover:bg-[#FAECE9] hover:text-[#D4524C] dark:hover:bg-[#D4524C]/20 dark:hover:text-[#FF9E86]"
+                        >
+                          <Trash2 className="h-3 w-3" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </SmoothCollapse>
         </div>
@@ -491,6 +514,36 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                     Salvează
                   </button>
                 </div>
+
+                {/* 1-Tap Undo List for Reading Sessions Logged Today */}
+                {dateReadingSessions.length > 0 && (
+                  <div className="space-y-1 border-t border-black/[0.05] pt-2.5 dark:border-white/10">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#7D8984]">
+                      Citit azi (apasă coșul pentru Undo)
+                    </div>
+                    <div className="space-y-1">
+                      {dateReadingSessions.map((r) => (
+                        <div
+                          key={r.id}
+                          className="flex items-center justify-between gap-2 rounded-xl bg-[#FAF7F0]/80 px-2.5 py-1.5 text-[11px] dark:bg-[#12222B]/85"
+                        >
+                          <span className="min-w-0 truncate text-[#18221F] dark:text-[#E6EFEA]">
+                            <strong className="tabular-nums">+{r.pagesRead} pag</strong> · {r.bookTitle}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => deleteReadingSession(r.id)}
+                            aria-label={`Șterge ${r.pagesRead} pagini`}
+                            title="Șterge sesiunea"
+                            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[#7D8984] transition hover:bg-[#FAECE9] hover:text-[#D4524C] dark:hover:bg-[#D4524C]/20 dark:hover:text-[#FF9E86]"
+                          >
+                            <Trash2 className="h-3 w-3" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             )}
           </SmoothCollapse>
@@ -611,7 +664,7 @@ export const DailyMindAndRoutineBlock: React.FC<DailyMindAndRoutineBlockProps> =
                 className="flex w-full items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#7269C4] to-[#5B52A8] py-2.5 text-xs font-bold text-white shadow-sm transition hover:brightness-105 active:scale-[0.98]"
               >
                 <Check className="h-3.5 w-3.5 stroke-[2.5]" />
-                Salvează somnul ({previewSleepHours}h) ✓
+                Salvează somnul ({previewSleepHours}h)
               </button>
             </div>
           </SmoothCollapse>

@@ -623,11 +623,12 @@
 .dark .ios-module-scope .bg-white,
 .dark .ios-module-scope .bg-\[\#FFFFFF\],
 .dark .ios-module-scope .bg-\[\#ffffff\],
+.dark .ios-module-scope .bg-white,
 .dark .ios-module-scope .bg-\[\#FCFBF8\],
 .dark .ios-module-scope .bg-\[\#FAF6EC\],
 .dark .ios-module-scope .bg-\[\#FBF6EA\],
 .dark .ios-module-scope .bg-\[\#FDFBF7\] {
-  background-color: rgba(19, 34, 41, 0.86);
+  background-color: rgba(19, 34, 41, 0.88);
 }
 .dark .ios-module-scope .bg-\[\#F8F8FA\],
 .dark .ios-module-scope .bg-\[\#F5F5F7\],
@@ -635,15 +636,36 @@
 .dark .ios-module-scope .bg-\[\#F2F2F7\],
 .dark .ios-module-scope .bg-\[\#EFECE4\],
 .dark .ios-module-scope .bg-\[\#EFE7D6\],
+.dark .ios-module-scope .bg-\[\#EFE6D4\],
+.dark .ios-module-scope .bg-\[\#EFE3CA\],
+.dark .ios-module-scope .bg-\[\#F5EDDC\],
 .dark .ios-module-scope .bg-\[\#F5EFE2\],
 .dark .ios-module-scope .bg-\[\#F5EFE0\],
 .dark .ios-module-scope .bg-\[\#F2ECE0\],
 .dark .ios-module-scope .bg-\[\#F7EDD8\],
 .dark .ios-module-scope .bg-\[\#F7E8C9\],
-.dark .ios-module-scope [class*="bg-white/"],
+.dark .ios-module-scope .bg-\[\#FAF5E9\],
+.dark .ios-module-scope .bg-\[\#FAF4E4\],
+.dark .ios-module-scope .bg-\[\#FAF3E2\],
+.dark .ios-module-scope .bg-\[\#FAF0D7\],
+.dark .ios-module-scope .bg-\[\#FEF7E6\],
+.dark .ios-module-scope .bg-\[\#FBF4E3\],
+.dark .ios-module-scope .bg-\[\#F3E8CE\],
+.dark .ios-module-scope .bg-\[\#EAE0C8\],
+.dark .ios-module-scope .bg-white\/70,
+.dark .ios-module-scope .bg-white\/75,
+.dark .ios-module-scope .bg-white\/80,
+.dark .ios-module-scope .bg-white\/85,
+.dark .ios-module-scope .bg-white\/90,
+.dark .ios-module-scope .bg-white\/95,
 .dark .ios-module-scope [class*="bg-[#FFFFFF]/"],
 .dark .ios-module-scope [class*="bg-[#FCFBF8]/"] {
-  background-color: rgba(26, 45, 54, 0.9);
+  background-color: rgba(25, 44, 53, 0.92);
+}
+.dark .ios-module-scope [class*="from-[#FAF1E4]"],
+.dark .ios-module-scope [class*="from-[#FBF4E3]"],
+.dark .ios-module-scope [class*="from-[#EFE3CC]"] {
+  background-image: linear-gradient(135deg, rgba(44, 34, 24, 0.94), rgba(22, 36, 46, 0.94)) !important;
 }
 .dark .ios-module-scope .bg-\[\#E5E5EA\],
 .dark .ios-module-scope .bg-\[\#E4DFD4\],
@@ -655,30 +677,48 @@
 .dark .ios-module-scope .border-\[\#E4DFD4\],
 .dark .ios-module-scope .border-\[\#E2D6C0\],
 .dark .ios-module-scope .border-\[\#D3CEC2\],
+.dark .ios-module-scope .border-\[\#D4B883\],
+.dark .ios-module-scope .border-\[\#D4C3A3\],
+.dark .ios-module-scope .border-\[\#DFD2B8\],
+.dark .ios-module-scope .border-\[\#E5D8C0\],
 .dark .ios-module-scope .border-\[\#D1D1D6\],
 .dark .ios-module-scope .border-\[\#EBEBF0\],
 .dark .ios-module-scope .border-\[\#D8CAB0\],
+.dark .ios-module-scope .border-\[\#E6C7B3\],
+.dark .ios-module-scope .border-\[\#C6DAC9\],
 .dark .ios-module-scope .border-\[\#C7C7CC\] {
-  border-color: rgba(140, 224, 200, 0.16);
+  border-color: rgba(140, 224, 200, 0.18);
 }
 .dark .ios-module-scope .text-\[\#1C1C1E\],
 .dark .ios-module-scope .text-\[\#1E2623\],
-.dark .ios-module-scope .text-\[\#2C241E\] {
+.dark .ios-module-scope .text-\[\#2C241E\],
+.dark .ios-module-scope .text-\[\#332920\],
+.dark .ios-module-scope .text-\[\#3A2B18\],
+.dark .ios-module-scope .text-\[\#4C3A21\] {
   color: #f2f7f5;
 }
 .dark .ios-module-scope .text-\[\#3A3A3C\],
 .dark .ios-module-scope .text-\[\#3B4540\],
 .dark .ios-module-scope .text-\[\#48484A\],
-.dark .ios-module-scope .text-\[\#4E4136\] {
-  color: #d2e2dd;
+.dark .ios-module-scope .text-\[\#4E4136\],
+.dark .ios-module-scope .text-\[\#4C4035\],
+.dark .ios-module-scope .text-\[\#4E3B22\],
+.dark .ios-module-scope .text-\[\#5A3724\],
+.dark .ios-module-scope .text-\[\#5C4A36\],
+.dark .ios-module-scope .text-\[\#5E4B32\] {
+  color: #d4e4df;
 }
 .dark .ios-module-scope .text-\[\#606B66\],
 .dark .ios-module-scope .text-\[\#6E6E73\],
 .dark .ios-module-scope .text-\[\#848F8A\],
 .dark .ios-module-scope .text-\[\#8E8E93\],
 .dark .ios-module-scope .text-\[\#5C4E42\],
-.dark .ios-module-scope .text-\[\#6B5B4D\] {
-  color: #9cb6b0;
+.dark .ios-module-scope .text-\[\#6B5B4D\],
+.dark .ios-module-scope .text-\[\#6E563B\],
+.dark .ios-module-scope .text-\[\#756555\],
+.dark .ios-module-scope .text-\[\#4E6354\],
+.dark .ios-module-scope .text-\[\#5B7061\] {
+  color: #9eb9b2;
 }
 .dark .ios-module-scope input:not([type='checkbox']):not([type='radio']),
 .dark .ios-module-scope select,
@@ -690,12 +730,19 @@
 .dark .ios-module-scope .bg-\[\#EBF5EE\],
 .dark .ios-module-scope .bg-\[\#EAF7EE\],
 .dark .ios-module-scope .bg-\[\#EBF4EE\],
+.dark .ios-module-scope .bg-\[\#E8F1E6\],
+.dark .ios-module-scope .bg-\[\#E6F0E7\],
+.dark .ios-module-scope .bg-\[\#EAF2EB\],
+.dark .ios-module-scope .bg-\[\#D7E9DA\],
+.dark .ios-module-scope .bg-\[\#DCEFDF\],
 .dark .ios-module-scope .bg-\[\#D7EBDC\] {
   background-color: rgba(97, 207, 147, 0.16);
 }
 .dark .ios-module-scope .bg-\[\#EDF5FF\],
 .dark .ios-module-scope .bg-\[\#EBF3FF\],
 .dark .ios-module-scope .bg-\[\#EAF2EF\],
+.dark .ios-module-scope .bg-\[\#E3ECF0\],
+.dark .ios-module-scope .bg-\[\#DCE6EE\],
 .dark .ios-module-scope .bg-\[\#E0EEF4\],
 .dark .ios-module-scope .bg-\[\#E6F1F5\],
 .dark .ios-module-scope .bg-\[\#D5E8F0\],
@@ -704,48 +751,75 @@
 }
 .dark .ios-module-scope .bg-\[\#FFF4E5\],
 .dark .ios-module-scope .bg-\[\#FAF1E4\],
+.dark .ios-module-scope .bg-\[\#F4E7CC\],
 .dark .ios-module-scope .bg-\[\#FFF6E8\] {
   background-color: rgba(242, 176, 92, 0.17);
 }
 .dark .ios-module-scope .bg-\[\#FFECEF\],
 .dark .ios-module-scope .bg-\[\#FAECE9\],
+.dark .ios-module-scope .bg-\[\#F1E0D8\],
 .dark .ios-module-scope .bg-\[\#FEECEF\] {
   background-color: rgba(240, 141, 118, 0.18);
 }
 .dark .ios-module-scope .bg-\[\#F2EEFF\],
 .dark .ios-module-scope .bg-\[\#EFEEF7\],
+.dark .ios-module-scope .bg-\[\#EFE1F4\],
 .dark .ios-module-scope .bg-\[\#ECE5F4\] {
   background-color: rgba(158, 150, 235, 0.19);
 }
 .dark .ios-module-scope .text-\[\#1E7E34\],
 .dark .ios-module-scope .text-\[\#248A3D\],
-.dark .ios-module-scope .text-\[\#2D6A4E\] {
-  color: #61cf93;
+.dark .ios-module-scope .text-\[\#2D6A4E\],
+.dark .ios-module-scope .text-\[\#1F3D29\],
+.dark .ios-module-scope .text-\[\#1B4229\],
+.dark .ios-module-scope .text-\[\#1D472B\],
+.dark .ios-module-scope .text-\[\#1E472D\],
+.dark .ios-module-scope .text-\[\#1F4A2F\],
+.dark .ios-module-scope .text-\[\#224A30\],
+.dark .ios-module-scope .text-\[\#234730\],
+.dark .ios-module-scope .text-\[\#264631\],
+.dark .ios-module-scope .text-\[\#29573B\],
+.dark .ios-module-scope .text-\[\#2E583D\] {
+  color: #79e5a8;
 }
 .dark .ios-module-scope .text-\[\#0066CC\],
 .dark .ios-module-scope .text-\[\#007AFF\],
 .dark .ios-module-scope .text-\[\#3B7A69\],
+.dark .ios-module-scope .text-\[\#335266\],
+.dark .ios-module-scope .text-\[\#355269\],
+.dark .ios-module-scope .text-\[\#1D4254\],
 .dark .ios-module-scope .text-\[\#2E856E\] {
-  color: #52bfa0;
+  color: #66d4b5;
 }
 .dark .ios-module-scope .text-\[\#C93400\],
 .dark .ios-module-scope .text-\[\#D70015\],
 .dark .ios-module-scope .text-\[\#D70040\],
 .dark .ios-module-scope .text-\[\#C96E5B\],
 .dark .ios-module-scope .text-\[\#E06D53\],
+.dark .ios-module-scope .text-\[\#B55C4B\],
+.dark .ios-module-scope .text-\[\#B84B44\],
+.dark .ios-module-scope .text-\[\#7A3F2B\],
 .dark .ios-module-scope .text-\[\#C2524B\] {
-  color: #f08d76;
+  color: #f49b85;
 }
 .dark .ios-module-scope .text-\[\#B25000\],
 .dark .ios-module-scope .text-\[\#C86D00\],
 .dark .ios-module-scope .text-\[\#8D5C21\],
 .dark .ios-module-scope .text-\[\#7C5318\],
+.dark .ios-module-scope .text-\[\#7A5B2C\],
+.dark .ios-module-scope .text-\[\#82591C\],
+.dark .ios-module-scope .text-\[\#8A5F24\],
+.dark .ios-module-scope .text-\[\#8A5434\],
+.dark .ios-module-scope .text-\[\#9A6A2C\],
+.dark .ios-module-scope .text-\[\#9A681D\],
+.dark .ios-module-scope .text-\[\#6B4712\],
 .dark .ios-module-scope .text-\[\#6E4D1B\] {
-  color: #f2b05c;
+  color: #f7bd6d;
 }
 .dark .ios-module-scope .text-\[\#4B49C8\],
 .dark .ios-module-scope .text-\[\#5856D6\],
 .dark .ios-module-scope .text-\[\#6F6AA6\],
+.dark .ios-module-scope .text-\[\#5E4170\],
 .dark .ios-module-scope .text-\[\#7269C4\] {
   color: #a9a2ee;
 }

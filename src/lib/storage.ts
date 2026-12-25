@@ -133,16 +133,7 @@ export function createInitialCronicaState(): CronicaState {
     ],
     deepWorkSessions: [],
     outreachContacts: [],
-    financialEntries: [
-      {
-        id: 'fin-init-photo',
-        date: today,
-        type: 'venit_foto',
-        amountRon: 1000,
-        description: 'Primele încasări fotografie (baza de plecare)',
-        updatedAt: nowIso,
-      },
-    ],
+    financialEntries: [],
     measurements: [
       {
         id: 'meas-baseline',

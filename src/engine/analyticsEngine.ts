@@ -725,10 +725,10 @@ export function computePeriodAnalytics(
     },
     {
       key: 'GLD',
-      label: 'Carieră',
-      fullName: 'Deep Work, Foto & QA',
+      label: 'Focus',
+      fullName: 'Lucru focusat & Proiecte (3h/zi)',
       score: gldScore,
-      detail: `${city.stats.totalDeepWorkHours}h focus · ${city.stats.totalIncomeRon.toLocaleString('ro-RO')} RON`,
+      detail: `${city.stats.totalDeepWorkHours}h lucru focusat · ${state.deepWorkSessions.length} sesiuni`,
       color: '#C78A42',
     },
     {

@@ -170,22 +170,27 @@ export const TennisKneeView: React.FC<TennisKneeViewProps> = ({ onOpenVisualGuid
           </div>
           <div className="rounded-xl bg-white/8 px-2 py-1.5">
             <div className="text-[9px] uppercase text-[#CBBBA4]">Stabil (ult. 3)</div>
-            <div className="mt-0.5 flex items-center justify-center gap-1">
-              {[0, 1, 2].map((i) => {
-                const entry = tk.recentStabilityLog.slice(-3)[i];
-                return (
-                  <span
-                    key={i}
-                    className={`h-2.5 w-2.5 rounded-full ${
-                      !entry
-                        ? 'bg-white/20'
-                        : entry.stable
-                          ? 'bg-[#7AD198]'
-                          : 'bg-[#E07A5F]'
-                    }`}
-                  />
-                );
-              })}
+            <div className="mt-1 flex items-center justify-center gap-1.5">
+              <div className="flex items-center gap-1">
+                {[0, 1, 2].map((i) => {
+                  const entry = tk.recentStabilityLog.slice(-3)[i];
+                  return (
+                    <span
+                      key={i}
+                      className={`h-2.5 w-2.5 rounded-full border ${
+                        !entry
+                          ? 'border-white/35 bg-white/15'
+                          : entry.stable
+                            ? 'border-[#7AD198] bg-[#7AD198]'
+                            : 'border-[#E07A5F] bg-[#E07A5F]'
+                      }`}
+                    />
+                  );
+                })}
+              </div>
+              <span className="font-display text-xs font-bold text-white/90">
+                {Math.min(3, stabilityStreak)}/3
+              </span>
             </div>
           </div>
         </div>

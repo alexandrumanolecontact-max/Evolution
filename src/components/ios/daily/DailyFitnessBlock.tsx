@@ -56,7 +56,18 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
   const [kneeChecked, setKneeChecked] = useState<Record<string, boolean>>({});
   const [workoutExChecked, setWorkoutExChecked] = useState<Record<string, boolean>>({});
   const [weightOverrides, setWeightOverrides] = useState<Record<string, number>>({});
+  const [repsOverrides, setRepsOverrides] = useState<Record<string, number>>({});
+  const [swappedSessionNum, setSwappedSessionNum] = useState<number | null>(null);
+  const [showSwapPicker, setShowSwapPicker] = useState(false);
   const [kneePainFree, setKneePainFree] = useState(true);
+
+  // Reset local day-specific exercise checkmarks whenever user switches dates on the week strip!
+  useEffect(() => {
+    setBackChecked({});
+    setKneeChecked({});
+    setSwappedSessionNum(null);
+    setShowSwapPicker(false);
+  }, [activeDate]);
   const [activeGuide, setActiveGuide] = useState<{
     guide: ExerciseVisualGuide;
     title?: string;
@@ -119,8 +130,17 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
 
   const displayedSessionNumber = futureProjection
     ? futureProjection.sessionNumber
-    : programState.currentSessionNumber;
+    : swappedSessionNum ?? programState.currentSessionNumber;
   const isProjectedFutureRest = Boolean(futureProjection?.isProjectedRestDay);
+
+  // Sessions in the current 5-session weekly cycle so user can freely swap session order!
+  const cycleSessionOptions = useMemo(() => {
+    const baseNum = programState.currentSessionNumber;
+    const cycleStart = Math.floor((baseNum - 1) / 5) * 5 + 1;
+    return Array.from({ length: 5 }, (_, i) => cycleStart + i)
+      .filter((n) => n >= 1 && n <= 260)
+      .map((n) => getSessionPlan2027(n));
+  }, [programState.currentSessionNumber]);
 
   const currentPhase = useMemo(
     () => getPhaseForSession(displayedSessionNumber).phase,
@@ -166,6 +186,7 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
     setFitronicLevel(sessionPlan.defaultTreadmillLevel || 6);
     setFitronicKm(sessionPlan.defaultTreadmillKm || 2.5);
     setWeightOverrides({});
+    setRepsOverrides({});
     setWorkoutExChecked({});
   }, [sessionPlan.sessionNumber, sessionPlan.defaultTreadmillLevel, sessionPlan.defaultTreadmillKm]);
 
@@ -219,16 +240,21 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
         weightOverrides[p.spec.id] !== undefined
           ? weightOverrides[p.spec.id]
           : p.suggestedPlatesKg;
+      const actualReps =
+        repsOverrides[p.spec.id] !== undefined
+          ? repsOverrides[p.spec.id]
+          : p.spec.repsMin;
+      const reachedTopReps = actualReps >= p.spec.repsMax;
       return {
         exerciseId: p.spec.id,
         name: p.spec.name,
         targetSets: p.prescribedSets,
         targetReps: p.spec.repsLabel,
-        readyToProgress: true,
+        readyToProgress: reachedTopReps,
         sets: Array.from({ length: p.prescribedSets }, (_, i) => ({
           setNumber: i + 1,
           weightKg: platesKg,
-          reps: p.spec.repsMax,
+          reps: actualReps,
           done: true,
         })),
       };
@@ -267,6 +293,26 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
     });
 
     playGentleChime('complete');
+    setSwappedSessionNum(null);
+    setShowSwapPicker(false);
+    setOpenRow(null);
+  };
+
+  const handleLogQuickCardioOnly = () => {
+    addWorkout({
+      date: activeDate,
+      templateId: 'treadmill',
+      title: `Cardio Bandă · ${fitronicKm} km (Nivel ${fitronicLevel})`,
+      durationMin: 30,
+      totalVolumeKg: 0,
+      treadmillKm: fitronicKm,
+      treadmillIncline: fitronicLevel,
+      kneePainFree,
+      exercises: [],
+      notes: 'Sesiune doar cardio din Dashboard Azi (coada de forță rămâne intactă)',
+    });
+    playGentleChime('complete');
+    setShowSwapPicker(false);
     setOpenRow(null);
   };
 
@@ -537,6 +583,64 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
                 </div>
               ) : (
                 <div className="space-y-3">
+                  {/* Flexible Session Swap / Cardio-Only Bar */}
+                  {!isFuture && (
+                    <div className="space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                        <span className="font-semibold text-[#56635E] dark:text-[#9CB8B1]">
+                          Sesiunea #{sessionPlan.sessionNumber} · {sessionPlan.shortTitle}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setShowSwapPicker((v) => !v)}
+                          className="rounded-full bg-black/[0.05] px-2.5 py-1 text-[10.5px] font-bold text-[#18221F] transition hover:bg-black/10 dark:bg-white/10 dark:text-[#D5E6E1]"
+                        >
+                          {showSwapPicker ? 'Închide opțiuni' : 'Schimbă sesiunea / Doar cardio'}
+                        </button>
+                      </div>
+
+                      {showSwapPicker && (
+                        <div className="animate-ios-pop space-y-2 rounded-2xl border border-black/[0.06] bg-[#FAF7F0]/90 p-2.5 dark:border-white/10 dark:bg-[#10212A]/90">
+                          <div className="flex flex-wrap gap-1.5">
+                            {cycleSessionOptions.map((opt) => {
+                              const alreadyDone = programState.completedSessionNumbers.includes(
+                                opt.sessionNumber
+                              );
+                              const activeOpt = opt.sessionNumber === sessionPlan.sessionNumber;
+                              return (
+                                <button
+                                  key={opt.sessionNumber}
+                                  type="button"
+                                  onClick={() => {
+                                    setSwappedSessionNum(opt.sessionNumber);
+                                    setShowSwapPicker(false);
+                                  }}
+                                  className={`rounded-full px-2.5 py-1 text-[10.5px] font-bold transition ${
+                                    activeOpt
+                                      ? 'bg-[#E06D53] text-white'
+                                      : alreadyDone
+                                        ? 'bg-[#38A169]/15 text-[#227248] dark:text-[#61CF93]'
+                                        : 'bg-black/[0.05] text-[#18221F] hover:bg-black/10 dark:bg-white/10 dark:text-[#D5E6E1]'
+                                  }`}
+                                >
+                                  #{opt.sessionNumber} {opt.shortTitle}
+                                  {alreadyDone ? ' ✓' : ''}
+                                </button>
+                              );
+                            })}
+                          </div>
+                          <button
+                            type="button"
+                            onClick={handleLogQuickCardioOnly}
+                            className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#2F95B8]/16 py-1.5 text-[11px] font-bold text-[#1D6E8A] transition hover:bg-[#2F95B8]/24 dark:bg-[#59CCF0]/18 dark:text-[#7FD3EE]"
+                          >
+                            Loghează doar Cardio / Bandă azi (fără să sari sesiunea de forță)
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
                   <div className="divide-y divide-black/[0.05] rounded-2xl bg-[#FAF7F0]/90 px-3 dark:divide-white/5 dark:bg-[#12222B]/90">
                     {prescriptions.map((p) => {
                       const done = Boolean(workoutExChecked[p.spec.id]);
@@ -609,46 +713,98 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
                               )}
                             </div>
 
-                            {!isFuture && isWeighted && (
-                              <div className="mt-1.5 flex items-center gap-2">
-                                <span className="text-[10.5px] text-[#7D8984]">Discuri:</span>
-                                <div className="inline-flex items-center gap-1 rounded-full bg-black/[0.045] px-1.5 py-0.5 dark:bg-white/10">
-                                  <button
-                                    type="button"
-                                    onClick={() =>
-                                      setWeightOverrides((prev) => ({
-                                        ...prev,
-                                        [p.spec.id]: Math.max(0, currentPlatesKg - 2),
-                                      }))
-                                    }
-                                    aria-label="Scade 2 kg discuri"
-                                    className="flex h-5 w-5 items-center justify-center rounded-full text-[#56635E] hover:bg-black/10 dark:text-[#CFD7D2]"
-                                  >
-                                    <Minus className="h-3 w-3" />
-                                  </button>
-                                  <span className="min-w-[44px] text-center text-[11px] font-bold text-[#18221F] tabular-nums dark:text-white">
-                                    {currentPlatesKg} kg
-                                  </span>
-                                  <button
-                                    type="button"
-                                    onClick={() =>
-                                      setWeightOverrides((prev) => ({
-                                        ...prev,
-                                        [p.spec.id]: Math.min(
-                                          livePlatePlan.maxPlatesKg,
-                                          currentPlatesKg + 2
-                                        ),
-                                      }))
-                                    }
-                                    aria-label="Adaugă 2 kg discuri"
-                                    className="flex h-5 w-5 items-center justify-center rounded-full text-[#56635E] hover:bg-black/10 dark:text-[#CFD7D2]"
-                                  >
-                                    <Plus className="h-3 w-3" />
-                                  </button>
-                                </div>
-                                <span className="text-[10.5px] text-[#7D8984] tabular-nums">
-                                  (total {livePlatePlan.totalLoadKg} kg)
-                                </span>
+                            {!isFuture && (
+                              <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                                {isWeighted && (
+                                  <div className="flex items-center gap-1.5">
+                                    <span className="text-[10.5px] text-[#7D8984]">Discuri:</span>
+                                    <div className="inline-flex items-center gap-1 rounded-full bg-black/[0.045] px-1.5 py-0.5 dark:bg-white/10">
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          setWeightOverrides((prev) => ({
+                                            ...prev,
+                                            [p.spec.id]: Math.max(0, currentPlatesKg - 2),
+                                          }))
+                                        }
+                                        aria-label="Scade 2 kg discuri"
+                                        className="flex h-5 w-5 items-center justify-center rounded-full text-[#56635E] hover:bg-black/10 dark:text-[#CFD7D2]"
+                                      >
+                                        <Minus className="h-3 w-3" />
+                                      </button>
+                                      <span className="min-w-[40px] text-center text-[11px] font-bold text-[#18221F] tabular-nums dark:text-white">
+                                        {currentPlatesKg} kg
+                                      </span>
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          setWeightOverrides((prev) => ({
+                                            ...prev,
+                                            [p.spec.id]: Math.min(
+                                              livePlatePlan.maxPlatesKg,
+                                              currentPlatesKg + 2
+                                            ),
+                                          }))
+                                        }
+                                        aria-label="Adaugă 2 kg discuri"
+                                        className="flex h-5 w-5 items-center justify-center rounded-full text-[#56635E] hover:bg-black/10 dark:text-[#CFD7D2]"
+                                      >
+                                        <Plus className="h-3 w-3" />
+                                      </button>
+                                    </div>
+                                    <span className="text-[10px] text-[#7D8984] tabular-nums">
+                                      ({livePlatePlan.totalLoadKg}kg)
+                                    </span>
+                                  </div>
+                                )}
+
+                                {p.spec.equipment !== 'treadmill' && (
+                                  <div className="flex items-center gap-1.5">
+                                    <span className="text-[10.5px] text-[#7D8984]">Rep:</span>
+                                    <div className="inline-flex items-center gap-1 rounded-full bg-black/[0.045] px-1.5 py-0.5 dark:bg-white/10">
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          const curRep =
+                                            repsOverrides[p.spec.id] ?? p.spec.repsMin;
+                                          setRepsOverrides((prev) => ({
+                                            ...prev,
+                                            [p.spec.id]: Math.max(1, curRep - 1),
+                                          }));
+                                        }}
+                                        aria-label="Scade 1 repetare"
+                                        className="flex h-5 w-5 items-center justify-center rounded-full text-[#56635E] hover:bg-black/10 dark:text-[#CFD7D2]"
+                                      >
+                                        <Minus className="h-3 w-3" />
+                                      </button>
+                                      <span
+                                        className={`min-w-[26px] text-center text-[11px] font-bold tabular-nums ${
+                                          (repsOverrides[p.spec.id] ?? p.spec.repsMin) >=
+                                          p.spec.repsMax
+                                            ? 'text-[#227248] dark:text-[#61CF93]'
+                                            : 'text-[#18221F] dark:text-white'
+                                        }`}
+                                      >
+                                        {repsOverrides[p.spec.id] ?? p.spec.repsMin}
+                                      </span>
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          const curRep =
+                                            repsOverrides[p.spec.id] ?? p.spec.repsMin;
+                                          setRepsOverrides((prev) => ({
+                                            ...prev,
+                                            [p.spec.id]: Math.min(50, curRep + 1),
+                                          }));
+                                        }}
+                                        aria-label="Adaugă 1 repetare"
+                                        className="flex h-5 w-5 items-center justify-center rounded-full text-[#56635E] hover:bg-black/10 dark:text-[#CFD7D2]"
+                                      >
+                                        <Plus className="h-3 w-3" />
+                                      </button>
+                                    </div>
+                                  </div>
+                                )}
                               </div>
                             )}
                           </div>
@@ -729,7 +885,7 @@ export const DailyFitnessBlock: React.FC<DailyFitnessBlockProps> = ({
                           className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#E06D53] to-[#D15B41] px-4 py-2.5 text-xs font-bold text-white shadow-[0_6px_16px_rgba(224,109,83,0.3)] transition hover:brightness-105 active:scale-[0.98]"
                         >
                           <Check className="h-3.5 w-3.5 stroke-[2.5]" />
-                          Finalizează Sesiunea #{sessionPlan.sessionNumber} ✓
+                          Finalizează Sesiunea #{sessionPlan.sessionNumber}
                         </button>
                         <button
                           type="button"

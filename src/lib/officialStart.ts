@@ -48,13 +48,17 @@ export function countPreLaunchTestEntries(
   }).length;
 
   const testWorkoutsCount = state.workouts.filter((w) => w.date < officialStartDate).length;
+  const testMeasurementsCount = state.measurements.filter(
+    (m) => m.date < officialStartDate && m.id !== 'meas-baseline'
+  ).length;
   const testWeeklyPlansCount = Object.values(
     state.profile.makeTimeState?.weeklyPlans || {}
   ).filter((w) => w.weekStartISO < officialStartDate && (w.objectives.length > 0 || Boolean(w.theme))).length;
   const testSessionsCount =
     state.deepWorkSessions.filter((s) => s.date < officialStartDate).length +
     state.readingSessions.filter((r) => r.date < officialStartDate).length +
-    testWeeklyPlansCount;
+    testWeeklyPlansCount +
+    testMeasurementsCount;
 
   return {
     testDaysCount,
@@ -125,6 +129,13 @@ export function purgeTestDataForOfficialStart(
     workouts: state.workouts.filter((w) => w.date >= officialStartDate),
     deepWorkSessions: state.deepWorkSessions.filter((s) => s.date >= officialStartDate),
     readingSessions: state.readingSessions.filter((r) => r.date >= officialStartDate),
+    measurements: state.measurements
+      .filter((m) => m.id === 'meas-baseline' || m.date >= officialStartDate)
+      .map((m) =>
+        m.id === 'meas-baseline'
+          ? { ...m, date: officialStartDate, updatedAt: nowIso }
+          : m
+      ),
     activityEvents: (state.activityEvents || []).filter(
       (ev) => (ev.occurredAt || '').slice(0, 10) >= officialStartDate
     ),

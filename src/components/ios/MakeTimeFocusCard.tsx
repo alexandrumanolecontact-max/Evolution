@@ -29,7 +29,9 @@ import {
   isSundayISO,
   MAKE_TIME_REASONS,
 } from '../../engine/makeTimeEngine';
+import { addDaysISO } from '../../engine/cityEngine';
 import { playGentleChime } from '../../lib/chime';
+import { usePersistentFocusTimer } from '../../lib/usePersistentFocusTimer';
 import type { DailyLog, MakeTimeReason } from '../../types/cronica';
 import { SmoothCollapse } from './SmoothCollapse';
 
@@ -71,13 +73,20 @@ export const MakeTimeFocusCard: React.FC<MakeTimeFocusCardProps> = ({
   const highlight = activeLog.highlight;
   const isMonday = isMondayISO(activeDate);
   const isSunday = isSundayISO(activeDate);
+  // On Sunday evening, let user switch 1-tap to plan upcoming Monday's weekly objectives!
+  const [planningNextWeek, setPlanningNextWeek] = useState(false);
+
+  const effectiveWeekAnchor =
+    isSunday && planningNextWeek ? addDaysISO(activeDate, 1) : activeDate;
 
   const weekInfo = useMemo(
-    () => getWeeklyPlanForDate(state, activeDate),
-    [state, activeDate]
+    () => getWeeklyPlanForDate(state, effectiveWeekAnchor),
+    [state, effectiveWeekAnchor]
   );
   const currentWeekStart = useMemo(() => getWeekStartISO(todayISO), [todayISO]);
-  const isFutureWeek = weekInfo.weekStartISO > currentWeekStart;
+  const nextWeekStart = useMemo(() => addDaysISO(currentWeekStart, 7), [currentWeekStart]);
+  // Allow editing current week AND next week (so Sunday evening planning works cleanly!)
+  const isFutureWeek = weekInfo.weekStartISO > nextWeekStart;
 
   const analytics = useMemo(
     () => computeMakeTimeAnalytics(state, todayISO),
@@ -105,10 +114,12 @@ export const MakeTimeFocusCard: React.FC<MakeTimeFocusCardProps> = ({
   const [showReflect, setShowReflect] = useState(false);
   const [reflectDraft, setReflectDraft] = useState('');
 
-  // Inline Laser Focus countdown (logs straight into daily 3h work sessions!)
-  const [laserRunning, setLaserRunning] = useState(false);
-  const [laserTotalSec, setLaserTotalSec] = useState(60 * 60);
-  const [laserSecLeft, setLaserSecLeft] = useState(0);
+  // Shared persistent wall-clock Laser Focus timer (survives tab switches & syncs with 3h Work!)
+  const sharedTimer = usePersistentFocusTimer();
+  const laserActive = sharedTimer.isActive && sharedTimer.mode === 'laser';
+  const laserRunning = laserActive && sharedTimer.running;
+  const laserTotalSec = laserActive ? sharedTimer.totalSec : (highlight?.plannedMin || 60) * 60;
+  const laserSecLeft = laserActive ? sharedTimer.secondsLeft : 0;
 
   // Weekly Compass (Monday Ritual) state
   const [weeklyOpen, setWeeklyOpen] = useState<boolean>(isMonday || variant === 'focus');
@@ -127,9 +138,11 @@ export const MakeTimeFocusCard: React.FC<MakeTimeFocusCardProps> = ({
     setLinkedGoalInput(highlight?.linkedWeeklyGoalId);
     setReflectDraft(highlight?.reflection || '');
     setShowReflect(false);
-    setLaserRunning(false);
-    setLaserSecLeft(0);
   }, [activeDate, highlight?.title, highlight?.reason, highlight?.plannedMin, highlight?.linkedWeeklyGoalId, highlight?.reflection]);
+
+  useEffect(() => {
+    setPlanningNextWeek(false);
+  }, [activeDate]);
 
   useEffect(() => {
     // Auto-open Monday weekly planning ritual so Mondays naturally start with weekly objectives!
@@ -139,21 +152,6 @@ export const MakeTimeFocusCard: React.FC<MakeTimeFocusCardProps> = ({
     setWeeklyReviewDraft(weekInfo.plan?.weeklyReview || '');
     setShowWeeklyReview(false);
   }, [activeDate, isMonday, variant, weekInfo.weekStartISO, weekInfo.plan?.theme, weekInfo.plan?.weeklyReview]);
-
-  useEffect(() => {
-    if (!laserRunning || laserSecLeft <= 0) return;
-    const id = window.setInterval(() => {
-      setLaserSecLeft((s) => {
-        if (s <= 1) {
-          setLaserRunning(false);
-          playGentleChime('complete');
-          return 0;
-        }
-        return s - 1;
-      });
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, [laserRunning, laserSecLeft]);
 
   const handleSaveHighlight = (e: React.FormEvent) => {
     e.preventDefault();
@@ -186,20 +184,16 @@ export const MakeTimeFocusCard: React.FC<MakeTimeFocusCardProps> = ({
 
   const handleStartOrToggleLaser = () => {
     if (isFuture || !highlight) return;
-    if (laserSecLeft <= 0) {
-      const durMin = highlight.plannedMin || 60;
-      setLaserTotalSec(durMin * 60);
-      setLaserSecLeft(durMin * 60);
-      setLaserRunning(true);
-      playGentleChime('step');
+    if (!laserActive || laserSecLeft <= 0) {
+      sharedTimer.start(highlight.plannedMin || 60, 'laser', highlight.title);
       return;
     }
-    setLaserRunning((r) => !r);
+    sharedTimer.togglePause();
   };
 
   const handleLogLaserToWork = () => {
     if (isFuture || !highlight) return;
-    const elapsedSec = Math.max(0, laserTotalSec - laserSecLeft);
+    const elapsedSec = laserActive ? sharedTimer.elapsedSec : 0;
     const loggedMin =
       elapsedSec >= 300
         ? Math.round(elapsedSec / 60)
@@ -211,8 +205,7 @@ export const MakeTimeFocusCard: React.FC<MakeTimeFocusCardProps> = ({
       goal: `★ Highlight: ${highlight.title}`,
       completed: true,
     });
-    setLaserRunning(false);
-    setLaserSecLeft(0);
+    sharedTimer.reset();
     playGentleChime('complete');
   };
 
@@ -575,14 +568,11 @@ export const MakeTimeFocusCard: React.FC<MakeTimeFocusCardProps> = ({
                       className="inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-gradient-to-r from-[#2E856E] to-[#38A169] px-3 py-1.5 text-[11.5px] font-bold text-white shadow-xs transition active:scale-95"
                     >
                       <Check className="h-3 w-3 stroke-[2.5]" />
-                      Salvează în Lucru ✓
+                      Salvează în Lucru
                     </button>
                     <button
                       type="button"
-                      onClick={() => {
-                        setLaserRunning(false);
-                        setLaserSecLeft(0);
-                      }}
+                      onClick={() => sharedTimer.reset()}
                       className="rounded-full px-2 py-1 text-[11px] font-semibold text-[#7D8984] hover:text-[#18221F] dark:hover:text-white"
                     >
                       Anulează
@@ -612,7 +602,7 @@ export const MakeTimeFocusCard: React.FC<MakeTimeFocusCardProps> = ({
                     }`}
                   >
                     <Check className="h-3 w-3 stroke-[2.5]" />
-                    {highlight.done ? 'Finalizat ✓' : 'Marchează terminat'}
+                    {highlight.done ? 'Finalizat' : 'Marchează terminat'}
                   </button>
 
                   <button
@@ -740,6 +730,34 @@ export const MakeTimeFocusCard: React.FC<MakeTimeFocusCardProps> = ({
 
           <SmoothCollapse open={weeklyOpen}>
             <div className="space-y-3 border-t border-black/[0.05] px-4 py-3.5 dark:border-white/10">
+              {/* Sunday evening 1-tap toggle to plan upcoming Monday's objectives! */}
+              {isSunday && !isFuture && (
+                <div className="ios-segmented grid grid-cols-2 gap-1 rounded-full p-0.5 text-[11px] font-bold">
+                  <button
+                    type="button"
+                    onClick={() => setPlanningNextWeek(false)}
+                    className={`rounded-full py-1 transition ${
+                      !planningNextWeek
+                        ? 'bg-[#FCF9F2] text-[#18221F] shadow-2xs dark:bg-[#223F49] dark:text-white'
+                        : 'text-[#6A7D78] dark:text-[#9CB8B1]'
+                    }`}
+                  >
+                    Săptămâna curentă
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPlanningNextWeek(true)}
+                    className={`rounded-full py-1 transition ${
+                      planningNextWeek
+                        ? 'bg-gradient-to-r from-[#7269C4] to-[#2F95B8] text-white shadow-2xs'
+                        : 'text-[#6A7D78] dark:text-[#9CB8B1]'
+                    }`}
+                  >
+                    Planifică Luni →
+                  </button>
+                </div>
+              )}
+
               {/* Optional Weekly Theme / Focus Intention */}
               {!isFutureWeek && (
                 <div>

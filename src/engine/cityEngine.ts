@@ -116,8 +116,12 @@ export function isVacationDay(log: DailyLog | undefined): boolean {
 
 export function isDaySuccessful(log: DailyLog | undefined): boolean {
   if (!log || log.vacationMode) return false;
-  const completedCount = DAILY_HABITS.filter((h) => log.habits[h.id]).length;
-  return log.planMode === 'B' ? completedCount >= 3 : completedCount >= 6;
+  const habitsCount = DAILY_HABITS.filter((h) => log.habits[h.id]).length;
+  // Make Time Daily Highlight completion + healthy sleep (≥7h) also count toward daily validation!
+  const highlightBonus = log.highlight?.done ? 1 : 0;
+  const sleepBonus = typeof log.sleepHours === 'number' && log.sleepHours >= 7 ? 1 : 0;
+  const effectiveScore = habitsCount + highlightBonus + sleepBonus;
+  return log.planMode === 'B' ? effectiveScore >= 3 : effectiveScore >= 6;
 }
 
 function calcLevelFromXp(xp: number): {
@@ -593,17 +597,17 @@ export function computeCityState(
     },
     {
       id: 'architect_5',
-      title: 'Arhitectul Văii (5 Construcții)',
-      description: 'Ridică 5 construcții pe loturile orașului din resurse reale',
+      title: 'Constructor de Ritm (5 Repere)',
+      description: 'Deblochează 5 repere importante din progresul tău real',
       category: 'citadel',
       unlocked: constructionsCount >= 5,
-      progressText: `${constructionsCount} / 5 construcții`,
+      progressText: `${constructionsCount} / 5 repere`,
       progressPercent: Math.min(100, Math.round((constructionsCount / 5) * 100)),
       monumentIcon: 'pillar',
     },
     {
       id: 'tonnage_10t',
-      title: 'Fierarul Cetății (10 Tone)',
+      title: 'Forță de Fier (10 Tone)',
       description: 'Ridică cumulat 10.000 kg în antrenamentele de acasă',
       category: 'barracks',
       unlocked: totalTonnageKg >= 10000,
@@ -613,7 +617,7 @@ export function computeCityState(
     },
     {
       id: 'tonnage_100t',
-      title: 'Titanul Arenei (100 Tone)',
+      title: 'Forță de Oțel (100 Tone)',
       description: 'Ridică cumulat 100.000 kg — forță și postură pe viață',
       category: 'barracks',
       unlocked: totalTonnageKg >= 100000,
@@ -643,7 +647,7 @@ export function computeCityState(
     },
     {
       id: 'pages_1000',
-      title: 'Cărturarul din Turn (1.000 pagini)',
+      title: 'Cititor Dedicat (1.000 pagini)',
       description: 'Citește 1.000 de pagini reale înregistrate în Bibliotecă',
       category: 'library',
       unlocked: totalPagesRead >= 1000,
@@ -663,8 +667,8 @@ export function computeCityState(
     },
     {
       id: 'outreach_50',
-      title: 'Solul din Iași (50 Contacte)',
-      description: 'Trimite 50 propuneri/mesaje foto sau aplicații QA',
+      title: 'Rețea Activă (50 Contacte)',
+      description: 'Notează 50 de conexiuni sau inițiative pentru proiectele tale',
       category: 'guild',
       unlocked: totalOutreachSent >= 50,
       progressText: `${totalOutreachSent} / 50 mesaje`,
@@ -673,18 +677,18 @@ export function computeCityState(
     },
     {
       id: 'first_contract',
-      title: 'Primul Contract al Ghildei',
-      description: 'Rezervă primul eveniment foto sau contract profesional',
+      title: 'Primul Proiect Finalizat',
+      description: 'Marchează primul proiect important sau colaborare finalizată',
       category: 'guild',
       unlocked: bookedContracts >= 1,
-      progressText: `${bookedContracts} / 1 contract`,
+      progressText: `${bookedContracts} / 1 proiect`,
       progressPercent: Math.min(100, bookedContracts * 100),
       monumentIcon: 'banner',
     },
     {
       id: 'deep_work_50h',
-      title: 'Meșterul Focusului (50h Deep Work)',
-      description: 'Acumulează 50 ore reale de muncă profundă fără telefon',
+      title: 'Ritm de Focus (50h Lucru)',
+      description: 'Acumulează 50 ore reale de lucru concentrat fără telefon',
       category: 'guild',
       unlocked: totalDeepWorkHours >= 50,
       progressText: `${totalDeepWorkHours} / 50 ore`,

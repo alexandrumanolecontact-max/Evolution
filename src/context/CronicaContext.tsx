@@ -155,6 +155,7 @@ interface CronicaContextValue {
       grasimiTotale: number;
       grasimiSaturate: number;
       fibre: number;
+      existingEntryKey?: string;
     },
     date?: string
   ) => void;
@@ -201,6 +202,7 @@ interface CronicaContextValue {
   addBookQuote: (bookId: string, text: string, page?: number) => void;
   deleteBookQuote: (bookId: string, quoteId: string) => void;
   logReadingSession: (session: Omit<ReadingSession, 'id'>) => void;
+  deleteReadingSession: (id: string) => void;
   addFacultyCourse: (course: Omit<FacultyCourse, 'id'>) => void;
   incrementFacultySession: (id: string) => void;
   deleteFacultyCourse: (id: string) => void;
@@ -212,6 +214,7 @@ interface CronicaContextValue {
 
   // Guild & Finances
   addDeepWorkSession: (session: Omit<DeepWorkSession, 'id' | 'createdAt'>) => void;
+  deleteDeepWorkSession: (id: string) => void;
   addOutreachContact: (contact: Omit<OutreachContact, 'id'>) => void;
   updateOutreachStatus: (id: string, status: OutreachContact['status'], valueRon?: number) => void;
   deleteOutreachContact: (id: string) => void;
@@ -832,6 +835,8 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
     (date = getTodayISO()) => {
       if (guardFutureWrite(date)) return;
       const nowIso = new Date().toISOString();
+      const curSup = stateRef.current.profile.nutritionBatchPrefs?.supplementsCheckedByDate?.[date];
+      const willBeChecked = !curSup;
       setState((prev) => {
         const cur: NutritionBatchPreferences = prev.profile.nutritionBatchPrefs || {
           servingsMultiplier: 1,
@@ -843,9 +848,6 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
         };
         const supMap = cur.supplementsCheckedByDate || {};
         const nextVal = !supMap[date];
-        if (nextVal) {
-          pushToast('+10 XP · Proteină 22g + Creatină 2.4g ✓', 'apothecary', 'wood');
-        }
         return {
           ...prev,
           profile: {
@@ -862,13 +864,18 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
           lastUpdatedAt: nowIso,
         };
       });
+      if (willBeChecked) {
+        pushToast('+10 XP · Proteină 22g + Creatină 2.4g ✓', 'apothecary', 'wood');
+      }
     },
-    [pushToast]
+    [guardFutureWrite, pushToast]
   );
 
   const toggleCookedTrip = useCallback(
     (tripKey: string) => {
       const nowIso = new Date().toISOString();
+      const curCooked = stateRef.current.profile.nutritionBatchPrefs?.cookedTrips?.[tripKey];
+      const willBeCooked = !curCooked;
       setState((prev) => {
         const cur: NutritionBatchPreferences = prev.profile.nutritionBatchPrefs || {
           servingsMultiplier: 1,
@@ -880,9 +887,6 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
         };
         const cooked = cur.cookedTrips || {};
         const nextVal = !cooked[tripKey];
-        if (nextVal) {
-          pushToast('+25 XP · Lot Batch Cooking finalizat ✓', 'apothecary', 'wood');
-        }
         return {
           ...prev,
           profile: {
@@ -899,6 +903,9 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
           lastUpdatedAt: nowIso,
         };
       });
+      if (willBeCooked) {
+        pushToast('+25 XP · Lot Batch Cooking finalizat ✓', 'apothecary', 'wood');
+      }
     },
     [pushToast]
   );
@@ -949,32 +956,48 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
     [pushToast, refreshDiagnostics]
   );
 
+  // Pure helper: whenever any indirect or direct action validates a day with an active Rest Pass, auto-refund it!
+  const applyRestPassAutoRefund = useCallback((log: DailyLog): { log: DailyLog; refunded: boolean } => {
+    if (log.restPassUsed && !log.vacationMode && isDaySuccessful(log)) {
+      return { log: { ...log, restPassUsed: false }, refunded: true };
+    }
+    return { log, refunded: false };
+  }, []);
+
   const updateDailyLog = useCallback((patch: Partial<DailyLog>, date = getTodayISO()) => {
     if (guardFutureWrite(date)) return;
     const nowIso = new Date().toISOString();
+    const curLog = stateRef.current.dailyLogs[date] || createDefaultDailyLog(date);
+    const previewRefunded = applyRestPassAutoRefund({ ...curLog, ...patch, updatedAt: nowIso }).refunded;
     setState((prev) => {
       const existing = prev.dailyLogs[date] || createDefaultDailyLog(date);
+      const { log: nextLog } = applyRestPassAutoRefund({
+        ...existing,
+        ...patch,
+        updatedAt: nowIso,
+      });
       return {
         ...prev,
         dailyLogs: {
           ...prev.dailyLogs,
-          [date]: {
-            ...existing,
-            ...patch,
-            updatedAt: nowIso,
-          },
+          [date]: nextLog,
         },
         lastUpdatedAt: nowIso,
       };
     });
-  }, [guardFutureWrite]);
+    if (previewRefunded) {
+      pushToast('Zi validată — Rest Pass-ul tău s-a întors în inventar 🛡️', 'citadel', 'gold');
+    }
+  }, [guardFutureWrite, applyRestPassAutoRefund, pushToast]);
 
   // --- v13.0 MAKE TIME (DAILY HIGHLIGHT + MONDAY WEEKLY OBJECTIVES) ---
+  // Allow planning current week AND next week (so Sunday evening planning for Monday works seamlessly!)
   const guardFutureWeekWrite = useCallback(
     (weekStartISO: string): boolean => {
       const currentWeekStart = getWeekStartISO(todayRef.current);
-      if (weekStartISO > currentWeekStart) {
-        pushToast('Săptămână viitoare — doar previzualizare', undefined, 'scrolls');
+      const nextWeekStart = addDaysISO(currentWeekStart, 7);
+      if (weekStartISO > nextWeekStart) {
+        pushToast('Poți planifica săptămâna curentă sau săptămâna următoare', undefined, 'scrolls');
         return true;
       }
       return false;
@@ -1069,15 +1092,16 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
               ...(prev.activityEvents || []),
             ].slice(0, 6000)
           : prev.activityEvents || [];
+        const { log: nextLog } = applyRestPassAutoRefund({
+          ...existing,
+          highlight: nextHl,
+          updatedAt: nowIso,
+        });
         return {
           ...prev,
           dailyLogs: {
             ...prev.dailyLogs,
-            [date]: {
-              ...existing,
-              highlight: nextHl,
-              updatedAt: nowIso,
-            },
+            [date]: nextLog,
           },
           activityEvents: nextEvents,
           lastUpdatedAt: nowIso,
@@ -1088,7 +1112,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
         pushToast('★ Highlight-ul zilei finalizat! (+40 XP)', 'guild', 'gold');
       }
     },
-    [guardFutureWrite, pushToast]
+    [guardFutureWrite, applyRestPassAutoRefund, pushToast]
   );
 
   const updateDailyHighlightReflection = useCallback(
@@ -1357,6 +1381,29 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
     (habitId: HabitId, date = getTodayISO()) => {
       if (guardFutureWrite(date)) return;
       const nowIso = new Date().toISOString();
+      const mapReward: Record<HabitId, { label: string; b: BuildingId; t: FloatingToast['tone']; xp: number }> = {
+        water_morning: { label: '+10 XP · 500 ml apă dimineața', b: 'apothecary', t: 'wood', xp: 10 },
+        back_routine: { label: '+25 XP · Rutină spate completă', b: 'barracks', t: 'stone', xp: 25 },
+        airplane_morning: { label: '+15 XP · Dimineață fără telefon', b: 'clocktower', t: 'wood', xp: 15 },
+        menu_respected: { label: '+25 XP · Meniu LDL respectat', b: 'apothecary', t: 'wood', xp: 25 },
+        no_junk: { label: '+25 XP · Zero junk food', b: 'apothecary', t: 'wood', xp: 25 },
+        water_full: { label: '+15 XP · Țintă 2.25 L lichide atinsă!', b: 'apothecary', t: 'wood', xp: 15 },
+        workout_cardio: { label: '+35 XP · Antrenament finalizat', b: 'barracks', t: 'stone', xp: 35 },
+        deep_work: { label: '+40 XP · 3 ore de lucru complet', b: 'guild', t: 'gold', xp: 40 },
+        phone_away_evening: { label: '+15 XP · Detox seară activ', b: 'clocktower', t: 'wood', xp: 15 },
+        evening_skincare: { label: '+12 XP · Rutină îngrijire seară', b: 'clocktower', t: 'wood', xp: 12 },
+        reading_15min: { label: '+20 XP · Lectură de seară', b: 'library', t: 'scrolls', xp: 20 },
+      };
+
+      const curExisting = stateRef.current.dailyLogs[date] || createDefaultDailyLog(date);
+      const willBeChecked = !curExisting.habits[habitId];
+      const previewLog: DailyLog = {
+        ...curExisting,
+        habits: { ...curExisting.habits, [habitId]: willBeChecked },
+        updatedAt: nowIso,
+      };
+      const willRefund = applyRestPassAutoRefund(previewLog).refunded;
+
       setState((prev) => {
         const existing = prev.dailyLogs[date] || createDefaultDailyLog(date);
         const nextVal = !existing.habits[habitId];
@@ -1369,21 +1416,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
         let nextEvents = prev.activityEvents || [];
         if (nextVal) {
-          const mapReward: Record<HabitId, { label: string; b: BuildingId; t: FloatingToast['tone']; xp: number }> = {
-            water_morning: { label: '+10 XP · 500 ml apă dimineața', b: 'apothecary', t: 'wood', xp: 10 },
-            back_routine: { label: '+25 XP · Rutină spate completă', b: 'barracks', t: 'stone', xp: 25 },
-            airplane_morning: { label: '+15 XP · Dimineață fără telefon', b: 'clocktower', t: 'wood', xp: 15 },
-            menu_respected: { label: '+25 XP · Meniu LDL respectat', b: 'apothecary', t: 'wood', xp: 25 },
-            no_junk: { label: '+25 XP · Zero junk food', b: 'apothecary', t: 'wood', xp: 25 },
-            water_full: { label: '+15 XP · Țintă 2.25 L lichide atinsă!', b: 'apothecary', t: 'wood', xp: 15 },
-            workout_cardio: { label: '+35 XP · Antrenament finalizat', b: 'barracks', t: 'stone', xp: 35 },
-            deep_work: { label: '+40 XP · 3 ore de lucru complet', b: 'guild', t: 'gold', xp: 40 },
-            phone_away_evening: { label: '+15 XP · Detox seară activ', b: 'clocktower', t: 'wood', xp: 15 },
-            evening_skincare: { label: '+12 XP · Rutină îngrijire seară', b: 'clocktower', t: 'wood', xp: 12 },
-            reading_15min: { label: '+20 XP · Lectură de seară', b: 'library', t: 'scrolls', xp: 20 },
-          };
           const r = mapReward[habitId];
-          pushToast(r.label, r.b, r.t);
           nextEvents = prependEvent(
             nextEvents,
             makeActivityEvent({
@@ -1400,7 +1433,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
           );
         }
 
-        const updatedLog: DailyLog = {
+        const { log: updatedLog } = applyRestPassAutoRefund({
           ...existing,
           waterMl: nextWater,
           habits: {
@@ -1408,12 +1441,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
             [habitId]: nextVal,
           },
           updatedAt: nowIso,
-        };
-        // Smart auto-refund: if user had an active Rest Pass today but ended up validating the day anyway, return it!
-        if (updatedLog.restPassUsed && isDaySuccessful(updatedLog)) {
-          updatedLog.restPassUsed = false;
-          pushToast('Zi validată — Rest Pass-ul tău s-a întors în inventar 🛡️', 'citadel', 'gold');
-        }
+        });
 
         return {
           ...prev,
@@ -1425,8 +1453,16 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
           lastUpdatedAt: nowIso,
         };
       });
+
+      if (willBeChecked) {
+        const r = mapReward[habitId];
+        pushToast(r.label, r.b, r.t);
+      }
+      if (willRefund) {
+        pushToast('Zi validată — Rest Pass-ul tău s-a întors în inventar 🛡️', 'citadel', 'gold');
+      }
     },
-    [pushToast]
+    [guardFutureWrite, applyRestPassAutoRefund, pushToast]
   );
 
   const setPlanMode = useCallback(
@@ -1439,16 +1475,10 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const toggleVacationMode = useCallback(
     (date = getTodayISO()) => {
       const nowIso = new Date().toISOString();
+      const willBeVacation = !stateRef.current.dailyLogs[date]?.vacationMode;
       setState((prev) => {
         const existing = prev.dailyLogs[date] || createDefaultDailyLog(date);
         const nextVal = !existing.vacationMode;
-        pushToast(
-          nextVal
-            ? 'Mod concediu activ · streak și statistici protejate'
-            : 'Mod concediu dezactivat',
-          'citadel',
-          'wood'
-        );
         return {
           ...prev,
           dailyLogs: {
@@ -1462,6 +1492,13 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
           },
         };
       });
+      pushToast(
+        willBeVacation
+          ? 'Mod concediu activ · streak și statistici protejate'
+          : 'Mod concediu dezactivat',
+        'citadel',
+        'wood'
+      );
     },
     [pushToast]
   );
@@ -1581,6 +1618,15 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
     (deltaMl: number, date = getTodayISO()) => {
       if (guardFutureWrite(date)) return;
       const nowIso = new Date().toISOString();
+      const curLog = stateRef.current.dailyLogs[date] || createDefaultDailyLog(date);
+      const previewNextMl = Math.max(0, Math.min(6000, (curLog.waterMl || 0) + deltaMl));
+      const previewHabits = { ...curLog.habits };
+      if (previewNextMl >= 500) previewHabits.water_morning = true;
+      else if (deltaMl < 0 && curLog.waterMl >= 500) previewHabits.water_morning = false;
+      if (previewNextMl >= 2250) previewHabits.water_full = true;
+      else if (deltaMl < 0 && curLog.waterMl >= 2250) previewHabits.water_full = false;
+      const willRefund = applyRestPassAutoRefund({ ...curLog, waterMl: previewNextMl, habits: previewHabits }).refunded;
+
       setState((prev) => {
         const existing = prev.dailyLogs[date] || createDefaultDailyLog(date);
         const nextMl = Math.max(0, Math.min(6000, (existing.waterMl || 0) + deltaMl));
@@ -1591,7 +1637,6 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
         else if (deltaMl < 0 && existing.waterMl >= 2250) nextHabits.water_full = false;
         let nextEvents = prev.activityEvents || [];
         if (deltaMl > 0) {
-          pushToast(`+${deltaMl} ml apă (${(nextMl / 1000).toFixed(2)} L)`, 'apothecary', 'wood');
           nextEvents = prependEvent(
             nextEvents,
             makeActivityEvent({
@@ -1606,23 +1651,31 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
             })
           );
         }
+        const { log: nextLog } = applyRestPassAutoRefund({
+          ...existing,
+          waterMl: nextMl,
+          habits: nextHabits,
+          updatedAt: nowIso,
+        });
         return {
           ...prev,
           activityEvents: nextEvents,
           dailyLogs: {
             ...prev.dailyLogs,
-            [date]: {
-              ...existing,
-              waterMl: nextMl,
-              habits: nextHabits,
-              updatedAt: nowIso,
-            },
+            [date]: nextLog,
           },
           lastUpdatedAt: nowIso,
         };
       });
+
+      if (deltaMl > 0) {
+        pushToast(`+${deltaMl} ml apă (${(previewNextMl / 1000).toFixed(2)} L)`, 'apothecary', 'wood');
+      }
+      if (willRefund) {
+        pushToast('Zi validată — Rest Pass-ul tău s-a întors în inventar 🛡️', 'citadel', 'gold');
+      }
     },
-    [pushToast]
+    [guardFutureWrite, applyRestPassAutoRefund, pushToast]
   );
 
   const setWaterMl = useCallback(
@@ -1630,6 +1683,15 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
       if (guardFutureWrite(date)) return;
       const clamped = Math.max(0, Math.min(6000, Math.round(targetMl)));
       const nowIso = new Date().toISOString();
+      const curLog = stateRef.current.dailyLogs[date] || createDefaultDailyLog(date);
+      const previewDelta = clamped - (curLog.waterMl || 0);
+      const previewHabits = {
+        ...curLog.habits,
+        water_morning: clamped >= 500,
+        water_full: clamped >= 2250,
+      };
+      const willRefund = applyRestPassAutoRefund({ ...curLog, waterMl: clamped, habits: previewHabits }).refunded;
+
       setState((prev) => {
         const existing = prev.dailyLogs[date] || createDefaultDailyLog(date);
         const delta = clamped - (existing.waterMl || 0);
@@ -1640,7 +1702,6 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
         else nextHabits.water_full = false;
         let nextEvents = prev.activityEvents || [];
         if (delta > 0) {
-          pushToast(`Apă setată la ${(clamped / 1000).toFixed(2)} L`, 'apothecary', 'wood');
           nextEvents = prependEvent(
             nextEvents,
             makeActivityEvent({
@@ -1655,23 +1716,31 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
             })
           );
         }
+        const { log: nextLog } = applyRestPassAutoRefund({
+          ...existing,
+          waterMl: clamped,
+          habits: nextHabits,
+          updatedAt: nowIso,
+        });
         return {
           ...prev,
           activityEvents: nextEvents,
           dailyLogs: {
             ...prev.dailyLogs,
-            [date]: {
-              ...existing,
-              waterMl: clamped,
-              habits: nextHabits,
-              updatedAt: nowIso,
-            },
+            [date]: nextLog,
           },
           lastUpdatedAt: nowIso,
         };
       });
+
+      if (previewDelta > 0) {
+        pushToast(`Apă setată la ${(clamped / 1000).toFixed(2)} L`, 'apothecary', 'wood');
+      }
+      if (willRefund) {
+        pushToast('Zi validată — Rest Pass-ul tău s-a întors în inventar 🛡️', 'citadel', 'gold');
+      }
     },
-    [pushToast]
+    [guardFutureWrite, applyRestPassAutoRefund, pushToast]
   );
 
   const toggleGregerItem = useCallback((itemId: string, date = getTodayISO()) => {
@@ -1748,11 +1817,6 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
         let nextEvents = prev.activityEvents || [];
         if (addedEntry) {
-          pushToast(
-            `${addedEntry.slotLabel}: +${addedEntry.kcal} kcal · ${addedEntry.proteina}g P`,
-            'apothecary',
-            'wood'
-          );
           nextEvents = prependEvent(
             nextEvents,
             makeActivityEvent({
@@ -1776,30 +1840,80 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
           );
         }
 
+        // Auto-sync daily supplements pill when completing Gustare (which already contains Shake proteic + Creatină!)
+        let nextProfile = prev.profile;
+        if (!isRemoving && mealId === 'nut_gustare') {
+          const curBatch: NutritionBatchPreferences = prev.profile.nutritionBatchPrefs || {
+            servingsMultiplier: 1,
+            checkedShoppingItemsByTrip: {},
+            selectedWeekOverride: null,
+            supplementsCheckedByDate: {},
+            cookedTrips: {},
+            cookedStepsByTrip: {},
+          };
+          if (!curBatch.supplementsCheckedByDate?.[date]) {
+            nextProfile = {
+              ...prev.profile,
+              nutritionBatchPrefs: {
+                ...curBatch,
+                supplementsCheckedByDate: {
+                  ...(curBatch.supplementsCheckedByDate || {}),
+                  [date]: true,
+                },
+              },
+              updatedAt: nowIso,
+            };
+          }
+        }
+
+        const { log: nextLog } = applyRestPassAutoRefund({
+          ...existing,
+          mealsCompleted: next,
+          mealsNutritionLog: hasNut ? nextNutritionMap : undefined,
+          caloriesEst: sumKcal,
+          proteinGrams: sumProt,
+          carbsGrams: sumCarbs,
+          fatGrams: sumFat,
+          saturatedFatGrams: sumSat,
+          fiberGrams: sumFiber,
+          habits: nextHabits,
+          updatedAt: nowIso,
+        });
+
         return {
           ...prev,
+          profile: nextProfile,
           activityEvents: nextEvents,
           dailyLogs: {
             ...prev.dailyLogs,
-            [date]: {
-              ...existing,
-              mealsCompleted: next,
-              mealsNutritionLog: hasNut ? nextNutritionMap : undefined,
-              caloriesEst: sumKcal,
-              proteinGrams: sumProt,
-              carbsGrams: sumCarbs,
-              fatGrams: sumFat,
-              saturatedFatGrams: sumSat,
-              fiberGrams: sumFiber,
-              habits: nextHabits,
-              updatedAt: nowIso,
-            },
+            [date]: nextLog,
           },
           lastUpdatedAt: nowIso,
         };
       });
+
+      const curLog = stateRef.current.dailyLogs[date] || createDefaultDailyLog(date);
+      const wasChecked = (curLog.mealsCompleted || []).includes(mealId);
+      if (!wasChecked) {
+        const resolved = mealNutrition || resolveMealNutritionForKey(mealId, date);
+        if (resolved) {
+          pushToast(
+            `${resolved.slotLabel}: +${resolved.kcal} kcal · ${resolved.proteina}g P`,
+            'apothecary',
+            'wood'
+          );
+        }
+        const nextCount = (curLog.mealsCompleted || []).length + 1;
+        const nextHabitsPreview = {
+          ...curLog.habits,
+          ...(nextCount >= 3 ? { menu_respected: true } : {}),
+        };
+        if (applyRestPassAutoRefund({ ...curLog, habits: nextHabitsPreview }).refunded) {
+          pushToast('Zi validată — Rest Pass-ul tău s-a întors în inventar 🛡️', 'citadel', 'gold');
+        }
+      }
     },
-    [pushToast]
+    [guardFutureWrite, applyRestPassAutoRefund, pushToast]
   );
 
   const logCustomMeal = useCallback(
@@ -1813,6 +1927,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
         grasimiTotale: number;
         grasimiSaturate: number;
         fibre: number;
+        existingEntryKey?: string;
       },
       date = getTodayISO()
     ) => {
@@ -1829,7 +1944,10 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
       };
 
       const isReplace = entry.targetSlotKey !== 'extra';
-      const entryKey = isReplace ? entry.targetSlotKey : uid('custom_meal');
+      const entryKey = isReplace
+        ? entry.targetSlotKey
+        : entry.existingEntryKey || uid('custom_meal');
+      const isEditingExtra = Boolean(!isReplace && entry.existingEntryKey);
       const slotLabel = isReplace ? `${slotNames[entry.targetSlotKey] || 'Masă'} (înlocuit)` : 'Masă în plus';
 
       const mealObj: LoggedMealNutrition = {
@@ -1846,6 +1964,23 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
         isCustom: true,
         replacesSlotKey: isReplace ? entry.targetSlotKey : undefined,
       };
+
+      // Pre-compute saturated fat impact outside setState so toast fires cleanly once
+      const curLog = stateRef.current.dailyLogs[date] || createDefaultDailyLog(date);
+      const previewMap: Record<string, LoggedMealNutrition> = {
+        ...(curLog.mealsNutritionLog || {}),
+        [entryKey]: mealObj,
+      };
+      const previewSat = Math.round(Object.values(previewMap).reduce((s, m) => s + m.grasimiSaturate, 0) * 10) / 10;
+      const previewCompleted =
+        isReplace && !(curLog.mealsCompleted || []).includes(entryKey)
+          ? [...(curLog.mealsCompleted || []), entryKey]
+          : curLog.mealsCompleted || [];
+      const previewHabits = {
+        ...curLog.habits,
+        ...(previewCompleted.length >= 3 && previewSat <= 18 ? { menu_respected: true } : {}),
+      };
+      const willRefund = applyRestPassAutoRefund({ ...curLog, habits: previewHabits }).refunded;
 
       setState((prev) => {
         const existing = prev.dailyLogs[date] || createDefaultDailyLog(date);
@@ -1874,14 +2009,9 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
         const sumSat = Math.round(allEntries.reduce((s, m) => s + m.grasimiSaturate, 0) * 10) / 10;
         const sumFiber = Math.round(allEntries.reduce((s, m) => s + m.fibre, 0) * 10) / 10;
 
+        // Honest LDL check: only auto-tick menu_respected if total saturated fat stays within <=18g!
         const nextHabits = { ...existing.habits };
-        if (nextCompleted.length >= 3) nextHabits.menu_respected = true;
-
-        pushToast(
-          `${slotLabel}: ${mealObj.title} (+${mealObj.kcal} kcal)`,
-          'apothecary',
-          'wood'
-        );
+        if (nextCompleted.length >= 3 && sumSat <= 18) nextHabits.menu_respected = true;
 
         const ev = makeActivityEvent({
           category: 'nutrition',
@@ -1890,7 +2020,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
           date,
           valueNum: mealObj.kcal,
           unit: 'kcal',
-          xpDelta: 6,
+          xpDelta: isEditingExtra ? 0 : 6,
           meta: {
             mealId: mealObj.mealId,
             proteina: mealObj.proteina,
@@ -1903,30 +2033,51 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
           nowIso,
         });
 
+        const { log: nextLog } = applyRestPassAutoRefund({
+          ...existing,
+          mealsCompleted: nextCompleted,
+          mealsNutritionLog: nextNutritionMap,
+          caloriesEst: sumKcal,
+          proteinGrams: sumProt,
+          carbsGrams: sumCarbs,
+          fatGrams: sumFat,
+          saturatedFatGrams: sumSat,
+          fiberGrams: sumFiber,
+          habits: nextHabits,
+          updatedAt: nowIso,
+        });
+
         return {
           ...prev,
           activityEvents: prependEvent(prev.activityEvents || [], ev),
           dailyLogs: {
             ...prev.dailyLogs,
-            [date]: {
-              ...existing,
-              mealsCompleted: nextCompleted,
-              mealsNutritionLog: nextNutritionMap,
-              caloriesEst: sumKcal,
-              proteinGrams: sumProt,
-              carbsGrams: sumCarbs,
-              fatGrams: sumFat,
-              saturatedFatGrams: sumSat,
-              fiberGrams: sumFiber,
-              habits: nextHabits,
-              updatedAt: nowIso,
-            },
+            [date]: nextLog,
           },
           lastUpdatedAt: nowIso,
         };
       });
+
+      if (previewSat > 18 && mealObj.grasimiSaturate > 0) {
+        pushToast(
+          `${slotLabel}: ${mealObj.title} (+${mealObj.kcal} kcal · atenție: ${previewSat}g saturate)`,
+          'apothecary',
+          'wood'
+        );
+      } else {
+        pushToast(
+          isEditingExtra
+            ? `Actualizat: ${mealObj.title} (${mealObj.kcal} kcal)`
+            : `${slotLabel}: ${mealObj.title} (+${mealObj.kcal} kcal)`,
+          'apothecary',
+          'wood'
+        );
+      }
+      if (willRefund) {
+        pushToast('Zi validată — Rest Pass-ul tău s-a întors în inventar 🛡️', 'citadel', 'gold');
+      }
     },
-    [pushToast]
+    [guardFutureWrite, applyRestPassAutoRefund, pushToast]
   );
 
   const removeCustomMeal = useCallback((entryKey: string, date = getTodayISO()) => {
@@ -2124,6 +2275,12 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
           nowIso,
         });
 
+        const { log: nextLog } = applyRestPassAutoRefund({
+          ...existing,
+          habits: nextHabits,
+          updatedAt: nowIso,
+        });
+
         return {
           ...prev,
           profile: nextProfile,
@@ -2132,11 +2289,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
           activityEvents: prependEvent(prev.activityEvents, wrkEvent),
           dailyLogs: {
             ...prev.dailyLogs,
-            [entry.date]: {
-              ...existing,
-              habits: nextHabits,
-              updatedAt: nowIso,
-            },
+            [entry.date]: nextLog,
           },
           lastUpdatedAt: nowIso,
         };
@@ -2155,7 +2308,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
         );
       }
     },
-    [state.workouts, pushToast]
+    [state.workouts, guardFutureWrite, applyRestPassAutoRefund, pushToast]
   );
 
   const updateWorkoutProgramState = useCallback((patch: Partial<WorkoutProgramState>) => {
@@ -2178,15 +2331,27 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
     (date = getTodayISO()) => {
       if (guardFutureWrite(date)) return;
       const nowIso = new Date().toISOString();
+      const curProg = resolveWorkoutProgramState(stateRef.current.profile.workoutProgramState);
+      const willBeRest = !curProg.restDaysLogged.includes(date);
+
       setState((prev) => {
         const current = resolveWorkoutProgramState(prev.profile.workoutProgramState);
         const exists = current.restDaysLogged.includes(date);
         const nextRest = exists
           ? current.restDaysLogged.filter((d) => d !== date)
           : [...current.restDaysLogged, date].sort();
-        if (!exists) {
-          pushToast('Zi de pauză asumată salvată (refacere optimă!)', 'barracks', 'wood');
-        }
+        const existingLog = prev.dailyLogs[date] || createDefaultDailyLog(date);
+        const hasMainWorkout = prev.workouts.some((w) => w.date === date && w.templateId !== 'back_only');
+        const nextHabits = {
+          ...existingLog.habits,
+          // Official recovery day counts cleanly toward habit #7 so rest days never penalize the streak!
+          workout_cardio: !exists ? true : hasMainWorkout,
+        };
+        const { log: nextLog } = applyRestPassAutoRefund({
+          ...existingLog,
+          habits: nextHabits,
+          updatedAt: nowIso,
+        });
         return {
           ...prev,
           profile: {
@@ -2197,11 +2362,18 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
             },
             updatedAt: nowIso,
           },
+          dailyLogs: {
+            ...prev.dailyLogs,
+            [date]: nextLog,
+          },
           lastUpdatedAt: nowIso,
         };
       });
+      if (willBeRest) {
+        pushToast('Zi de pauză asumată salvată (refacere optimă · obicei bifat ✓)', 'barracks', 'wood');
+      }
     },
-    [pushToast]
+    [guardFutureWrite, applyRestPassAutoRefund, pushToast]
   );
 
   const logTennisKneeDrill = useCallback(
@@ -2426,7 +2598,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
                 title: `Carte finalizată: ${finishedTitle}`,
                 location: prev.profile.cityName,
                 category: 'milestone' as const,
-                body: `Ai terminat integral „${finishedTitle}”! Biblioteca a primit un bonus masiv de construcție.`,
+                body: `Ai terminat integral „${finishedTitle}”! Un nou reper bifat în biblioteca ta.`,
                 autoGenerated: true,
                 updatedAt: nowIso,
               },
@@ -2446,6 +2618,12 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
           nowIso,
         });
 
+        const { log: nextLog } = applyRestPassAutoRefund({
+          ...existing,
+          habits: { ...existing.habits, reading_15min: true },
+          updatedAt: nowIso,
+        });
+
         return {
           ...prev,
           books,
@@ -2454,16 +2632,57 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
           activityEvents: prependEvent(prev.activityEvents, readEv),
           dailyLogs: {
             ...prev.dailyLogs,
-            [session.date]: {
-              ...existing,
-              habits: { ...existing.habits, reading_15min: true },
-              updatedAt: nowIso,
-            },
+            [session.date]: nextLog,
           },
           lastUpdatedAt: nowIso,
         };
       });
       pushToast(`+${Math.round(session.pagesRead * 1.5)} XP · ${session.pagesRead} pagini citite`, 'library', 'scrolls');
+    },
+    [guardFutureWrite, applyRestPassAutoRefund, pushToast]
+  );
+
+  const deleteReadingSession = useCallback(
+    (id: string) => {
+      const nowIso = new Date().toISOString();
+      setState((prev) => {
+        const target = prev.readingSessions.find((r) => r.id === id);
+        if (!target) return prev;
+        const remaining = prev.readingSessions.filter((r) => r.id !== id);
+        const books = prev.books.map((b) => {
+          if (b.id !== target.bookId) return b;
+          const nextPage = Math.max(0, b.currentPage - target.pagesRead);
+          return {
+            ...b,
+            currentPage: nextPage,
+            status: nextPage >= b.totalPages ? ('finished' as const) : ('reading' as const),
+            updatedAt: nowIso,
+          };
+        });
+        const existingLog = prev.dailyLogs[target.date];
+        const stillReadThatDay = remaining.some((r) => r.date === target.date);
+        const nextDailyLogs = existingLog
+          ? {
+              ...prev.dailyLogs,
+              [target.date]: {
+                ...existingLog,
+                habits: {
+                  ...existingLog.habits,
+                  reading_15min: stillReadThatDay ? existingLog.habits.reading_15min : false,
+                },
+                updatedAt: nowIso,
+              },
+            }
+          : prev.dailyLogs;
+        return {
+          ...prev,
+          books,
+          readingSessions: remaining,
+          dailyLogs: nextDailyLogs,
+          lastUpdatedAt: nowIso,
+        };
+      });
+      pushToast('Sesiune de lectură ștearsă', 'library', 'scrolls');
     },
     [pushToast]
   );
@@ -2532,22 +2751,61 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
           nowIso,
         });
 
+        const { log: nextLog } = applyRestPassAutoRefund({
+          ...existing,
+          habits: nextHabits,
+          updatedAt: nowIso,
+        });
+
         return {
           ...prev,
           deepWorkSessions: [full, ...prev.deepWorkSessions],
           activityEvents: prependEvent(prev.activityEvents, dwEv),
           dailyLogs: {
             ...prev.dailyLogs,
-            [session.date]: {
-              ...existing,
-              habits: nextHabits,
-              updatedAt: nowIso,
-            },
+            [session.date]: nextLog,
           },
           lastUpdatedAt: nowIso,
         };
       });
-      pushToast(`+${Math.round(session.durationMin * 0.5)} XP · ${session.durationMin} min Deep Work`, 'guild', 'gold');
+      pushToast(`+${Math.round(session.durationMin * 0.5)} XP · ${session.durationMin} min lucru`, 'guild', 'gold');
+    },
+    [guardFutureWrite, applyRestPassAutoRefund, pushToast]
+  );
+
+  const deleteDeepWorkSession = useCallback(
+    (id: string) => {
+      const nowIso = new Date().toISOString();
+      setState((prev) => {
+        const target = prev.deepWorkSessions.find((s) => s.id === id);
+        if (!target) return prev;
+        const remaining = prev.deepWorkSessions.filter((s) => s.id !== id);
+        const existingLog = prev.dailyLogs[target.date];
+        const remainingMin = remaining
+          .filter((s) => s.date === target.date)
+          .reduce((sum, s) => sum + s.durationMin, 0);
+        const workTarget = existingLog?.planMode === 'B' ? 45 : 180;
+        const nextDailyLogs = existingLog
+          ? {
+              ...prev.dailyLogs,
+              [target.date]: {
+                ...existingLog,
+                habits: {
+                  ...existingLog.habits,
+                  deep_work: remainingMin >= workTarget,
+                },
+                updatedAt: nowIso,
+              },
+            }
+          : prev.dailyLogs;
+        return {
+          ...prev,
+          deepWorkSessions: remaining,
+          dailyLogs: nextDailyLogs,
+          lastUpdatedAt: nowIso,
+        };
+      });
+      pushToast('Sesiune de lucru ștearsă', 'guild', 'wood');
     },
     [pushToast]
   );
@@ -2648,6 +2906,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   const addMeasurement = useCallback(
     (m: Omit<BodyMeasurement, 'id'>) => {
+      if (guardFutureWrite(m.date)) return;
       const nowIso = new Date().toISOString();
       setState((prev) => ({
         ...prev,
@@ -3282,6 +3541,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
     addBookQuote,
     deleteBookQuote,
     logReadingSession,
+    deleteReadingSession,
     addFacultyCourse,
     incrementFacultySession,
     deleteFacultyCourse,
@@ -3289,6 +3549,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
     toggleCustomCampaignMilestone,
     deleteCustomCampaign,
     addDeepWorkSession,
+    deleteDeepWorkSession,
     addOutreachContact,
     updateOutreachStatus,
     deleteOutreachContact,

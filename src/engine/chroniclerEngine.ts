@@ -261,8 +261,8 @@ export function generateNarrativeChapters(state: CronicaState): ChronicleChapter
 
     const frierenHeader =
       daysSinceOrigin === 1
-        ? 'Ziua 1 în poiană — Începutul călătoriei'
-        : `La ${daysSinceOrigin} de zile de la plecarea din poiană`;
+        ? 'Ziua 1 — Începutul călătoriei'
+        : `Ziua ${daysSinceOrigin} din Cronica ta`;
 
     const paragraphs = composeChapterText(
       kind,

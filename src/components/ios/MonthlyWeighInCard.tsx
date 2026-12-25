@@ -99,7 +99,7 @@ export const MonthlyWeighInCard: React.FC<MonthlyWeighInCardProps> = ({
   variant = 'dashboard',
   onOpenBodyTab,
 }) => {
-  const { state, city, addMeasurement, deleteMeasurement } = useCronica();
+  const { state, city, todayISO, addMeasurement, deleteMeasurement } = useCronica();
 
   const ctx = useMemo(() => getMonthWeighInContext(activeDate), [activeDate]);
   const [selectedYear, setSelectedYear] = useState<number>(ctx.year);
@@ -114,6 +114,8 @@ export const MonthlyWeighInCard: React.FC<MonthlyWeighInCardProps> = ({
   const effectiveYear = Number(effectiveMonthKey.slice(0, 4)) || ctx.year;
   const effectiveMonthIdx = Math.max(0, Math.min(11, (Number(effectiveMonthKey.slice(5, 7)) || 1) - 1));
   const effectiveMonthName = MONTHS_FULL_RO[effectiveMonthIdx] || ctx.monthName;
+  // Strictly lock future months (even when browsing 2027 in Progres -> Corp!)
+  const isMonthInFuture = isFuture || effectiveMonthKey > todayISO.slice(0, 7);
 
   const currentMonthEntry = useMemo(
     () => getLatestWeightForMonth(state.measurements, effectiveMonthKey, false),
@@ -132,17 +134,27 @@ export const MonthlyWeighInCard: React.FC<MonthlyWeighInCardProps> = ({
   const [weightVal, setWeightVal] = useState<number>(
     currentMonthEntry?.weightKg ?? city.stats.latestWeightKg
   );
+  const [waistVal, setWaistVal] = useState<string>(
+    currentMonthEntry?.waistCm ? String(currentMonthEntry.waistCm) : ''
+  );
   const [noteVal, setNoteVal] = useState<string>('');
 
   useEffect(() => {
     setWeightVal(currentMonthEntry?.weightKg ?? city.stats.latestWeightKg);
+    setWaistVal(currentMonthEntry?.waistCm ? String(currentMonthEntry.waistCm) : '');
     setNoteVal(
       currentMonthEntry?.notes && !currentMonthEntry.notes.startsWith('Cântar lunar')
         ? currentMonthEntry.notes
         : ''
     );
     setEditing(false);
-  }, [effectiveMonthKey, currentMonthEntry?.id, currentMonthEntry?.weightKg, city.stats.latestWeightKg]);
+  }, [
+    effectiveMonthKey,
+    currentMonthEntry?.id,
+    currentMonthEntry?.weightKg,
+    currentMonthEntry?.waistCm,
+    city.stats.latestWeightKg,
+  ]);
 
   const targetKg = state.profile.targetWeightKg || 73;
   const startKg = state.profile.startingWeightKg || 80;
@@ -198,17 +210,23 @@ export const MonthlyWeighInCard: React.FC<MonthlyWeighInCardProps> = ({
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
-    if (isFuture) return;
+    if (isMonthInFuture) return;
     const cleanKg = Math.max(35, Math.min(200, Number(weightVal.toFixed(1))));
     if (!Number.isFinite(cleanKg)) return;
+    const parsedWaist = waistVal.trim() ? Number(waistVal.replace(',', '.')) : undefined;
+    const cleanWaist =
+      parsedWaist && Number.isFinite(parsedWaist) && parsedWaist >= 45 && parsedWaist <= 180
+        ? Number(parsedWaist.toFixed(1))
+        : undefined;
 
     // Determine date for the weigh-in:
-    // If logging for the active month, stamp `activeDate`; if logging for another month from the 12-month grid, stamp that month's last day!
+    // If logging for the active month, stamp `activeDate`; if logging for another past month, stamp that month's last day!
     let stampDate = activeDate;
     if (variant === 'full' && effectiveMonthKey !== ctx.monthKey) {
       const lastDay = new Date(Date.UTC(effectiveYear, effectiveMonthIdx + 1, 0)).getUTCDate();
       stampDate = `${effectiveMonthKey}-${String(lastDay).padStart(2, '0')}`;
     }
+    if (stampDate > todayISO) stampDate = todayISO;
 
     // Keep 1 clean monthly weigh-in if user is updating an existing weigh-in for the same month
     if (currentMonthEntry && currentMonthEntry.id !== 'meas-baseline') {
@@ -218,6 +236,7 @@ export const MonthlyWeighInCard: React.FC<MonthlyWeighInCardProps> = ({
     addMeasurement({
       date: stampDate,
       weightKg: cleanKg,
+      waistCm: cleanWaist,
       notes: noteVal.trim() || `Cântar lunar · ${effectiveMonthName} ${effectiveYear}`,
     });
 
@@ -225,7 +244,7 @@ export const MonthlyWeighInCard: React.FC<MonthlyWeighInCardProps> = ({
     setEditing(false);
   };
 
-  const showForm = !isFuture && (!currentMonthEntry || editing);
+  const showForm = !isMonthInFuture && (!currentMonthEntry || editing);
 
   return (
     <section className="ios-card relative overflow-hidden rounded-[26px] border-[#52D1AA]/24 bg-gradient-to-br from-[#ECF8F3]/94 via-[#F6F5EC]/92 to-[#EAF5FA]/92 dark:border-[#52D1AA]/26 dark:from-[#122F2C]/92 dark:via-[#142532]/90 dark:to-[#182236]/90">
@@ -274,11 +293,12 @@ export const MonthlyWeighInCard: React.FC<MonthlyWeighInCardProps> = ({
         </div>
 
         {/* Read-Only Future End-of-Month Preview */}
-        {isFuture ? (
+        {isMonthInFuture ? (
           <div className="rounded-2xl bg-[#FAF7F0]/80 p-3 text-xs text-[#4F646A] dark:bg-[#11222C]/85 dark:text-[#9FC2CC]">
             <CalendarCheck className="mr-1.5 inline h-4 w-4 text-[#2F95B8] dark:text-[#59CCF0]" />
-            La finalul lunii <strong>{effectiveMonthName} {effectiveYear}</strong> îți vei nota aici
-            greutatea (dimineața, pe nemâncate) ca să urmărești progresul real lună de lună.
+            <strong>Lună viitoare</strong> — la finalul lunii{' '}
+            <strong>{effectiveMonthName} {effectiveYear}</strong> vei putea nota aici greutatea și
+            talia (dimineața, pe nemâncate).
           </div>
         ) : showForm ? (
           /* Digital Interactive Scale Form */
@@ -361,13 +381,29 @@ export const MonthlyWeighInCard: React.FC<MonthlyWeighInCardProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <label className="flex w-28 shrink-0 items-center justify-between gap-1 rounded-2xl border border-black/[0.08] bg-[#FAF7F0] px-2.5 py-2 text-xs dark:border-white/12 dark:bg-[#10212A]">
+                <span className="text-[10.5px] font-semibold text-[#6A7D78] dark:text-[#9CB8B1]">
+                  Talie
+                </span>
+                <input
+                  type="number"
+                  step="0.5"
+                  min={45}
+                  max={180}
+                  value={waistVal}
+                  onChange={(e) => setWaistVal(e.target.value)}
+                  placeholder="cm"
+                  aria-label="Talie opțională în cm"
+                  className="w-12 bg-transparent text-right text-xs font-bold text-[#18221F] placeholder:font-normal placeholder:text-[#869690] outline-none tabular-nums dark:text-white dark:placeholder:text-[#74918B]"
+                />
+              </label>
               <input
                 type="text"
                 value={noteVal}
                 onChange={(e) => setNoteVal(e.target.value)}
-                placeholder="Notiță opțională (ex: dimineața pe nemâncate)..."
-                className="min-w-0 flex-1 rounded-2xl border border-black/[0.08] bg-[#FAF7F0] px-3 py-2 text-xs text-[#18221F] placeholder:text-[#869690] outline-none focus:border-[#2E856E] dark:border-white/12 dark:bg-[#10212A] dark:text-white dark:placeholder:text-[#74918B]"
+                placeholder="Notiță opțională (ex: dimineața)..."
+                className="min-w-[140px] flex-1 rounded-2xl border border-black/[0.08] bg-[#FAF7F0] px-3 py-2 text-xs text-[#18221F] placeholder:text-[#869690] outline-none focus:border-[#2E856E] dark:border-white/12 dark:bg-[#10212A] dark:text-white dark:placeholder:text-[#74918B]"
               />
               {editing && (
                 <button
@@ -408,6 +444,11 @@ export const MonthlyWeighInCard: React.FC<MonthlyWeighInCardProps> = ({
                 )}
                 {monthDelta > 0 ? `+${monthDelta}` : monthDelta} kg
               </span>
+              {currentMonthEntry?.waistCm && (
+                <span className="rounded-full bg-[#2F95B8]/16 px-2 py-0.5 text-[11px] font-bold text-[#1D6E8A] dark:bg-[#59CCF0]/20 dark:text-[#8EE0FA]">
+                  Talie {currentMonthEntry.waistCm} cm
+                </span>
+              )}
               <span className="hidden text-[11px] text-[#5E706A] sm:inline dark:text-[#9CB8B1]">
                 · {currentMonthEntry?.date}
               </span>

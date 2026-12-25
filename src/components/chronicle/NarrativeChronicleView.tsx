@@ -89,7 +89,7 @@ export const NarrativeChronicleView: React.FC = () => {
         <article className="rounded-2xl border border-[#D4C3A3] bg-[#FAF5E9] p-5 text-center">
           <BookMarked className="mx-auto h-7 w-7 text-[#8D5C21]" />
           <div className="mt-2 font-display text-sm font-bold text-[#1E2623]">
-            Prolog — Poiana Așteaptă Prima Pagină
+            Prolog — Prima Pagină te Așteaptă
           </div>
           <p className="mx-auto mt-1.5 max-w-sm font-serif-editorial text-sm italic leading-relaxed text-[#606B66]">
             Îndată ce bifezi primul obicei, salvezi un antrenament sau notezi o experiență, Jurnalul va

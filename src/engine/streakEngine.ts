@@ -62,7 +62,11 @@ export function isRestPassDay(log: DailyLog | undefined): boolean {
 function isValidatedDay(log: DailyLog | undefined): boolean {
   if (!log || log.vacationMode) return false;
   const completedCount = DAILY_HABITS.filter((h) => log.habits[h.id]).length;
-  return log.planMode === 'B' ? completedCount >= 3 : completedCount >= 6;
+  // Make Time Highlight + healthy sleep (≥7h) also count toward daily validation!
+  const highlightBonus = log.highlight?.done ? 1 : 0;
+  const sleepBonus = typeof log.sleepHours === 'number' && log.sleepHours >= 7 ? 1 : 0;
+  const effectiveScore = completedCount + highlightBonus + sleepBonus;
+  return log.planMode === 'B' ? effectiveScore >= 3 : effectiveScore >= 6;
 }
 
 interface TimelineEval {

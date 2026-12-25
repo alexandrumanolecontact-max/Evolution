@@ -188,25 +188,37 @@ export const WorldMapView: React.FC = () => {
         </div>
 
         <svg viewBox="0 0 400 220" className="block h-48 w-full">
-          {/* Parchment cartography grid */}
+          {/* Adaptive cartography grid */}
           <defs>
             <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#CBBAA0" strokeWidth="0.6" opacity="0.55" />
+              <path
+                d="M 40 0 L 0 0 0 40"
+                fill="none"
+                className="stroke-[#CBBAA0] dark:stroke-[#264656]"
+                strokeWidth="0.6"
+                opacity="0.55"
+              />
             </pattern>
           </defs>
-          <rect width="400" height="220" fill="#EFE6D2" />
+          <rect width="400" height="220" className="fill-[#EFE6D2] dark:fill-[#0E1E29]" />
           <rect width="400" height="220" fill="url(#mapGrid)" />
 
           {/* Romania Stylized Outline */}
           <polygon
             points={ROMANIA_POLY.map(([la, ln]) => projection.toXY(la, ln).join(',')).join(' ')}
-            fill="#DFD4B8"
-            stroke="#9B896E"
+            className="fill-[#DFD4B8] stroke-[#9B896E] dark:fill-[#193545] dark:stroke-[#4F9A90]"
             strokeWidth="1.5"
           />
 
           {/* Subtle Carpathian ridge mark */}
-          <text x="190" y="110" fontSize="8" fill="#8C7A61" fontStyle="italic" opacity="0.65">
+          <text
+            x="190"
+            y="110"
+            fontSize="8"
+            className="fill-[#8C7A61] dark:fill-[#7BAEB8]"
+            fontStyle="italic"
+            opacity="0.7"
+          >
             Carpați
           </text>
 

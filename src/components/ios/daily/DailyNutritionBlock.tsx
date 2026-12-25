@@ -3,6 +3,7 @@ import {
   Check,
   ChevronDown,
   Copy,
+  Edit3,
   Leaf,
   Plus,
   RefreshCw,
@@ -22,7 +23,7 @@ import {
   resolveDailyNutritionSummary,
 } from '../../../engine/nutritionEngine';
 import { copyTextToClipboard } from '../../../lib/nutritionStorage';
-import type { DailyLog } from '../../../types/cronica';
+import type { DailyLog, LoggedMealNutrition } from '../../../types/cronica';
 import { CustomMealForm, type CustomMealTargetKey } from '../../nutrition/CustomMealForm';
 import { SmoothCollapse } from '../SmoothCollapse';
 import { WaterWaveCard } from '../WaterWaveCard';
@@ -64,6 +65,28 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
   const [copiedMealId, setCopiedMealId] = useState<string | null>(null);
   const [showCustomForm, setShowCustomForm] = useState(false);
   const [customTarget, setCustomTarget] = useState<CustomMealTargetKey>('extra');
+  const [editingCustomEntry, setEditingCustomEntry] = useState<{
+    entryKey: string;
+    meal: LoggedMealNutrition;
+  } | null>(null);
+
+  // Build up to 5 recent unique custom meals from history for 1-tap quick logging!
+  const recentCustomPresets = useMemo(() => {
+    const seen = new Set<string>();
+    const list: LoggedMealNutrition[] = [];
+    const logs = Object.values(state.dailyLogs).sort((a, b) => b.date.localeCompare(a.date));
+    for (const l of logs) {
+      for (const m of Object.values(l.mealsNutritionLog || {})) {
+        if (!m.isCustom) continue;
+        const key = `${m.title.trim().toLowerCase()}|${m.kcal}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        list.push(m);
+        if (list.length >= 5) return list;
+      }
+    }
+    return list;
+  }, [state.dailyLogs]);
 
   const batchPrefs = state.profile.nutritionBatchPrefs;
   const multiplier: 1 | 2 = batchPrefs?.servingsMultiplier === 2 ? 2 : 1;
@@ -122,8 +145,12 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
     }
   };
 
-  const openCustomFormFor = (target: CustomMealTargetKey) => {
+  const openCustomFormFor = (
+    target: CustomMealTargetKey,
+    editItem?: { entryKey: string; meal: LoggedMealNutrition }
+  ) => {
     setCustomTarget(target);
+    setEditingCustomEntry(editItem || null);
     setShowCustomForm(true);
     setExpandedMealId(null);
   };
@@ -406,7 +433,7 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
                               }`}
                             >
                               <Check className="h-3.5 w-3.5 stroke-[2.5]" />
-                              {done ? 'Masă bifată ✓' : 'Mâncat ✓'}
+                              {done ? 'Masă bifată' : 'Mâncat'}
                             </button>
                             <button
                               type="button"
@@ -459,14 +486,27 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
                 {item.fibre > 0 ? ` · Fibre ${item.fibre}g` : ''}
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => removeCustomMeal(entryKey, activeDate)}
-              aria-label={`Șterge ${item.title}`}
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#7D8984] transition hover:bg-[#FAECE9] hover:text-[#D4524C]"
-            >
-              <Trash2 className="h-3.5 w-3.5" />
-            </button>
+            <div className="flex shrink-0 items-center gap-1">
+              {!isFuture && (
+                <button
+                  type="button"
+                  onClick={() => openCustomFormFor('extra', { entryKey, meal: item })}
+                  aria-label={`Editează ${item.title}`}
+                  title="Editează"
+                  className="flex h-7 w-7 items-center justify-center rounded-full text-[#7D8984] transition hover:bg-black/[0.06] hover:text-[#18221F] dark:hover:bg-white/10 dark:hover:text-white"
+                >
+                  <Edit3 className="h-3.5 w-3.5" />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => removeCustomMeal(entryKey, activeDate)}
+                aria-label={`Șterge ${item.title}`}
+                className="flex h-7 w-7 items-center justify-center rounded-full text-[#7D8984] transition hover:bg-[#FAECE9] hover:text-[#D4524C]"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+              </button>
+            </div>
           </div>
         ))}
 
@@ -476,11 +516,17 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
             {showCustomForm ? (
               <CustomMealForm
                 initialTargetKey={customTarget}
+                initialMeal={editingCustomEntry}
+                recentPresets={recentCustomPresets}
                 onSave={(entry) => {
                   logCustomMeal(entry, activeDate);
                   setShowCustomForm(false);
+                  setEditingCustomEntry(null);
                 }}
-                onCancel={() => setShowCustomForm(false)}
+                onCancel={() => {
+                  setShowCustomForm(false);
+                  setEditingCustomEntry(null);
+                }}
               />
             ) : (
               <button
@@ -510,6 +556,9 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
             >
               {supplementsChecked && <Check className="h-3 w-3 stroke-[3]" />}
               {DAILY_SUPPLEMENTS_2027.shortLabel}
+              {mealsCompleted.includes('nut_gustare') && supplementsChecked && (
+                <span className="text-[10px] opacity-75">· cu Gustarea</span>
+              )}
             </button>
 
             <button

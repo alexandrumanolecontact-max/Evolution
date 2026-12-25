@@ -16,9 +16,9 @@ export const WaterWaveCard: React.FC<WaterWaveCardProps> = ({
   onAddWater,
   readOnly = false,
 }) => {
-  const pct = readOnly ? 100 : Math.min(100, Math.round((waterMl / 2250) * 100));
+  const pct = readOnly ? 0 : Math.min(100, Math.round((waterMl / 2250) * 100));
   // Visual wave fill stays subtle (between 14% and 92%) so controls always stay crystal-clear
-  const waveHeightPct = readOnly ? 32 : waterMl <= 0 ? 12 : Math.min(92, Math.max(22, pct * 0.88));
+  const waveHeightPct = readOnly ? 18 : waterMl <= 0 ? 12 : Math.min(92, Math.max(22, pct * 0.88));
 
   return (
     <div className="relative overflow-hidden bg-gradient-to-br from-[#DCF1F9] via-[#E8F6FB] to-[#E4F6F0] p-4 dark:from-[#0E2E3E] dark:via-[#102938] dark:to-[#112A30]">
@@ -92,14 +92,25 @@ export const WaterWaveCard: React.FC<WaterWaveCardProps> = ({
             2.25 L
           </span>
         ) : (
-          <div className="flex shrink-0 items-center gap-1.5">
+          <div className="flex shrink-0 flex-wrap items-center gap-1.5">
+            {waterMl >= 750 && (
+              <button
+                type="button"
+                onClick={() => onAddWater(-750)}
+                aria-label="Scade 750 ml (1 sticlă)"
+                title="Scade 750 ml (1 sticlă)"
+                className="inline-flex h-8 items-center gap-0.5 rounded-full bg-[#FAF8F2]/88 px-2 text-[11px] font-bold text-[#56635E] shadow-2xs backdrop-blur-xs transition hover:bg-[#FAF8F2] active:scale-90 tabular-nums dark:bg-[#173442]/92 dark:text-[#D5E6E1] dark:ring-1 dark:ring-[#59CCF0]/20 dark:hover:bg-[#1E4456]"
+              >
+                −750
+              </button>
+            )}
             {waterMl > 0 && (
               <button
                 type="button"
                 onClick={() => onAddWater(-250)}
                 aria-label="Scade 250 ml"
                 title="Scade 250 ml"
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FAF8F2]/88 text-[#56635E] shadow-2xs backdrop-blur-xs transition hover:bg-[#FAF8F2] active:scale-90 dark:bg-[#173442]/92 dark:text-[#D5E6E1] dark:ring-1 dark:ring-[#59CCF0]/20"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FAF8F2]/88 text-[#56635E] shadow-2xs backdrop-blur-xs transition hover:bg-[#FAF8F2] active:scale-90 dark:bg-[#173442]/92 dark:text-[#D5E6E1] dark:ring-1 dark:ring-[#59CCF0]/20 dark:hover:bg-[#1E4456]"
               >
                 <Minus className="h-3.5 w-3.5" />
               </button>
@@ -107,14 +118,14 @@ export const WaterWaveCard: React.FC<WaterWaveCardProps> = ({
             <button
               type="button"
               onClick={() => onAddWater(250)}
-              className="inline-flex items-center gap-0.5 rounded-full bg-[#FAF8F2]/90 px-2.5 py-1.5 text-xs font-bold text-[#18221F] shadow-2xs backdrop-blur-xs transition hover:bg-[#FAF8F2] active:scale-90 dark:bg-[#173442]/92 dark:text-white dark:ring-1 dark:ring-[#59CCF0]/20"
+              className="inline-flex items-center gap-0.5 rounded-full bg-[#FAF8F2]/90 px-2.5 py-1.5 text-xs font-bold text-[#18221F] shadow-2xs backdrop-blur-xs transition hover:bg-[#FAF8F2] active:scale-90 dark:bg-[#173442]/92 dark:text-white dark:ring-1 dark:ring-[#59CCF0]/20 dark:hover:bg-[#1E4456]"
             >
               <Plus className="h-3 w-3" /> 250
             </button>
             <button
               type="button"
               onClick={() => onAddWater(500)}
-              className="inline-flex items-center gap-0.5 rounded-full bg-[#FAF8F2]/90 px-2.5 py-1.5 text-xs font-bold text-[#18221F] shadow-2xs backdrop-blur-xs transition hover:bg-[#FAF8F2] active:scale-90 dark:bg-[#173442]/92 dark:text-white dark:ring-1 dark:ring-[#59CCF0]/20"
+              className="inline-flex items-center gap-0.5 rounded-full bg-[#FAF8F2]/90 px-2.5 py-1.5 text-xs font-bold text-[#18221F] shadow-2xs backdrop-blur-xs transition hover:bg-[#FAF8F2] active:scale-90 dark:bg-[#173442]/92 dark:text-white dark:ring-1 dark:ring-[#59CCF0]/20 dark:hover:bg-[#1E4456]"
             >
               <Plus className="h-3 w-3" /> 500
             </button>

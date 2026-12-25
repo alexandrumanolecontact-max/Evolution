@@ -4,7 +4,6 @@ import {
   Calendar,
   CheckCircle2,
   GitBranch,
-  GraduationCap,
   Plus,
   Quote,
   ScrollText,
@@ -18,7 +17,6 @@ import type { BookItem } from '../../types/cronica';
 import { LiveReadingTimer } from '../library/LiveReadingTimer';
 
 const COVER_COLORS = ['#2D6A4E', '#3B7A69', '#8C4E32', '#6C4A6E', '#9C7336', '#2F4858'];
-const DAY_NAMES = ['', 'Luni', 'Marți', 'Miercuri', 'Joi', 'Vineri', 'Sâmbătă', 'Duminică'];
 const STATUS_LABELS: Record<BookItem['status'], string> = {
   queued: 'De citit',
   reading: 'În curs',
@@ -59,12 +57,9 @@ export const LibraryModule: React.FC = () => {
     addBookQuote,
     deleteBookQuote,
     logReadingSession,
-    addFacultyCourse,
-    incrementFacultySession,
-    deleteFacultyCourse,
   } = useCronica();
 
-  const [tab, setTab] = useState<'shelf' | 'quotes' | 'log' | 'faculty'>('shelf');
+  const [tab, setTab] = useState<'shelf' | 'quotes' | 'log'>('shelf');
   const [showSkillTree, setShowSkillTree] = useState(false);
   const [statusFilter, setStatusFilter] = useState<'all' | BookItem['status']>('all');
   const [expandedBookId, setExpandedBookId] = useState<string | null>(null);
@@ -92,12 +87,6 @@ export const LibraryModule: React.FC = () => {
   const [newCategory, setNewCategory] = useState('Sănătate & Longevitate');
   const [newStatus, setNewStatus] = useState<BookItem['status']>('reading');
   const [newColor, setNewColor] = useState(COVER_COLORS[0]);
-
-  // Faculty course form
-  const [courseName, setCourseName] = useState('');
-  const [courseDay, setCourseDay] = useState(1);
-  const [courseSlot, setCourseSlot] = useState('10:00 – 12:00');
-  const [courseType, setCourseType] = useState<'curs' | 'laborator' | 'proiect' | 'examen'>('laborator');
 
   // Compute real average daily reading pace (pages/day over last 30 days or active reading sessions)
   const readingPace = useMemo(() => {
@@ -222,29 +211,14 @@ export const LibraryModule: React.FC = () => {
     setShowAddBook(false);
   };
 
-  const handleAddCourse = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!courseName.trim()) return;
-    addFacultyCourse({
-      name: courseName.trim(),
-      dayOfWeek: courseDay,
-      timeSlot: courseSlot,
-      type: courseType,
-      mandatory: courseType !== 'curs',
-      completedSessions: 0,
-    });
-    setCourseName('');
-  };
-
   return (
     <div className="space-y-3">
-      {/* Crisp 4-Tab Navigation First */}
-      <div className="ios-segmented grid grid-cols-4 gap-1 rounded-2xl p-1">
+      {/* Crisp 3-Tab Navigation First */}
+      <div className="ios-segmented grid grid-cols-3 gap-1 rounded-2xl p-1">
         {[
           { id: 'shelf', label: 'Cărți' },
           { id: 'quotes', label: 'Citate' },
           { id: 'log', label: 'Sesiuni' },
-          { id: 'faculty', label: 'Facultate' },
         ].map((t) => (
           <button
             key={t.id}
@@ -772,94 +746,6 @@ export const LibraryModule: React.FC = () => {
               </div>
             ))
           )}
-        </div>
-      )}
-
-      {tab === 'faculty' && (
-        <div className="space-y-3.5">
-          <div className="rounded-2xl border border-[#E4DFD4] bg-[#EFECE4] p-3.5 text-xs leading-relaxed text-[#4C4035]">
-            <GraduationCap className="mr-1.5 inline h-4 w-4 text-[#3B7A69]" />
-            <strong>Facultatea de Construcții — Principiul 80/20 (12–16h/săpt.):</strong> Prezență la laboratoare și
-            proiecte predate la termen, examene luate curat — fără perfecționism care să-ți consume energia de Deep Work.
-          </div>
-
-          <form onSubmit={handleAddCourse} className="space-y-2 rounded-2xl border border-[#E4DFD4] bg-[#FFFFFF] p-3">
-            <div className="text-xs font-bold text-[#1E2623]">Adaugă materie / laborator în orar</div>
-            <input
-              type="text"
-              value={courseName}
-              onChange={(e) => setCourseName(e.target.value)}
-              placeholder="ex. Mecanica Construcțiilor — Laborator"
-              className="w-full rounded-xl border border-[#D3CEC2] bg-white px-3 py-2 text-xs text-[#1E2623]"
-            />
-            <div className="grid grid-cols-3 gap-2">
-              <select
-                value={courseDay}
-                onChange={(e) => setCourseDay(Number(e.target.value))}
-                className="rounded-xl border border-[#D3CEC2] bg-white px-2 py-1.5 text-xs text-[#1E2623]"
-              >
-                {[1, 2, 3, 4, 5].map((d) => (
-                  <option key={d} value={d}>
-                    {DAY_NAMES[d]}
-                  </option>
-                ))}
-              </select>
-              <input
-                type="text"
-                value={courseSlot}
-                onChange={(e) => setCourseSlot(e.target.value)}
-                placeholder="10:00–12:00"
-                className="rounded-xl border border-[#D3CEC2] bg-white px-2 py-1.5 text-xs text-[#1E2623]"
-              />
-              <select
-                value={courseType}
-                onChange={(e) => setCourseType(e.target.value as typeof courseType)}
-                className="rounded-xl border border-[#D3CEC2] bg-white px-2 py-1.5 text-xs text-[#1E2623]"
-              >
-                <option value="laborator">Laborator</option>
-                <option value="curs">Curs</option>
-                <option value="proiect">Proiect</option>
-                <option value="examen">Examen</option>
-              </select>
-            </div>
-            <button type="submit" className="w-full rounded-xl bg-[#3B7A69] py-2 text-xs font-bold text-white">
-              Adaugă în Orar
-            </button>
-          </form>
-
-          <div className="space-y-2">
-            {state.facultyCourses.map((c) => (
-              <div
-                key={c.id}
-                className="flex items-center justify-between gap-2 rounded-xl border border-[#E4DFD4] bg-[#FFFFFF] p-3"
-              >
-                <div>
-                  <div className="text-xs font-bold text-[#1E2623]">{c.name}</div>
-                  <div className="mt-0.5 text-[11px] text-[#606B66]">
-                    {DAY_NAMES[c.dayOfWeek]} · {c.timeSlot} ·{' '}
-                    <span className="font-semibold uppercase text-[#3B7A69]">{c.type}</span> ·{' '}
-                    <strong>{c.completedSessions} prezențe</strong>
-                  </div>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => incrementFacultySession(c.id)}
-                    className="rounded-lg bg-[#2D6A4E] px-2.5 py-1.5 text-[11px] font-bold text-white"
-                  >
-                    +1 Prezență
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => deleteFacultyCourse(c.id)}
-                    className="rounded-lg p-1.5 text-[#848F8A] hover:text-[#C2524B]"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       )}
     </div>

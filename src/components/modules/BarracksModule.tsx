@@ -42,6 +42,7 @@ import { addDaysISO, daysBetweenISO } from '../../engine/cityEngine';
 import { calculatePlateLoading } from '../../engine/plateCalculator';
 import { playGentleChime } from '../../lib/chime';
 import type { LoggedExercise } from '../../types/cronica';
+import { ActiveDateBar } from '../ActiveDateBar';
 import { LiveBackRoutineCoach } from '../barracks/LiveBackRoutineCoach';
 import { TennisKneeView } from '../barracks/TennisKneeView';
 import { YearMap2027View } from '../barracks/YearMap2027View';
@@ -57,8 +58,8 @@ export const BarracksModule: React.FC<{
   const {
     state,
     city,
-    todayISO,
-    todayLog,
+    activeDate,
+    activeLog,
     addWorkout,
     deleteWorkout,
     toggleHabit,
@@ -108,11 +109,11 @@ export const BarracksModule: React.FC<{
   );
 
   const recoveryStatus = useMemo(
-    () => computeRecoveryStatus2027(state.workouts, programState, todayISO, daysBetweenISO, addDaysISO),
-    [state.workouts, programState, todayISO]
+    () => computeRecoveryStatus2027(state.workouts, programState, activeDate, daysBetweenISO, addDaysISO),
+    [state.workouts, programState, activeDate]
   );
 
-  const postureStats = useMemo(() => computePostureStats(state, todayISO), [state, todayISO]);
+  const postureStats = useMemo(() => computePostureStats(state, activeDate), [state, activeDate]);
   const currentProgramPhase = useMemo(
     () => getPhaseForSession(programState.currentSessionNumber).phase,
     [programState.currentSessionNumber]
@@ -335,7 +336,7 @@ export const BarracksModule: React.FC<{
     const isWarmupDone = warmupDoneCount >= Math.max(1, Math.ceil(sessionPlan.warmupSteps.length * 0.5));
 
     addWorkout({
-      date: todayISO,
+      date: activeDate,
       templateId: sessionPlan.legacyTemplateId,
       title: `S#${sessionPlan.sessionNumber} · ${sessionPlan.shortTitle}`,
       durationMin: computedDuration,
@@ -362,15 +363,15 @@ export const BarracksModule: React.FC<{
     setTab('session');
   };
 
-  // Daily completion flags (persisted from real state — gives instant peace of mind!)
-  const backDoneToday = Boolean(todayLog.habits.back_routine || postureStats.loggedBackOnlyToday);
+  // Daily completion flags (persisted for activeDate — supports logging yesterday's workout cleanly!)
+  const backDoneToday = Boolean(activeLog.habits.back_routine || postureStats.loggedBackOnlyToday);
   const todayMainWorkout = useMemo(
-    () => state.workouts.find((w) => w.date === todayISO && w.templateId !== 'back_only') || null,
-    [state.workouts, todayISO]
+    () => state.workouts.find((w) => w.date === activeDate && w.templateId !== 'back_only') || null,
+    [state.workouts, activeDate]
   );
   const kneeDoneToday = useMemo(
-    () => tennisKneeState.recentStabilityLog.some((e) => e.date === todayISO),
-    [tennisKneeState.recentStabilityLog, todayISO]
+    () => tennisKneeState.recentStabilityLog.some((e) => e.date === activeDate),
+    [tennisKneeState.recentStabilityLog, activeDate]
   );
   const nextQueuedPlan = useMemo(
     () => getSessionPlan2027(programState.currentSessionNumber),
@@ -401,6 +402,7 @@ export const BarracksModule: React.FC<{
 
   return (
     <div className="space-y-4">
+      <ActiveDateBar />
       {allPhysicalDoneToday && (
         <div className="flex items-center justify-center gap-1.5 rounded-2xl bg-[#EBF4EE] px-3.5 py-2.5 text-xs font-semibold text-[#2D6A4E]">
           <Check className="h-4 w-4 stroke-[2.5]" />
@@ -454,12 +456,12 @@ export const BarracksModule: React.FC<{
         <LiveBackRoutineCoach
           defaultPhase={currentProgramPhase}
           postureStats={postureStats}
-          alreadyDoneToday={Boolean(todayLog.habits.back_routine)}
+          alreadyDoneToday={Boolean(activeLog.habits.back_routine)}
           onOpenVisualGuide={openVisualGuide}
           onComplete={({ phase, planMode, durationMin: backDur }) => {
             if (!postureStats.loggedBackOnlyToday) {
               addWorkout({
-                date: todayISO,
+                date: activeDate,
                 templateId: 'back_only',
                 title: `Postură & Spate · Faza ${phase} (Plan ${planMode})`,
                 durationMin: backDur,
@@ -469,8 +471,8 @@ export const BarracksModule: React.FC<{
                 phaseNumber: phase,
                 notes: `Rutina de îndreptat spatele — Faza ${phase}, Plan ${planMode} (${backDur} min)`,
               });
-            } else if (!todayLog.habits.back_routine) {
-              toggleHabit('back_routine', todayISO);
+            } else if (!activeLog.habits.back_routine) {
+              toggleHabit('back_routine', activeDate);
             }
           }}
         />
@@ -763,7 +765,7 @@ export const BarracksModule: React.FC<{
               {state.workouts.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-[#D3CEC2] bg-[#FFFFFF] p-5 text-center text-xs text-[#606B66]">
                   <Activity className="mx-auto mb-1.5 h-6 w-6 text-[#C96E5B]/60" />
-                  Nicio sesiune salvată încă. Începe cu <strong>Sesiunea #1 / 260</strong> din primul tab!
+                  Nicio sesiune salvată încă. Începe cu <strong>Sesiunea #1 / 260</strong> din tab-ul Sală!
                 </div>
               ) : (
                 <div className="space-y-2">
@@ -937,7 +939,7 @@ export const BarracksModule: React.FC<{
             </p>
             <button
               type="button"
-              onClick={() => toggleRestDay(todayISO)}
+              onClick={() => toggleRestDay(activeDate)}
               className="w-full rounded-xl border border-[#D3CEC2] bg-white py-2 text-xs font-bold text-[#4E3B22] hover:bg-[#EFECE4]"
             >
               M-am răzgândit · Deschide #{nextQueuedPlan.sessionNumber} azi
@@ -1100,7 +1102,7 @@ export const BarracksModule: React.FC<{
                   </button>
                   <button
                     type="button"
-                    onClick={() => toggleRestDay(todayISO)}
+                    onClick={() => toggleRestDay(activeDate)}
                     className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-2 text-[11px] font-bold transition ${
                       recoveryStatus.isRestLoggedToday
                         ? 'border-[#72C198] bg-[#2D6A4E] text-white'
@@ -1256,7 +1258,7 @@ export const BarracksModule: React.FC<{
                     <button
                       type="button"
                       onClick={() => {
-                        logTennisKneeDrill(kneeMiniStable, todayISO);
+                        logTennisKneeDrill(kneeMiniStable, activeDate);
                         const allDone: Record<string, boolean> = {};
                         tennisKneePhaseCfg.drills.forEach((dr) => {
                           allDone[dr.id] = true;
@@ -1271,7 +1273,7 @@ export const BarracksModule: React.FC<{
                       }`}
                     >
                       <Check className="h-3.5 w-3.5 stroke-[3]" />
-                      {kneeDoneToday ? '✓ Salvat pe azi' : 'Salvează Bloc Rotulă'}
+                      {kneeDoneToday ? 'Salvat pe azi' : 'Salvează Bloc Rotulă'}
                     </button>
                   </div>
                 </div>

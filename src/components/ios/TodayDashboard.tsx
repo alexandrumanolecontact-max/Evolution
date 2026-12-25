@@ -24,7 +24,10 @@ import { resolveNutritionDay2027 } from '../../data/nutritionPlan2027';
 import { resolveTennisKneeState } from '../../data/tennisKneePlan';
 import { resolveWorkoutProgramState } from '../../data/workoutPlan2027';
 import { addDaysISO, daysBetweenISO } from '../../engine/cityEngine';
-import { countPreLaunchTestEntries } from '../../lib/officialStart';
+import {
+  countPreLaunchTestEntries,
+  FIRST_BATCH_PREP_DATE_2027,
+} from '../../lib/officialStart';
 import { computeDailyRings, computeWeekRingsStrip } from '../../engine/dailyRingsEngine';
 import { computeOnThisDayMemories } from '../../engine/chroniclerEngine';
 import { formatCompactDateRo } from '../ActiveDateBar';
@@ -172,6 +175,7 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
     ? Math.max(0, daysBetweenISO(todayISO, officialStartDate))
     : 0;
   const isViewingOfficialDayOne = activeDate === officialStartDate;
+  const isOfficialPrepSunday = todayISO === FIRST_BATCH_PREP_DATE_2027;
   const testCounts = useMemo(
     () => (isTestMode ? countPreLaunchTestEntries(state, officialStartDate) : null),
     [isTestMode, state, officialStartDate]
@@ -342,13 +346,17 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
                   <FlaskConical className="h-3.5 w-3.5" />
                 </span>
                 <div className="min-w-0">
-                  <div className="truncate font-bold text-[#18221F] dark:text-white">
-                    Mod Test · Start oficial: 4 Ian 2027
+                  <div className="text-[12px] font-bold leading-snug text-[#18221F] dark:text-white">
+                    {isOfficialPrepSunday
+                      ? 'Duminică 3 Ian · Cumpărături & gătit pentru startul de mâine!'
+                      : 'Mod Test · Start: 4 Ian 2027'}
                   </div>
-                  <div className="truncate text-[10.5px] text-[#6A7570] dark:text-[#9AA7A1]">
-                    {daysUntilOfficialStart === 1
-                      ? 'Mâine începem serios — azi testezi liber'
-                      : `Peste ${daysUntilOfficialStart} zile · pe 4 ianuarie pornim curat de la 0`}
+                  <div className="text-[10.5px] leading-snug text-[#6A7570] dark:text-[#9AA7A1]">
+                    {isOfficialPrepSunday
+                      ? 'Bifările din lista de cumpărături și gătit de azi se păstrează automat pe 4 Ian.'
+                      : daysUntilOfficialStart === 1
+                        ? 'Mâine începem serios — azi testezi liber'
+                        : `Peste ${daysUntilOfficialStart} zile · pe 4 ianuarie pornim curat de la 0`}
                   </div>
                 </div>
                 <ChevronDown
@@ -383,9 +391,9 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
                   și <strong>Ziua 1/30</strong>.
                 </p>
                 <p className="text-[11px] text-[#7D8984]">
-                  Profilul tău, greutatea țintă, cărțile, orarul de facultate, bifările din{' '}
-                  <em>Pregătire 2027</em> și zilele de concediu planificate pentru 2027 rămân 100%
-                  păstrate.
+                  Profilul tău, greutatea țintă, cărțile, bifările din <em>Pregătire 2027</em>,
+                  lista de cumpărături din 3 ianuarie și zilele de concediu planificate pentru 2027
+                  rămân 100% păstrate.
                 </p>
 
                 {testCounts && testCounts.totalTestItems > 0 && (
@@ -509,20 +517,10 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
         />
       </div>
 
-      {/* 2A. DAY STREAK & REST PASS SHIELD CARD (7 DAYS -> +1 REST PASS) */}
+      {/* 2A. SLEEK DAY STREAK & REST PASS STRIP (AUTO-EXPANDS ON RESCUE OR TAP) */}
       {!isFuture && (
         <div className="animate-card-rise stagger-2">
           <StreakShieldCard activeDate={activeDate} activeLog={activeLog} isFuture={isFuture} />
-        </div>
-      )}
-
-      {/* 2B. ALPINE EXPEDITION 2027 PANORAMA (HIDDEN IN FUTURE PREVIEW TO KEEP FOCUS ON PLAN) */}
-      {!isFuture && (
-        <div className="animate-card-rise stagger-3">
-          <AlpineExpeditionCard
-            variant="compact"
-            onOpenFullExpedition={() => onOpenTab('progress', 'expedition')}
-          />
         </div>
       )}
 
@@ -606,7 +604,7 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
                 className="flex w-full items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#2F95B8] to-[#237B9C] py-2 text-xs font-bold text-white shadow-sm transition hover:brightness-105 active:scale-[0.98]"
               >
                 <Check className="h-3.5 w-3.5 stroke-[2.5]" />
-                Salvează perioada de concediu ✓
+                Salvează perioada de concediu
               </button>
             </div>
           </SmoothCollapse>
@@ -672,6 +670,16 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
             />
           </div>
         </>
+      )}
+
+      {/* 6B. ALPINE EXPEDITION 2027 PANORAMA (ACTION-FIRST LAYOUT: SEE YOUR CLIMB RIGHT AFTER DAILY TASKS!) */}
+      {!isFuture && (
+        <div className="animate-card-rise stagger-6">
+          <AlpineExpeditionCard
+            variant="compact"
+            onOpenFullExpedition={() => onOpenTab('progress', 'expedition')}
+          />
+        </div>
       )}
 
       {/* 7. QUIET OPTIONAL EXPANDABLES (TELEMETRY HIDDEN ON FUTURE DATES) */}
