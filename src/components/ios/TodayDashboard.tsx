@@ -31,7 +31,7 @@ import { formatCompactDateRo } from '../ActiveDateBar';
 import { DailyTelemetryCard } from '../citadel/DailyTelemetryCard';
 import { DailyHeroCard } from './DailyHeroCard';
 import { StreakShieldCard } from './StreakShieldCard';
-import { ConstellationSkyCard } from './ConstellationSkyCard';
+import { AlpineExpeditionCard } from './AlpineExpeditionCard';
 import { MakeTimeFocusCard } from './MakeTimeFocusCard';
 import {
   getLatestWeightForMonth,
@@ -516,12 +516,12 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
         </div>
       )}
 
-      {/* 2B. LIVING SKY MOTIVATION SANCTUARY (HIDDEN IN FUTURE PREVIEW TO KEEP FOCUS ON PLAN) */}
+      {/* 2B. ALPINE EXPEDITION 2027 PANORAMA (HIDDEN IN FUTURE PREVIEW TO KEEP FOCUS ON PLAN) */}
       {!isFuture && (
         <div className="animate-card-rise stagger-3">
-          <ConstellationSkyCard
+          <AlpineExpeditionCard
             variant="compact"
-            onOpenFullSky={() => onOpenTab('progress', 'sky')}
+            onOpenFullExpedition={() => onOpenTab('progress', 'expedition')}
           />
         </div>
       )}

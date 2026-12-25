@@ -24,11 +24,11 @@ import { NarrativeChronicleView } from '../chronicle/NarrativeChronicleView';
 import { TimeCapsulesView } from '../chronicle/TimeCapsulesView';
 import { TavernaView } from '../chronicle/TavernaView';
 import { StatsDashboardView } from '../chronicle/StatsDashboardView';
-import { ConstellationSkyCard } from '../ios/ConstellationSkyCard';
+import { AlpineExpeditionCard } from '../ios/AlpineExpeditionCard';
 import { MonthlyWeighInCard } from '../ios/MonthlyWeighInCard';
 
 export type ChronicleTabId =
-  | 'sky'
+  | 'expedition'
   | 'stats'
   | 'chronicler'
   | 'capsules'
@@ -200,7 +200,7 @@ export const ChronicleModule: React.FC<{
     { id: ChronicleTabId; label: string }[]
   > = {
     stats_group: [
-      { id: 'sky', label: '✨ Cerul Tău' },
+      { id: 'expedition', label: '🏔️ Expediție' },
       { id: 'stats', label: 'Statistici' },
       { id: 'insights', label: 'Insights' },
       { id: 'measurements', label: 'Corp' },
@@ -285,10 +285,10 @@ export const ChronicleModule: React.FC<{
         )}
       </div>
 
-      {/* LIVING SKY MOTIVATION SANCTUARY */}
-      {tab === 'sky' && (
-        <div key="sky" className="animate-view-enter">
-          <ConstellationSkyCard
+      {/* ALPINE EXPEDITION 2027 — ALTO'S ODYSSEY / FIREWATCH */}
+      {tab === 'expedition' && (
+        <div key="expedition" className="animate-view-enter">
+          <AlpineExpeditionCard
             variant="full"
             onJumpToDate={() => onNavigateBuilding?.('citadel')}
           />

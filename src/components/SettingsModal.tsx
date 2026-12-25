@@ -308,7 +308,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
             <p className="text-xs leading-relaxed text-[#606B66] dark:text-[#9BA6A0]">
               {isTestMode
                 ? 'Tot ce înregistrezi până pe 3 ianuarie 2027 este în mod de test. Pe Luni, 4 ianuarie 2027 aplicația curăță automat datele de test și începe colectarea oficială de la Sesiunea #1 și Ziua 1/30 (profilul, cărțile, orarul și pregătirile tale rămân salvate).'
-                : 'Colectarea oficială a început pe 4 ianuarie 2027. Toate statisticile, streak-urile și constelația reflectă parcursul tău real.'}
+                : 'Colectarea oficială a început pe 4 ianuarie 2027. Toate statisticile, streak-urile și expediția alpină reflectă parcursul tău real.'}
             </p>
 
             {isTestMode && (

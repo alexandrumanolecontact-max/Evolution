@@ -420,6 +420,80 @@
   }
 }
 
+@keyframes campfireFlicker {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1) translateY(0px);
+    opacity: 0.94;
+  }
+  33% {
+    transform: scaleY(1.14) scaleX(0.92) translateY(-0.8px);
+    opacity: 1;
+  }
+  66% {
+    transform: scaleY(0.9) scaleX(1.06) translateY(0.3px);
+    opacity: 0.86;
+  }
+}
+
+@keyframes emberRise {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+    opacity: 0.95;
+  }
+  60% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(4px, -18px) scale(0.35);
+    opacity: 0;
+  }
+}
+
+@keyframes stormStreak {
+  0% {
+    transform: translate(12px, -14px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(-18px, 24px);
+    opacity: 0;
+  }
+}
+
+@keyframes lanternBreathe {
+  0%, 100% {
+    opacity: 0.52;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.16);
+  }
+}
+
+.animate-campfire {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: campfireFlicker 1.9s ease-in-out infinite;
+}
+
+.animate-ember {
+  animation: emberRise 2.8s ease-out infinite;
+}
+
+.animate-storm-streak {
+  animation: stormStreak 1.35s linear infinite;
+}
+
+.animate-lantern-breathe {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lanternBreathe 2.8s ease-in-out infinite;
+}
+
 .animate-ios-pop {
   animation: iosPopIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }

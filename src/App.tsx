@@ -7,6 +7,7 @@ import {
   Droplets,
   Flame,
   Moon,
+  Mountain,
   Scale,
   Sparkles,
   Star,
@@ -580,12 +581,12 @@ const IosWorkspace: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => {
-                      setProgressInitialTab('sky');
+                      setProgressInitialTab('expedition');
                       setProgressTabNonce((n) => n + 1);
                     }}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#7269C4]/25 bg-[#7269C4]/10 px-3.5 py-2 text-xs font-semibold text-[#5249A2] transition hover:bg-[#7269C4]/18 active:scale-95 dark:border-[#A39CE8]/25 dark:bg-[#A39CE8]/15 dark:text-[#BDB7F4]"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#2F95B8]/28 bg-[#2F95B8]/12 px-3.5 py-2 text-xs font-semibold text-[#1B6884] transition hover:bg-[#2F95B8]/20 active:scale-95 dark:border-[#59CCF0]/28 dark:bg-[#59CCF0]/15 dark:text-[#8BE0FA]"
                   >
-                    <Sparkles className="h-3.5 w-3.5 text-[#7269C4] dark:text-[#A39CE8]" /> Cerul Tău
+                    <Mountain className="h-3.5 w-3.5 text-[#2F95B8] dark:text-[#59CCF0]" /> Expediție 2027
                   </button>
                   <button
                     type="button"
