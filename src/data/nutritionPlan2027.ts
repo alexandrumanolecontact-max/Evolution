@@ -201,7 +201,7 @@ export const MONTHLY_PANTRY_ITEMS_2027: MonthlyPantryItem2027[] = [
   { id: 'pan_drojdie', name: 'Drojdie inactivă (fulgi)', stockTip: 'Gust umami/parmezan cu 0% grăsimi saturate', group: 'Condimente & Ceai' },
   { id: 'pan_ceai', name: 'Ceai verde (frunze / plicuri de calitate)', stockTip: '1 cană zilnic la micul dejun (catechine EGCG)', group: 'Condimente & Ceai' },
   { id: 'pan_whey', name: 'Pudră proteică (Izolat/Whey — 2 cupe ≈ 22 g P/zi)', stockTip: '1–1.5 kg / lună · strict 1 persoană', group: 'Suplimente' },
-  { id: 'pan_creatina', name: 'Creatină monohidrată (2.4–3 g/zi)', stockTip: 'Zilnic în shake (cu 2 L apă/zi) · strict 1 persoană', group: 'Suplimente' },
+  { id: 'pan_creatina', name: 'Creatină monohidrată (2.4–3 g/zi)', stockTip: 'Zilnic în shake (cu 2.25 L apă/zi) · strict 1 persoană', group: 'Suplimente' },
 ];
 
 export const DAILY_SUPPLEMENTS_2027 = {

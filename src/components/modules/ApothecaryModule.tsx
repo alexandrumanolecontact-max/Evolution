@@ -206,7 +206,7 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
 
   const gregerItems = activeLog.gregerItems || [];
   const gregerDoneCount = DAILY_GREGER_CHECKLIST.filter((item) =>
-    item.id === 'apa' ? waterMl >= 2000 || gregerItems.includes('apa') : gregerItems.includes(item.id)
+    item.id === 'apa' ? waterMl >= 2250 || gregerItems.includes('apa') : gregerItems.includes(item.id)
   ).length;
 
   // Shopping state for viewedTripKey
@@ -912,15 +912,15 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
               readOnly={isViewingFutureDate}
               onAddWater={(delta) => addWater(delta, activeDate)}
             />
-            {!isViewingFutureDate && waterMl < 2000 && (
+            {!isViewingFutureDate && waterMl < 2250 && (
               <div className="flex items-center justify-between border-t border-black/[0.05] bg-white/75 px-4 py-2 text-[11px] dark:border-white/10 dark:bg-[#171F1C]/80">
                 <span className="text-[#848F8A]">Bifează automat obiceiurile #1 & #6</span>
                 <button
                   type="button"
-                  onClick={() => setWaterMl(2000, activeDate)}
+                  onClick={() => setWaterMl(2250, activeDate)}
                   className="font-semibold text-[#2F95B8] hover:underline dark:text-[#5CC3E3]"
                 >
-                  Setează 2.00 L direct →
+                  Setează 2.25 L direct →
                 </button>
               </div>
             )}
@@ -941,7 +941,7 @@ export const ApothecaryModule: React.FC<{ onOpenHydrationHeatmap?: () => void }>
               {DAILY_GREGER_CHECKLIST.map((item) => {
                 const checked =
                   item.id === 'apa'
-                    ? waterMl >= 2000 || gregerItems.includes('apa')
+                    ? waterMl >= 2250 || gregerItems.includes('apa')
                     : gregerItems.includes(item.id);
                 return (
                   <button

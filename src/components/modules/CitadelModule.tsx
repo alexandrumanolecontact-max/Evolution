@@ -106,10 +106,10 @@ export const CitadelModule: React.FC<{ onNavigateBuilding?: (id: BuildingId) => 
         microTask: '5 minute: pornește încălzirea pe bandă (Nivel 2–4) și 10 Cat-Cow.',
       };
     }
-    if (todayLog.waterMl < 2000 && h < 20) {
+    if (todayLog.waterMl < 2250 && h < 20) {
       return {
-        title: `Mai ai ${((2000 - todayLog.waterMl) / 1000).toFixed(1)} L până la 2 L de lichide`,
-        detail: 'Hidratarea de 2 L/zi protejează tranzitul intestinal și te ajută la fibrele solubile (+ bonus ce bei peste).',
+        title: `Mai ai ${((2250 - todayLog.waterMl) / 1000).toFixed(2)} L până la 2.25 L de lichide`,
+        detail: 'Hidratarea de 2.25 L/zi protejează tranzitul intestinal și te ajută la fibrele solubile (+ bonus ce bei peste).',
         ctaLabel: 'Deschide Fântâna',
         target: 'apothecary' as BuildingId,
         microTask: '5 minute: bea un pahar mare de 500 ml chiar acum și bifează masa următoare.',
@@ -310,10 +310,10 @@ export const CitadelModule: React.FC<{ onNavigateBuilding?: (id: BuildingId) => 
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#CFC1A4] bg-[#F7F2E7] px-2.5 py-1.5">
               <div className="flex items-center gap-1.5 text-xs font-bold text-[#2C241E] tabular-nums">
                 <Droplets className="h-4 w-4 text-[#3A6F8F]" />
-                <span>{(log.waterMl / 1000).toFixed(2)} / 2.0 L</span>
-                {log.waterMl > 2000 && (
+                <span>{(log.waterMl / 1000).toFixed(2)} / 2.25 L</span>
+                {log.waterMl > 2250 && (
                   <span className="rounded-full bg-[#355E43]/15 px-1.5 py-0.5 text-[9.5px] font-extrabold text-[#2B583A]">
-                    +{((log.waterMl - 2000) / 1000).toFixed(2)} L bonus
+                    +{((log.waterMl - 2250) / 1000).toFixed(2)} L bonus
                   </span>
                 )}
               </div>
@@ -332,14 +332,14 @@ export const CitadelModule: React.FC<{ onNavigateBuilding?: (id: BuildingId) => 
                 >
                   +500
                 </button>
-                {log.waterMl < 2000 && (
+                {log.waterMl < 2250 && (
                   <button
                     type="button"
-                    onClick={() => setWaterMl(2000, activeDate)}
+                    onClick={() => setWaterMl(2250, activeDate)}
                     className="rounded-lg border border-[#3A6F8F]/45 bg-[#E6F1F5] px-2 py-1 text-[10.5px] font-extrabold text-[#1E4F69] transition hover:bg-[#D5E8F0] active:scale-95"
-                    title="Setează rapid 2.0 L pentru această zi"
+                    title="Setează rapid 2.25 L pentru această zi"
                   >
-                    2 L
+                    2.25 L
                   </button>
                 )}
                 {log.waterMl > 0 && (

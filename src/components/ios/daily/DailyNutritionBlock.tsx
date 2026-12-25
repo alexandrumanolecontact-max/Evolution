@@ -92,7 +92,7 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
 
   const gregerDoneCount = DAILY_GREGER_CHECKLIST.filter((item) =>
     item.id === 'apa'
-      ? waterMl >= 2000 || (activeLog.gregerItems || []).includes('apa')
+      ? waterMl >= 2250 || (activeLog.gregerItems || []).includes('apa')
       : (activeLog.gregerItems || []).includes(item.id)
   ).length;
 
@@ -561,7 +561,7 @@ export const DailyNutritionBlock: React.FC<DailyNutritionBlockProps> = ({
                 {DAILY_GREGER_CHECKLIST.map((item) => {
                   const checked =
                     item.id === 'apa'
-                      ? waterMl >= 2000 || (activeLog.gregerItems || []).includes('apa')
+                      ? waterMl >= 2250 || (activeLog.gregerItems || []).includes('apa')
                       : (activeLog.gregerItems || []).includes(item.id);
                   return (
                     <button

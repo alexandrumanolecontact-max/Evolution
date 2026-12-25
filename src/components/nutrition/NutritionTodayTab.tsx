@@ -127,15 +127,15 @@ export const NutritionTodayTab: React.FC<NutritionTodayTabProps> = ({
   const satPct = Math.min(100, Math.round((eatenMacros.grasimiSaturate / satLimit) * 100));
   const satOver = eatenMacros.grasimiSaturate > satLimit;
 
-  // Hydration: 2.0 L ideal target + emerald bonus badge
-  const waterPct = Math.min(100, Math.round((waterMl / 2000) * 100));
-  const waterBonusMl = Math.max(0, waterMl - 2000);
+  // Hydration: 2.25 L ideal target + emerald bonus badge
+  const waterPct = Math.min(100, Math.round((waterMl / 2250) * 100));
+  const waterBonusMl = Math.max(0, waterMl - 2250);
   const hydrationHint = useMemo(() => {
-    const rem = Math.max(0, 2000 - waterMl);
+    const rem = Math.max(0, 2250 - waterMl);
     if (rem === 0) {
       return waterBonusMl > 0
         ? `Țintă atinsă · +${(waterBonusMl / 1000).toFixed(2)} L bonus ✓`
-        : 'Țintă 2 L atinsă ✓';
+        : 'Țintă 2.25 L atinsă ✓';
     }
     if (isEditingPastDate) return `Completare ${activeDate}`;
     const now = new Date();
@@ -157,7 +157,7 @@ export const NutritionTodayTab: React.FC<NutritionTodayTabProps> = ({
   }, [dayPlan.proteinMealSlots, proteinSupp.timingForta]);
 
   const gregerDoneCount = DAILY_GREGER_CHECKLIST.filter((item) =>
-    item.id === 'apa' ? waterMl >= 2000 || gregerItems.includes('apa') : gregerItems.includes(item.id)
+    item.id === 'apa' ? waterMl >= 2250 || gregerItems.includes('apa') : gregerItems.includes(item.id)
   ).length;
 
   return (
@@ -432,13 +432,13 @@ export const NutritionTodayTab: React.FC<NutritionTodayTabProps> = ({
         </div>
       </div>
 
-      {/* Hydration (2.0 L ideal target + emerald bonus badge) */}
+      {/* Hydration (2.25 L ideal target + emerald bonus badge) */}
       <div className="rounded-2xl border border-[#D6EBFF] bg-gradient-to-br from-[#EAF2EF] to-[#E3EFEA] p-3.5">
         <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-1.5">
             <Droplets className="h-4 w-4 shrink-0 text-[#3B7A69]" />
             <span className="shrink-0 whitespace-nowrap text-xs font-extrabold text-[#2E6455] tabular-nums">
-              {(waterMl / 1000).toFixed(2)} / 2.0 L
+              {(waterMl / 1000).toFixed(2)} / 2.25 L
             </span>
             <span className="truncate text-[10.5px] font-medium text-[#2E6455]">
               · {hydrationHint}
@@ -479,14 +479,14 @@ export const NutritionTodayTab: React.FC<NutritionTodayTabProps> = ({
               +{ml} ml
             </button>
           ))}
-          {waterMl < 2000 && (
+          {waterMl < 2250 && (
             <button
               type="button"
-              onClick={() => onSetWaterMl(2000)}
+              onClick={() => onSetWaterMl(2250)}
               className="flex-1 rounded-xl border border-[#3B7A69]/45 bg-[#DDF0F6] py-1.5 text-[11px] font-extrabold text-[#1F4E66] transition hover:bg-[#CDE6EF] active:scale-95"
-              title="Setează rapid ținta ideală de 2 L"
+              title="Setează rapid ținta ideală de 2.25 L"
             >
-              Set 2 L
+              Set 2.25 L
             </button>
           )}
           <button
@@ -517,15 +517,15 @@ export const NutritionTodayTab: React.FC<NutritionTodayTabProps> = ({
           {DAILY_GREGER_CHECKLIST.map((item) => {
             const isWaterItem = item.id === 'apa';
             const checked = isWaterItem
-              ? waterMl >= 2000 || gregerItems.includes('apa')
+              ? waterMl >= 2250 || gregerItems.includes('apa')
               : gregerItems.includes(item.id);
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => {
-                  if (isWaterItem && waterMl < 2000) {
-                    onSetWaterMl(2000);
+                  if (isWaterItem && waterMl < 2250) {
+                    onSetWaterMl(2250);
                   } else {
                     onToggleGregerItem(item.id);
                   }

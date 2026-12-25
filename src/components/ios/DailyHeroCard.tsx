@@ -76,7 +76,7 @@ export const DailyHeroCard: React.FC<DailyHeroCardProps> = ({
   const workTarget = planMode === 'B' ? 45 : 180;
   const movePct = isFuture ? 100 : Math.min(100, Math.round((moveDone / 3) * 100));
   const mealsPct = isFuture ? 100 : Math.min(100, Math.round((mealsDone / 4) * 100));
-  const waterPct = isFuture ? 100 : Math.min(100, Math.round((waterMl / 2000) * 100));
+  const waterPct = isFuture ? 100 : Math.min(100, Math.round((waterMl / 2250) * 100));
   const workPct = isFuture ? 100 : Math.min(100, Math.round((workMinutes / workTarget) * 100));
 
   const moodLabel = isVacation
@@ -119,7 +119,11 @@ export const DailyHeroCard: React.FC<DailyHeroCardProps> = ({
     {
       id: 'water',
       label: 'Apă',
-      value: isFuture ? '2.0L' : `${(waterMl / 1000).toFixed(1)}L`,
+      value: isFuture
+        ? '2.25L'
+        : waterMl % 100 === 0
+          ? `${(waterMl / 1000).toFixed(1)}L`
+          : `${(waterMl / 1000).toFixed(2)}L`,
       pct: waterPct,
       icon: Droplets,
       tileClass:

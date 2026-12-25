@@ -62,7 +62,7 @@ export function createDefaultReminderRules(): ReminderRule[] {
     },
     {
       id: 'rem-dinner',
-      title: 'Ultima Masă & 2 L Lichide',
+      title: 'Ultima Masă & 2.25 L Lichide',
       body: 'Închide fereastra de mese (cu 2.5–3h înainte de somn) și completează hidratarea!',
       time: '19:00',
       daysOfWeek: [1, 2, 3, 4, 5, 6, 7],
@@ -189,7 +189,7 @@ export function isRuleSatisfiedToday(rule: ReminderRule, todayLog: DailyLog): bo
     case 'workout':
       return Boolean(todayLog.habits.workout_cardio);
     case 'evening_water_meals':
-      return (todayLog.waterMl || 0) >= 2000 && (todayLog.mealsCompleted?.length || 0) >= 3;
+      return (todayLog.waterMl || 0) >= 2250 && (todayLog.mealsCompleted?.length || 0) >= 3;
     case 'streak_shield':
       return isDaySuccessful(todayLog);
     case 'evening_winddown':
@@ -236,8 +236,8 @@ export function buildDynamicReminderBody(
     }
     case 'water_midday':
     case 'evening_water_meals': {
-      const remL = Math.max(0, (2000 - (todayLog.waterMl || 0)) / 1000).toFixed(1);
-      return `Ai băut ${((todayLog.waterMl || 0) / 1000).toFixed(2)} L azi — mai ai ${remL} L până la ținta de 2 L!`;
+      const remL = Math.max(0, (2250 - (todayLog.waterMl || 0)) / 1000).toFixed(2);
+      return `Ai băut ${((todayLog.waterMl || 0) / 1000).toFixed(2)} L azi — mai ai ${remL} L până la ținta de 2.25 L!`;
     }
     case 'streak_shield': {
       const streakInfo = computeStreakStatus(state, todayLog.date);

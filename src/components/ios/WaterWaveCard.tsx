@@ -9,14 +9,14 @@ interface WaterWaveCardProps {
 
 /**
  * Interactive Hydration Strip with animated dual-layer SVG ocean waves
- * rising smoothly as daily water intake progresses toward 2.00 L.
+ * rising smoothly as daily water intake progresses toward 2.25 L.
  */
 export const WaterWaveCard: React.FC<WaterWaveCardProps> = ({
   waterMl,
   onAddWater,
   readOnly = false,
 }) => {
-  const pct = readOnly ? 100 : Math.min(100, Math.round((waterMl / 2000) * 100));
+  const pct = readOnly ? 100 : Math.min(100, Math.round((waterMl / 2250) * 100));
   // Visual wave fill stays subtle (between 14% and 92%) so controls always stay crystal-clear
   const waveHeightPct = readOnly ? 32 : waterMl <= 0 ? 12 : Math.min(92, Math.max(22, pct * 0.88));
 
@@ -62,9 +62,9 @@ export const WaterWaveCard: React.FC<WaterWaveCardProps> = ({
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
               <span className="text-[14px] font-bold text-[#18221F] dark:text-white">Apă</span>
-              {waterMl >= 2000 ? (
+              {waterMl >= 2250 ? (
                 <span className="animate-check-pop rounded-full bg-[#38A169]/20 px-2 py-0.5 text-[10px] font-bold text-[#1F7549] dark:text-[#61CF93]">
-                  2 L ✓
+                  2.25 L ✓
                 </span>
               ) : waterMl >= 500 ? (
                 <span className="rounded-full bg-[#2F95B8]/18 px-2 py-0.5 text-[10px] font-bold text-[#1E6F8D] dark:text-[#5CC3E3]">
@@ -74,13 +74,13 @@ export const WaterWaveCard: React.FC<WaterWaveCardProps> = ({
             </div>
             <div className="text-xs font-medium text-[#56635E] tabular-nums dark:text-[#9AA7A1]">
               {readOnly ? (
-                <span>Țintă zilnică: 2.00 L (dimineață + pe parcursul zilei)</span>
+                <span>Țintă zilnică: 2.25 L (dimineață + pe parcursul zilei)</span>
               ) : (
                 <>
                   <strong className="text-[#18221F] dark:text-white">
                     {(waterMl / 1000).toFixed(2)}
                   </strong>{' '}
-                  / 2.00 L · {pct}%
+                  / 2.25 L · {pct}%
                 </>
               )}
             </div>
@@ -89,7 +89,7 @@ export const WaterWaveCard: React.FC<WaterWaveCardProps> = ({
 
         {readOnly ? (
           <span className="shrink-0 rounded-full bg-[#2F95B8]/14 px-3 py-1 text-[11px] font-bold text-[#1D6E8A] dark:bg-[#5CC3E3]/18 dark:text-[#7FD3EE]">
-            2.00 L
+            2.25 L
           </span>
         ) : (
           <div className="flex shrink-0 items-center gap-1.5">

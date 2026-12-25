@@ -109,7 +109,7 @@ export function computeDailyRings(state: CronicaState, dateISO: string): DailyRi
   const waterMl = log?.waterMl || 0;
   const mealsCount = (log?.mealsCompleted || []).length;
   const gregerCount = (log?.gregerItems || []).length;
-  const waterScore = Math.min(40, (waterMl / 2000) * 40);
+  const waterScore = Math.min(40, (waterMl / 2250) * 40);
   const mealsScore = Math.min(35, (mealsCount / 4) * 35);
   const rulesScore =
     (habits.menu_respected ? 15 : 0) +

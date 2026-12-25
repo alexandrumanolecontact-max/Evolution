@@ -145,7 +145,7 @@ export const SecondaryBuildingSheet: React.FC<SecondaryBuildingSheetProps> = ({ 
   const avgHydrationL = Number(
     (hydration28Days.reduce((s, d) => s + d.ml, 0) / 28 / 1000).toFixed(2)
   );
-  const daysAtTarget = hydration28Days.filter((d) => d.ml >= 2000).length;
+  const daysAtTarget = hydration28Days.filter((d) => d.ml >= 2250).length;
 
   return (
     <>
@@ -389,7 +389,7 @@ export const SecondaryBuildingSheet: React.FC<SecondaryBuildingSheetProps> = ({ 
                   </div>
                 </div>
                 <div className="rounded-2xl border border-[#C6D5DB] bg-[#EDF5F7] p-3 text-center">
-                  <div className="text-[10px] font-bold uppercase text-[#456370]">Zile ≥ 2 L</div>
+                  <div className="text-[10px] font-bold uppercase text-[#456370]">Zile ≥ 2.25 L</div>
                   <div className="mt-0.5 font-display text-xl font-bold text-[#2D6A4F] tabular-nums">
                     {daysAtTarget} / 28
                   </div>
@@ -403,7 +403,7 @@ export const SecondaryBuildingSheet: React.FC<SecondaryBuildingSheetProps> = ({ 
                 <div className="grid grid-cols-7 gap-1.5">
                   {hydration28Days.map((d) => {
                     const bg =
-                      d.ml >= 2000
+                      d.ml >= 2250
                         ? 'bg-[#2E6F8E] text-white'
                         : d.ml >= 1250
                           ? 'bg-[#7BB4CC] text-[#173645]'

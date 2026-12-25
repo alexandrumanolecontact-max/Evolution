@@ -40,7 +40,7 @@ const TOOL_META: Record<
   },
   watermill: {
     title: 'Analizor Hidratare (28 Zile)',
-    subtitle: 'Constanța hidratării tale zilnice (țintă 2.0 L)',
+    subtitle: 'Constanța hidratării tale zilnice (țintă 2.25 L)',
     icon: Droplets,
     accent: '#4C8FA6',
   },
@@ -116,7 +116,7 @@ export const QuickToolSheet: React.FC<QuickToolSheetProps> = ({ moduleId, onClos
   const avgHydrationL = Number(
     (hydration28Days.reduce((s, d) => s + d.ml, 0) / 28 / 1000).toFixed(2)
   );
-  const daysAtTarget = hydration28Days.filter((d) => d.ml >= 2000).length;
+  const daysAtTarget = hydration28Days.filter((d) => d.ml >= 2250).length;
 
   const handleUploadShot = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -362,7 +362,7 @@ export const QuickToolSheet: React.FC<QuickToolSheetProps> = ({ moduleId, onClos
                 </div>
                 <div className="ios-card rounded-2xl p-3.5 text-center">
                   <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#848F8A]">
-                    Zile ≥ 2.0 L
+                    Zile ≥ 2.25 L
                   </div>
                   <div className="mt-1 font-display text-2xl font-extrabold text-[#4E9671] tabular-nums">
                     {daysAtTarget} / 28
@@ -377,7 +377,7 @@ export const QuickToolSheet: React.FC<QuickToolSheetProps> = ({ moduleId, onClos
                 <div className="grid grid-cols-7 gap-1.5">
                   {hydration28Days.map((d) => {
                     const cls =
-                      d.ml >= 2000
+                      d.ml >= 2250
                         ? 'bg-[#3B7A69] text-white'
                         : d.ml >= 1250
                           ? 'bg-[#4C8FA6]/45 text-[#004E75] dark:text-white'

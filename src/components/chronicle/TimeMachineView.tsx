@@ -865,14 +865,14 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
               )}
             </div>
 
-            {/* Instant Water Logger right inside Calendar (2.0 L ideal target + bonus) */}
+            {/* Instant Water Logger right inside Calendar (2.25 L ideal target + bonus) */}
             <div className="flex flex-wrap items-center justify-between gap-1.5 rounded-lg border border-[#D6EBFF] bg-[#EAF2EF] px-2.5 py-1.5">
               <div className="flex items-center gap-1 text-[11px] font-bold text-[#2E6455] tabular-nums">
                 <Droplets className="h-3.5 w-3.5 text-[#3B7A69]" />
-                <span>Apă: {((capsule.log?.waterMl || 0) / 1000).toFixed(2)} / 2.0 L</span>
-                {(capsule.log?.waterMl || 0) > 2000 && (
+                <span>Apă: {((capsule.log?.waterMl || 0) / 1000).toFixed(2)} / 2.25 L</span>
+                {(capsule.log?.waterMl || 0) > 2250 && (
                   <span className="rounded-full bg-[#2D6A4E]/15 px-1.5 py-0.5 text-[9px] font-extrabold text-[#2D6A4E]">
-                    +{(((capsule.log?.waterMl || 0) - 2000) / 1000).toFixed(2)} L bonus
+                    +{(((capsule.log?.waterMl || 0) - 2250) / 1000).toFixed(2)} L bonus
                   </span>
                 )}
               </div>
@@ -891,13 +891,13 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
                 >
                   +500
                 </button>
-                {(capsule.log?.waterMl || 0) < 2000 && (
+                {(capsule.log?.waterMl || 0) < 2250 && (
                   <button
                     type="button"
-                    onClick={() => setWaterMl(2000, selectedDate)}
+                    onClick={() => setWaterMl(2250, selectedDate)}
                     className="rounded-lg border border-[#3B7A69]/50 bg-white px-2 py-1 text-[10px] font-extrabold text-[#3B7A69] transition hover:bg-[#EAF2EF] active:scale-95"
                   >
-                    Set 2 L
+                    Set 2.25 L
                   </button>
                 )}
                 {(capsule.log?.waterMl || 0) > 0 && (
