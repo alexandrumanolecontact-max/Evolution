@@ -54,7 +54,7 @@ export const WaterWaveCard: React.FC<WaterWaveCardProps> = ({
       </div>
 
       {/* Foreground Controls */}
-      <div className="relative z-10 flex items-center justify-between gap-3">
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex min-w-0 items-center gap-3">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#2F95B8] to-[#4DB8D8] text-white shadow-[0_6px_16px_rgba(47,149,184,0.32)]">
             <Droplets className="h-5 w-5" />
@@ -74,7 +74,7 @@ export const WaterWaveCard: React.FC<WaterWaveCardProps> = ({
             </div>
             <div className="text-xs font-medium text-[#56635E] tabular-nums dark:text-[#9AA7A1]">
               {readOnly ? (
-                <span>Țintă zilnică: 2.25 L (dimineață + pe parcursul zilei)</span>
+                <span>Țintă zilnică: 2.25 L (3 sticle × 750 ml)</span>
               ) : (
                 <>
                   <strong className="text-[#18221F] dark:text-white">
@@ -98,6 +98,7 @@ export const WaterWaveCard: React.FC<WaterWaveCardProps> = ({
                 type="button"
                 onClick={() => onAddWater(-250)}
                 aria-label="Scade 250 ml"
+                title="Scade 250 ml"
                 className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FAF8F2]/88 text-[#56635E] shadow-2xs backdrop-blur-xs transition hover:bg-[#FAF8F2] active:scale-90 dark:bg-[#173442]/92 dark:text-[#D5E6E1] dark:ring-1 dark:ring-[#59CCF0]/20"
               >
                 <Minus className="h-3.5 w-3.5" />
@@ -106,16 +107,24 @@ export const WaterWaveCard: React.FC<WaterWaveCardProps> = ({
             <button
               type="button"
               onClick={() => onAddWater(250)}
-              className="inline-flex items-center gap-0.5 rounded-full bg-[#FAF8F2]/90 px-3 py-1.5 text-xs font-bold text-[#18221F] shadow-2xs backdrop-blur-xs transition hover:bg-[#FAF8F2] active:scale-90 dark:bg-[#173442]/92 dark:text-white dark:ring-1 dark:ring-[#59CCF0]/20"
+              className="inline-flex items-center gap-0.5 rounded-full bg-[#FAF8F2]/90 px-2.5 py-1.5 text-xs font-bold text-[#18221F] shadow-2xs backdrop-blur-xs transition hover:bg-[#FAF8F2] active:scale-90 dark:bg-[#173442]/92 dark:text-white dark:ring-1 dark:ring-[#59CCF0]/20"
             >
               <Plus className="h-3 w-3" /> 250
             </button>
             <button
               type="button"
               onClick={() => onAddWater(500)}
-              className="inline-flex items-center gap-0.5 rounded-full bg-gradient-to-r from-[#2F95B8] to-[#237B9C] px-3.5 py-1.5 text-xs font-bold text-white shadow-[0_6px_14px_rgba(47,149,184,0.34)] transition hover:brightness-105 active:scale-90"
+              className="inline-flex items-center gap-0.5 rounded-full bg-[#FAF8F2]/90 px-2.5 py-1.5 text-xs font-bold text-[#18221F] shadow-2xs backdrop-blur-xs transition hover:bg-[#FAF8F2] active:scale-90 dark:bg-[#173442]/92 dark:text-white dark:ring-1 dark:ring-[#59CCF0]/20"
             >
               <Plus className="h-3 w-3" /> 500
+            </button>
+            <button
+              type="button"
+              onClick={() => onAddWater(750)}
+              title="Adaugă 1 sticlă (750 ml · 3 sticle = 2.25 L)"
+              className="inline-flex items-center gap-0.5 rounded-full bg-gradient-to-r from-[#2F95B8] to-[#237B9C] px-3 py-1.5 text-xs font-bold text-white shadow-[0_6px_14px_rgba(47,149,184,0.34)] transition hover:brightness-105 active:scale-90"
+            >
+              <Plus className="h-3 w-3" /> 750
             </button>
           </div>
         )}

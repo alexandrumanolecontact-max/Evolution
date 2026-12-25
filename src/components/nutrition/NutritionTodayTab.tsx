@@ -469,7 +469,7 @@ export const NutritionTodayTab: React.FC<NutritionTodayTabProps> = ({
         </div>
 
         <div className="mt-2 flex items-center gap-1.5">
-          {[250, 500].map((ml) => (
+          {[250, 500, 750].map((ml) => (
             <button
               key={ml}
               type="button"

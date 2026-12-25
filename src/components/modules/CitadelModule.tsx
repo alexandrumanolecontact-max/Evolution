@@ -332,6 +332,13 @@ export const CitadelModule: React.FC<{ onNavigateBuilding?: (id: BuildingId) => 
                 >
                   +500
                 </button>
+                <button
+                  type="button"
+                  onClick={() => addWater(750, activeDate)}
+                  className="rounded-lg bg-[#237B9C] px-2 py-1 text-[10.5px] font-bold text-white transition active:scale-95"
+                >
+                  +750
+                </button>
                 {log.waterMl < 2250 && (
                   <button
                     type="button"

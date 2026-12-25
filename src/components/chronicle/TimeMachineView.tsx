@@ -891,6 +891,14 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
                 >
                   +500
                 </button>
+                <button
+                  type="button"
+                  onClick={() => addWater(750, selectedDate)}
+                  title="Adaugă 1 sticlă (750 ml)"
+                  className="rounded-lg bg-[#237B9C] px-2 py-1 text-[10px] font-bold text-white transition active:scale-95"
+                >
+                  +750
+                </button>
                 {(capsule.log?.waterMl || 0) < 2250 && (
                   <button
                     type="button"
