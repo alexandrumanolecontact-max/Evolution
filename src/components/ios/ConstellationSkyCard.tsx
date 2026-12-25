@@ -95,6 +95,21 @@ function renderStarShape(node: SkyStarNode, isSelected: boolean) {
     );
   }
 
+  // Rest Pass day = warm emerald-gold shield diamond star (keeps constellation connected!)
+  if (stage === 'rest_pass') {
+    return (
+      <g>
+        <circle cx={x} cy={y} r={radius + 6} fill="#52D1AA" opacity={isSelected ? 0.45 : 0.24} />
+        <polygon
+          points={`${x},${y - 5.8} ${x + 4.8},${y - 1.2} ${x + 3.4},${y + 4.8} ${x},${y + 6.4} ${x - 3.4},${y + 4.8} ${x - 4.8},${y - 1.2}`}
+          fill="#FFE08A"
+          stroke="#52D1AA"
+          strokeWidth="1.2"
+        />
+      </g>
+    );
+  }
+
   // Dormant day = gentle seed point (today pulses warmly as invitation!)
   if (stage === 'dormant') {
     return (

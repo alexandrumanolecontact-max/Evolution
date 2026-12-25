@@ -41,6 +41,7 @@ export function countPreLaunchTestEntries(
       (log.mealsCompleted || []).length > 0 ||
       Boolean(log.sleepHours) ||
       Boolean(log.vacationMode) ||
+      Boolean(log.restPassUsed) ||
       Boolean(log.highlight?.title) ||
       Boolean(log.notes)
     );

@@ -179,7 +179,7 @@ export function computeMakeTimeAnalytics(
   let cursor = todayISO;
   const todayLog = state.dailyLogs[todayISO];
   const todayDone = Boolean(todayLog?.highlight?.done);
-  if (!todayDone && !todayLog?.vacationMode) {
+  if (!todayDone && !todayLog?.vacationMode && !todayLog?.restPassUsed) {
     cursor = addDaysISO(todayISO, -1);
   }
   for (let i = 0; i < 365; i++) {
@@ -187,7 +187,7 @@ export function computeMakeTimeAnalytics(
     if (log?.highlight?.done) {
       highlightStreak++;
       cursor = addDaysISO(cursor, -1);
-    } else if (log?.vacationMode) {
+    } else if (log?.vacationMode || log?.restPassUsed) {
       cursor = addDaysISO(cursor, -1);
     } else {
       break;

@@ -180,6 +180,7 @@ export function mergeDailyLogs(local: DailyLog, remote: DailyLog): DailyLog {
     date: local.date || remote.date,
     planMode: remoteIsNewer ? remote.planMode : local.planMode,
     vacationMode: remoteIsNewer ? remote.vacationMode : local.vacationMode,
+    restPassUsed: remoteIsNewer ? remote.restPassUsed : local.restPassUsed,
     habits: mergedHabits,
     waterMl,
     gregerItems,

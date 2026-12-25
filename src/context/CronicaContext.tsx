@@ -36,8 +36,9 @@ import type {
   WorkoutEntry,
   WorkoutProgramState,
 } from '../types/cronica';
-import { addDaysISO, computeCityState, daysBetweenISO, getDayOfWeekRo, getIasiHour, getTodayISO } from '../engine/cityEngine';
+import { addDaysISO, computeCityState, daysBetweenISO, getDayOfWeekRo, getIasiHour, getTodayISO, isDaySuccessful } from '../engine/cityEngine';
 import { getWeekStartISO, resolveMakeTimeState } from '../engine/makeTimeEngine';
+import { canSpendRestPassOnDate, computeStreakStatus, type StreakComputation } from '../engine/streakEngine';
 import {
   STRENGTH_BOOST_NUTRITION,
   resolveMealNutritionForKey,
@@ -89,6 +90,7 @@ export interface PhotoStoreDiagnostics {
 interface CronicaContextValue {
   state: CronicaState;
   city: CityComputation;
+  streakStatus: StreakComputation;
   playerLevel: PlayerLevelStatus;
   levelUpBanner: { level: number; rankTitle: string } | null;
   dismissLevelUpBanner: () => void;
@@ -134,6 +136,7 @@ interface CronicaContextValue {
   setPlanMode: (mode: 'A' | 'B', date?: string) => void;
   toggleVacationMode: (date?: string) => void;
   setVacationRange: (startDate: string, endDate: string, active?: boolean) => void;
+  toggleRestPass: (date?: string) => void;
   addWater: (deltaMl: number, date?: string) => void;
   setWaterMl: (targetMl: number, date?: string) => void;
   toggleGregerItem: (itemId: string, date?: string) => void;
@@ -568,6 +571,21 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   const city = useMemo(() => computeCityState(state, todayISO), [state, todayISO]);
   const playerLevel = useMemo(() => computePlayerLevel(state, todayISO), [state, todayISO]);
+  const streakStatus = useMemo(() => computeStreakStatus(state, todayISO), [state, todayISO]);
+  const prevEarnedRestPassesRef = useRef<number | null>(null);
+
+  // Celebrate whenever user crosses a 7-day consecutive milestone and earns +1 Rest Pass!
+  useEffect(() => {
+    if (!loaded) return;
+    if (
+      prevEarnedRestPassesRef.current !== null &&
+      streakStatus.earnedRestPassesTotal > prevEarnedRestPassesRef.current
+    ) {
+      playGentleChime('complete');
+      pushToast('🛡️ +1 Rest Pass câștigat! (7 zile consecutive)', 'citadel', 'upgrade');
+    }
+    prevEarnedRestPassesRef.current = streakStatus.earnedRestPassesTotal;
+  }, [loaded, streakStatus.earnedRestPassesTotal, pushToast]);
 
   const dismissLevelUpBanner = useCallback(() => {
     if (levelUpTimerRef.current) {
@@ -1382,20 +1400,27 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
           );
         }
 
+        const updatedLog: DailyLog = {
+          ...existing,
+          waterMl: nextWater,
+          habits: {
+            ...existing.habits,
+            [habitId]: nextVal,
+          },
+          updatedAt: nowIso,
+        };
+        // Smart auto-refund: if user had an active Rest Pass today but ended up validating the day anyway, return it!
+        if (updatedLog.restPassUsed && isDaySuccessful(updatedLog)) {
+          updatedLog.restPassUsed = false;
+          pushToast('Zi validată — Rest Pass-ul tău s-a întors în inventar 🛡️', 'citadel', 'gold');
+        }
+
         return {
           ...prev,
           activityEvents: nextEvents,
           dailyLogs: {
             ...prev.dailyLogs,
-            [date]: {
-              ...existing,
-              waterMl: nextWater,
-              habits: {
-                ...existing.habits,
-                [habitId]: nextVal,
-              },
-              updatedAt: nowIso,
-            },
+            [date]: updatedLog,
           },
           lastUpdatedAt: nowIso,
         };
@@ -1431,6 +1456,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
             [date]: {
               ...existing,
               vacationMode: nextVal,
+              restPassUsed: nextVal ? false : existing.restPassUsed,
               updatedAt: nowIso,
             },
           },
@@ -1456,6 +1482,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
           nextLogs[d] = {
             ...existing,
             vacationMode: active,
+            restPassUsed: active ? false : existing.restPassUsed,
             updatedAt: nowIso,
           };
         }
@@ -1475,6 +1502,79 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
       );
     },
     [pushToast]
+  );
+
+  const toggleRestPass = useCallback(
+    (date = getTodayISO()) => {
+      if (guardFutureWrite(date)) return;
+      const nowIso = new Date().toISOString();
+      let toastMsg: { text: string; tone: FloatingToast['tone'] } | null = null;
+      let playedSound: 'complete' | 'step' | null = null;
+
+      setState((prev) => {
+        const existing = prev.dailyLogs[date] || createDefaultDailyLog(date);
+        if (existing.restPassUsed) {
+          toastMsg = { text: 'Rest Pass anulat — returnat în inventar 🛡️', tone: 'scrolls' };
+          playedSound = 'step';
+          return {
+            ...prev,
+            dailyLogs: {
+              ...prev.dailyLogs,
+              [date]: {
+                ...existing,
+                restPassUsed: false,
+                updatedAt: nowIso,
+              },
+            },
+            lastUpdatedAt: nowIso,
+          };
+        }
+
+        const check = canSpendRestPassOnDate(prev, date, todayRef.current);
+        if (!check.allowed) {
+          toastMsg = { text: check.reason || 'Nu ai un Rest Pass disponibil.', tone: 'scrolls' };
+          return prev;
+        }
+
+        toastMsg = {
+          text:
+            date === todayRef.current
+              ? '🛡️ Rest Pass activat azi — streak-ul tău supraviețuiește intact!'
+              : '🛡️ Streak salvat cu 1 Rest Pass — seria ta continuă!',
+          tone: 'upgrade',
+        };
+        playedSound = 'complete';
+        const ev = makeActivityEvent({
+          category: 'habit',
+          action: 'rest_pass_used',
+          label: `Rest Pass folosit pentru ${date}`,
+          date,
+          xpDelta: 0,
+          nowIso,
+        });
+        return {
+          ...prev,
+          dailyLogs: {
+            ...prev.dailyLogs,
+            [date]: {
+              ...existing,
+              restPassUsed: true,
+              vacationMode: false,
+              updatedAt: nowIso,
+            },
+          },
+          activityEvents: prependEvent(prev.activityEvents || [], ev),
+          lastUpdatedAt: nowIso,
+        };
+      });
+
+      if (playedSound) playGentleChime(playedSound);
+      if (toastMsg) {
+        const msg = toastMsg as { text: string; tone: FloatingToast['tone'] };
+        pushToast(msg.text, 'citadel', msg.tone);
+      }
+    },
+    [guardFutureWrite, pushToast]
   );
 
   const addWater = useCallback(
@@ -3109,6 +3209,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const value: CronicaContextValue = {
     state,
     city,
+    streakStatus,
     playerLevel,
     levelUpBanner,
     dismissLevelUpBanner,
@@ -3150,6 +3251,7 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
     setPlanMode,
     toggleVacationMode,
     setVacationRange,
+    toggleRestPass,
     addWater,
     setWaterMl,
     toggleGregerItem,

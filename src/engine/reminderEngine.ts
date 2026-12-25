@@ -8,6 +8,7 @@ import type {
 } from '../types/cronica';
 import { DAILY_HABITS } from '../data/biblia2027';
 import { getDayOfWeekRo, getTodayISO, isDaySuccessful } from './cityEngine';
+import { computeStreakStatus } from './streakEngine';
 
 const FIRED_STORAGE_KEY = 'cronica_ios_reminders_fired_v1';
 const DISMISSED_STORAGE_KEY = 'cronica_ios_reminders_dismissed_v1';
@@ -239,10 +240,15 @@ export function buildDynamicReminderBody(
       return `Ai băut ${((todayLog.waterMl || 0) / 1000).toFixed(2)} L azi — mai ai ${remL} L până la ținta de 2 L!`;
     }
     case 'streak_shield': {
+      const streakInfo = computeStreakStatus(state, todayLog.date);
+      const passHint =
+        streakInfo.availableRestPasses > 0
+          ? ` (sau folosește 1 Rest Pass — ai ${streakInfo.availableRestPasses} disponibile!)`
+          : '';
       if (city.missedConsecutiveDays >= 1) {
-        return `⚠️ Regula „Niciodată de două ori la rând”! Mai ai nevoie de ${neededForStreak} obiceiuri (sau Plan B = 3) ca să menții continuitatea.`;
+        return `⚠️ Regula „Niciodată de două ori la rând”! Mai ai nevoie de ${neededForStreak} obiceiuri (sau Plan B = 3) ca să menții continuitatea${passHint}.`;
       }
-      return `Streak ${city.currentStreak} zile în joc! Ai ${completedCount}/11 obiceiuri — mai bifează ${neededForStreak} (sau comută pe Plan B).`;
+      return `Streak ${city.currentStreak} zile în joc! Ai ${completedCount}/11 obiceiuri — mai bifează ${neededForStreak} (sau comută pe Plan B)${passHint}.`;
     }
     case 'evening_winddown': {
       const activeBook = state.books.find((b) => b.status === 'reading');
@@ -359,6 +365,8 @@ export function evaluateTodayReminders(
     .sort((a, b) => parseTimeToMinutes(a.time) - parseTimeToMinutes(b.time));
 
   const isVacation = Boolean(todayLog.vacationMode);
+  const isRestPass = Boolean(todayLog.restPassUsed && !isVacation);
+  const isPausedDay = isVacation || isRestPass;
 
   const items: EvaluatedReminder[] = todayRules.map((rule) => {
     const scheduledMin = parseTimeToMinutes(rule.time);
@@ -366,7 +374,7 @@ export function evaluateTodayReminders(
     const dynamicBody = buildDynamicReminderBody(rule, todayLog, city, state);
     const snoozedUntilMs = getSnoozeUntilMs(rule.id);
 
-    if (isVacation) {
+    if (isPausedDay) {
       return { rule, status: 'quiet', dynamicBody, scheduledMin, minutesUntil, snoozedUntilMs: null };
     }
     if (isRuleSatisfiedToday(rule, todayLog)) {
@@ -398,9 +406,11 @@ export function evaluateTodayReminders(
   let streakRiskLevel: 'safe' | 'attention' | 'critical' = 'safe';
   let streakMessage = isVacation
     ? `Mod Concediu activ — streak-ul tău${city.currentStreak > 0 ? ` de ${city.currentStreak} zile` : ''} și statisticile sunt protejate. Bucură-te de zilele libere!`
-    : `Ziua de azi este câștigată (${completedCount}/11 obiceiuri)! Streak-ul de ${city.currentStreak} zile este în siguranță.`;
+    : isRestPass
+      ? `🛡️ Rest Pass activ — streak-ul tău de ${city.currentStreak} zile supraviețuiește intact azi!`
+      : `Ziua de azi este câștigată (${completedCount}/11 obiceiuri)! Streak-ul de ${city.currentStreak} zile este în siguranță.`;
 
-  if (!isVacation && !todayOk) {
+  if (!isPausedDay && !todayOk) {
     if (city.missedConsecutiveDays >= 1 && nowMinutes >= 17 * 60) {
       streakRiskLevel = 'critical';
       streakMessage = `Regula „Niciodată de două ori la rând”: ieri ai ratat ziua. Mai ai nevoie de ${needed} obiceiuri (sau Plan B = 3) azi!`;

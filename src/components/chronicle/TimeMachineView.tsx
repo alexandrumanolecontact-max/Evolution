@@ -22,6 +22,7 @@ import {
   Moon,
   Palmtree,
   Search,
+  Shield,
   Shuffle,
   Sparkles,
   Star,
@@ -33,6 +34,7 @@ import type { BuildingId } from '../../types/cronica';
 import { DAILY_HABITS } from '../../data/biblia2027';
 import { addDaysISO, computeCityState, getDayOfWeekRo, isDaySuccessful } from '../../engine/cityEngine';
 import { getMakeTimeReasonMeta, getWeeklyPlanForDate } from '../../engine/makeTimeEngine';
+import { canSpendRestPassOnDate } from '../../engine/streakEngine';
 import { resolveDailyNutritionSummary } from '../../engine/nutritionEngine';
 import { CronicaPhoto } from '../CronicaPhoto';
 import { getExperienceMeta } from './TavernaView';
@@ -77,6 +79,7 @@ interface DayCellMeta {
   habitCount: number;
   habitOk: boolean;
   vacation: boolean;
+  restPass: boolean;
   hasLog: boolean;
   workout: boolean;
   read: boolean;
@@ -97,6 +100,7 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
     setWaterMl,
     toggleHabit,
     toggleVacationMode,
+    toggleRestPass,
     toggleDailyHighlightDone,
     setActiveDate,
   } = useCronica();
@@ -123,6 +127,7 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
           habitCount: 0,
           habitOk: false,
           vacation: false,
+          restPass: false,
           hasLog: false,
           workout: false,
           read: false,
@@ -141,12 +146,14 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
       const count = DAILY_HABITS.filter((h) => l.habits[h.id]).length;
       rec.habitCount = count;
       rec.vacation = Boolean(l.vacationMode);
+      rec.restPass = Boolean(l.restPassUsed && !l.vacationMode);
       rec.hasLog =
         count > 0 ||
         l.waterMl > 0 ||
         Boolean(l.sleepHours) ||
         Boolean(l.notes) ||
         Boolean(l.highlight?.title) ||
+        Boolean(l.restPassUsed) ||
         Boolean(l.vacationMode);
       if (isDaySuccessful(l)) rec.habitOk = true;
     });
@@ -557,6 +564,9 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
             } else if (meta?.vacation) {
               cellTone =
                 'bg-[#E3EFF4] text-[#2F6275] hover:bg-[#D2E5ED] dark:bg-[#173644] dark:text-[#7CD9F7] dark:hover:bg-[#1E4455]';
+            } else if (meta?.restPass) {
+              cellTone =
+                'bg-[#E4F4ED] text-[#1D6B57] hover:bg-[#D2ECDF] dark:bg-[#153530] dark:text-[#86ECD0] dark:hover:bg-[#1D4640]';
             } else if (isToday) {
               cellTone =
                 'border border-[#C78A42] bg-[#F7E8C8] text-[#1E2623] dark:border-[#F7B259]/55 dark:bg-[#352A1B] dark:text-[#FFE09E]';
@@ -586,6 +596,7 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
                 <span>{Number(iso.slice(8))}</span>
                 <div className="mt-0.5 flex h-1.5 items-center gap-0.5">
                   {meta?.vacation && <span className="h-1 w-1 rounded-full bg-[#4C8FA6]" />}
+                  {meta?.restPass && <span className="h-1 w-1 rounded-full bg-[#F0AE4A]" />}
                   {meta?.habitOk && <span className="h-1 w-1 rounded-full bg-[#2D6A4E]" />}
                   {meta?.workout && <span className="h-1 w-1 rounded-full bg-[#C96E5B]" />}
                   {meta?.read && <span className="h-1 w-1 rounded-full bg-[#3B7A69]" />}
@@ -605,6 +616,9 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
           </span>
           <span className="inline-flex items-center gap-1">
             <span className="h-2 w-2 rounded-full bg-[#4C8FA6]" /> Concediu
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span className="h-2 w-2 rounded-full bg-[#F0AE4A]" /> Rest Pass
           </span>
           <span className="inline-flex items-center gap-1">
             <span className="h-2 w-2 rounded-full bg-[#C96E5B]" /> Sală
@@ -679,6 +693,23 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
               <Palmtree className="h-3 w-3" />
               {capsule.log?.vacationMode ? 'În concediu ✓' : 'Mod concediu'}
             </button>
+            {canEditDate &&
+              (capsule.log?.restPassUsed ||
+                canSpendRestPassOnDate(state, selectedDate, todayISO).allowed) && (
+                <button
+                  type="button"
+                  onClick={() => toggleRestPass(selectedDate)}
+                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[10.5px] font-semibold transition active:scale-95 ${
+                    capsule.log?.restPassUsed
+                      ? 'bg-[#2E856E] text-white'
+                      : 'bg-[#FFFFFF] text-[#1D6B57] hover:bg-[#E4F4ED]'
+                  }`}
+                  title="Folosește 1 Rest Pass ca să supraviețuiască streak-ul"
+                >
+                  <Shield className="h-3 w-3" />
+                  {capsule.log?.restPassUsed ? 'Rest Pass activ ✓' : 'Rest Pass'}
+                </button>
+              )}
             <div className="flex items-center gap-1.5 rounded-full bg-[#3B7A69]/12 px-3 py-1.5 text-[10.5px] font-bold text-[#3B7A69]">
               <Flame className="h-3.5 w-3.5 text-[#C78A42]" />
               <span>

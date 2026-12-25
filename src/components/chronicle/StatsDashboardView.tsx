@@ -47,6 +47,7 @@ import {
   type StatsPeriod,
 } from '../../engine/analyticsEngine';
 import { computeMakeTimeAnalytics, MAKE_TIME_REASONS } from '../../engine/makeTimeEngine';
+import { computeStreakStatus } from '../../engine/streakEngine';
 
 const DeltaBadge: React.FC<{ kpi: PeriodKpi; lowerIsBetter?: boolean }> = ({
   kpi,
@@ -145,6 +146,11 @@ export const StatsDashboardView: React.FC = () => {
 
   const makeTimeStats = useMemo(
     () => computeMakeTimeAnalytics(activeState, todayISO),
+    [activeState, todayISO]
+  );
+
+  const streakInfo = useMemo(
+    () => computeStreakStatus(activeState, todayISO),
     [activeState, todayISO]
   );
 
@@ -327,6 +333,56 @@ export const StatsDashboardView: React.FC = () => {
                 <div className="truncate text-[9.5px] text-[#C4B299]">{attr.detail}</div>
               </div>
             ))}
+          </div>
+        </div>
+      </div>
+
+      {/* 1A. DAY STREAK & REST PASS SURVIVAL SUMMARY */}
+      <div className="rounded-[24px] border border-[#E4DFD4] bg-[#FFFFFF] p-4 shadow-2xs">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#FAECE9] text-[#E06D53]">
+              <Flame className="h-4 w-4" />
+            </span>
+            <div>
+              <h4 className="font-display text-sm font-bold text-[#1E2623]">
+                Day Streak & Rest Pass
+              </h4>
+              <p className="text-[11px] text-[#606B66]">
+                1 Rest Pass câștigat la fiecare 7 zile consecutive · streak protejat
+              </p>
+            </div>
+          </div>
+          <span className="rounded-full bg-[#EBF4EE] px-2.5 py-1 text-[11px] font-bold text-[#2D6A4E] tabular-nums">
+            🛡️ {streakInfo.availableRestPasses}/{streakInfo.maxRestPasses} disponibile
+          </span>
+        </div>
+
+        <div className="mt-3 grid grid-cols-3 gap-2 text-center tabular-nums">
+          <div className="rounded-2xl bg-[#F4F2EC] p-2.5">
+            <div className="text-[10px] font-bold uppercase text-[#606B66]">Streak curent</div>
+            <div className="mt-0.5 font-display text-lg font-extrabold text-[#E06D53]">
+              {streakInfo.currentStreak}z
+            </div>
+            <div className="text-[10px] text-[#606B66]">Record: {streakInfo.bestStreak}z</div>
+          </div>
+          <div className="rounded-2xl bg-[#F4F2EC] p-2.5">
+            <div className="text-[10px] font-bold uppercase text-[#606B66]">Spre +1 Pass</div>
+            <div className="mt-0.5 font-display text-lg font-extrabold text-[#2D6A4E]">
+              {streakInfo.cycleDaysDone}/7
+            </div>
+            <div className="text-[10px] text-[#606B66]">
+              Încă {streakInfo.daysUntilNextPass}z
+            </div>
+          </div>
+          <div className="rounded-2xl bg-[#F4F2EC] p-2.5">
+            <div className="text-[10px] font-bold uppercase text-[#606B66]">Rest Pass</div>
+            <div className="mt-0.5 font-display text-lg font-extrabold text-[#3B7A69]">
+              {streakInfo.earnedRestPassesTotal}
+            </div>
+            <div className="text-[10px] text-[#606B66]">
+              {streakInfo.usedRestPassesTotal} folosite
+            </div>
           </div>
         </div>
       </div>

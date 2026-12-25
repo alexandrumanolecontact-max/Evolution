@@ -160,6 +160,8 @@ export interface DailyLog {
   planMode: 'A' | 'B';
   /** True when user is away / on vacation — pauses streak & excludes day from penalty/averages */
   vacationMode?: boolean;
+  /** v14.0 True when user spent 1 earned Rest Pass (earned every 7 streak days) so the streak survives this day */
+  restPassUsed?: boolean;
   habits: Partial<Record<HabitId, boolean>>;
   waterMl: number;
   gregerItems: string[];

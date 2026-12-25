@@ -5,6 +5,8 @@ import {
   Eye,
   Flame,
   Palmtree,
+  Shield,
+  ShieldCheck,
   Sparkles,
 } from 'lucide-react';
 import { NavFitnessIcon, NavNutritionIcon } from './CronicaIcons';
@@ -15,6 +17,8 @@ interface DailyHeroCardProps {
   vitalityScore: number;
   isDaySuccessful: boolean;
   isVacation: boolean;
+  isRestPass?: boolean;
+  availableRestPasses?: number;
   isFuture?: boolean;
   daysAhead?: number;
   planMode: 'A' | 'B';
@@ -45,6 +49,8 @@ export const DailyHeroCard: React.FC<DailyHeroCardProps> = ({
   vitalityScore,
   isDaySuccessful,
   isVacation,
+  isRestPass = false,
+  availableRestPasses = 0,
   isFuture = false,
   daysAhead = 0,
   planMode,
@@ -63,7 +69,8 @@ export const DailyHeroCard: React.FC<DailyHeroCardProps> = ({
   const stroke = 8;
   const r = (size - stroke) / 2;
   const circ = 2 * Math.PI * r;
-  const displayPct = isVacation || isFuture ? 100 : Math.min(100, Math.max(0, vitalityScore));
+  const displayPct =
+    isVacation || isRestPass || isFuture ? 100 : Math.min(100, Math.max(0, vitalityScore));
   const dashOffset = circ * (1 - displayPct / 100);
 
   const workTarget = planMode === 'B' ? 45 : 180;
@@ -74,15 +81,17 @@ export const DailyHeroCard: React.FC<DailyHeroCardProps> = ({
 
   const moodLabel = isVacation
     ? 'Pauză protejată'
-    : isFuture
-      ? 'Previzualizare · Doar citire'
-      : vitalityScore >= 85
-        ? 'Zi excelentă'
-        : isDaySuccessful
-          ? 'Zi validată ✓'
-          : vitalityScore >= 35
-            ? 'Ești în ritm'
-            : 'Un pas pe rând';
+    : isRestPass
+      ? 'Rest Pass · Streak salvat'
+      : isFuture
+        ? 'Previzualizare · Doar citire'
+        : vitalityScore >= 85
+          ? 'Zi excelentă'
+          : isDaySuccessful
+            ? 'Zi validată ✓'
+            : vitalityScore >= 35
+              ? 'Ești în ritm'
+              : 'Un pas pe rând';
 
   const pillars = [
     {
@@ -203,6 +212,8 @@ export const DailyHeroCard: React.FC<DailyHeroCardProps> = ({
           <div className="absolute inset-0 flex flex-col items-center justify-center">
             {isVacation ? (
               <Palmtree className="animate-gentle-float h-6 w-6 text-[#2F95B8] dark:text-[#5CC3E3]" />
+            ) : isRestPass ? (
+              <ShieldCheck className="animate-gentle-float h-6 w-6 text-[#2E856E] dark:text-[#6EE8B8]" />
             ) : isFuture ? (
               <>
                 <Eye className="h-5 w-5 text-[#2F95B8] dark:text-[#7FD3EE]" />
@@ -244,6 +255,16 @@ export const DailyHeroCard: React.FC<DailyHeroCardProps> = ({
               <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#E09132]/18 to-[#E06D53]/18 px-2.5 py-0.5 text-[10.5px] font-bold text-[#B06C19] tabular-nums dark:text-[#F2B05C]">
                 <Flame className="h-3 w-3 text-[#E06D53]" />
                 {streak}z
+              </span>
+            )}
+
+            {!isFuture && availableRestPasses > 0 && (
+              <span
+                title={`${availableRestPasses} Rest Pass disponibil`}
+                className="inline-flex items-center gap-1 rounded-full bg-[#2E856E]/15 px-2 py-0.5 text-[10.5px] font-bold text-[#1E6C57] tabular-nums dark:bg-[#52D1AA]/20 dark:text-[#86ECD0]"
+              >
+                <Shield className="h-2.5 w-2.5 fill-current" />
+                {availableRestPasses}
               </span>
             )}
 

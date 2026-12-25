@@ -29,6 +29,7 @@ import { computeOnThisDayMemories } from '../../engine/chroniclerEngine';
 import { formatCompactDateRo } from '../ActiveDateBar';
 import { DailyTelemetryCard } from '../citadel/DailyTelemetryCard';
 import { DailyHeroCard } from './DailyHeroCard';
+import { StreakShieldCard } from './StreakShieldCard';
 import { ConstellationSkyCard } from './ConstellationSkyCard';
 import { MakeTimeFocusCard } from './MakeTimeFocusCard';
 import { SmoothCollapse } from './SmoothCollapse';
@@ -48,6 +49,7 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
   const {
     state,
     city,
+    streakStatus,
     todayISO,
     activeDate,
     activeLog,
@@ -272,7 +274,9 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
                       : 'bg-gradient-to-b from-[#1D6B58] to-[#247D8A] text-[#FCFBF8] shadow-[0_8px_20px_-4px_rgba(32,126,112,0.5)] dark:from-[#269E82] dark:to-[#2884AE] dark:text-white dark:shadow-[0_8px_22px_-4px_rgba(40,162,134,0.58)]'
                     : day.isVacation
                       ? 'bg-[#2F95B8]/16 text-[#1E6F8D] hover:bg-[#2F95B8]/24 dark:bg-[#59CCF0]/20 dark:text-[#7CD9F7]'
-                      : day.isFuture
+                      : day.isRestPass
+                        ? 'bg-[#2E856E]/16 text-[#1D6B57] ring-1 ring-[#52D1AA]/30 hover:bg-[#2E856E]/24 dark:bg-[#52D1AA]/18 dark:text-[#86ECD0]'
+                        : day.isFuture
                         ? 'text-[#5F747A] hover:bg-[#2F95B8]/12 hover:text-[#1D6E8A] dark:bg-white/[0.025] dark:text-[#8EB0B9] dark:hover:bg-[#59CCF0]/15 dark:hover:text-[#7FD3EE]'
                         : 'text-[#4F615C] hover:bg-[#F7F4EC]/80 dark:bg-white/[0.03] dark:text-[#A4BEB8] dark:hover:bg-[#52D1AA]/12 dark:hover:text-white'
                 }`}
@@ -289,7 +293,9 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
                       ? selected
                         ? 'bg-[#A6E4F7]'
                         : 'bg-[#2F95B8]'
-                      : day.isFuture
+                      : day.isRestPass
+                        ? 'bg-[#F0AE4A]'
+                        : day.isFuture
                         ? selected
                           ? 'bg-white/90'
                           : 'bg-[#2F95B8]/35'
@@ -470,6 +476,8 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
           vitalityScore={summary.vitalityScore}
           isDaySuccessful={summary.isDaySuccessful}
           isVacation={isVacation}
+          isRestPass={Boolean(activeLog.restPassUsed && !isVacation)}
+          availableRestPasses={streakStatus.availableRestPasses}
           isFuture={isFuture}
           daysAhead={daysAhead}
           planMode={activeLog.planMode}
@@ -488,7 +496,14 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
         />
       </div>
 
-      {/* 2A. LIVING SKY MOTIVATION SANCTUARY (HIDDEN IN FUTURE PREVIEW TO KEEP FOCUS ON PLAN) */}
+      {/* 2A. DAY STREAK & REST PASS SHIELD CARD (7 DAYS -> +1 REST PASS) */}
+      {!isFuture && (
+        <div className="animate-card-rise stagger-2">
+          <StreakShieldCard activeDate={activeDate} activeLog={activeLog} isFuture={isFuture} />
+        </div>
+      )}
+
+      {/* 2B. LIVING SKY MOTIVATION SANCTUARY (HIDDEN IN FUTURE PREVIEW TO KEEP FOCUS ON PLAN) */}
       {!isFuture && (
         <div className="animate-card-rise stagger-3">
           <ConstellationSkyCard

@@ -15,6 +15,7 @@ import type {
 } from '../types/cronica';
 import { DAILY_HABITS } from '../data/biblia2027';
 import { getBuildableSpec } from '../data/cityBuilderCatalog';
+import { computeStreakStatus } from './streakEngine';
 
 // Logarithmic long-term XP thresholds (Levels 1 → 10)
 export const LEVEL_XP_THRESHOLDS = [
@@ -240,64 +241,13 @@ export function computeCityState(
     }
   }
 
-  // --- Streaks & "Never twice in a row" (vacation days pause & protect streaks without breaking or inflating them) ---
-  let bestStreak = 0;
-  let running = 0;
+  // --- Streaks & "The Streak Can Survive" (Vacation & Rest Pass protect streaks without breaking or inflating them) ---
+  const streakEval = computeStreakStatus(state, asOfDate);
+  const bestStreak = streakEval.bestStreak;
+  const currentStreak = streakEval.currentStreak;
+  const missedConsecutiveDays = streakEval.missedConsecutiveDays;
   const allDates = Object.keys(filteredDailyMap).sort();
-  if (allDates.length > 0) {
-    const firstDate = allDates[0];
-    const spanDays = Math.min(1825, Math.max(0, daysBetweenISO(firstDate, asOfDate)));
-    for (let i = 0; i <= spanDays; i++) {
-      const d = addDaysISO(firstDate, i);
-      const dayLog = filteredDailyMap[d];
-      if (isVacationDay(dayLog)) {
-        continue;
-      }
-      if (isDaySuccessful(dayLog)) {
-        running++;
-        if (running > bestStreak) bestStreak = running;
-      } else if (d !== asOfDate) {
-        running = 0;
-      }
-    }
-  }
-
-  let currentStreak = 0;
-  let cursor = isDaySuccessful(filteredDailyMap[asOfDate]) ? asOfDate : addDaysISO(asOfDate, -1);
-  for (let i = 0; i < 1825; i++) {
-    const dayLog = filteredDailyMap[cursor];
-    if (isVacationDay(dayLog)) {
-      cursor = addDaysISO(cursor, -1);
-      continue;
-    }
-    if (isDaySuccessful(dayLog)) {
-      currentStreak++;
-      cursor = addDaysISO(cursor, -1);
-    } else {
-      break;
-    }
-  }
-
-  // Missed consecutive days strictly AFTER the user's first recorded day (vacation days are never penalized!)
-  let missedConsecutiveDays = 0;
   const firstLoggedDate = allDates[0];
-  if (
-    firstLoggedDate &&
-    !isDaySuccessful(filteredDailyMap[asOfDate]) &&
-    !isVacationDay(filteredDailyMap[asOfDate])
-  ) {
-    for (let i = 1; i <= 14; i++) {
-      const d = addDaysISO(asOfDate, -i);
-      if (d < firstLoggedDate) break;
-      const dayLog = filteredDailyMap[d];
-      if (isVacationDay(dayLog)) continue;
-      if (!isDaySuccessful(dayLog)) {
-        missedConsecutiveDays++;
-      } else {
-        break;
-      }
-    }
-  }
   const hasMist = !isTimelapseView && Boolean(firstLoggedDate) && missedConsecutiveDays >= 2;
 
   // --- Workouts & Physical Metrics ---

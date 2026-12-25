@@ -39,8 +39,9 @@ import { dataUrlToBlob, putPhotoRecord } from './photoStore';
  *  • v11 — 2027 Annual Batch Cooking (Sun–Tue / Wed–Sat) Preferences (profile.nutritionBatchPrefs)
  *  • v12 — Official Start Anchor (2027-01-04) & Pre-Launch Test Mode rollover flags
  *  • v13 — Make Time Focus System (DailyLog.highlight + profile.makeTimeState weekly objectives)
+ *  • v14 — Day Streak Survival & Rest Pass (DailyLog.restPassUsed, 1 Rest Pass earned per 7 streak days)
  */
-export const CURRENT_SCHEMA_VERSION = 13;
+export const CURRENT_SCHEMA_VERSION = 14;
 
 export interface MigrationResult {
   state: CronicaState;
@@ -410,6 +411,11 @@ export function runSyncSchemaUpgrades(
       },
     };
     cur = 13;
+  }
+
+  // --- v13 → v14: Day Streak & Rest Pass (non-destructive; restPassUsed lives optionally on DailyLog) ---
+  if (cur < 14) {
+    cur = 14;
   }
 
   // Always guarantee schemaVersion & version match CURRENT_SCHEMA_VERSION

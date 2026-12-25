@@ -26,6 +26,7 @@ export interface DailyRingsSummary {
   isPerfectDay: boolean;
   isDaySuccessful: boolean;
   isVacation: boolean;
+  isRestPass: boolean;
   habitsDone: number;
   habitsTotal: number;
 }
@@ -37,6 +38,7 @@ export interface WeekStripDay {
   isToday: boolean;
   isFuture: boolean;
   isVacation: boolean;
+  isRestPass: boolean;
   movePct: number;
   nutritionPct: number;
   mindPct: number;
@@ -192,6 +194,7 @@ export function computeDailyRings(state: CronicaState, dateISO: string): DailyRi
     isPerfectDay: closedCount === 3,
     isDaySuccessful: isDaySuccessful(log),
     isVacation: Boolean(log?.vacationMode),
+    isRestPass: Boolean(log?.restPassUsed && !log?.vacationMode),
     habitsDone,
     habitsTotal,
   };
@@ -226,6 +229,7 @@ export function computeWeekRingsStrip(
       isToday: date === todayISO,
       isFuture,
       isVacation: Boolean(rawLog?.vacationMode),
+      isRestPass: Boolean(rawLog?.restPassUsed && !rawLog?.vacationMode),
       movePct: summary?.move.clampedPercent || 0,
       nutritionPct: summary?.nutrition.clampedPercent || 0,
       mindPct: summary?.mind.clampedPercent || 0,

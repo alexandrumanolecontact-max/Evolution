@@ -133,6 +133,7 @@ const IosWorkspace: React.FC = () => {
   const {
     state,
     city,
+    streakStatus,
     playerLevel,
     levelUpBanner,
     dismissLevelUpBanner,
@@ -541,8 +542,8 @@ const IosWorkspace: React.FC = () => {
                         <div className="inline-flex items-center gap-1 text-[14px] font-extrabold text-white">
                           <Flame className="h-3.5 w-3.5 text-[#F4A55B]" /> {city.currentStreak}z
                         </div>
-                        <div className="mt-0.5 text-[10.5px] font-medium text-white/70">
-                          Streak activ
+                        <div className="mt-0.5 text-[10.5px] font-medium text-white/75">
+                          🛡️ {streakStatus.availableRestPasses}/{streakStatus.maxRestPasses} Rest Pass
                         </div>
                       </div>
                       <div className="rounded-2xl border border-white/12 bg-white/[0.08] px-2 py-2.5 backdrop-blur-md">

@@ -8,7 +8,8 @@ export type SkyStarStage =
   | 'glowing'
   | 'radiant'
   | 'supernova'
-  | 'vacation';
+  | 'vacation'
+  | 'rest_pass';
 
 export type SkyStarDominant =
   | 'balanced'
@@ -81,6 +82,7 @@ export interface SkyStarNode {
   isActiveSelected: boolean;
   isFuture: boolean;
   isVacation: boolean;
+  isRestPass: boolean;
   isLit: boolean; // counts as a lit star on the sky
   isValidated: boolean; // successful day (habits threshold)
   score: number; // 0..100 vitality score
@@ -170,6 +172,8 @@ function getStageMeta(stage: SkyStarStage): { label: string; baseRadius: number 
   switch (stage) {
     case 'vacation':
       return { label: 'Semilună · Concediu', baseRadius: 5.5 };
+    case 'rest_pass':
+      return { label: 'Scut · Rest Pass', baseRadius: 5.4 };
     case 'supernova':
       return { label: 'Stea Polară', baseRadius: 6.4 };
     case 'radiant':
@@ -217,6 +221,7 @@ function evaluateDayStar(
   const { dayNumber, weekdayShort, labelRo } = formatDateLabelRo(date);
 
   const isVacation = Boolean(log?.vacationMode);
+  const isRestPass = Boolean(log?.restPassUsed && !isVacation);
   const isFuture = date > todayISO;
   const isToday = date === todayISO;
   const isActiveSelected = date === activeDate;
@@ -238,6 +243,8 @@ function evaluateDayStar(
   let stage: SkyStarStage = 'dormant';
   if (isVacation) {
     stage = 'vacation';
+  } else if (isRestPass && !isValidated) {
+    stage = 'rest_pass';
   } else if (score >= 85 || rings.habitsDone >= 9) {
     stage = 'supernova';
   } else if (isValidated || score >= 65) {
@@ -252,6 +259,8 @@ function evaluateDayStar(
   let dominant: SkyStarDominant = 'quiet';
   if (isVacation) {
     dominant = 'vacation';
+  } else if (stage === 'rest_pass') {
+    dominant = 'focus';
   } else if (stage !== 'dormant') {
     const moveScore = rings.move.clampedPercent;
     const nutrScore = rings.nutrition.clampedPercent;
@@ -284,6 +293,7 @@ function evaluateDayStar(
     isActiveSelected,
     isFuture,
     isVacation,
+    isRestPass,
     isLit,
     isValidated,
     score,
@@ -433,7 +443,7 @@ export function computeConstellationSky(
           y1: prev.y,
           x2: cur.x,
           y2: cur.y,
-          isVacationBridge: prev.isVacation || cur.isVacation,
+          isVacationBridge: prev.isVacation || cur.isVacation || prev.isRestPass || cur.isRestPass,
         });
       }
     }
@@ -464,7 +474,7 @@ export function computeConstellationSky(
   let cursor = todayISO;
   for (let step = 0; step < 365; step++) {
     const log = state.dailyLogs[cursor];
-    if (log?.vacationMode) {
+    if (log?.vacationMode || log?.restPassUsed) {
       cursor = addDaysISO(cursor, -1);
       continue;
     }
