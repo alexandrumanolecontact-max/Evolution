@@ -24,6 +24,10 @@ import { countPreLaunchTestEntries } from '../lib/officialStart';
 import { ALL_SYNC_TABLES } from '../lib/outboxSync';
 import { exportStateAsJsonFile, parseImportedJsonFile } from '../lib/storage';
 import { useIosTheme, type IosThemeMode } from '../lib/theme';
+import {
+  MONTHLY_WEATHER_THEMES,
+  useMonthlyWeatherTheme,
+} from '../lib/monthlyThemes';
 
 interface SettingsModalProps {
   open: boolean;
@@ -34,6 +38,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
   const {
     state,
     todayISO,
+    activeDate,
     officialStartDate,
     isTestMode,
     resetTestDataForOfficialStart,
@@ -53,7 +58,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
     syncNow,
   } = useCronica();
 
-  const { mode, setMode } = useIosTheme();
+  const { mode, isDark, setMode } = useIosTheme();
+  const monthly = useMonthlyWeatherTheme(activeDate, isDark);
   const [confirmTestReset, setConfirmTestReset] = useState(false);
   const testCounts = countPreLaunchTestEntries(state, officialStartDate);
   const daysUntilOfficial = isTestMode ? Math.max(0, daysBetweenISO(todayISO, officialStartDate)) : 0;
@@ -189,6 +195,66 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
                   </button>
                 );
               })}
+            </div>
+
+            {/* 12 Monthly Weather Themes Quick Picker */}
+            <div className="space-y-2 border-t border-black/[0.06] pt-3 dark:border-white/10">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div className="text-xs font-bold text-[#1E2623] dark:text-white">
+                    {monthly.theme.emoji} Atmosferă pe Luni · {monthly.theme.nameRo}
+                  </div>
+                  <div className="text-[10.5px] text-[#606B66] dark:text-[#9BA6A0]">
+                    {monthly.theme.weatherTitle}
+                  </div>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => monthly.setOverrideMonth(null)}
+                    className={`rounded-full px-2.5 py-1 text-[10.5px] font-bold transition ${
+                      monthly.isAuto
+                        ? 'bg-[#2E856E] text-white'
+                        : 'bg-black/[0.06] text-[#606B66] dark:bg-white/10 dark:text-[#D5E6E1]'
+                    }`}
+                  >
+                    Auto
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => monthly.setEffectsEnabled(!monthly.effectsEnabled)}
+                    className={`rounded-full px-2.5 py-1 text-[10.5px] font-semibold transition ${
+                      monthly.effectsEnabled
+                        ? 'bg-black/[0.08] text-[#1E2623] dark:bg-white/14 dark:text-white'
+                        : 'bg-black/[0.04] text-[#848F8A] dark:bg-white/[0.05]'
+                    }`}
+                  >
+                    Meteo: {monthly.effectsEnabled ? 'On' : 'Off'}
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-6">
+                {MONTHLY_WEATHER_THEMES.map((m) => {
+                  const active = monthly.theme.month === m.month;
+                  return (
+                    <button
+                      key={m.month}
+                      type="button"
+                      onClick={() => monthly.setOverrideMonth(m.month)}
+                      title={`${m.nameRo} — ${m.weatherTitle}`}
+                      className={`flex flex-col items-center rounded-xl border py-1.5 text-[10.5px] font-bold transition active:scale-95 ${
+                        active
+                          ? 'border-[var(--month-accent)] bg-black/[0.06] text-[#1E2623] ring-1 ring-[var(--month-accent)]/40 dark:bg-white/12 dark:text-white'
+                          : 'border-black/[0.06] bg-black/[0.02] text-[#606B66] hover:bg-black/[0.05] dark:border-white/10 dark:bg-white/[0.04] dark:text-[#A2BAB4]'
+                      }`}
+                    >
+                      <span className="text-sm leading-none">{m.emoji}</span>
+                      <span className="mt-1">{m.shortRo}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </section>
 

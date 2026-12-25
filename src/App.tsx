@@ -27,6 +27,7 @@ import {
 } from './engine/reminderEngine';
 import { playGentleChime } from './lib/chime';
 import { useIosTheme } from './lib/theme';
+import { useMonthlyWeatherTheme } from './lib/monthlyThemes';
 import { formatCompactDateRo } from './components/ActiveDateBar';
 import { ApothecaryModule } from './components/modules/ApothecaryModule';
 import { BarracksModule } from './components/modules/BarracksModule';
@@ -39,6 +40,8 @@ import { TodayDashboard, type AppTabId, type LifeSubTabId } from './components/i
 import { LifeHubView } from './components/ios/LifeHubView';
 import { QuickToolSheet } from './components/ios/QuickToolSheet';
 import { ToastOverlay } from './components/ios/ToastOverlay';
+import { MonthlyWeatherBackdrop } from './components/ios/MonthlyWeatherBackdrop';
+import { MonthlyThemeModal } from './components/ios/MonthlyThemeModal';
 import {
   CronicaLogoMark,
   NavFitnessIcon,
@@ -148,6 +151,7 @@ const IosWorkspace: React.FC = () => {
   } = useCronica();
 
   const { isDark, toggleLightDark } = useIosTheme();
+  const monthly = useMonthlyWeatherTheme(activeDate, isDark);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const [activeTab, setActiveTab] = useState<AppTabId>('today');
@@ -156,6 +160,7 @@ const IosWorkspace: React.FC = () => {
   const [progressTabNonce, setProgressTabNonce] = useState(0);
   const [quickTool, setQuickTool] = useState<SecondaryModuleId | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [monthlyModalOpen, setMonthlyModalOpen] = useState(false);
   const [levelModalOpen, setLevelModalOpen] = useState(false);
   const [remindersOpen, setRemindersOpen] = useState(false);
   const [reminderTick, setReminderTick] = useState(0);
@@ -279,9 +284,16 @@ const IosWorkspace: React.FC = () => {
       : formatCompactDateRo(activeDate, todayISO);
 
   return (
-    <div className="ios-canvas flex h-dvh w-screen overflow-hidden">
+    <div className="ios-canvas relative flex h-dvh w-screen overflow-hidden">
+      {/* Subtle Seasonal Weather Ambient Layer (Jan..Dec) */}
+      <MonthlyWeatherBackdrop
+        theme={monthly.theme}
+        isDark={isDark}
+        enabled={monthly.effectsEnabled}
+      />
+
       {/* Adaptive Left Sidebar Rail (Tablet / Landscape / Desktop) */}
-      <aside className="ios-glass-bar ios-scroll safe-left hidden shrink-0 flex-col justify-between overflow-y-auto border-r sm:flex sm:w-[216px] landscape:flex landscape:w-[72px] lg:landscape:w-[216px]">
+      <aside className="ios-glass-bar ios-scroll safe-left relative z-20 hidden shrink-0 flex-col justify-between overflow-y-auto border-r sm:flex sm:w-[216px] landscape:flex landscape:w-[72px] lg:landscape:w-[216px]">
         <div className="space-y-2 p-2 sm:space-y-4 sm:p-3 landscape:space-y-1.5 landscape:p-1.5 lg:landscape:space-y-4 lg:landscape:p-3">
           <div className="flex items-center justify-center gap-2.5 px-1 pt-0.5 sm:justify-start sm:px-2 sm:pt-1 landscape:justify-center lg:landscape:justify-start">
             <CronicaLogoMark className="h-9 w-9 shrink-0 drop-shadow-[0_4px_10px_rgba(23,61,52,0.26)]" />
@@ -344,6 +356,24 @@ const IosWorkspace: React.FC = () => {
               {playerLevel.progressPercent}%
             </span>
           </button>
+
+          {/* Monthly Weather Theme Switcher Pill inside Sidebar */}
+          <button
+            type="button"
+            onClick={() => setMonthlyModalOpen(true)}
+            title={`Temă lunară: ${monthly.theme.nameRo} — ${monthly.theme.weatherTitle}`}
+            className="hidden w-full items-center gap-2 rounded-2xl border border-black/[0.06] bg-black/[0.03] px-3 py-2 text-left transition hover:bg-black/[0.06] active:scale-[0.98] sm:flex landscape:hidden lg:landscape:flex dark:border-white/10 dark:bg-white/[0.05] dark:hover:bg-white/[0.09]"
+          >
+            <span className="text-sm leading-none">{monthly.theme.emoji}</span>
+            <div className="min-w-0 flex-1">
+              <div className="truncate text-[11.5px] font-bold text-[#18221F] dark:text-white">
+                {monthly.theme.nameRo}
+              </div>
+              <div className="truncate text-[9.5px] text-[#606B66] dark:text-[#9CB8B1]">
+                {monthly.theme.weatherTitle}
+              </div>
+            </div>
+          </button>
         </div>
 
         <div className="flex items-center justify-around gap-1 border-t border-black/[0.06] p-2 sm:p-3 landscape:flex-col lg:landscape:flex-row dark:border-white/10">
@@ -385,7 +415,7 @@ const IosWorkspace: React.FC = () => {
       </aside>
 
       {/* Main Content Area */}
-      <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden">
+      <div className="relative z-10 flex min-w-0 flex-1 flex-col overflow-hidden">
         {/* Luminous Frosted iOS Header */}
         <header className="ios-glass-bar safe-top safe-right z-30 shrink-0 border-b px-4 pb-3 pt-2.5 sm:px-6">
           <div className="mx-auto flex w-full max-w-2xl items-end justify-between gap-3">
@@ -409,8 +439,35 @@ const IosWorkspace: React.FC = () => {
               </div>
             </div>
 
-            {/* Compact Luminous Level Pill + 2 Frosted Utility Icons on Portrait Mobile */}
+            {/* Desktop/Tablet Compact Monthly Weather Pill */}
+            <div className="hidden shrink-0 items-center pb-0.5 sm:flex">
+              <button
+                type="button"
+                onClick={() => setMonthlyModalOpen(true)}
+                title={`Atmosferă ${monthly.theme.nameRo}: ${monthly.theme.weatherTitle} — apasă ca să schimbi sau să previzualizezi alte luni`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-black/[0.035] px-3 py-1.5 text-[11.5px] font-semibold text-[#3B4540] transition hover:bg-black/[0.07] active:scale-95 dark:border-white/12 dark:bg-white/[0.07] dark:text-[#DCECE7] dark:hover:bg-white/[0.12]"
+              >
+                <span className="text-xs leading-none">{monthly.theme.emoji}</span>
+                <span>{monthly.theme.nameRo}</span>
+                <span className="hidden text-[10.5px] text-[#7A8781] md:inline dark:text-[#9CB8B1]">
+                  · {monthly.theme.weatherTitle}
+                </span>
+              </button>
+            </div>
+
+            {/* Compact Luminous Level Pill + Monthly Weather + Utility Icons on Portrait Mobile */}
             <div className="flex shrink-0 items-center gap-1.5 pb-0.5 sm:hidden landscape:hidden">
+              <button
+                type="button"
+                onClick={() => setMonthlyModalOpen(true)}
+                className="flex h-9 items-center gap-1 rounded-full bg-black/[0.045] px-2.5 text-[11px] font-bold text-[#3B4540] transition hover:bg-black/[0.08] active:scale-95 dark:bg-white/[0.08] dark:text-[#F4F2EC]"
+                aria-label={`Tema lunii ${monthly.theme.nameRo}`}
+                title={`${monthly.theme.nameRo} · ${monthly.theme.weatherTitle}`}
+              >
+                <span className="text-xs leading-none">{monthly.theme.emoji}</span>
+                <span>{monthly.theme.shortRo}</span>
+              </button>
+
               <button
                 type="button"
                 onClick={() => setLevelModalOpen(true)}
@@ -485,8 +542,13 @@ const IosWorkspace: React.FC = () => {
 
             {activeTab === 'progress' && (
               <div className="mx-auto w-full max-w-2xl space-y-5 pb-8">
-                {/* Rich Deep-Jewel Gradient Progres Hero Card */}
-                <section className="animate-card-rise relative overflow-hidden rounded-[28px] border border-[#5EE09A]/22 bg-gradient-to-br from-[#143D35] via-[#1A4B4B] to-[#232D52] p-5 text-white shadow-[0_18px_40px_-14px_rgba(12,48,44,0.62)]">
+                {/* Rich Seasonal Monthly-Tinted Progres Hero Card */}
+                <section
+                  className="animate-card-rise relative overflow-hidden rounded-[28px] border border-white/18 p-5 text-white shadow-[0_18px_40px_-14px_rgba(10,20,30,0.65)] transition-all duration-500"
+                  style={{
+                    background: `linear-gradient(135deg, ${monthly.theme.previewGradient[0]} 0%, ${monthly.theme.previewGradient[1]} 58%, ${monthly.theme.previewGradient[2]} 165%)`,
+                  }}
+                >
                   {/* Ambient soft luminous orbs */}
                   <div
                     aria-hidden
@@ -726,6 +788,16 @@ const IosWorkspace: React.FC = () => {
 
       <QuickToolSheet moduleId={quickTool} onClose={() => setQuickTool(null)} />
       <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} />
+      <MonthlyThemeModal
+        open={monthlyModalOpen}
+        onClose={() => setMonthlyModalOpen(false)}
+        activeTheme={monthly.theme}
+        calendarMonth={monthly.calendarMonth}
+        isAuto={monthly.isAuto}
+        effectsEnabled={monthly.effectsEnabled}
+        onSelectMonth={monthly.setOverrideMonth}
+        onToggleEffects={monthly.setEffectsEnabled}
+      />
       <PlayerLevelModal
         open={levelModalOpen}
         playerLevel={playerLevel}

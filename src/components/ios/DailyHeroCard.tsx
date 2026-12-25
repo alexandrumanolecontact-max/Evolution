@@ -151,7 +151,7 @@ export const DailyHeroCard: React.FC<DailyHeroCardProps> = ({
           ? 'bg-gradient-to-br from-[#E2F3FA] via-[#F2F7F8] to-[#EAEFF9] dark:border-[#59CCF0]/28 dark:from-[#113140]/92 dark:via-[#142736]/90 dark:to-[#1F213D]/90'
           : isFuture
             ? 'bg-gradient-to-br from-[#E5F2FA] via-[#F4F2F8] to-[#ECEAF9] dark:border-[#7CD9F7]/25 dark:from-[#122C3D]/92 dark:via-[#172636]/90 dark:to-[#241E42]/90'
-            : 'bg-gradient-to-br from-[#EAF6F0] via-[#F7F3EA] to-[#EFEBF8] dark:border-[#52D1AA]/24 dark:from-[#113330]/92 dark:via-[#132736]/90 dark:to-[#221F3E]/90'
+            : 'month-hero-surface'
       }`}
     >
       {/* Rich decorative ambient aurora glow orbs */}

@@ -99,70 +99,92 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Rich Luminous Multi-Hue Aurora Canvas */
+/* Rich Luminous Monthly-Weather Aurora Canvas (adapts dynamically to Jan..Dec!) */
 .ios-canvas,
 .parchment-surface {
-  background-color: var(--ios-bg);
+  background-color: var(--month-canvas-bg, var(--ios-bg));
   background-image:
-    radial-gradient(ellipse 85% 55% at 10% 0%, rgba(46, 168, 134, 0.24) 0%, transparent 62%),
-    radial-gradient(ellipse 80% 50% at 92% 6%, rgba(235, 148, 62, 0.23) 0%, transparent 58%),
-    radial-gradient(ellipse 70% 50% at 50% 48%, rgba(47, 158, 200, 0.15) 0%, transparent 65%),
-    radial-gradient(ellipse 75% 48% at 88% 96%, rgba(126, 112, 224, 0.2) 0%, transparent 62%),
-    radial-gradient(ellipse 60% 42% at 12% 88%, rgba(226, 106, 79, 0.14) 0%, transparent 60%);
+    radial-gradient(ellipse 86% 56% at 10% -2%, var(--month-mesh-1, rgba(46, 168, 134, 0.24)) 0%, transparent 62%),
+    radial-gradient(ellipse 82% 52% at 92% 6%, var(--month-mesh-2, rgba(235, 148, 62, 0.23)) 0%, transparent 58%),
+    radial-gradient(ellipse 72% 50% at 50% 48%, var(--month-mesh-3, rgba(47, 158, 200, 0.15)) 0%, transparent 65%),
+    radial-gradient(ellipse 76% 48% at 88% 96%, var(--month-mesh-4, rgba(126, 112, 224, 0.2)) 0%, transparent 62%),
+    radial-gradient(ellipse 64% 44% at 12% 88%, var(--month-mesh-5, rgba(226, 106, 79, 0.14)) 0%, transparent 60%);
   color: var(--ios-label);
+  transition: background-color 0.55s ease;
 }
 
 .dark .ios-canvas,
 .dark .parchment-surface {
-  background-color: #0b161b;
+  background-color: var(--month-canvas-bg, #0b161b);
   background-image:
-    radial-gradient(ellipse 88% 58% at 10% -2%, rgba(46, 206, 160, 0.34) 0%, transparent 60%),
-    radial-gradient(ellipse 84% 54% at 92% 4%, rgba(140, 120, 248, 0.34) 0%, transparent 58%),
-    radial-gradient(ellipse 72% 50% at 48% 48%, rgba(45, 178, 224, 0.22) 0%, transparent 64%),
-    radial-gradient(ellipse 78% 48% at 88% 94%, rgba(242, 124, 86, 0.25) 0%, transparent 60%),
-    radial-gradient(ellipse 68% 46% at 10% 90%, rgba(245, 182, 82, 0.19) 0%, transparent 58%);
+    radial-gradient(ellipse 88% 58% at 10% -2%, var(--month-mesh-1, rgba(46, 206, 160, 0.34)) 0%, transparent 60%),
+    radial-gradient(ellipse 84% 54% at 92% 4%, var(--month-mesh-2, rgba(140, 120, 248, 0.34)) 0%, transparent 58%),
+    radial-gradient(ellipse 72% 50% at 48% 48%, var(--month-mesh-3, rgba(45, 178, 224, 0.22)) 0%, transparent 64%),
+    radial-gradient(ellipse 78% 48% at 88% 94%, var(--month-mesh-4, rgba(242, 124, 86, 0.25)) 0%, transparent 60%),
+    radial-gradient(ellipse 68% 46% at 10% 90%, var(--month-mesh-5, rgba(245, 182, 82, 0.19)) 0%, transparent 58%);
 }
 
-/* Tactile Elevated Frosted Cards with Jewel Glass Rim */
+/* Dynamic Monthly Hero Card Surface */
+.month-hero-surface {
+  background: linear-gradient(
+    135deg,
+    var(--month-hero-from, #eaf6f0) 0%,
+    var(--month-hero-via, #f7f3ea) 52%,
+    var(--month-hero-to, #efebf8) 100%
+  );
+  border-color: var(--month-hero-border, rgba(46, 133, 110, 0.24));
+  transition: background 0.55s ease, border-color 0.45s ease;
+}
+
+/* Tactile Elevated Frosted Cards with Seasonal Glass Rim */
 .ios-card {
-  background-color: rgba(250, 247, 240, 0.84);
+  background-color: var(--month-card-bg, rgba(250, 247, 240, 0.84));
   backdrop-filter: saturate(160%) blur(18px);
   -webkit-backdrop-filter: saturate(160%) blur(18px);
-  border: 1px solid rgba(255, 252, 246, 0.72);
+  border: 1px solid var(--month-card-border, rgba(255, 252, 246, 0.72));
   box-shadow:
     0 2px 6px rgba(24, 42, 38, 0.05),
     0 12px 30px -8px rgba(24, 42, 38, 0.09),
     inset 0 1px 0 rgba(255, 255, 255, 0.85);
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.45s ease, background-color 0.45s ease;
 }
 
 .dark .ios-card {
-  background-color: rgba(19, 34, 41, 0.82);
+  background-color: var(--month-card-bg, rgba(19, 34, 41, 0.82));
   backdrop-filter: saturate(175%) blur(20px);
   -webkit-backdrop-filter: saturate(175%) blur(20px);
-  border: 1px solid rgba(140, 224, 200, 0.14);
+  border: 1px solid var(--month-card-border, rgba(140, 224, 200, 0.14));
   box-shadow:
     0 10px 32px -6px rgba(3, 10, 14, 0.58),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .ios-glass-bar {
-  background: linear-gradient(180deg, rgba(238, 234, 224, 0.82), rgba(234, 230, 220, 0.76));
+  background: linear-gradient(
+    180deg,
+    var(--month-glass-bar-top, rgba(238, 234, 224, 0.82)),
+    var(--month-glass-bar-bottom, rgba(234, 230, 220, 0.76))
+  );
   backdrop-filter: saturate(185%) blur(24px);
   -webkit-backdrop-filter: saturate(185%) blur(24px);
-  border-color: rgba(24, 42, 38, 0.1);
+  border-color: var(--month-card-border, rgba(24, 42, 38, 0.1));
+  transition: background 0.45s ease, border-color 0.45s ease;
 }
 
 .dark .ios-glass-bar {
-  background: linear-gradient(180deg, rgba(14, 28, 35, 0.86), rgba(12, 22, 30, 0.88));
-  border-color: rgba(140, 224, 200, 0.14);
+  background: linear-gradient(
+    180deg,
+    var(--month-glass-bar-top, rgba(14, 28, 35, 0.86)),
+    var(--month-glass-bar-bottom, rgba(12, 22, 30, 0.88))
+  );
+  border-color: var(--month-card-border, rgba(140, 224, 200, 0.14));
 }
 
 .ios-tab-pill {
-  background: rgba(248, 245, 238, 0.88);
+  background: var(--month-tab-pill-bg, rgba(248, 245, 238, 0.88));
   backdrop-filter: saturate(190%) blur(26px);
   -webkit-backdrop-filter: saturate(190%) blur(26px);
-  border: 1px solid rgba(255, 252, 246, 0.85);
+  border: 1px solid var(--month-card-border, rgba(255, 252, 246, 0.85));
   box-shadow:
     0 12px 36px -6px rgba(24, 42, 38, 0.16),
     0 2px 6px rgba(24, 42, 38, 0.06),
@@ -170,8 +192,8 @@
 }
 
 .dark .ios-tab-pill {
-  background: rgba(16, 31, 38, 0.9);
-  border: 1px solid rgba(140, 224, 200, 0.18);
+  background: var(--month-tab-pill-bg, rgba(16, 31, 38, 0.9));
+  border: 1px solid var(--month-card-border, rgba(140, 224, 200, 0.18));
   box-shadow:
     0 16px 42px rgba(2, 8, 12, 0.72),
     inset 0 1px 0 rgba(255, 255, 255, 0.09);
@@ -492,6 +514,125 @@
   transform-box: fill-box;
   transform-origin: center;
   animation: lanternBreathe 2.8s ease-in-out infinite;
+}
+
+/* =========================================================================
+   12 MONTHLY SEASONAL WEATHER BACKDROP ANIMATIONS
+   ========================================================================= */
+@keyframes weatherFall {
+  0% {
+    transform: translate3d(0, -6vh, 0);
+  }
+  50% {
+    transform: translate3d(var(--sway, 16px), 52vh, 0);
+  }
+  100% {
+    transform: translate3d(calc(var(--sway, 16px) * -0.4), 108vh, 0);
+  }
+}
+
+@keyframes weatherPetal {
+  0% {
+    transform: translate3d(0, -6vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--sway, 24px), 52vh, 0) rotate(140deg);
+  }
+  100% {
+    transform: translate3d(calc(var(--sway, 24px) * -0.5), 108vh, 0) rotate(290deg);
+  }
+}
+
+@keyframes weatherRain {
+  0% {
+    transform: translate3d(12px, -10vh, 0) rotate(11deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(-44px, 110vh, 0) rotate(11deg);
+    opacity: 0;
+  }
+}
+
+@keyframes weatherFirefly {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.75);
+    opacity: 0.16;
+  }
+  50% {
+    transform: translate3d(10px, -14px, 0) scale(1.22);
+    opacity: 0.92;
+  }
+}
+
+@keyframes weatherMeteor {
+  0%, 78% {
+    transform: translate3d(0, 0, 0) rotate(24deg);
+    opacity: 0;
+  }
+  82% {
+    opacity: 0.95;
+  }
+  92% {
+    transform: translate3d(185px, 84px, 0) rotate(24deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(185px, 84px, 0) rotate(24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes weatherFogDrift {
+  0%, 100% {
+    transform: translateX(-3%);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateX(3%);
+    opacity: 1;
+  }
+}
+
+.weather-fall-particle {
+  animation: weatherFall 16s linear infinite;
+  will-change: transform;
+}
+
+.weather-petal-particle {
+  animation: weatherPetal 18s linear infinite;
+  will-change: transform;
+}
+
+.weather-rain-drop {
+  animation: weatherRain 1.5s linear infinite;
+  will-change: transform;
+}
+
+.weather-firefly {
+  animation: weatherFirefly 6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.weather-meteor {
+  animation: weatherMeteor 12s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.weather-fog-band {
+  animation: weatherFogDrift 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weather-backdrop {
+    display: none;
+  }
 }
 
 .animate-ios-pop {
