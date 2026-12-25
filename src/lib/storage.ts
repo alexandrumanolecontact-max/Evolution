@@ -81,6 +81,9 @@ export function createInitialCronicaState(): CronicaState {
         cookedTrips: {},
         cookedStepsByTrip: {},
       },
+      makeTimeState: {
+        weeklyPlans: {},
+      },
       updatedAt: nowIso,
     },
     dailyLogs: {},

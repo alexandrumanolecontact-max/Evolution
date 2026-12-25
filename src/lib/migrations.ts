@@ -38,8 +38,9 @@ import { dataUrlToBlob, putPhotoRecord } from './photoStore';
  *  • v10 — 4-Phase Patella Stabilization & Return-to-Tennis Readiness Gate (profile.tennisKneeState)
  *  • v11 — 2027 Annual Batch Cooking (Sun–Tue / Wed–Sat) Preferences (profile.nutritionBatchPrefs)
  *  • v12 — Official Start Anchor (2027-01-04) & Pre-Launch Test Mode rollover flags
+ *  • v13 — Make Time Focus System (DailyLog.highlight + profile.makeTimeState weekly objectives)
  */
-export const CURRENT_SCHEMA_VERSION = 12;
+export const CURRENT_SCHEMA_VERSION = 13;
 
 export interface MigrationResult {
   state: CronicaState;
@@ -391,6 +392,24 @@ export function runSyncSchemaUpgrades(
       },
     };
     cur = 12;
+  }
+
+  // --- v12 → v13: Make Time Daily Highlight & Weekly Objectives ---
+  if (cur < 13) {
+    const existingMt = working.profile.makeTimeState;
+    working = {
+      ...working,
+      profile: {
+        ...working.profile,
+        makeTimeState: {
+          weeklyPlans:
+            existingMt?.weeklyPlans && typeof existingMt.weeklyPlans === 'object'
+              ? { ...existingMt.weeklyPlans }
+              : {},
+        },
+      },
+    };
+    cur = 13;
   }
 
   // Always guarantee schemaVersion & version match CURRENT_SCHEMA_VERSION

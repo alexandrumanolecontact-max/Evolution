@@ -1,4 +1,4 @@
-import type { CronicaState, DailyLog } from '../types/cronica';
+import type { CronicaState, DailyLog, WeeklyFocusPlan } from '../types/cronica';
 
 /**
  * Official launch date when serious daily tracking & statistics begin.
@@ -41,14 +41,19 @@ export function countPreLaunchTestEntries(
       (log.mealsCompleted || []).length > 0 ||
       Boolean(log.sleepHours) ||
       Boolean(log.vacationMode) ||
+      Boolean(log.highlight?.title) ||
       Boolean(log.notes)
     );
   }).length;
 
   const testWorkoutsCount = state.workouts.filter((w) => w.date < officialStartDate).length;
+  const testWeeklyPlansCount = Object.values(
+    state.profile.makeTimeState?.weeklyPlans || {}
+  ).filter((w) => w.weekStartISO < officialStartDate && (w.objectives.length > 0 || Boolean(w.theme))).length;
   const testSessionsCount =
     state.deepWorkSessions.filter((s) => s.date < officialStartDate).length +
-    state.readingSessions.filter((r) => r.date < officialStartDate).length;
+    state.readingSessions.filter((r) => r.date < officialStartDate).length +
+    testWeeklyPlansCount;
 
   return {
     testDaysCount,
@@ -106,6 +111,13 @@ export function purgeTestDataForOfficialStart(
 
   const prevTk = state.profile.tennisKneeState;
 
+  const keptWeeklyPlans: Record<string, WeeklyFocusPlan> = {};
+  for (const [weekStart, plan] of Object.entries(state.profile.makeTimeState?.weeklyPlans || {})) {
+    if (weekStart >= officialStartDate) {
+      keptWeeklyPlans[weekStart] = plan;
+    }
+  }
+
   return {
     ...state,
     dailyLogs: keptDailyLogs,
@@ -157,6 +169,9 @@ export function purgeTestDataForOfficialStart(
         supplementsCheckedByDate: keptSupplements,
         cookedTrips: keptCookedTrips,
         cookedStepsByTrip: keptCookedSteps,
+      },
+      makeTimeState: {
+        weeklyPlans: keptWeeklyPlans,
       },
       updatedAt: nowIso,
     },

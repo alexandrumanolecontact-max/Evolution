@@ -218,6 +218,21 @@ export function buildDynamicReminderBody(
   const neededForStreak = Math.max(0, (todayLog.planMode === 'B' ? 3 : 6) - completedCount);
 
   switch (rule.autoSilenceKind) {
+    case 'morning_anchor': {
+      const isMon = getDayOfWeekRo(todayLog.date) === 1;
+      return isMon
+        ? 'Luni: 500 ml apă + rutină spate + scrie-ți obiectivele săptămânii și Highlight-ul de azi!'
+        : rule.body;
+    }
+    case 'deep_work': {
+      if (todayLog.highlight?.title && !todayLog.highlight.done) {
+        return `★ Highlight-ul tău de azi: „${todayLog.highlight.title}” — protejează un bloc Laser fără distrageri!`;
+      }
+      if (!todayLog.highlight?.title) {
+        return 'Alege singurul Highlight al zilei (Make Time) și pornește un bloc de lucru focusat!';
+      }
+      return rule.body;
+    }
     case 'water_midday':
     case 'evening_water_meals': {
       const remL = Math.max(0, (2000 - (todayLog.waterMl || 0)) / 1000).toFixed(1);

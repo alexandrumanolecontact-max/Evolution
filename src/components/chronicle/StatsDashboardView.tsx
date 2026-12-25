@@ -13,6 +13,7 @@ import {
   Moon,
   Shield,
   Sparkles,
+  Target,
   TrendingDown,
   TrendingUp,
   Utensils,
@@ -45,6 +46,7 @@ import {
   type PeriodKpi,
   type StatsPeriod,
 } from '../../engine/analyticsEngine';
+import { computeMakeTimeAnalytics, MAKE_TIME_REASONS } from '../../engine/makeTimeEngine';
 
 const DeltaBadge: React.FC<{ kpi: PeriodKpi; lowerIsBetter?: boolean }> = ({
   kpi,
@@ -139,6 +141,11 @@ export const StatsDashboardView: React.FC = () => {
   const report = useMemo(
     () => computePeriodAnalytics(activeState, activeCity, period, todayISO),
     [activeState, activeCity, period, todayISO]
+  );
+
+  const makeTimeStats = useMemo(
+    () => computeMakeTimeAnalytics(activeState, todayISO),
+    [activeState, todayISO]
   );
 
   const realDaysCount = Object.keys(state.dailyLogs).length;
@@ -322,6 +329,86 @@ export const StatsDashboardView: React.FC = () => {
             ))}
           </div>
         </div>
+      </div>
+
+      {/* 1B. MAKE TIME — DAILY HIGHLIGHT & WEEKLY OBJECTIVES SUMMARY */}
+      <div className="rounded-[24px] border border-[#E4DFD4] bg-[#FFFFFF] p-4 shadow-2xs">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#FAF1E4] text-[#C78A42]">
+              <Target className="h-4 w-4" />
+            </span>
+            <div>
+              <h4 className="font-display text-sm font-bold text-[#1E2623]">
+                Make Time · Highlight & Săptămâni
+              </h4>
+              <p className="text-[11px] text-[#606B66]">
+                Consistența pe obiectivul unic al zilei și obiectivele de luni
+              </p>
+            </div>
+          </div>
+          {makeTimeStats.highlightStreak > 0 && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#FAF1E4] px-2.5 py-1 text-[11px] font-bold text-[#8D5C21] tabular-nums">
+              <Flame className="h-3.5 w-3.5 text-[#E06D53]" />
+              Streak {makeTimeStats.highlightStreak}z
+            </span>
+          )}
+        </div>
+
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <div className="rounded-2xl bg-[#F4F2EC] p-3">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-[#606B66]">
+              Highlight-uri zilnice
+            </div>
+            <div className="mt-1 flex items-baseline gap-1.5 tabular-nums">
+              <span className="font-display text-xl font-extrabold text-[#1E2623]">
+                {makeTimeStats.totalHighlightsCompleted}/{makeTimeStats.totalHighlightsSet}
+              </span>
+              <span className="text-xs font-bold text-[#2D6A4E]">
+                {makeTimeStats.completionRatePct}%
+              </span>
+            </div>
+            <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#E4DFD4]">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-[#E09132] to-[#38A169] transition-all duration-500"
+                style={{ width: `${makeTimeStats.completionRatePct}%` }}
+              />
+            </div>
+          </div>
+
+          <div className="rounded-2xl bg-[#F4F2EC] p-3">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-[#606B66]">
+              Obiective săptămânale
+            </div>
+            <div className="mt-1 flex items-baseline gap-1.5 tabular-nums">
+              <span className="font-display text-xl font-extrabold text-[#1E2623]">
+                {makeTimeStats.completedWeeklyObjectives}/{makeTimeStats.totalWeeklyObjectives}
+              </span>
+              <span className="text-xs font-bold text-[#7269C4]">
+                {makeTimeStats.weeklyCompletionPct}%
+              </span>
+            </div>
+            <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#E4DFD4]">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-[#7269C4] to-[#2F95B8] transition-all duration-500"
+                style={{ width: `${makeTimeStats.weeklyCompletionPct}%` }}
+              />
+            </div>
+          </div>
+        </div>
+
+        {makeTimeStats.totalHighlightsSet > 0 && (
+          <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+            {MAKE_TIME_REASONS.map((r) => (
+              <span
+                key={r.id}
+                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10.5px] font-bold tabular-nums ${r.badgeClass}`}
+              >
+                {r.label}: {makeTimeStats.reasonCounts[r.id]}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* 2. 8 PERIOD-OVER-PERIOD KPI SCORECARDS (WEEK / MONTH DELTAS) */}

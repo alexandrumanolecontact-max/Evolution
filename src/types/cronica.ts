@@ -108,6 +108,53 @@ export interface LoggedMealNutrition {
   replacesSlotKey?: string;
 }
 
+export type MakeTimeReason = 'urgency' | 'satisfaction' | 'joy';
+
+export interface DailyHighlight {
+  /** Single focal goal for the day (Make Time "Highlight") */
+  title: string;
+  /** Selection lens from Make Time: Urgență / Satisfacție / Bucurie */
+  reason: MakeTimeReason;
+  /** Optional planned laser block in minutes (e.g. 60 or 90) */
+  plannedMin?: number;
+  /** Optional linked WeeklyObjective.id when promoted from Monday's weekly goals */
+  linkedWeeklyGoalId?: string;
+  /** Whether today's single Highlight was completed */
+  done: boolean;
+  completedAt?: string;
+  /** Lightweight Make Time evening reflection ("Reflect") */
+  reflection?: string;
+  /** Optional Make Time "Laser" distraction-shield note */
+  laserNote?: string;
+  updatedAt: string;
+}
+
+export interface WeeklyObjective {
+  id: string;
+  title: string;
+  done: boolean;
+  createdAt: string;
+  completedAt?: string;
+  updatedAt: string;
+}
+
+export interface WeeklyFocusPlan {
+  /** Monday ISO date of the week (YYYY-MM-DD in Europe/Bucharest), e.g. '2027-01-04' */
+  weekStartISO: string;
+  /** Optional weekly focus theme / intention written on Monday */
+  theme?: string;
+  /** Weekly objectives (recommended 3–5 clear goals) */
+  objectives: WeeklyObjective[];
+  /** Optional end-of-week quick reflection */
+  weeklyReview?: string;
+  updatedAt: string;
+}
+
+export interface MakeTimeState {
+  /** Weekly plans keyed by Monday ISO date (YYYY-MM-DD) */
+  weeklyPlans: Record<string, WeeklyFocusPlan>;
+}
+
 export interface DailyLog {
   date: string; // YYYY-MM-DD
   planMode: 'A' | 'B';
@@ -144,6 +191,8 @@ export interface DailyLog {
   caffeineCups?: number;       // Cafele / ceai verde
   locationTag?: string;        // ex. 'Iași — Acasă', 'Facultate', 'Eveniment Foto'
   dayTags?: string[];          // ex. ['productiv', 'sala_buna', 'cu_iubita']
+  /** v13.0 Make Time: single daily Highlight (focal objective of the day) */
+  highlight?: DailyHighlight;
   notes?: string;
   updatedAt: string;
 }
@@ -603,6 +652,8 @@ export interface UserProfile {
   officialStartDate?: string;
   /** v12.0 True once automatic clean purge of pre-launch test logs ran on/after officialStartDate */
   officialLaunchResetDone?: boolean;
+  /** v13.0 Make Time weekly objectives & Monday planning plans */
+  makeTimeState?: MakeTimeState;
   updatedAt?: string;
 }
 

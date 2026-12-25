@@ -212,6 +212,13 @@ export function mergeDailyLogs(local: DailyLog, remote: DailyLog): DailyLog {
     caffeineCups: pick(local.caffeineCups, remote.caffeineCups),
     locationTag: pick(local.locationTag, remote.locationTag),
     dayTags: Array.from(new Set([...(local.dayTags || []), ...(remote.dayTags || [])])),
+    highlight: (() => {
+      if (!local.highlight) return remote.highlight;
+      if (!remote.highlight) return local.highlight;
+      return (remote.highlight.updatedAt || '') > (local.highlight.updatedAt || '')
+        ? remote.highlight
+        : local.highlight;
+    })(),
     notes: pick(local.notes, remote.notes),
     updatedAt: remoteIsNewer ? remote.updatedAt : local.updatedAt,
   };
@@ -329,6 +336,23 @@ export function mergeUserProfiles(local: UserProfile, remote: UserProfile): User
           ...(newer.cookedStepsByTrip || {}),
         },
       };
+    })(),
+    makeTimeState: (() => {
+      const lm = local.makeTimeState?.weeklyPlans;
+      const rm = remote.makeTimeState?.weeklyPlans;
+      if (!lm && !rm) return undefined;
+      const merged: Record<string, NonNullable<UserProfile['makeTimeState']>['weeklyPlans'][string]> = {};
+      const keys = new Set([...Object.keys(lm || {}), ...Object.keys(rm || {})]);
+      for (const k of keys) {
+        const lp = lm?.[k];
+        const rp = rm?.[k];
+        if (!lp && rp) merged[k] = rp;
+        else if (!rp && lp) merged[k] = lp;
+        else if (lp && rp) {
+          merged[k] = (rp.updatedAt || '') > (lp.updatedAt || '') ? rp : lp;
+        }
+      }
+      return { weeklyPlans: merged };
     })(),
     updatedAt: remoteIsNewer ? remote.updatedAt : local.updatedAt,
   };

@@ -12,6 +12,7 @@ import type {
   CronicaState,
   CulturalExperience,
   CustomCampaign,
+  DailyHighlight,
   DailyLog,
   DeepWorkSession,
   DistrictId,
@@ -19,6 +20,8 @@ import type {
   FinancialEntry,
   HabitId,
   LoggedMealNutrition,
+  MakeTimeReason,
+  MakeTimeState,
   NutritionBatchPreferences,
   OutreachContact,
   PhotoPackageItem,
@@ -28,10 +31,13 @@ import type {
   TimeCapsuleLetter,
   TravelLogEntry,
   UserProfile,
+  WeeklyFocusPlan,
+  WeeklyObjective,
   WorkoutEntry,
   WorkoutProgramState,
 } from '../types/cronica';
 import { addDaysISO, computeCityState, daysBetweenISO, getDayOfWeekRo, getIasiHour, getTodayISO } from '../engine/cityEngine';
+import { getWeekStartISO, resolveMakeTimeState } from '../engine/makeTimeEngine';
 import {
   STRENGTH_BOOST_NUTRITION,
   resolveMealNutritionForKey,
@@ -152,6 +158,29 @@ interface CronicaContextValue {
   removeCustomMeal: (entryKey: string, date?: string) => void;
   syncStrengthBoostNutrition: (active: boolean, date?: string) => void;
   updateDailyLog: (patch: Partial<DailyLog>, date?: string) => void;
+
+  // v13.0 Make Time (Daily Highlight + Weekly Objectives)
+  setDailyHighlight: (
+    input: {
+      title: string;
+      reason: MakeTimeReason;
+      plannedMin?: number;
+      linkedWeeklyGoalId?: string;
+      laserNote?: string;
+    },
+    date?: string
+  ) => void;
+  toggleDailyHighlightDone: (date?: string) => void;
+  updateDailyHighlightReflection: (reflection: string, date?: string) => void;
+  clearDailyHighlight: (date?: string) => void;
+  addWeeklyObjective: (title: string, weekStartISO: string) => void;
+  toggleWeeklyObjective: (weekStartISO: string, objectiveId: string) => void;
+  updateWeeklyObjective: (weekStartISO: string, objectiveId: string, title: string) => void;
+  deleteWeeklyObjective: (weekStartISO: string, objectiveId: string) => void;
+  setWeeklyPlanMeta: (
+    weekStartISO: string,
+    patch: { theme?: string; weeklyReview?: string }
+  ) => void;
 
   // Workouts & 2027 260-Session Queue + Patella Return-to-Tennis Protocol
   addWorkout: (entry: Omit<WorkoutEntry, 'id' | 'createdAt'>) => void;
@@ -920,7 +949,391 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
         lastUpdatedAt: nowIso,
       };
     });
-  }, []);
+  }, [guardFutureWrite]);
+
+  // --- v13.0 MAKE TIME (DAILY HIGHLIGHT + MONDAY WEEKLY OBJECTIVES) ---
+  const guardFutureWeekWrite = useCallback(
+    (weekStartISO: string): boolean => {
+      const currentWeekStart = getWeekStartISO(todayRef.current);
+      if (weekStartISO > currentWeekStart) {
+        pushToast('Săptămână viitoare — doar previzualizare', undefined, 'scrolls');
+        return true;
+      }
+      return false;
+    },
+    [pushToast]
+  );
+
+  const setDailyHighlight = useCallback(
+    (
+      input: {
+        title: string;
+        reason: MakeTimeReason;
+        plannedMin?: number;
+        linkedWeeklyGoalId?: string;
+        laserNote?: string;
+      },
+      date = getTodayISO()
+    ) => {
+      if (guardFutureWrite(date)) return;
+      const trimmed = input.title.trim();
+      if (!trimmed) return;
+      const nowIso = new Date().toISOString();
+      setState((prev) => {
+        const existing = prev.dailyLogs[date] || createDefaultDailyLog(date);
+        const prevHl = existing.highlight;
+        const nextHl: DailyHighlight = {
+          title: trimmed,
+          reason: input.reason,
+          plannedMin: input.plannedMin ?? prevHl?.plannedMin ?? 60,
+          linkedWeeklyGoalId: input.linkedWeeklyGoalId,
+          laserNote: input.laserNote !== undefined ? input.laserNote.trim() || undefined : prevHl?.laserNote,
+          done: prevHl ? prevHl.done : false,
+          completedAt: prevHl?.completedAt,
+          reflection: prevHl?.reflection,
+          updatedAt: nowIso,
+        };
+        const ev = makeActivityEvent({
+          category: 'deep_work',
+          action: 'highlight_set',
+          label: `Highlight ales: ${trimmed}`,
+          date,
+          xpDelta: 0,
+          meta: { reason: input.reason },
+          nowIso,
+        });
+        return {
+          ...prev,
+          dailyLogs: {
+            ...prev.dailyLogs,
+            [date]: {
+              ...existing,
+              highlight: nextHl,
+              updatedAt: nowIso,
+            },
+          },
+          activityEvents: [ev, ...(prev.activityEvents || [])].slice(0, 6000),
+          lastUpdatedAt: nowIso,
+        };
+      });
+      playGentleChime('step');
+      pushToast('★ Highlight-ul zilei salvat!', 'guild', 'gold');
+    },
+    [guardFutureWrite, pushToast]
+  );
+
+  const toggleDailyHighlightDone = useCallback(
+    (date = getTodayISO()) => {
+      if (guardFutureWrite(date)) return;
+      const nowIso = new Date().toISOString();
+      let becameDone = false;
+      setState((prev) => {
+        const existing = prev.dailyLogs[date];
+        if (!existing?.highlight) return prev;
+        becameDone = !existing.highlight.done;
+        const nextHl: DailyHighlight = {
+          ...existing.highlight,
+          done: becameDone,
+          completedAt: becameDone ? nowIso : undefined,
+          updatedAt: nowIso,
+        };
+        const nextEvents = becameDone
+          ? [
+              makeActivityEvent({
+                category: 'deep_work',
+                action: 'highlight_done',
+                label: `Highlight finalizat: ${existing.highlight.title}`,
+                date,
+                xpDelta: 40,
+                meta: { reason: existing.highlight.reason },
+                nowIso,
+              }),
+              ...(prev.activityEvents || []),
+            ].slice(0, 6000)
+          : prev.activityEvents || [];
+        return {
+          ...prev,
+          dailyLogs: {
+            ...prev.dailyLogs,
+            [date]: {
+              ...existing,
+              highlight: nextHl,
+              updatedAt: nowIso,
+            },
+          },
+          activityEvents: nextEvents,
+          lastUpdatedAt: nowIso,
+        };
+      });
+      if (becameDone) {
+        playGentleChime('complete');
+        pushToast('★ Highlight-ul zilei finalizat! (+40 XP)', 'guild', 'gold');
+      }
+    },
+    [guardFutureWrite, pushToast]
+  );
+
+  const updateDailyHighlightReflection = useCallback(
+    (reflection: string, date = getTodayISO()) => {
+      if (guardFutureWrite(date)) return;
+      const nowIso = new Date().toISOString();
+      setState((prev) => {
+        const existing = prev.dailyLogs[date];
+        if (!existing?.highlight) return prev;
+        return {
+          ...prev,
+          dailyLogs: {
+            ...prev.dailyLogs,
+            [date]: {
+              ...existing,
+              highlight: {
+                ...existing.highlight,
+                reflection: reflection.trim() || undefined,
+                updatedAt: nowIso,
+              },
+              updatedAt: nowIso,
+            },
+          },
+          lastUpdatedAt: nowIso,
+        };
+      });
+    },
+    [guardFutureWrite]
+  );
+
+  const clearDailyHighlight = useCallback(
+    (date = getTodayISO()) => {
+      if (guardFutureWrite(date)) return;
+      const nowIso = new Date().toISOString();
+      setState((prev) => {
+        const existing = prev.dailyLogs[date];
+        if (!existing?.highlight) return prev;
+        return {
+          ...prev,
+          dailyLogs: {
+            ...prev.dailyLogs,
+            [date]: {
+              ...existing,
+              highlight: undefined,
+              updatedAt: nowIso,
+            },
+          },
+          lastUpdatedAt: nowIso,
+        };
+      });
+    },
+    [guardFutureWrite]
+  );
+
+  const addWeeklyObjective = useCallback(
+    (title: string, weekStartISO: string) => {
+      if (guardFutureWeekWrite(weekStartISO)) return;
+      const trimmed = title.trim();
+      if (!trimmed) return;
+      const nowIso = new Date().toISOString();
+      setState((prev) => {
+        const mt: MakeTimeState = resolveMakeTimeState(prev.profile.makeTimeState);
+        const existingPlan: WeeklyFocusPlan = mt.weeklyPlans[weekStartISO] || {
+          weekStartISO,
+          objectives: [],
+          updatedAt: nowIso,
+        };
+        const newObj: WeeklyObjective = {
+          id: uid('wobj'),
+          title: trimmed,
+          done: false,
+          createdAt: nowIso,
+          updatedAt: nowIso,
+        };
+        return {
+          ...prev,
+          profile: {
+            ...prev.profile,
+            makeTimeState: {
+              weeklyPlans: {
+                ...mt.weeklyPlans,
+                [weekStartISO]: {
+                  ...existingPlan,
+                  objectives: [...existingPlan.objectives, newObj],
+                  updatedAt: nowIso,
+                },
+              },
+            },
+            updatedAt: nowIso,
+          },
+          lastUpdatedAt: nowIso,
+        };
+      });
+      playGentleChime('step');
+    },
+    [guardFutureWeekWrite]
+  );
+
+  const toggleWeeklyObjective = useCallback(
+    (weekStartISO: string, objectiveId: string) => {
+      if (guardFutureWeekWrite(weekStartISO)) return;
+      const nowIso = new Date().toISOString();
+      let becameDone = false;
+      let doneTitle = '';
+      setState((prev) => {
+        const mt = resolveMakeTimeState(prev.profile.makeTimeState);
+        const existingPlan = mt.weeklyPlans[weekStartISO];
+        if (!existingPlan) return prev;
+        const objectives = existingPlan.objectives.map((o) => {
+          if (o.id !== objectiveId) return o;
+          becameDone = !o.done;
+          doneTitle = o.title;
+          return {
+            ...o,
+            done: becameDone,
+            completedAt: becameDone ? nowIso : undefined,
+            updatedAt: nowIso,
+          };
+        });
+        const nextEvents = becameDone
+          ? [
+              makeActivityEvent({
+                category: 'deep_work',
+                action: 'weekly_objective_done',
+                label: `Obiectiv săptămânal bifat: ${doneTitle}`,
+                date: todayRef.current,
+                xpDelta: 25,
+                meta: { weekStartISO },
+                nowIso,
+              }),
+              ...(prev.activityEvents || []),
+            ].slice(0, 6000)
+          : prev.activityEvents || [];
+        return {
+          ...prev,
+          profile: {
+            ...prev.profile,
+            makeTimeState: {
+              weeklyPlans: {
+                ...mt.weeklyPlans,
+                [weekStartISO]: {
+                  ...existingPlan,
+                  objectives,
+                  updatedAt: nowIso,
+                },
+              },
+            },
+            updatedAt: nowIso,
+          },
+          activityEvents: nextEvents,
+          lastUpdatedAt: nowIso,
+        };
+      });
+      if (becameDone) {
+        playGentleChime('complete');
+        pushToast('Obiectiv săptămânal finalizat ✓ (+25 XP)', 'guild', 'gold');
+      }
+    },
+    [guardFutureWeekWrite, pushToast]
+  );
+
+  const updateWeeklyObjective = useCallback(
+    (weekStartISO: string, objectiveId: string, title: string) => {
+      if (guardFutureWeekWrite(weekStartISO)) return;
+      const trimmed = title.trim();
+      if (!trimmed) return;
+      const nowIso = new Date().toISOString();
+      setState((prev) => {
+        const mt = resolveMakeTimeState(prev.profile.makeTimeState);
+        const existingPlan = mt.weeklyPlans[weekStartISO];
+        if (!existingPlan) return prev;
+        return {
+          ...prev,
+          profile: {
+            ...prev.profile,
+            makeTimeState: {
+              weeklyPlans: {
+                ...mt.weeklyPlans,
+                [weekStartISO]: {
+                  ...existingPlan,
+                  objectives: existingPlan.objectives.map((o) =>
+                    o.id === objectiveId ? { ...o, title: trimmed, updatedAt: nowIso } : o
+                  ),
+                  updatedAt: nowIso,
+                },
+              },
+            },
+            updatedAt: nowIso,
+          },
+          lastUpdatedAt: nowIso,
+        };
+      });
+    },
+    [guardFutureWeekWrite]
+  );
+
+  const deleteWeeklyObjective = useCallback(
+    (weekStartISO: string, objectiveId: string) => {
+      if (guardFutureWeekWrite(weekStartISO)) return;
+      const nowIso = new Date().toISOString();
+      setState((prev) => {
+        const mt = resolveMakeTimeState(prev.profile.makeTimeState);
+        const existingPlan = mt.weeklyPlans[weekStartISO];
+        if (!existingPlan) return prev;
+        return {
+          ...prev,
+          profile: {
+            ...prev.profile,
+            makeTimeState: {
+              weeklyPlans: {
+                ...mt.weeklyPlans,
+                [weekStartISO]: {
+                  ...existingPlan,
+                  objectives: existingPlan.objectives.filter((o) => o.id !== objectiveId),
+                  updatedAt: nowIso,
+                },
+              },
+            },
+            updatedAt: nowIso,
+          },
+          lastUpdatedAt: nowIso,
+        };
+      });
+    },
+    [guardFutureWeekWrite]
+  );
+
+  const setWeeklyPlanMeta = useCallback(
+    (weekStartISO: string, patch: { theme?: string; weeklyReview?: string }) => {
+      if (guardFutureWeekWrite(weekStartISO)) return;
+      const nowIso = new Date().toISOString();
+      setState((prev) => {
+        const mt = resolveMakeTimeState(prev.profile.makeTimeState);
+        const existingPlan: WeeklyFocusPlan = mt.weeklyPlans[weekStartISO] || {
+          weekStartISO,
+          objectives: [],
+          updatedAt: nowIso,
+        };
+        return {
+          ...prev,
+          profile: {
+            ...prev.profile,
+            makeTimeState: {
+              weeklyPlans: {
+                ...mt.weeklyPlans,
+                [weekStartISO]: {
+                  ...existingPlan,
+                  ...(patch.theme !== undefined ? { theme: patch.theme.trim() || undefined } : {}),
+                  ...(patch.weeklyReview !== undefined
+                    ? { weeklyReview: patch.weeklyReview.trim() || undefined }
+                    : {}),
+                  updatedAt: nowIso,
+                },
+              },
+            },
+            updatedAt: nowIso,
+          },
+          lastUpdatedAt: nowIso,
+        };
+      });
+    },
+    [guardFutureWeekWrite]
+  );
 
   const toggleHabit = useCallback(
     (habitId: HabitId, date = getTodayISO()) => {
@@ -2745,6 +3158,15 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
     removeCustomMeal,
     syncStrengthBoostNutrition,
     updateDailyLog,
+    setDailyHighlight,
+    toggleDailyHighlightDone,
+    updateDailyHighlightReflection,
+    clearDailyHighlight,
+    addWeeklyObjective,
+    toggleWeeklyObjective,
+    updateWeeklyObjective,
+    deleteWeeklyObjective,
+    setWeeklyPlanMeta,
     addWorkout,
     deleteWorkout,
     updateWorkoutProgramState,

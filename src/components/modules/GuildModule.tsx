@@ -11,6 +11,7 @@ import {
 } from 'recharts';
 import { useCronica } from '../../context/CronicaContext';
 import { addDaysISO } from '../../engine/cityEngine';
+import { MakeTimeFocusCard } from '../ios/MakeTimeFocusCard';
 
 function formatHm(totalMin: number): string {
   if (totalMin <= 0) return '0 min';
@@ -22,7 +23,7 @@ function formatHm(totalMin: number): string {
 }
 
 export const GuildModule: React.FC = () => {
-  const { state, city, activeDate, activeLog, addDeepWorkSession } = useCronica();
+  const { state, city, activeDate, activeLog, isViewingFutureDate, addDeepWorkSession } = useCronica();
 
   // Clean 3-Hour Daily Work Timer (no project/category/money clutter)
   const [presetMin, setPresetMin] = useState<number>(60);
@@ -85,7 +86,9 @@ export const GuildModule: React.FC = () => {
       date: activeDate,
       category: 'altele',
       durationMin: elapsedMin,
-      goal: note.trim() || 'Sesiune de lucru',
+      goal:
+        note.trim() ||
+        (activeLog.highlight?.title ? `★ Highlight: ${activeLog.highlight.title}` : 'Sesiune de lucru'),
       completed: true,
     });
     setRunning(false);
@@ -98,6 +101,14 @@ export const GuildModule: React.FC = () => {
 
   return (
     <div className="space-y-4">
+      {/* 0. Make Time — Daily Highlight, Monday Weekly Objectives & History */}
+      <MakeTimeFocusCard
+        activeDate={activeDate}
+        activeLog={activeLog}
+        isFuture={isViewingFutureDate}
+        variant="focus"
+      />
+
       {/* 1. Daily 3-Hour Work Progress Card */}
       <div className="rounded-[24px] border border-[#E4DFD4] bg-[#FFFFFF] p-4 shadow-2xs">
         <div className="flex items-center justify-between gap-2">
@@ -129,8 +140,8 @@ export const GuildModule: React.FC = () => {
         </div>
       </div>
 
-      {/* 2. Clean Dark iOS Focus Timer */}
-      <div className="rounded-[24px] border border-white/10 bg-gradient-to-br from-[#21302A] to-[#17211D] p-5 text-center text-white shadow-sm">
+      {/* 2. Clean Dark Focus Timer */}
+      <div className="rounded-[24px] border border-[#52D1AA]/20 bg-gradient-to-br from-[#143339] via-[#132734] to-[#1F1F3C] p-5 text-center text-white shadow-sm">
         <div className="flex flex-wrap justify-center gap-1.5">
           {[
             { m: 15, label: '15m' },
@@ -163,7 +174,11 @@ export const GuildModule: React.FC = () => {
             type="text"
             value={note}
             onChange={(e) => setNote(e.target.value)}
-            placeholder="Notiță opțională (poți lăsa gol)..."
+            placeholder={
+              activeLog.highlight?.title
+                ? `Implicit: ★ ${activeLog.highlight.title}`
+                : 'Notiță opțională (poți lăsa gol)...'
+            }
             className="w-full rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-xs text-white placeholder:text-white/45 outline-none focus:border-[#3B7A69]"
           />
         </div>

@@ -30,6 +30,7 @@ import { formatCompactDateRo } from '../ActiveDateBar';
 import { DailyTelemetryCard } from '../citadel/DailyTelemetryCard';
 import { DailyHeroCard } from './DailyHeroCard';
 import { ConstellationSkyCard } from './ConstellationSkyCard';
+import { MakeTimeFocusCard } from './MakeTimeFocusCard';
 import { SmoothCollapse } from './SmoothCollapse';
 import { DailyPrepAndScheduleBlock } from './daily/DailyPrepAndScheduleBlock';
 import { DailyFitnessBlock } from './daily/DailyFitnessBlock';
@@ -477,6 +478,8 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
           mealsDone={mealsDone}
           waterMl={activeLog.waterMl || 0}
           workMinutes={workMinutes}
+          highlightTitle={activeLog.highlight?.title}
+          highlightDone={Boolean(activeLog.highlight?.done)}
           onSelectPlanMode={(mode) => setPlanMode(mode, activeDate)}
           onActivateVacation={() => {
             if (!isVacation) toggleVacationMode(activeDate);
@@ -582,10 +585,20 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ onOpenTab }) => 
         </section>
       )}
 
-      {/* 3–6. DAILY EXECUTION BLOCKS (WITH STAGGERED ENTRANCES) */}
+      {/* 3–7. DAILY EXECUTION BLOCKS (WITH STAGGERED ENTRANCES) */}
       {(!isVacation || showRoutineOnVacation) && (
         <>
           <div className="animate-card-rise stagger-3">
+            <MakeTimeFocusCard
+              activeDate={activeDate}
+              activeLog={activeLog}
+              isFuture={isFuture}
+              variant="dashboard"
+              onOpenFocusTab={() => onOpenTab('life', 'career')}
+            />
+          </div>
+
+          <div className="animate-card-rise stagger-4">
             <DailyPrepAndScheduleBlock
               activeDate={activeDate}
               resolvedDay={resolvedNutritionDay}

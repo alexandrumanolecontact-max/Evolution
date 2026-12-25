@@ -25,12 +25,14 @@ import {
   Shuffle,
   Sparkles,
   Star,
+  Target,
   Utensils,
 } from 'lucide-react';
 import { useCronica } from '../../context/CronicaContext';
 import type { BuildingId } from '../../types/cronica';
 import { DAILY_HABITS } from '../../data/biblia2027';
 import { addDaysISO, computeCityState, getDayOfWeekRo, isDaySuccessful } from '../../engine/cityEngine';
+import { getMakeTimeReasonMeta, getWeeklyPlanForDate } from '../../engine/makeTimeEngine';
 import { resolveDailyNutritionSummary } from '../../engine/nutritionEngine';
 import { CronicaPhoto } from '../CronicaPhoto';
 import { getExperienceMeta } from './TavernaView';
@@ -88,8 +90,16 @@ interface DayCellMeta {
 export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) => void }> = ({
   onNavigateBuilding,
 }) => {
-  const { state, todayISO, addWater, setWaterMl, toggleHabit, toggleVacationMode, setActiveDate } =
-    useCronica();
+  const {
+    state,
+    todayISO,
+    addWater,
+    setWaterMl,
+    toggleHabit,
+    toggleVacationMode,
+    toggleDailyHighlightDone,
+    setActiveDate,
+  } = useCronica();
   const [selectedDate, setSelectedDate] = useState(todayISO);
   const [monthCursor, setMonthCursor] = useState(todayISO.slice(0, 7)); // YYYY-MM
   const [searchQuery, setSearchQuery] = useState('');
@@ -136,6 +146,7 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
         l.waterMl > 0 ||
         Boolean(l.sleepHours) ||
         Boolean(l.notes) ||
+        Boolean(l.highlight?.title) ||
         Boolean(l.vacationMode);
       if (isDaySuccessful(l)) rec.habitOk = true;
     });
@@ -215,6 +226,17 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
           date: l.date,
           badge: 'Zi',
           text: `${cnt}/11 obiceiuri${l.locationTag ? ` · ${l.locationTag}` : ''}${l.notes ? ` · ${l.notes.slice(0, 42)}` : ''}`,
+        });
+      }
+      if (
+        l.highlight &&
+        (l.highlight.title.toLowerCase().includes(q) ||
+          (l.highlight.reflection || '').toLowerCase().includes(q))
+      ) {
+        hits.push({
+          date: l.date,
+          badge: 'Highlight',
+          text: `${l.highlight.done ? '✓ ' : ''}${l.highlight.title}`,
         });
       }
     }
@@ -527,19 +549,26 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
             const isToday = iso === todayISO;
 
             // Heat-tinted background based on day completion
-            let cellTone = 'text-[#8C7E6E] hover:bg-[#EFECE4]';
+            let cellTone =
+              'text-[#8C7E6E] hover:bg-[#EFECE4] dark:text-[#7E9B95] dark:hover:bg-white/[0.08]';
             if (isSel) {
-              cellTone = 'bg-[#1E2925] text-[#FFFFFF] shadow-sm ring-2 ring-[#3B7A69]';
+              cellTone =
+                'bg-[#1E2925] text-[#FFFFFF] shadow-sm ring-2 ring-[#3B7A69] dark:bg-gradient-to-b dark:from-[#269E82] dark:to-[#2884AE] dark:text-white dark:ring-[#52D1AA]/55';
             } else if (meta?.vacation) {
-              cellTone = 'bg-[#E3EFF4] text-[#2F6275] hover:bg-[#D2E5ED]';
+              cellTone =
+                'bg-[#E3EFF4] text-[#2F6275] hover:bg-[#D2E5ED] dark:bg-[#173644] dark:text-[#7CD9F7] dark:hover:bg-[#1E4455]';
             } else if (isToday) {
-              cellTone = 'border border-[#C78A42] bg-[#F7E8C8] text-[#1E2623]';
+              cellTone =
+                'border border-[#C78A42] bg-[#F7E8C8] text-[#1E2623] dark:border-[#F7B259]/55 dark:bg-[#352A1B] dark:text-[#FFE09E]';
             } else if (meta?.habitOk && meta.habitCount >= 8) {
-              cellTone = 'bg-[#D6EAD9] text-[#1F422B] hover:bg-[#C6E1CA]';
+              cellTone =
+                'bg-[#D6EAD9] text-[#1F422B] hover:bg-[#C6E1CA] dark:bg-[#183C31] dark:text-[#86F0B3] dark:hover:bg-[#1F4D3F]';
             } else if (meta?.habitOk) {
-              cellTone = 'bg-[#E5F0E3] text-[#294D35] hover:bg-[#D5E7D2]';
+              cellTone =
+                'bg-[#E5F0E3] text-[#294D35] hover:bg-[#D5E7D2] dark:bg-[#16322B] dark:text-[#72DE9F] dark:hover:bg-[#1D4037]';
             } else if (meta) {
-              cellTone = 'bg-[#F0E6D2] text-[#1E2623] hover:bg-[#E4D5B8]';
+              cellTone =
+                'bg-[#F0E6D2] text-[#1E2623] hover:bg-[#E4D5B8] dark:bg-[#2A261E] dark:text-[#F5D69E] dark:hover:bg-[#363024]';
             }
 
             return (
@@ -688,6 +717,87 @@ export const TimeMachineView: React.FC<{ onNavigateBuilding?: (id: BuildingId) =
             </div>
           </div>
         </div>
+
+        {/* Make Time: Daily Highlight & Active Week Objectives for Selected Date */}
+        {(() => {
+          const dayHl = capsule.log?.highlight;
+          const weekMeta = getWeeklyPlanForDate(state, selectedDate);
+          const weekObjs = weekMeta.plan?.objectives || [];
+          if (!dayHl && weekObjs.length === 0) return null;
+          const reasonMeta = dayHl ? getMakeTimeReasonMeta(dayHl.reason) : null;
+          const weekDone = weekObjs.filter((o) => o.done).length;
+          return (
+            <div className="space-y-2 rounded-xl border border-[#C78A42]/30 bg-[#FAF1E4] p-3 text-xs">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-wider text-[#8D5C21]">
+                  <Target className="h-3.5 w-3.5 text-[#C78A42]" />
+                  <span>Make Time · {weekMeta.rangeLabel}</span>
+                </div>
+                {reasonMeta && (
+                  <span className={`rounded-full px-2 py-0.5 text-[9.5px] font-bold ${reasonMeta.badgeClass}`}>
+                    {reasonMeta.label}
+                  </span>
+                )}
+              </div>
+
+              {dayHl && (
+                <div className="flex items-start gap-2 rounded-lg bg-[#FFFFFF] p-2.5">
+                  <button
+                    type="button"
+                    disabled={!canEditDate}
+                    onClick={() => toggleDailyHighlightDone(selectedDate)}
+                    className={`mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border transition disabled:cursor-default ${
+                      dayHl.done
+                        ? 'border-[#2D6A4E] bg-[#2D6A4E] text-white'
+                        : 'border-[#C78A42] text-transparent'
+                    }`}
+                    aria-label="Comută starea Highlight-ului"
+                  >
+                    {dayHl.done && <CheckCircle2 className="h-3.5 w-3.5" />}
+                  </button>
+                  <div className="min-w-0 flex-1">
+                    <div
+                      className={`font-bold ${
+                        dayHl.done ? 'text-[#606B66] line-through' : 'text-[#1E2623]'
+                      }`}
+                    >
+                      ★ {dayHl.title}
+                    </div>
+                    {dayHl.reflection && (
+                      <div className="mt-0.5 text-[11px] italic text-[#606B66]">
+                        „{dayHl.reflection}”
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {weekObjs.length > 0 && (
+                <div className="space-y-1 text-[11px]">
+                  <div className="flex items-center justify-between font-bold text-[#606B66]">
+                    <span>Obiectivele săptămânii{weekMeta.plan?.theme ? ` · ${weekMeta.plan.theme}` : ''}</span>
+                    <span className="tabular-nums">{weekDone}/{weekObjs.length}</span>
+                  </div>
+                  <div className="flex flex-wrap gap-1">
+                    {weekObjs.map((o) => (
+                      <span
+                        key={o.id}
+                        className={`rounded-full px-2 py-0.5 text-[10.5px] font-semibold ${
+                          o.done
+                            ? 'bg-[#EBF4EE] text-[#2D6A4E] line-through'
+                            : 'bg-[#FFFFFF] text-[#3B4540]'
+                        }`}
+                      >
+                        {o.done ? '✓ ' : '○ '}
+                        {o.title}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          );
+        })()}
 
         {/* DIRECT RETROACTIVE EDITING BAR (Water + 1-Tap Open in Daily Modules for any date <= todayISO) */}
         {canEditDate && (

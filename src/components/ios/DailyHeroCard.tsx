@@ -23,6 +23,8 @@ interface DailyHeroCardProps {
   mealsDone: number; // 0..4
   waterMl: number;
   workMinutes: number;
+  highlightTitle?: string;
+  highlightDone?: boolean;
   onSelectPlanMode: (mode: 'A' | 'B') => void;
   onActivateVacation: () => void;
   onToggleFutureVacation?: () => void;
@@ -51,6 +53,8 @@ export const DailyHeroCard: React.FC<DailyHeroCardProps> = ({
   mealsDone,
   waterMl,
   workMinutes,
+  highlightTitle,
+  highlightDone = false,
   onSelectPlanMode,
   onActivateVacation,
   onToggleFutureVacation,
@@ -240,6 +244,20 @@ export const DailyHeroCard: React.FC<DailyHeroCardProps> = ({
               <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#E09132]/18 to-[#E06D53]/18 px-2.5 py-0.5 text-[10.5px] font-bold text-[#B06C19] tabular-nums dark:text-[#F2B05C]">
                 <Flame className="h-3 w-3 text-[#E06D53]" />
                 {streak}z
+              </span>
+            )}
+
+            {!isFuture && !isVacation && highlightTitle && (
+              <span
+                title={highlightTitle}
+                className={`inline-flex max-w-[155px] items-center gap-1 truncate rounded-full px-2.5 py-0.5 text-[10.5px] font-bold ${
+                  highlightDone
+                    ? 'bg-[#38A169]/18 text-[#227248] dark:bg-[#5EE09A]/22 dark:text-[#86F0B3]'
+                    : 'bg-[#E09132]/18 text-[#A86515] dark:bg-[#F7B259]/22 dark:text-[#FFC878]'
+                }`}
+              >
+                <span>★</span>
+                <span className="truncate">{highlightDone ? 'Highlight ✓' : 'Highlight activ'}</span>
               </span>
             )}
           </div>
