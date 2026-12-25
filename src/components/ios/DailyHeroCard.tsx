@@ -65,13 +65,18 @@ export const DailyHeroCard: React.FC<DailyHeroCardProps> = ({
   onActivateVacation,
   onToggleFutureVacation,
 }) => {
-  const size = 86;
+  const size = 88;
   const stroke = 8;
   const r = (size - stroke) / 2;
   const circ = 2 * Math.PI * r;
   const displayPct =
     isVacation || isRestPass || isFuture ? 100 : Math.min(100, Math.max(0, vitalityScore));
   const dashOffset = circ * (1 - displayPct / 100);
+  // Orbital glowing tip dot tracking the circular vitality progress ring
+  const tipAngleRad = (displayPct / 100) * Math.PI * 2;
+  const tipX = Number((size / 2 + r * Math.cos(tipAngleRad)).toFixed(2));
+  const tipY = Number((size / 2 + r * Math.sin(tipAngleRad)).toFixed(2));
+  const showOrbitalTip = !isFuture && !isVacation && !isRestPass && displayPct > 4 && displayPct < 100;
 
   const workTarget = planMode === 'B' ? 45 : 180;
   const movePct = isFuture ? 100 : Math.min(100, Math.round((moveDone / 3) * 100));
@@ -154,6 +159,11 @@ export const DailyHeroCard: React.FC<DailyHeroCardProps> = ({
             : 'month-hero-surface'
       }`}
     >
+      {/* Crisp glass specular top-edge highlight */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/80 to-transparent dark:via-white/25"
+      />
       {/* Rich decorative ambient aurora glow orbs */}
       <div
         aria-hidden="true"
@@ -211,6 +221,12 @@ export const DailyHeroCard: React.FC<DailyHeroCardProps> = ({
                 transition: 'stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1)',
               }}
             />
+            {showOrbitalTip && (
+              <g className="animate-hero-spark">
+                <circle cx={tipX} cy={tipY} r={stroke * 0.72} fill="#66E6B2" opacity="0.32" />
+                <circle cx={tipX} cy={tipY} r={stroke * 0.34} fill="#FFFFFF" opacity="0.95" />
+              </g>
+            )}
           </svg>
 
           <div className="absolute inset-0 flex flex-col items-center justify-center">
@@ -327,11 +343,11 @@ export const DailyHeroCard: React.FC<DailyHeroCardProps> = ({
             return (
               <div
                 key={p.id}
-                className={`rounded-2xl border p-2.5 transition hover:-translate-y-0.5 hover:shadow-xs ${p.tileClass}`}
+                className={`rounded-2xl border p-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm active:scale-[0.98] ${p.tileClass}`}
               >
                 <div className="flex items-center justify-between gap-1">
                   <span
-                    className={`flex h-6 w-6 items-center justify-center rounded-xl ${p.iconBg}`}
+                    className={`flex h-6 w-6 items-center justify-center rounded-xl transition-transform duration-200 ${p.iconBg}`}
                   >
                     <Icon className="h-3.5 w-3.5" />
                   </span>
@@ -342,7 +358,9 @@ export const DailyHeroCard: React.FC<DailyHeroCardProps> = ({
                 <div className="mt-1.5 text-[10px] font-semibold text-[#5E706A] dark:text-[#A4C0B9]">{p.label}</div>
                 <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.07] dark:bg-white/12">
                   <div
-                    className={`h-full rounded-full bg-gradient-to-r ${p.barClass} transition-all duration-700 ease-out`}
+                    className={`h-full rounded-full bg-gradient-to-r ${p.barClass} transition-all duration-700 ease-out ${
+                      !isFuture && p.pct >= 100 ? 'animate-shimmer' : ''
+                    }`}
                     style={{ width: `${Math.max(p.pct > 0 ? 10 : 0, p.pct)}%` }}
                   />
                 </div>

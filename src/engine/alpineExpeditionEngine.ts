@@ -1,4 +1,5 @@
 import type { CronicaState, DailyLog } from '../types/cronica';
+import type { MonthlyWeatherEffect } from '../lib/monthlyThemes';
 import { addDaysISO, isDaySuccessful } from './cityEngine';
 import { computeDailyRings } from './dailyRingsEngine';
 
@@ -12,28 +13,51 @@ export type AlpineNodeKind =
   | 'vacation'
   | 'rest_pass';
 
+export type AlpineSeason = 'winter' | 'spring' | 'summer' | 'autumn';
+export type AlpineCelestialMode = 'crescent_moon' | 'full_moon' | 'warm_sunset' | 'spring_moon';
+
 export interface MonthlyPeakConfig {
   monthIndex: number; // 0..11
   monthShort: string;
   monthFull: string;
   peakName: string;
   tagline: string;
+  season: AlpineSeason;
+  weatherEmoji: string;
+  weatherBadge: string;
+  weatherEffect: MonthlyWeatherEffect;
+  celestial: AlpineCelestialMode;
   /** Target summit elevation displayed for this monthly peak (meters) */
   summitElevationM: number;
-  /** Seasonal Alto's Odyssey / Firewatch color palette */
+  /** Seasonal Alto's Odyssey / Firewatch color & landmark palette */
   palette: {
     skyTop: string;
     skyMid: string;
     skyHorizon: string;
     auroraPrimary: string;
     auroraSecondary: string;
+    auroraOpacity: number;
     ridgeFar: string;
+    ridgeFarFacet: string;
     ridgeMid: string;
+    ridgeMidFacet: string;
     ridgeNear: string;
+    mistColor: string;
+    lakeTop: string;
+    lakeBottom: string;
     pineColor: string;
+    treeAccentHex: string;
     trailGlow: string;
     accentHex: string;
     hasSnowCaps: boolean;
+    hasSnowPines?: boolean;
+    hasSakuraTrees?: boolean;
+    hasAutumnTrees?: boolean;
+    hasWatchtower?: boolean;
+    hasWaterfall?: boolean;
+    hasBirds?: boolean;
+    hasFrozenLake?: boolean;
+    hasCloudWisps?: boolean;
   };
 }
 
@@ -43,21 +67,35 @@ export const MONTHLY_PEAKS_2027: MonthlyPeakConfig[] = [
     monthShort: 'Ian',
     monthFull: 'Ianuarie',
     peakName: 'Vârful Fundației',
-    tagline: 'Aer rece de iarnă, primii pași pe zăpadă proaspătă',
+    tagline: 'Aer rece de iarnă, creste glaciare și zăpadă proaspătă',
+    season: 'winter',
+    weatherEmoji: '❄️',
+    weatherBadge: 'Ger & Zăpadă',
+    weatherEffect: 'snow',
+    celestial: 'crescent_moon',
     summitElevationM: 2100,
     palette: {
-      skyTop: '#07111F',
-      skyMid: '#0E243B',
-      skyHorizon: '#1D4359',
-      auroraPrimary: '#4EE6B8',
-      auroraSecondary: '#59CCF0',
-      ridgeFar: '#16354D',
-      ridgeMid: '#10293E',
-      ridgeNear: '#0A1C2C',
-      pineColor: '#06121D',
-      trailGlow: '#7CE8C4',
+      skyTop: '#061121',
+      skyMid: '#0E2844',
+      skyHorizon: '#235270',
+      auroraPrimary: '#52E6CA',
+      auroraSecondary: '#66D0F7',
+      auroraOpacity: 0.92,
+      ridgeFar: '#163B59',
+      ridgeFarFacet: '#24587E',
+      ridgeMid: '#0F2C45',
+      ridgeMidFacet: '#194366',
+      ridgeNear: '#091C2E',
+      mistColor: '#66C7E8',
+      lakeTop: '#0B243A',
+      lakeBottom: '#061321',
+      pineColor: '#05121F',
+      treeAccentHex: '#CBEFFF',
+      trailGlow: '#7CE8D8',
       accentHex: '#59CCF0',
       hasSnowCaps: true,
+      hasSnowPines: true,
+      hasFrozenLake: true,
     },
   },
   {
@@ -65,21 +103,35 @@ export const MONTHLY_PEAKS_2027: MonthlyPeakConfig[] = [
     monthShort: 'Feb',
     monthFull: 'Februarie',
     peakName: 'Creasta Răbdării',
-    tagline: 'Crepuscul ametist și pași liniștiți pe creastă',
+    tagline: 'Crepuscul ametist, cristale de brumă și liniște pe creastă',
+    season: 'winter',
+    weatherEmoji: '🌨️',
+    weatherBadge: 'Brumă & Ametist',
+    weatherEffect: 'frost',
+    celestial: 'full_moon',
     summitElevationM: 2450,
     palette: {
-      skyTop: '#0B0F24',
-      skyMid: '#1B1D42',
-      skyHorizon: '#352C5A',
-      auroraPrimary: '#A59BF5',
-      auroraSecondary: '#5CE0C2',
-      ridgeFar: '#27244C',
-      ridgeMid: '#1B1A3B',
-      ridgeNear: '#111229',
-      pineColor: '#090B1A',
-      trailGlow: '#C6BEFF',
-      accentHex: '#A59BF5',
+      skyTop: '#0A0D24',
+      skyMid: '#1C1D48',
+      skyHorizon: '#3F326C',
+      auroraPrimary: '#B3A4FA',
+      auroraSecondary: '#62E2CE',
+      auroraOpacity: 0.88,
+      ridgeFar: '#2A2557',
+      ridgeFarFacet: '#42397A',
+      ridgeMid: '#1C1A42',
+      ridgeMidFacet: '#2E2A61',
+      ridgeNear: '#11112B',
+      mistColor: '#A99CF5',
+      lakeTop: '#161638',
+      lakeBottom: '#0A0B1D',
+      pineColor: '#080919',
+      treeAccentHex: '#DCD6FF',
+      trailGlow: '#CEC6FF',
+      accentHex: '#A89BF5',
       hasSnowCaps: true,
+      hasSnowPines: true,
+      hasFrozenLake: true,
     },
   },
   {
@@ -87,21 +139,35 @@ export const MONTHLY_PEAKS_2027: MonthlyPeakConfig[] = [
     monthShort: 'Mar',
     monthFull: 'Martie',
     peakName: 'Colțul Primăverii',
-    tagline: 'Dezgheț pe poteci și lumină coral la orizont',
+    tagline: 'Dezgheț pe poteci, ploaie fină și cascade de primăvară',
+    season: 'spring',
+    weatherEmoji: '🌦️',
+    weatherBadge: 'Dezgheț & Ploaie',
+    weatherEffect: 'spring_rain',
+    celestial: 'spring_moon',
     summitElevationM: 2700,
     palette: {
-      skyTop: '#091522',
-      skyMid: '#142B3E',
-      skyHorizon: '#42394D',
-      auroraPrimary: '#5EE09A',
-      auroraSecondary: '#F59A7E',
-      ridgeFar: '#23384C',
-      ridgeMid: '#162838',
-      ridgeNear: '#0D1C28',
-      pineColor: '#07121A',
-      trailGlow: '#F5B482',
-      accentHex: '#F59A7E',
+      skyTop: '#091724',
+      skyMid: '#153245',
+      skyHorizon: '#424756',
+      auroraPrimary: '#5AE2AD',
+      auroraSecondary: '#F59F84',
+      auroraOpacity: 0.56,
+      ridgeFar: '#224052',
+      ridgeFarFacet: '#345B6E',
+      ridgeMid: '#162F3F',
+      ridgeMidFacet: '#23475B',
+      ridgeNear: '#0D1E2B',
+      mistColor: '#8ED6D0',
+      lakeTop: '#102938',
+      lakeBottom: '#081620',
+      pineColor: '#07141C',
+      treeAccentHex: '#7BE3BC',
+      trailGlow: '#82ECC2',
+      accentHex: '#52D1AA',
       hasSnowCaps: true,
+      hasWaterfall: true,
+      hasCloudWisps: true,
     },
   },
   {
@@ -109,21 +175,36 @@ export const MONTHLY_PEAKS_2027: MonthlyPeakConfig[] = [
     monthShort: 'Apr',
     monthFull: 'Aprilie',
     peakName: 'Piatra Clarității',
-    tagline: 'Păduri de pini umezite de rouă și cer limpede',
+    tagline: 'Petale de cireș în vânt, aer curat și verde viu de primăvară',
+    season: 'spring',
+    weatherEmoji: '🌸',
+    weatherBadge: 'Ploaie de Cireși',
+    weatherEffect: 'cherry_blossoms',
+    celestial: 'spring_moon',
     summitElevationM: 2950,
     palette: {
-      skyTop: '#071420',
-      skyMid: '#0F2E3E',
-      skyHorizon: '#1F515B',
-      auroraPrimary: '#5EE09A',
-      auroraSecondary: '#7AD9F5',
-      ridgeFar: '#163D49',
-      ridgeMid: '#0F2E3A',
-      ridgeNear: '#091F28',
-      pineColor: '#05141B',
-      trailGlow: '#7AF0B4',
-      accentHex: '#5EE09A',
+      skyTop: '#121226',
+      skyMid: '#2D2140',
+      skyHorizon: '#63415A',
+      auroraPrimary: '#F7A2C0',
+      auroraSecondary: '#7AE8B8',
+      auroraOpacity: 0.45,
+      ridgeFar: '#322D4A',
+      ridgeFarFacet: '#4C4166',
+      ridgeMid: '#20263B',
+      ridgeMidFacet: '#323A54',
+      ridgeNear: '#131A29',
+      mistColor: '#F5B5CB',
+      lakeTop: '#1E2136',
+      lakeBottom: '#0E1220',
+      pineColor: '#0B131C',
+      treeAccentHex: '#F9B2CB',
+      trailGlow: '#FFC2D6',
+      accentHex: '#F49AB8',
       hasSnowCaps: false,
+      hasSakuraTrees: true,
+      hasWaterfall: true,
+      hasBirds: true,
     },
   },
   {
@@ -131,21 +212,35 @@ export const MONTHLY_PEAKS_2027: MonthlyPeakConfig[] = [
     monthShort: 'Mai',
     monthFull: 'Mai',
     peakName: 'Vârful Curajului',
-    tagline: 'Apus cald de chihlimbar peste pădurile de brad',
+    tagline: 'Păduri smarald în floare și lumină caldă peste creste',
+    season: 'spring',
+    weatherEmoji: '🌿',
+    weatherBadge: 'Grădină Vie',
+    weatherEffect: 'spring_bloom',
+    celestial: 'warm_sunset',
     summitElevationM: 3200,
     palette: {
-      skyTop: '#141024',
-      skyMid: '#31203B',
-      skyHorizon: '#6B3B44',
-      auroraPrimary: '#F7B259',
-      auroraSecondary: '#F07D6B',
-      ridgeFar: '#3B253A',
-      ridgeMid: '#261A2E',
-      ridgeNear: '#171121',
-      pineColor: '#0D0914',
-      trailGlow: '#FFC978',
-      accentHex: '#F7B259',
+      skyTop: '#0A1E1C',
+      skyMid: '#184239',
+      skyHorizon: '#5C694A',
+      auroraPrimary: '#63E8A2',
+      auroraSecondary: '#F8CE6E',
+      auroraOpacity: 0.42,
+      ridgeFar: '#1E4A3E',
+      ridgeFarFacet: '#2F6855',
+      ridgeMid: '#14352E',
+      ridgeMidFacet: '#214E42',
+      ridgeNear: '#0C211E',
+      mistColor: '#98E8B8',
+      lakeTop: '#112E28',
+      lakeBottom: '#071714',
+      pineColor: '#061411',
+      treeAccentHex: '#78EB9F',
+      trailGlow: '#9AF5B4',
+      accentHex: '#5EE09A',
       hasSnowCaps: false,
+      hasWaterfall: true,
+      hasBirds: true,
     },
   },
   {
@@ -153,20 +248,32 @@ export const MONTHLY_PEAKS_2027: MonthlyPeakConfig[] = [
     monthShort: 'Iun',
     monthFull: 'Iunie',
     peakName: 'Șaua Prezenței',
-    tagline: 'Nopți senine de vară și brize alpine calme',
+    tagline: 'Seri lungi de solstițiu, cer turcoaz și licurici în vale',
+    season: 'summer',
+    weatherEmoji: '✨',
+    weatherBadge: 'Solstițiu & Licurici',
+    weatherEffect: 'fireflies',
+    celestial: 'crescent_moon',
     summitElevationM: 3500,
     palette: {
-      skyTop: '#071326',
-      skyMid: '#102B4A',
-      skyHorizon: '#1D4D6B',
-      auroraPrimary: '#59CCF0',
-      auroraSecondary: '#66E6B2',
-      ridgeFar: '#183C5C',
-      ridgeMid: '#102B44',
-      ridgeNear: '#091C30',
-      pineColor: '#05111E',
-      trailGlow: '#7EE4FF',
-      accentHex: '#59CCF0',
+      skyTop: '#061629',
+      skyMid: '#0F3654',
+      skyHorizon: '#236275',
+      auroraPrimary: '#5BE6D8',
+      auroraSecondary: '#F7D272',
+      auroraOpacity: 0.58,
+      ridgeFar: '#16455E',
+      ridgeFarFacet: '#24627E',
+      ridgeMid: '#0E3147',
+      ridgeMidFacet: '#194A66',
+      ridgeNear: '#081E2E',
+      mistColor: '#6CE0D4',
+      lakeTop: '#0C2C40',
+      lakeBottom: '#051522',
+      pineColor: '#04121D',
+      treeAccentHex: '#7EF0DC',
+      trailGlow: '#8CF0E4',
+      accentHex: '#5BD9D0',
       hasSnowCaps: false,
     },
   },
@@ -175,21 +282,35 @@ export const MONTHLY_PEAKS_2027: MonthlyPeakConfig[] = [
     monthShort: 'Iul',
     monthFull: 'Iulie',
     peakName: 'Creasta Caracterului',
-    tagline: 'Siluete Firewatch în amurg arămiu și focuri de veghe',
+    tagline: 'Apus Firewatch arămiu, turn de veghe și cer cald de vară',
+    season: 'summer',
+    weatherEmoji: '☀️',
+    weatherBadge: 'Apus Firewatch',
+    weatherEffect: 'summer_sun',
+    celestial: 'warm_sunset',
     summitElevationM: 3850,
     palette: {
-      skyTop: '#171022',
-      skyMid: '#3B2335',
-      skyHorizon: '#85443C',
-      auroraPrimary: '#FF9E68',
-      auroraSecondary: '#FFD07A',
-      ridgeFar: '#4C2A35',
-      ridgeMid: '#301C29',
-      ridgeNear: '#1C121D',
-      pineColor: '#100912',
-      trailGlow: '#FFB870',
-      accentHex: '#FF9E68',
+      skyTop: '#1B1126',
+      skyMid: '#4A2438',
+      skyHorizon: '#B85A42',
+      auroraPrimary: '#FFAA66',
+      auroraSecondary: '#FFD680',
+      auroraOpacity: 0.34,
+      ridgeFar: '#5E2E3A',
+      ridgeFarFacet: '#854248',
+      ridgeMid: '#3B1E2E',
+      ridgeMidFacet: '#572C3D',
+      ridgeNear: '#21121E',
+      mistColor: '#FFAC6E',
+      lakeTop: '#331A26',
+      lakeBottom: '#160B14',
+      pineColor: '#120812',
+      treeAccentHex: '#FFBA7A',
+      trailGlow: '#FFC680',
+      accentHex: '#FFA45B',
       hasSnowCaps: false,
+      hasWatchtower: true,
+      hasBirds: true,
     },
   },
   {
@@ -197,20 +318,32 @@ export const MONTHLY_PEAKS_2027: MonthlyPeakConfig[] = [
     monthShort: 'Aug',
     monthFull: 'August',
     peakName: 'Culmea Echilibrului',
-    tagline: 'Ploaie de perseide peste crestele calde de august',
+    tagline: 'Ploaie de perseide peste nopțile calde de august',
+    season: 'summer',
+    weatherEmoji: '🌠',
+    weatherBadge: 'Nopți & Perseide',
+    weatherEffect: 'perseids',
+    celestial: 'crescent_moon',
     summitElevationM: 4150,
     palette: {
-      skyTop: '#0A1424',
-      skyMid: '#1A2D42',
-      skyHorizon: '#4A434B',
-      auroraPrimary: '#F7C266',
-      auroraSecondary: '#59CCF0',
-      ridgeFar: '#27384A',
-      ridgeMid: '#192736',
-      ridgeNear: '#0E1924',
-      pineColor: '#070E16',
-      trailGlow: '#FFD985',
-      accentHex: '#F7C266',
+      skyTop: '#081224',
+      skyMid: '#182C4A',
+      skyHorizon: '#4D4754',
+      auroraPrimary: '#F8CA6B',
+      auroraSecondary: '#66C8F2',
+      auroraOpacity: 0.54,
+      ridgeFar: '#273952',
+      ridgeFarFacet: '#3B5270',
+      ridgeMid: '#19283D',
+      ridgeMidFacet: '#273D59',
+      ridgeNear: '#0E1928',
+      mistColor: '#F5CB76',
+      lakeTop: '#132236',
+      lakeBottom: '#08111E',
+      pineColor: '#060E18',
+      treeAccentHex: '#F9D88C',
+      trailGlow: '#FFE091',
+      accentHex: '#F7C968',
       hasSnowCaps: false,
     },
   },
@@ -219,21 +352,34 @@ export const MONTHLY_PEAKS_2027: MonthlyPeakConfig[] = [
     monthShort: 'Sep',
     monthFull: 'Septembrie',
     peakName: 'Vârful Meșteșugului',
-    tagline: 'Ceață aurie de toamnă și aer tare de munte',
+    tagline: 'Ceață aurie, păduri de chihlimbar și aer limpede de toamnă',
+    season: 'autumn',
+    weatherEmoji: '🍂',
+    weatherBadge: 'Toamnă Aurie',
+    weatherEffect: 'golden_leaves',
+    celestial: 'warm_sunset',
     summitElevationM: 4450,
     palette: {
-      skyTop: '#121322',
-      skyMid: '#28263E',
-      skyHorizon: '#5D4446',
-      auroraPrimary: '#F0AE4A',
-      auroraSecondary: '#52D1AA',
-      ridgeFar: '#362D3F',
-      ridgeMid: '#241F30',
-      ridgeNear: '#151422',
-      pineColor: '#0B0B14',
-      trailGlow: '#F7C66E',
-      accentHex: '#F0AE4A',
+      skyTop: '#121521',
+      skyMid: '#2D2C3F',
+      skyHorizon: '#7A5944',
+      auroraPrimary: '#F2B452',
+      auroraSecondary: '#5ED4AC',
+      auroraOpacity: 0.4,
+      ridgeFar: '#3F3640',
+      ridgeFarFacet: '#5C4D4F',
+      ridgeMid: '#282532',
+      ridgeMidFacet: '#3D3742',
+      ridgeNear: '#171722',
+      mistColor: '#F2BF6D',
+      lakeTop: '#24212B',
+      lakeBottom: '#101018',
+      pineColor: '#0C0D14',
+      treeAccentHex: '#F2BD5E',
+      trailGlow: '#FBD27A',
+      accentHex: '#EAB052',
       hasSnowCaps: false,
+      hasAutumnTrees: true,
     },
   },
   {
@@ -241,21 +387,35 @@ export const MONTHLY_PEAKS_2027: MonthlyPeakConfig[] = [
     monthShort: 'Oct',
     monthFull: 'Octombrie',
     peakName: 'Turnul Rezilienței',
-    tagline: 'Vânt rece pe creastă, cabane calde în vale',
+    tagline: 'Frunze arămii, turn de veghe și amurg de prună pe creastă',
+    season: 'autumn',
+    weatherEmoji: '🍁',
+    weatherBadge: 'Arțar & Amurg',
+    weatherEffect: 'autumn_maple',
+    celestial: 'warm_sunset',
     summitElevationM: 4800,
     palette: {
-      skyTop: '#140E20',
-      skyMid: '#2E1C38',
-      skyHorizon: '#633247',
-      auroraPrimary: '#F08D76',
-      auroraSecondary: '#B29DF5',
-      ridgeFar: '#3A213C',
-      ridgeMid: '#25172C',
-      ridgeNear: '#160F1E',
-      pineColor: '#0B0812',
-      trailGlow: '#FFA78D',
-      accentHex: '#F08D76',
+      skyTop: '#160E22',
+      skyMid: '#381D3C',
+      skyHorizon: '#853D4B',
+      auroraPrimary: '#F28F72',
+      auroraSecondary: '#B89BF5',
+      auroraOpacity: 0.42,
+      ridgeFar: '#462442',
+      ridgeFarFacet: '#693454',
+      ridgeMid: '#2B172F',
+      ridgeMidFacet: '#422342',
+      ridgeNear: '#190F20',
+      mistColor: '#F0987C',
+      lakeTop: '#281529',
+      lakeBottom: '#120A16',
+      pineColor: '#0C0812',
+      treeAccentHex: '#F07E56',
+      trailGlow: '#FFB094',
+      accentHex: '#EE8B68',
       hasSnowCaps: true,
+      hasAutumnTrees: true,
+      hasWatchtower: true,
     },
   },
   {
@@ -263,21 +423,34 @@ export const MONTHLY_PEAKS_2027: MonthlyPeakConfig[] = [
     monthShort: 'Nov',
     monthFull: 'Noiembrie',
     peakName: 'Pasul Profunzimii',
-    tagline: 'Liniște adâncă sub bolta de iarnă timpurie',
+    tagline: 'Ceață argintie, ploaie liniștită și zăpadă pe crestele înalte',
+    season: 'autumn',
+    weatherEmoji: '🌧️',
+    weatherBadge: 'Ceață & Ploaie',
+    weatherEffect: 'autumn_rain',
+    celestial: 'full_moon',
     summitElevationM: 5200,
     palette: {
-      skyTop: '#070F1C',
-      skyMid: '#122238',
-      skyHorizon: '#233B54',
-      auroraPrimary: '#52D1AA',
-      auroraSecondary: '#9E96EB',
-      ridgeFar: '#1B314A',
-      ridgeMid: '#112338',
-      ridgeNear: '#0A1626',
-      pineColor: '#050C16',
-      trailGlow: '#7EE8C8',
-      accentHex: '#52D1AA',
+      skyTop: '#08101C',
+      skyMid: '#16273B',
+      skyHorizon: '#2D485E',
+      auroraPrimary: '#6DD4D6',
+      auroraSecondary: '#A8A2EB',
+      auroraOpacity: 0.62,
+      ridgeFar: '#21394F',
+      ridgeFarFacet: '#31526E',
+      ridgeMid: '#15273B',
+      ridgeMidFacet: '#213B54',
+      ridgeNear: '#0B1726',
+      mistColor: '#98C9D9',
+      lakeTop: '#102233',
+      lakeBottom: '#07111C',
+      pineColor: '#060E17',
+      treeAccentHex: '#9AC9D9',
+      trailGlow: '#8CE6E2',
+      accentHex: '#7CC0CF',
       hasSnowCaps: true,
+      hasCloudWisps: true,
     },
   },
   {
@@ -285,21 +458,35 @@ export const MONTHLY_PEAKS_2027: MonthlyPeakConfig[] = [
     monthShort: 'Dec',
     monthFull: 'Decembrie',
     peakName: 'Vârful Recoltei 2027',
-    tagline: 'Auroră deplină peste zăpada ultimului vârf al anului',
+    tagline: 'Auroră smarald-aurie și ninsoare blândă peste ultimul vârf',
+    season: 'winter',
+    weatherEmoji: '🎄',
+    weatherBadge: 'Ninsori & Auroră',
+    weatherEffect: 'winter_snow_glow',
+    celestial: 'crescent_moon',
     summitElevationM: 5600,
     palette: {
-      skyTop: '#06101E',
-      skyMid: '#0F263D',
-      skyHorizon: '#284A5E',
-      auroraPrimary: '#63E8B4',
+      skyTop: '#06141C',
+      skyMid: '#0F2E3B',
+      skyHorizon: '#265359',
+      auroraPrimary: '#5CEAB4',
       auroraSecondary: '#FFD573',
-      ridgeFar: '#193952',
-      ridgeMid: '#11293E',
-      ridgeNear: '#091A2B',
-      pineColor: '#040F1A',
-      trailGlow: '#FFE08A',
+      auroraOpacity: 0.96,
+      ridgeFar: '#163E4D',
+      ridgeFarFacet: '#245B6B',
+      ridgeMid: '#0E2C3A',
+      ridgeMidFacet: '#194554',
+      ridgeNear: '#081B26',
+      mistColor: '#7CE8C4',
+      lakeTop: '#0B2733',
+      lakeBottom: '#05141C',
+      pineColor: '#041017',
+      treeAccentHex: '#E0F7EE',
+      trailGlow: '#FFE28C',
       accentHex: '#FFD573',
       hasSnowCaps: true,
+      hasSnowPines: true,
+      hasFrozenLake: true,
     },
   },
 ];
@@ -369,10 +556,18 @@ export interface MonthlyPeakSummary {
   isFutureMonth: boolean;
 }
 
+export interface AlpineClimbContribution {
+  id: string;
+  label: string;
+  meters: number;
+}
+
 export interface AlpineExpeditionData {
   monthKey: string;
   year: number;
   peak: MonthlyPeakConfig;
+  /** Seasonal visual theme applied to the mountain panorama (synced with app monthly theme when overridden) */
+  visualPeak: MonthlyPeakConfig;
   waypoints: AlpineTrailWaypoint[];
   /** Live hiker marker coordinates along the trail */
   hikerX: number;
@@ -388,6 +583,7 @@ export interface AlpineExpeditionData {
   /** Today / selected day snapshot */
   todayWaypoint: AlpineTrailWaypoint | null;
   todayGainM: number;
+  todayBreakdown: AlpineClimbContribution[];
   /** Cumulative year / all-time stats */
   totalYearMeters: number;
   totalAllTimeMeters: number;
@@ -439,6 +635,7 @@ function formatDateRo(iso: string): {
  */
 export function computeDayAltitudeGainM(state: CronicaState, date: string): {
   meters: number;
+  breakdown: AlpineClimbContribution[];
   validated: boolean;
   isVacation: boolean;
   isRestPass: boolean;
@@ -470,23 +667,55 @@ export function computeDayAltitudeGainM(state: CronicaState, date: string): {
   const highlightDone = Boolean(log?.highlight?.done);
 
   let meters = 0;
+  const breakdown: AlpineClimbContribution[] = [];
   if (!isVacation) {
-    meters += rings.habitsDone * 12;
-    if (validated) meters += 45;
-    if (hasWorkout) meters += 55;
-    if (hasBack) meters += 20;
-    if (highlightDone) meters += 40;
-    if (waterMl >= 2250) meters += 20;
-    else if (waterMl >= 1000) meters += 8;
-    if (workMinutes > 0) meters += Math.min(60, Math.round((workMinutes / 30) * 10));
+    if (rings.habitsDone > 0) {
+      const m = rings.habitsDone * 12;
+      meters += m;
+      breakdown.push({ id: 'habits', label: `${rings.habitsDone} obiceiuri`, meters: m });
+    }
+    if (validated) {
+      meters += 45;
+      breakdown.push({ id: 'validated', label: 'Zi validată', meters: 45 });
+    }
+    if (hasWorkout) {
+      meters += 55;
+      breakdown.push({ id: 'workout', label: 'Sală', meters: 55 });
+    }
+    if (hasBack) {
+      meters += 20;
+      breakdown.push({ id: 'back', label: 'Spate', meters: 20 });
+    }
+    if (highlightDone) {
+      meters += 40;
+      breakdown.push({ id: 'highlight', label: 'Highlight', meters: 40 });
+    }
+    if (waterMl >= 2250) {
+      meters += 20;
+      breakdown.push({ id: 'water', label: 'Apă 2.25L', meters: 20 });
+    } else if (waterMl >= 1000) {
+      meters += 8;
+      breakdown.push({ id: 'water', label: 'Apă 1L+', meters: 8 });
+    }
+    if (workMinutes > 0) {
+      const m = Math.min(60, Math.round((workMinutes / 30) * 10));
+      if (m > 0) {
+        meters += m;
+        breakdown.push({ id: 'work', label: 'Focus', meters: m });
+      }
+    }
     const hasReading =
       Boolean(log?.habits?.reading_15min) ||
       state.readingSessions.some((r) => r.date === date && r.pagesRead > 0);
-    if (hasReading) meters += 20;
+    if (hasReading) {
+      meters += 20;
+      breakdown.push({ id: 'reading', label: 'Lectură', meters: 20 });
+    }
   }
 
   return {
     meters: Math.round(meters),
+    breakdown,
     validated,
     isVacation,
     isRestPass,
@@ -566,6 +795,8 @@ export function computeAlpineExpedition(
   options?: {
     monthKey?: string;
     year?: number;
+    /** Optional 1..12 month override to sync mountain scenery with the app's active Monthly Theme */
+    visualMonthOverride?: number | null;
   }
 ): AlpineExpeditionData {
   const resolvedMonthKey = options?.monthKey || activeDate.slice(0, 7);
@@ -573,6 +804,11 @@ export function computeAlpineExpedition(
   const year = options?.year || mYear || Number(todayISO.slice(0, 4)) || 2027;
   const monthIdx = Math.max(0, Math.min(11, (mNum || 1) - 1));
   const peak = MONTHLY_PEAKS_2027[monthIdx] || MONTHLY_PEAKS_2027[0];
+  const visualMonthIdx =
+    options?.visualMonthOverride && options.visualMonthOverride >= 1 && options.visualMonthOverride <= 12
+      ? options.visualMonthOverride - 1
+      : monthIdx;
+  const visualPeak = MONTHLY_PEAKS_2027[visualMonthIdx] || peak;
 
   const streakMap = buildStreakAtDateMap(state.dailyLogs, todayISO);
 
@@ -599,6 +835,7 @@ export function computeAlpineExpedition(
     const evalDay = isFuture
       ? {
           meters: 0,
+          breakdown: [] as AlpineClimbContribution[],
           validated: false,
           isVacation: Boolean(state.dailyLogs[date]?.vacationMode),
           isRestPass: false,
@@ -810,10 +1047,16 @@ export function computeAlpineExpedition(
     ? Math.max(0, nextBenchmark.meters - totalAllTimeMeters)
     : 0;
 
+  const todayBreakdown =
+    focusWaypoint && !focusWaypoint.isFuture
+      ? computeDayAltitudeGainM(state, focusWaypoint.date).breakdown
+      : [];
+
   return {
     monthKey: resolvedMonthKey,
     year,
     peak,
+    visualPeak,
     waypoints: rawWaypoints,
     hikerX: hikerPos.x,
     hikerY: hikerPos.y,
@@ -826,6 +1069,7 @@ export function computeAlpineExpedition(
     monthConquered,
     todayWaypoint: focusWaypoint,
     todayGainM: focusWaypoint?.altitudeGainM || 0,
+    todayBreakdown,
     totalYearMeters,
     totalAllTimeMeters,
     totalCampfiresAllTime,
