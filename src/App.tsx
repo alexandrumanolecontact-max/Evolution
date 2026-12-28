@@ -4,6 +4,7 @@ import {
   Bell,
   BellRing,
   ChevronRight,
+  Download,
   Droplets,
   Flame,
   Moon,
@@ -28,6 +29,7 @@ import {
 import { playGentleChime } from './lib/chime';
 import { useIosTheme } from './lib/theme';
 import { useMonthlyWeatherTheme } from './lib/monthlyThemes';
+import { usePwaInstall } from './lib/usePwaInstall';
 import { formatCompactDateRo } from './components/ActiveDateBar';
 import { ApothecaryModule } from './components/modules/ApothecaryModule';
 import { BarracksModule } from './components/modules/BarracksModule';
@@ -42,6 +44,7 @@ import { QuickToolSheet } from './components/ios/QuickToolSheet';
 import { ToastOverlay } from './components/ios/ToastOverlay';
 import { MonthlyWeatherBackdrop } from './components/ios/MonthlyWeatherBackdrop';
 import { MonthlyThemeModal } from './components/ios/MonthlyThemeModal';
+import { PwaInstallSheet } from './components/ios/PwaInstallSheet';
 import {
   CronicaLogoMark,
   NavFitnessIcon,
@@ -152,7 +155,10 @@ const IosWorkspace: React.FC = () => {
 
   const { isDark, toggleLightDark } = useIosTheme();
   const monthly = useMonthlyWeatherTheme(activeDate, isDark);
+  const pwa = usePwaInstall();
   const scrollRef = useRef<HTMLDivElement>(null);
+
+  const [installSheetOpen, setInstallSheetOpen] = useState(false);
 
   const [activeTab, setActiveTab] = useState<AppTabId>('today');
   const [lifeSubTab, setLifeSubTab] = useState<LifeSubTabId>('career');
@@ -467,6 +473,26 @@ const IosWorkspace: React.FC = () => {
                 <span className="text-xs leading-none">{monthly.theme.emoji}</span>
                 <span>{monthly.theme.shortRo}</span>
               </button>
+
+              {!pwa.isInstalled && (pwa.canPromptInstall || pwa.isMobile) && (
+                <button
+                  type="button"
+                  onClick={async () => {
+                    if (pwa.canPromptInstall) {
+                      const res = await pwa.triggerInstall();
+                      if (res === 'unavailable') setInstallSheetOpen(true);
+                    } else {
+                      setInstallSheetOpen(true);
+                    }
+                  }}
+                  className="inline-flex h-9 items-center gap-1 rounded-full border border-[#2E856E]/25 bg-[#2E856E]/12 px-2.5 text-[11px] font-bold text-[#1D6B57] transition hover:bg-[#2E856E]/20 active:scale-95 dark:border-[#52D1AA]/30 dark:bg-[#52D1AA]/16 dark:text-[#86ECD0]"
+                  aria-label="Instalează pe telefon"
+                  title="Instalează ca aplicație pe telefon"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  <span className="hidden xs:inline sm:inline">App</span>
+                </button>
+              )}
 
               <button
                 type="button"
@@ -788,6 +814,7 @@ const IosWorkspace: React.FC = () => {
 
       <QuickToolSheet moduleId={quickTool} onClose={() => setQuickTool(null)} />
       <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} />
+      <PwaInstallSheet open={installSheetOpen} onClose={() => setInstallSheetOpen(false)} />
       <MonthlyThemeModal
         open={monthlyModalOpen}
         onClose={() => setMonthlyModalOpen(false)}

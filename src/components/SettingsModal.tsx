@@ -13,6 +13,7 @@ import {
   RefreshCw,
   Rocket,
   ShieldCheck,
+  Smartphone,
   Sun,
   Trash2,
   Upload,
@@ -28,6 +29,7 @@ import {
   MONTHLY_WEATHER_THEMES,
   useMonthlyWeatherTheme,
 } from '../lib/monthlyThemes';
+import { usePwaInstall } from '../lib/usePwaInstall';
 
 interface SettingsModalProps {
   open: boolean;
@@ -60,6 +62,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
 
   const { mode, isDark, setMode } = useIosTheme();
   const monthly = useMonthlyWeatherTheme(activeDate, isDark);
+  const pwa = usePwaInstall();
   const [confirmTestReset, setConfirmTestReset] = useState(false);
   const testCounts = countPreLaunchTestEntries(state, officialStartDate);
   const daysUntilOfficial = isTestMode ? Math.max(0, daysBetweenISO(todayISO, officialStartDate)) : 0;
@@ -580,6 +583,60 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
                   </button>
                 </div>
               </form>
+            )}
+          </section>
+          {/* 6. Install as Mobile / Desktop App (PWA) */}
+          <section className="ios-card space-y-2.5 rounded-2xl p-4">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#848F8A]">
+                <Smartphone className="h-3.5 w-3.5 text-[#2E856E] dark:text-[#52D1AA]" />
+                Aplicație pe Telefon
+              </h3>
+              <span
+                className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                  pwa.isInstalled
+                    ? 'bg-[#38A169]/15 text-[#227248] dark:bg-[#5EE09A]/20 dark:text-[#86F0B3]'
+                    : 'bg-[#2E856E]/12 text-[#1D6B57] dark:bg-[#52D1AA]/18 dark:text-[#86ECD0]'
+                }`}
+              >
+                {pwa.isInstalled ? 'Instalat ✓' : 'PWA Offline'}
+              </span>
+            </div>
+
+            {pwa.isInstalled ? (
+              <p className="text-xs leading-relaxed text-[#606B66] dark:text-[#9BA6A0]">
+                Rulezi deja <strong>Cronica</strong> ca aplicație instalată full-screen, cu cache
+                offline și sincronizare cloud.
+              </p>
+            ) : pwa.canPromptInstall ? (
+              <div className="space-y-2">
+                <p className="text-xs leading-relaxed text-[#606B66] dark:text-[#9BA6A0]">
+                  Instalează <strong>Cronica</strong> direct pe ecranul principal — se deschide
+                  full-screen ca o aplicație nativă și funcționează și fără internet.
+                </p>
+                <button
+                  type="button"
+                  disabled={pwa.installing}
+                  onClick={() => {
+                    void pwa.triggerInstall();
+                  }}
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#2E856E] to-[#2F95B8] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:brightness-105 active:scale-95 disabled:opacity-60"
+                >
+                  <Download className="h-4 w-4" />
+                  {pwa.installing ? 'Se instalează...' : 'Instalează aplicația acum'}
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-1.5 rounded-xl bg-[#EFECE4] p-3 text-xs leading-relaxed text-[#485B56] dark:bg-[#142731] dark:text-[#A8C2BC]">
+                <div>
+                  <strong>Android (Chrome):</strong> meniu <strong>⋮</strong> (sus dreapta) →{' '}
+                  <strong>Instalează aplicația / Add to Home screen</strong>.
+                </div>
+                <div>
+                  <strong>iPhone (Safari):</strong> butonul <strong>Share (↑)</strong> (jos) →{' '}
+                  <strong>Add to Home Screen</strong> → <strong>Add</strong>.
+                </div>
+              </div>
             )}
           </section>
         </div>

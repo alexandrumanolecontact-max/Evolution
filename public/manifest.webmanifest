@@ -2,20 +2,17 @@
   "name": "Cronica — Progres Zilnic",
   "short_name": "Cronica",
   "description": "Sistemul tău zilnic de progres, nutriție, antrenamente, obiceiuri și sănătate.",
-  "id": "/cronica-ios",
+  "lang": "ro",
+  "id": "/cronica-2027",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "orientation": "any",
-  "background_color": "#F4F2EC",
-  "theme_color": "#F4F2EC",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#0B161B",
+  "theme_color": "#0B161B",
+  "categories": ["health", "fitness", "lifestyle", "productivity"],
   "icons": [
-    {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
     {
       "src": "/icon-192.png",
       "sizes": "192x192",
@@ -26,6 +23,18 @@
       "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any"
     }
   ]
