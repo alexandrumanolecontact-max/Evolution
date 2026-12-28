@@ -338,6 +338,12 @@ export function mergeUserProfiles(local: UserProfile, remote: UserProfile): User
         },
       };
     })(),
+    officialStartDate: remoteIsNewer
+      ? remote.officialStartDate || local.officialStartDate
+      : local.officialStartDate || remote.officialStartDate,
+    officialLaunchResetDone: Boolean(
+      local.officialLaunchResetDone || remote.officialLaunchResetDone
+    ),
     makeTimeState: (() => {
       const lm = local.makeTimeState?.weeklyPlans;
       const rm = remote.makeTimeState?.weeklyPlans;
@@ -672,6 +678,8 @@ function toSqlRow(table: SyncTableName, userId: string, entity: unknown, updated
         city_name: p.cityName || 'Valea Cetății',
         location: p.location || 'Iași, România',
         challenge_start_date: p.challengeStartDate || '2027-01-04',
+        official_start_date: p.officialStartDate || '2027-01-04',
+        official_launch_reset_done: Boolean(p.officialLaunchResetDone),
         house_fund_goal_ron: p.houseFundGoalRon ?? 50000,
         starting_weight_kg: p.startingWeightKg ?? 80,
         target_weight_kg: p.targetWeightKg ?? 73,
@@ -690,6 +698,7 @@ function toSqlRow(table: SyncTableName, userId: string, entity: unknown, updated
         workout_program_state: p.workoutProgramState ?? null,
         tennis_knee_state: p.tennisKneeState ?? null,
         nutrition_batch_prefs: p.nutritionBatchPrefs ?? null,
+        make_time_state: p.makeTimeState ?? null,
         updated_at: updatedAt,
       };
     }
@@ -699,6 +708,8 @@ function toSqlRow(table: SyncTableName, userId: string, entity: unknown, updated
         user_id: userId,
         log_date: d.date,
         plan_mode: d.planMode === 'B' ? 'B' : 'A',
+        vacation_mode: Boolean(d.vacationMode),
+        rest_pass_used: Boolean(d.restPassUsed),
         habits: d.habits || {},
         water_ml: clampInt(d.waterMl ?? 0, 0, 10000) ?? 0,
         greger_items: d.gregerItems || [],
@@ -720,10 +731,15 @@ function toSqlRow(table: SyncTableName, userId: string, entity: unknown, updated
         sunlight_min: clampInt(d.sunlightMin, 0, 720),
         calories_est: clampInt(d.caloriesEst, 0, 10000),
         protein_grams: clampInt(d.proteinGrams, 0, 500),
+        carbs_grams: clampInt(d.carbsGrams, 0, 1500),
+        fat_grams: d.fatGrams ?? null,
         saturated_fat_grams: d.saturatedFatGrams ?? null,
+        fiber_grams: d.fiberGrams ?? null,
+        meals_nutrition_log: d.mealsNutritionLog ?? null,
         caffeine_cups: clampInt(d.caffeineCups, 0, 20),
         location_tag: d.locationTag ?? '',
         day_tags: d.dayTags || [],
+        highlight: d.highlight ?? null,
         notes: d.notes ?? '',
         updated_at: updatedAt,
         deleted_at: null,
@@ -1084,6 +1100,8 @@ export function mergeRemoteDeltaIntoLocal(
       cityName: r.city_name || local.profile.cityName,
       location: r.location || local.profile.location,
       challengeStartDate: r.challenge_start_date || local.profile.challengeStartDate,
+      officialStartDate: r.official_start_date || local.profile.officialStartDate,
+      officialLaunchResetDone: Boolean(r.official_launch_reset_done),
       houseFundGoalRon: Number(r.house_fund_goal_ron ?? local.profile.houseFundGoalRon),
       startingWeightKg: Number(r.starting_weight_kg ?? local.profile.startingWeightKg),
       targetWeightKg: Number(r.target_weight_kg ?? local.profile.targetWeightKg),
@@ -1104,6 +1122,7 @@ export function mergeRemoteDeltaIntoLocal(
       workoutProgramState: r.workout_program_state || undefined,
       tennisKneeState: r.tennis_knee_state || undefined,
       nutritionBatchPrefs: r.nutrition_batch_prefs || undefined,
+      makeTimeState: r.make_time_state || undefined,
       updatedAt: r.updated_at,
     };
     profile = mergeUserProfiles(local.profile, remoteProfile);
@@ -1123,6 +1142,8 @@ export function mergeRemoteDeltaIntoLocal(
     const remoteLog: DailyLog = {
       date,
       planMode: r.plan_mode === 'B' ? 'B' : 'A',
+      vacationMode: Boolean(r.vacation_mode),
+      restPassUsed: Boolean(r.rest_pass_used),
       habits: r.habits || {},
       waterMl: Number(r.water_ml || 0),
       gregerItems: Array.isArray(r.greger_items) ? r.greger_items : [],
@@ -1150,11 +1171,17 @@ export function mergeRemoteDeltaIntoLocal(
       sunlightMin: r.sunlight_min !== null && r.sunlight_min !== undefined ? Number(r.sunlight_min) : undefined,
       caloriesEst: r.calories_est !== null && r.calories_est !== undefined ? Number(r.calories_est) : undefined,
       proteinGrams: r.protein_grams !== null && r.protein_grams !== undefined ? Number(r.protein_grams) : undefined,
+      carbsGrams: r.carbs_grams !== null && r.carbs_grams !== undefined ? Number(r.carbs_grams) : undefined,
+      fatGrams: r.fat_grams !== null && r.fat_grams !== undefined ? Number(r.fat_grams) : undefined,
       saturatedFatGrams:
         r.saturated_fat_grams !== null && r.saturated_fat_grams !== undefined ? Number(r.saturated_fat_grams) : undefined,
+      fiberGrams: r.fiber_grams !== null && r.fiber_grams !== undefined ? Number(r.fiber_grams) : undefined,
+      mealsNutritionLog:
+        r.meals_nutrition_log && typeof r.meals_nutrition_log === 'object' ? r.meals_nutrition_log : undefined,
       caffeineCups: r.caffeine_cups !== null && r.caffeine_cups !== undefined ? Number(r.caffeine_cups) : undefined,
       locationTag: r.location_tag || undefined,
       dayTags: Array.isArray(r.day_tags) ? r.day_tags : undefined,
+      highlight: r.highlight && typeof r.highlight === 'object' ? r.highlight : undefined,
       notes: r.notes || undefined,
       updatedAt: r.updated_at,
     };

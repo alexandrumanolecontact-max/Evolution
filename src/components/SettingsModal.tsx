@@ -518,7 +518,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
               <div className="rounded-xl bg-[#EFECE4] p-3 text-xs leading-relaxed text-[#606B66] dark:bg-[#142731] dark:text-[#9BA6A0]">
                 Rulează 100% privat în <strong>IndexedDB local</strong>. Când vrei sincronizare cloud
                 între telefon și PC, adaugă <code>VITE_SUPABASE_URL</code> și{' '}
-                <code>VITE_SUPABASE_ANON_KEY</code> în variabilele de mediu.
+                <code>VITE_SUPABASE_PUBLISHABLE_KEY</code> în variabilele de mediu.
               </div>
             ) : cloudUser ? (
               <div className="space-y-2 rounded-xl bg-[#4E9671]/12 p-3 text-xs">

@@ -1,11 +1,13 @@
 -- =============================================================================
--- CRONICA v7.0 — Lifetime Normalized Database Schema (Supabase / PostgreSQL)
+-- CRONICA v14.0 — Lifetime Normalized Database Schema (Supabase / PostgreSQL)
 -- Production Row-Level Sync Architecture:
 --   • 20 normalized domain tables (NO monolithic state_snapshot blob!)
---   • Rich Quantified-Self telemetry on daily_logs & body_measurements
---   • Future-proof append-only `activity_events` stream with composite indexes
+--   • Full v14 feature parity: Vacation Mode, Rest Pass, Make Time Highlight &
+--     Weekly Focus Plans, Custom Meals + Macros, 2027 Batch Cooking Prefs,
+--     Official Start Date (2027-01-04) & Alpine Expedition telemetry
 --   • Every table has `updated_at timestamptz` & `deleted_at timestamptz`
 --     for conflict-free per-row bidirectional sync & soft-delete tombstones
+--   • Explicit least-privilege grants (anon revoked; authenticated granted CRUD)
 --   • Strict RLS on every public table: TO authenticated + (select auth.uid()) = user_id
 --   • SELECT accompanies UPDATE; WITH CHECK enforces owner isolation
 --   • Composite indexes on (user_id, updated_at desc) for instant delta pulls
@@ -15,11 +17,13 @@
 -- 1. User Profile, Settings & Checklists (lightweight row — no nested arrays!)
 create table if not exists public.cronica_profiles (
   user_id uuid primary key references auth.users (id) on delete cascade,
-  schema_version integer not null default 10,
+  schema_version integer not null default 14,
   display_name text not null default 'Cronicar',
   city_name text not null default 'Valea Cetății',
   location text not null default 'Iași, România',
   challenge_start_date date not null default '2027-01-04',
+  official_start_date date not null default '2027-01-04',
+  official_launch_reset_done boolean not null default false,
   house_fund_goal_ron numeric(12, 2) not null default 50000,
   starting_weight_kg numeric(5, 2) not null default 80.0,
   target_weight_kg numeric(5, 2) not null default 73.0,
@@ -37,25 +41,33 @@ create table if not exists public.cronica_profiles (
   reminder_settings jsonb,
   workout_program_state jsonb,
   tennis_knee_state jsonb,
+  nutrition_batch_prefs jsonb,
+  make_time_state jsonb,
   updated_at timestamptz not null default now(),
   created_at timestamptz not null default now()
 );
 
--- Safe column upgrades if user ran v4..v9 schema previously
+-- Safe column upgrades if upgrading from earlier v4..v13 schemas
 alter table public.cronica_profiles
+  add column if not exists official_start_date date not null default '2027-01-04',
+  add column if not exists official_launch_reset_done boolean not null default false,
   add column if not exists chronicle_postscripts jsonb not null default '{}'::jsonb,
   add column if not exists fitness_plan jsonb,
   add column if not exists custom_meal_overrides jsonb not null default '{}'::jsonb,
   add column if not exists target_wake_time text default '06:30',
   add column if not exists reminder_settings jsonb,
   add column if not exists workout_program_state jsonb,
-  add column if not exists tennis_knee_state jsonb;
+  add column if not exists tennis_knee_state jsonb,
+  add column if not exists nutrition_batch_prefs jsonb,
+  add column if not exists make_time_state jsonb;
 
 -- 2. Daily Logs (1 row per calendar day per user — field-level mergeable!)
 create table if not exists public.daily_logs (
   user_id uuid not null references auth.users (id) on delete cascade,
   log_date date not null,
   plan_mode text not null default 'A' check (plan_mode in ('A', 'B')),
+  vacation_mode boolean not null default false,
+  rest_pass_used boolean not null default false,
   habits jsonb not null default '{}'::jsonb,
   water_ml integer not null default 0 check (water_ml >= 0 and water_ml <= 10000),
   greger_items jsonb not null default '[]'::jsonb,
@@ -77,18 +89,25 @@ create table if not exists public.daily_logs (
   sunlight_min integer check (sunlight_min between 0 and 720),
   calories_est integer check (calories_est between 0 and 10000),
   protein_grams integer check (protein_grams between 0 and 500),
+  carbs_grams integer check (carbs_grams between 0 and 1500),
+  fat_grams numeric(5, 1) check (fat_grams between 0 and 500),
   saturated_fat_grams numeric(5, 1) check (saturated_fat_grams between 0 and 200),
+  fiber_grams numeric(5, 1) check (fiber_grams between 0 and 300),
+  meals_nutrition_log jsonb,
   caffeine_cups smallint check (caffeine_cups between 0 and 20),
   location_tag text default '',
   day_tags jsonb not null default '[]'::jsonb,
+  highlight jsonb,
   notes text default '',
   updated_at timestamptz not null default now(),
   deleted_at timestamptz,
   primary key (user_id, log_date)
 );
 
--- Safe column upgrades for existing daily_logs tables (v4/v5/v6 → v7)
+-- Safe column upgrades for existing daily_logs tables (v4..v13 → v14)
 alter table public.daily_logs
+  add column if not exists vacation_mode boolean not null default false,
+  add column if not exists rest_pass_used boolean not null default false,
   add column if not exists mood_score smallint,
   add column if not exists stress_score smallint,
   add column if not exists back_pain_score smallint,
@@ -99,10 +118,15 @@ alter table public.daily_logs
   add column if not exists sunlight_min integer,
   add column if not exists calories_est integer,
   add column if not exists protein_grams integer,
+  add column if not exists carbs_grams integer,
+  add column if not exists fat_grams numeric(5, 1),
   add column if not exists saturated_fat_grams numeric(5, 1),
+  add column if not exists fiber_grams numeric(5, 1),
+  add column if not exists meals_nutrition_log jsonb,
   add column if not exists caffeine_cups smallint,
   add column if not exists location_tag text default '',
-  add column if not exists day_tags jsonb not null default '[]'::jsonb;
+  add column if not exists day_tags jsonb not null default '[]'::jsonb,
+  add column if not exists highlight jsonb;
 
 -- 3. Workouts (with PR badges & detailed sets JSONB)
 create table if not exists public.workouts (
@@ -493,6 +517,9 @@ begin
   ]
   loop
     execute format('alter table public.%I enable row level security;', tbl);
+    -- Explicit least-privilege Data API grants: signed-out (anon) gets nothing; signed-in (authenticated) gets CRUD gated by RLS
+    execute format('revoke all on table public.%I from anon, authenticated;', tbl);
+    execute format('grant select, insert, update, delete on table public.%I to authenticated;', tbl);
 
     execute format('drop policy if exists "owner_select" on public.%I;', tbl);
     execute format(
