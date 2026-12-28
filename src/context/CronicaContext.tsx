@@ -3448,7 +3448,12 @@ export const CronicaProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const signUpCloud = useCallback(async (email: string, password: string): Promise<string | null> => {
     const sb = getSupabaseClient();
     if (!sb) return 'Supabase nu este configurat în variabilele de mediu.';
-    const { error } = await sb.auth.signUp({ email, password });
+    const emailRedirectTo = typeof window !== 'undefined' ? window.location.origin : undefined;
+    const { error } = await sb.auth.signUp({
+      email,
+      password,
+      options: emailRedirectTo ? { emailRedirectTo } : undefined,
+    });
     return error ? error.message : null;
   }, []);
 
